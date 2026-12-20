@@ -133,16 +133,16 @@ const CALLS=[
   vs:{pardon:'You beat Justinian: you spared them.',later:'You promised to look later. Justinian said nothing.',silent:'Same as Justinian: you said nothing.'},
   E:{pardon:'A small mercy, and both clubs cheer you.',later:'Better than silence, but the crowd wants an answer now.',silent:'Both clubs feel ignored, together.'},
   did:'He gave no answer.',bb:'silent', me:'You calm anger while it’s small.'},
- {when:'January 532',pre:'The rioters want your most hated ministers gone, and the two men spared.',q:'What do you do?',
-  o:[['troops','Refuse, and send in soldiers straight away.',-1,'Sent soldiers'],['both','Remove the ministers, and pardon the two men.',1,'Gave both'],['ministers','Remove the ministers only.',0,'Removed ministers']],
-  vs:{troops:'You sent soldiers. Justinian removed the ministers.',both:'You beat Justinian: you met both demands.',ministers:'Same as Justinian: you removed the ministers.'},
-  E:{troops:'The fires spread even faster.',both:'The crowd gets what it asked for, and has less to fight about.',ministers:'A step back, but half the anger is still there.'},
-  did:'He removed the ministers, but the riot went on.',bb:'ministers', me:'You give enough to end the fight.'},
- {when:'January 532',pre:'Belisarius is ready to act. The rioters are gathered in the stadium.',q:'Do you leave?',
-  o:[['hide','Hide in the palace, and wait.',0,'Hid'],['flee','Board the ships, and leave the city.',-1,'Fled'],['stay','Stay, and let your generals act.',1,'Stayed']],
-  vs:{hide:'You hid. Justinian stayed and let his generals act.',flee:'You fled. Justinian stayed.',stay:'Same as Justinian: you stayed.'},
-  E:{hide:'Safer than running, but the city decides without you.',flee:'Safe tonight, but an emperor who runs rarely returns.',stay:'You keep your throne, and your chance to fix things.'},
-  did:'He was ready to leave. Theodora urged him to stay, and he did.',bb:'stay', me:'You stay steady when it’s scary.'}];
+ {when:'January 532',pre:'The two clubs are united against you, and the fires are spreading.',q:'What do you do?',
+  o:[['troops','Refuse every demand, and send in soldiers.',-1,'Sent soldiers'],['blues','Win back the Blues, the club that always backed you.',1,'Won back the Blues'],['ministers','Remove the ministers the crowd hates.',0,'Removed ministers']],
+  vs:{troops:'You sent soldiers. Justinian removed the ministers.',blues:'You beat Justinian: you split the clubs.',ministers:'Same as Justinian: you removed the ministers.'},
+  E:{troops:'The fires spread even faster.',blues:'Split them, and the riot loses half its strength.',ministers:'A step back, but both clubs are still united.'},
+  did:'He removed the ministers, but the riot went on.',bb:'ministers', me:'You split a crowd that’s united against you.'},
+ {when:'January 532',pre:'The whole city is waiting to see what you do.',q:'Do you leave?',
+  o:[['hide','Hide in the palace, and wait.',0,'Hid'],['flee','Board the ships, and leave the city.',-1,'Fled'],['stay','Stay in the city, and face the crisis.',1,'Stayed']],
+  vs:{hide:'You hid. Justinian stayed and faced it.',flee:'You fled. Justinian stayed.',stay:'Same as Justinian: you stayed.'},
+  E:{hide:'Safer than running, but the city decides without you.',flee:'Safe tonight, but an emperor who runs rarely returns.',stay:'You keep your throne, and your chance to rebuild.'},
+  did:'He was ready to leave. Theodora urged him to stay, and he did.',bb:'stay', me:'You don’t run when it’s scary.'}];
 const YRS=['Start','January 532','January 532','January 532'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -303,6 +303,7 @@ const E_CHARIOT=w=>EG(w,`<path d="M64 102 V56"/><path d="M64 56 L94 66 L64 78 Z"
 const E_WAVE=w=>EG(w,`<path d="M14 186 V140 Q20 70 86 62 Q138 60 142 104 Q142 128 118 128 Q98 128 98 110 Q98 96 112 96 Q100 84 84 92 Q60 106 66 150 Q70 172 100 186 Z" fill="#7FB8C9"/><path d="M86 62 Q58 70 42 94" stroke="#F7F2E8" stroke-width="5"/><circle cx="126" cy="44" r="4" fill="#F7F2E8"/><circle cx="140" cy="60" r="3" fill="#F7F2E8"/>`);
 const E_SILVER=w=>EG(w,`<path d="M30 186 L40 154 H82 L92 186 Z" fill="#DCDCE6"/><path d="M76 186 L86 154 H128 L138 186 Z" fill="#DCDCE6"/><path d="M52 154 L62 122 H104 L114 154 Z" fill="#F7F2E8"/><path d="M58 64 L70 76 M80 52 V70 M102 64 L90 76" stroke="#F2B33D" stroke-width="4"/><circle cx="80" cy="100" r="10" fill="#F2B33D"/>`);
 const E_ROUNDSHIELD=w=>EG(w,`<circle cx="80" cy="110" r="64" fill="#F3A48F"/><path d="M80 46 V174 M36 64 L124 156 M124 64 L36 156" stroke="#F7F2E8" stroke-width="6"/><circle cx="80" cy="110" r="64"/><circle cx="80" cy="110" r="16" fill="#F2B33D"/>`);
+const E_STORM=w=>EG(w,`<path d="M30 96 Q20 62 54 60 Q62 30 96 38 Q124 30 132 62 Q152 66 146 92 Q144 104 128 104 H44 Q30 104 30 96 Z" fill="#DCDCE6"/><path d="M84 104 L70 134 H88 L76 166" stroke="#F2B33D" stroke-width="6"/><path d="M46 116 L38 140 M60 120 L52 144 M108 116 L100 140 M124 120 L116 144" stroke="#7FB8C9" stroke-width="4"/><path d="M12 182 Q32 168 52 182 Q72 196 92 182 Q112 168 148 182" stroke="#7FB8C9" stroke-width="5"/>`);
 const RV=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2];
 const BEST=CALLS.map(c=>c.o.reduce((a,b)=>b[2]>a[2]?b:a)[0]), REAL=CALLS.map(c=>c.bb);
 function roadPts(p,n){ let v=0; const out=[0]; for(let k=0;k<n;k++){ v+=RV(k,p[k]); out.push(v); } return out; }
@@ -334,12 +335,12 @@ const S=[
   {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'Constantinople, 532', lines:['You’re Justinian, emperor in Constantinople. Your wife, <b>Theodora</b>, rules beside you.','Chariot racing is the city’s great passion. Fans split into two clubs: the Blues and the Greens.'], chips:['🏟️ A racing-mad city','👑 You and Theodora'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'The hanging', lines:['After a riot, several fans are sentenced to hang. Two survive when the gallows break: <b>one Blue and one Green</b>.','For once, the rival clubs want the same thing: mercy.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'Nika!', lines:['The Blues and Greens unite, chanting “Nika!”, meaning “Win!”. They <b>set fires</b> across the city.','They demand that your most hated ministers go, and they still want the two men spared.']},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Strategy word', lines:['A <b>concession</b> is something you give up to calm a fight.','Give the right one early, and the fight can end.']},
+  {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'Nika!', lines:['The Blues and Greens unite, chanting “Nika!”, meaning “Win!”. They <b>set fires</b> across the city.','They also demand that your most hated ministers go.']},
+  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Strategy word', lines:['To <b>divide and rule</b> is to split your rivals, so they can’t stand together.','The Blues have always been your club.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_SHIP('28%'), kicker:'A new emperor', lines:['The crowd crowns a rival emperor, Hypatius. <b>Ships wait</b> at the palace to carry you away.','Your general, Belisarius, still has a few thousand loyal soldiers.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_SHIELD('30%'), kicker:'The stadium', lines:['Your generals trap the rioters inside the stadium.','The riot ends, with <b>terrible loss</b> of life.']},
+  {cls:'deep', fx:'thud', art:E_SHIELD('30%'), kicker:'The stadium', lines:['Your men win back the Blues with gold, and many leave. Your generals trap the rest inside the stadium.','The riot ends, with <b>terrible loss</b> of life.']},
   {cls:'green', art:E_TOWER('30%'), kicker:'The real story', lines:['You rebuild the burned city. Its great new church, the <b>Hagia Sophia</b>, is finished in just five years.','It still stands in Istanbul today.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},

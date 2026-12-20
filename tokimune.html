@@ -128,7 +128,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1268',pre:'Kublai’s letter offers friendship, but hints at war if Japan doesn’t obey.',q:'How do you answer?',
+ {when:'1268',pre:'Kublai’s letter hints at war if Japan doesn’t obey. Any answer but “yes” will be read as “no”.',q:'How do you answer?',
   o:[['polite','Reply politely, and try to buy time.',0,'Bought time'],['accept','Accept his terms, and send gifts every year.',-1,'Accepted'],['ready','Send no reply, and get ready to fight.',1,'Got ready']],
   vs:{polite:'You bought time. Tokimune got ready.',accept:'You gave in. Tokimune got ready.',ready:'Same as Tokimune: you got ready.'},
   E:{polite:'Talking is fine, but he’ll keep pushing.',accept:'Peace for now, but Japan must obey him from now on.',ready:'You use the time to prepare, not to argue.'},
@@ -303,6 +303,7 @@ const E_CHARIOT=w=>EG(w,`<path d="M64 102 V56"/><path d="M64 56 L94 66 L64 78 Z"
 const E_WAVE=w=>EG(w,`<path d="M14 186 V140 Q20 70 86 62 Q138 60 142 104 Q142 128 118 128 Q98 128 98 110 Q98 96 112 96 Q100 84 84 92 Q60 106 66 150 Q70 172 100 186 Z" fill="#7FB8C9"/><path d="M86 62 Q58 70 42 94" stroke="#F7F2E8" stroke-width="5"/><circle cx="126" cy="44" r="4" fill="#F7F2E8"/><circle cx="140" cy="60" r="3" fill="#F7F2E8"/>`);
 const E_SILVER=w=>EG(w,`<path d="M30 186 L40 154 H82 L92 186 Z" fill="#DCDCE6"/><path d="M76 186 L86 154 H128 L138 186 Z" fill="#DCDCE6"/><path d="M52 154 L62 122 H104 L114 154 Z" fill="#F7F2E8"/><path d="M58 64 L70 76 M80 52 V70 M102 64 L90 76" stroke="#F2B33D" stroke-width="4"/><circle cx="80" cy="100" r="10" fill="#F2B33D"/>`);
 const E_ROUNDSHIELD=w=>EG(w,`<circle cx="80" cy="110" r="64" fill="#F3A48F"/><path d="M80 46 V174 M36 64 L124 156 M124 64 L36 156" stroke="#F7F2E8" stroke-width="6"/><circle cx="80" cy="110" r="64"/><circle cx="80" cy="110" r="16" fill="#F2B33D"/>`);
+const E_STORM=w=>EG(w,`<path d="M30 96 Q20 62 54 60 Q62 30 96 38 Q124 30 132 62 Q152 66 146 92 Q144 104 128 104 H44 Q30 104 30 96 Z" fill="#DCDCE6"/><path d="M84 104 L70 134 H88 L76 166" stroke="#F2B33D" stroke-width="6"/><path d="M46 116 L38 140 M60 120 L52 144 M108 116 L100 140 M124 120 L116 144" stroke="#7FB8C9" stroke-width="4"/><path d="M12 182 Q32 168 52 182 Q72 196 92 182 Q112 168 148 182" stroke="#7FB8C9" stroke-width="5"/>`);
 const PILLAR=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M6 206 H154" stroke="#13302A" stroke-width="4"/><path d="M30 60 H130 L80 30 Z" fill="#F7F2E8" stroke="#13302A" stroke-width="4" stroke-linejoin="round"/><rect x="34" y="60" width="92" height="12" fill="#F7F2E8" stroke="#13302A" stroke-width="4"/><g fill="#F7F2E8" stroke="#13302A" stroke-width="4"><rect x="42" y="72" width="16" height="110"/><rect x="72" y="72" width="16" height="110"/><rect x="102" y="72" width="16" height="70"/></g><path d="M102 142 L110 156 L104 168 L114 182" fill="none" stroke="#13302A" stroke-width="3"/><rect x="30" y="182" width="100" height="12" fill="#F7F2E8" stroke="#13302A" stroke-width="4"/><g fill="#F2B33D" stroke="#13302A" stroke-width="3"><ellipse cx="140" cy="186" rx="12" ry="5"/><ellipse cx="140" cy="176" rx="12" ry="5"/></g></svg>`;
 const RV=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2];
 const BEST=CALLS.map(c=>c.o.reduce((a,b)=>b[2]>a[2]?b:a)[0]), REAL=CALLS.map(c=>c.bb);
@@ -338,9 +339,9 @@ const S=[
   {cls:'deep', fx:'thud', art:E_ANCHOR('30%'), kicker:'Strategy word', lines:['An <b>invasion from the sea</b> needs a safe beach to land on.','Take away the beach, and the attackers are stuck on their ships.']},
   {cls:'deep', fx:'thud', art:E_ARROWS('30%'), kicker:'1274', lines:['Mongol ships land at Hakata Bay. Their bombs, arrows and tight formations <b>shock your samurai</b>.','After hard fighting, they sail away. Hakata Bay is where they came ashore.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'1281', lines:['Kublai sends a <b>far bigger fleet</b>.','Your wall holds. The Mongols can’t get a foothold on land, so they stay on their ships.']},
+  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'1281', lines:['Kublai sends a <b>far bigger fleet</b>.','Your wall holds. The Mongols can’t get past it, so they stay on their ships.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'August 1281', lines:['After weeks stuck at sea, a <b>typhoon</b> smashes the Mongol fleet.','People call it the kamikaze, the “divine wind”.']},
+  {cls:'deep', fx:'thud', art:E_STORM('30%'), kicker:'August 1281', lines:['After weeks stuck at sea, a <b>typhoon</b> smashes the Mongol fleet.','People call it the kamikaze, the “divine wind”.']},
   {cls:'green', art:E_SHIELD('30%'), kicker:'The real story', lines:['Japan is <b>never conquered</b> by the Mongols.','The storm was luck. But your wall kept them on their ships until it came.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
