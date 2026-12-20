@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1992',pre:'Skateboarding is out of fashion. Sponsors are leaving, and money is tight.',q:'What do you do?',
-  o:[['quit','Quit skating, and get a normal job.',-1,'Quit'],['own','Start your own skateboard company.',1,'Started a company'],['wait','Keep skating, and hope it comes back.',0,'Waited']],
+  o:[['own','Start your own skateboard company.',1,'Started a company'],['quit','Quit skating, and get a normal job.',-1,'Quit'],['wait','Keep skating, and hope it comes back.',0,'Waited']],
   vs:{quit:'You quit. Hawk started a company.',own:'Same as Hawk: you started a company.',wait:'You waited. Hawk started a company.'},
   E:{quit:'Safe pay, but you leave what you love.',own:'Risky, but you build something of your own.',wait:'You hope, but you don’t build.'},
   did:'He started Birdhouse, a skateboard company.',bb:'own', me:'You build when others give up.'},
@@ -139,7 +139,7 @@ const CALLS=[
   E:{real:'True to skating, but hard for most people.',fun:'Anyone can pick it up and play.',none:'You miss a whole new audience.'},
   did:'He chose Activision’s easier game.',bb:'fun', me:'You build for everyone, not just experts.'},
  {when:'1999',pre:'Activision offers you $500,000 once, for your name. Or a cut of every copy sold.',q:'Which do you take?',
-  o:[['cash','The $500,000, guaranteed.',0,'Took the cash'],['cut','A cut of every game sold.',1,'Took royalties'],['both','Ask for both, and risk the deal.',-1,'Asked for both']],
+  o:[['cash','The $500,000, guaranteed.',0,'Took the cash'],['both','Ask for both, and risk the deal.',-1,'Asked for both'],['cut','A cut of every game sold.',1,'Took royalties']],
   vs:{cash:'You took the cash. Hawk took royalties.',cut:'Same as Hawk: you took royalties.',both:'You pushed too far. Hawk took royalties.'},
   E:{cash:'Safe money, and that’s all of it.',cut:'Risky, but you share in every hit.',both:'You might lose the deal entirely.'},
   did:'He turned down the $500,000 and took royalties.',bb:'cut', me:'You bet on yourself when you can afford to.'}];
@@ -277,8 +277,8 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hawk</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A game company offered him a <b>$500,000</b> check.']},
-  {cls:'deep open', lines:['The games went on to sell over <b>$1 billion</b>.']},
+  {cls:'deep open', lines:['Skateboarding was <b>out of fashion</b>, and money was tight.']},
+  {cls:'deep open', lines:['Then a game company <b>came calling</b>.']},
   {cls:'deep open', lines:['This is how Tony Hawk <b>landed his best trick</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_RAMP('30%'), lines:['The Best Trick'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_SUN('28%'), kicker:'California, 1992', lines:['You’re Tony Hawk, 24, one of the best skateboarders alive.','But skating’s first boom is <b>over</b>.'], chips:['🛹 Skate legend','📉 Fading sport'], chipsLabel:'Your situation'},

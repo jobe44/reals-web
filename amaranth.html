@@ -139,9 +139,9 @@ const CALLS=[
   E:{cap:'He may want to leave, but no single desk can sink the fund.',match:'Sensible, but his share still grows bigger every year.',more:'His profits grow, but so does your risk.'},
   did:'Amaranth let natural gas bets grow until they dominated the whole fund.',bb:'more', me:'You cap any one bet, however well it’s doing.'},
  {when:'Late August 2006',pre:'Your star is up about $2 billion this year. His bets are still huge.',q:'What do you do?',
-  o:[['half','Cut his bets in half, and bank part of the gain.',0,'Cut half'],['hold','Keep the bets running. He’s been right before.',-1,'Kept going'],['bank','Shrink the bets hard now, and lock in most of the $2 billion.',1,'Banked it']],
-  vs:{half:'You cut half. Amaranth kept the bets running.',hold:'Same as Amaranth: you kept going.',bank:'You beat Amaranth: you banked it.'},
-  E:{half:'A sensible middle path, but half a huge bet is still huge.',hold:'It worked before, but gains on paper can vanish fast.',bank:'You may leave money behind, but you keep what you’ve won.'},
+  o:[['half','Keep the bets, but set a loss limit that forces a cut.',0,'Set a limit'],['hold','Keep the bets running. He’s been right before.',-1,'Kept going'],['bank','Shrink the bets hard now, and lock in most of the $2 billion.',1,'Banked it']],
+  vs:{half:'You set a limit. Amaranth kept the bets running.',hold:'Same as Amaranth: you kept going.',bank:'You beat Amaranth: you banked it.'},
+  E:{half:'Better than nothing, but gas prices can jump past a limit in a single day.',hold:'It worked before, but gains on paper can vanish fast.',bank:'You may leave money behind, but you keep what you’ve won.'},
   did:'Amaranth kept Hunter’s giant bets running into September.',bb:'hold', me:'You lock in gains before they vanish.'}];
 const YRS=['Start','2004','2006','Aug ’06'];
 const FLAMEB=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M8 206 H152" stroke="#13302A" stroke-width="4"/><rect x="56" y="150" width="48" height="56" rx="6" fill="#C4D4CC" stroke="#13302A" stroke-width="6"/><path d="M80 30 Q120 80 112 116 Q106 146 80 150 Q54 146 48 116 Q42 86 66 62 Q66 90 80 94 Q90 66 80 30 Z" fill="#7FB8C9" stroke="#13302A" stroke-width="6" stroke-linejoin="round"/><path d="M80 98 Q96 116 90 134 Q86 144 80 146 Q72 144 70 134 Q68 116 80 98 Z" fill="#F2B33D"/></svg>`;

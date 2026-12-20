@@ -216,9 +216,9 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Saladin</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He beat a bigger army <b>without fighting</b> it first.']},
-  {cls:'deep open', lines:['He made them walk into the heat, away <b>from the water</b>.']},
-  {cls:'deep open', lines:['This is how Saladin won Jerusalem, and <b>his enemies’ respect</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['For almost <b>90 years</b>, crusaders had ruled Jerusalem.']},
+  {cls:'deep open', lines:['One sultan set out to <b>win it back</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Saladin</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:E_CASTLE('30%'), lines:['The Thirst Trap'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'Syria, 1187', lines:['You’re Saladin, about 49, sultan of Egypt and Syria.','The crusaders have ruled Jerusalem for nearly 90 years. You want it back.'], chips:['🐎 Big army','🏰 Their castles'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'Strategy word', lines:['<b>Morale</b> is how confident and ready to fight soldiers feel.','An army with low morale can lose before the battle starts.']},

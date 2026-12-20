@@ -128,15 +128,15 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'May 1997',q:'The giant is coming online. How do you fight?',
+ {when:'May 1997',pre:'The giant has far more money and a famous name. Now it’s coming online.',q:'How do you fight?',
   o:[['price','Sell every book cheaper than they do.',-1,'Cheaper books'],['customer','Be better online: more books, reviews, easy ordering.',1,'Better online'],['sell','Sell Amazon to them while you can.',0,'Sold out']],
   vs:{customer:'Same as Bezos: you fought where shops can’t follow.',price:'You picked the giant’s fight. Bezos picked his own.',sell:'You cashed out. Bezos stayed in the race.'},
   E:{price:'A price war against a richer rival is a contest of who runs out of money first.',customer:'A website can list millions of books and remember what each customer likes. A shop shelf can’t.',sell:'Safe money. But you’d hand the future of online books to the giant.'},
   did:'He made Amazon the place with the most books and the easiest shopping.',bb:'customer', skill:'Picking your battle', me:'You fight on your own ground.'},
  {when:'Late 1997',pre:'Amazon is losing money on purpose, to grow faster. Investors want profit now.',q:'What do you do?',
-  o:[['profit','Show a small profit, so investors stay happy.',0,'Showed a profit'],['mix','Do a bit of both: a small profit, slower growth.',0,'Bit of both'],['reinvest','Keep spending everything on growth, and keep losing money.',1,'All on growth']],
-  vs:{reinvest:'Same as Bezos: every dollar back into growth.',profit:'You pleased investors. Bezos didn’t even try.',mix:'You went halfway. Bezos went all in.'},
-  E:{profit:'Profit today feels good. But it leaves room for rivals to catch up.',mix:'Safe, but half-hearted in a race that rewards whoever gets biggest first.',reinvest:'Every dollar goes into making the next customer’s deal better.'},
+  o:[['profit','Show a small profit, so investors stay happy.',0,'Showed a profit'],['mix','Raise your prices, so every order makes money now.',-1,'Raised prices'],['reinvest','Keep spending everything on growth, and keep losing money.',1,'All on growth']],
+  vs:{reinvest:'Same as Bezos: every dollar back into growth.',profit:'You pleased investors. Bezos didn’t even try.',mix:'You raised prices. Bezos kept growing.'},
+  E:{profit:'Profit today feels good. But it leaves room for rivals to catch up.',mix:'Money now, but shoppers drift to the giant’s cheaper books.',reinvest:'Every dollar goes into making the next customer’s deal better.'},
   did:'He kept spending on growth, and told investors Amazon would think long term.',bb:'reinvest', skill:'Long-term thinking', me:'You play the long game.'},
  {when:'2005',pre:'In a shop, you get your book today. Online, you pay for delivery and wait.',q:'Delivery costs send shoppers back to shops. What do you do?',
   o:[['prime','Charge $79 a year for free, fast delivery on everything.',1,'$79 a year'],['free','Make delivery free on every order, forever.',-1,'Always free'],['keep','Keep charging for delivery on each order.',0,'Kept charging']],

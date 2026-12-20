@@ -134,7 +134,7 @@ const CALLS=[
   E:{cash:'You join the boom, but you can only lose money you actually have.',skip:'You miss the boom, but nothing you own depends on someone else paying.',cheques:'Every cheque is a promise you must pay later, whatever prices do.'},
   did:'Post-dated cheques were the usual way to pay at the Souk. By 1982, nearly 30,000 of them were out.',bb:'cheques', me:'You only spend money you really have.'},
  {when:'Late 1981',pre:'A trader wants your shares. He offers the cash price today, or 60% more by a cheque dated a year from now.',q:'Which do you take?',
-  o:[['hold','Take the cheque, and keep it until it’s paid.',0,'Kept the cheque'],['pass','Take the cheque, and use it to buy more shares now.',-1,'Passed it on'],['takecash','Take the cash today.',1,'Took cash']],
+  o:[['hold','Take the cheque, and keep it until it’s paid.',0,'Kept the cheque'],['pass','Take the cheque, and use it to buy more shares now.',-1,'Passed it on'],['takecash','Take the cash today, even though it’s less.',1,'Took cash']],
   vs:{takecash:'You took cash. The crowd passed cheques on.',hold:'You kept the cheque. The crowd passed cheques on.',pass:'Same as the crowd: you passed the cheque on.'},
   E:{takecash:'Less on paper, but it’s real money in your hand.',hold:'More on paper. But it’s only worth something if he can pay.',pass:'Now your new deal depends on his cheque, and someone else depends on yours.'},
   did:'At the Souk, traders passed post-dated cheques on to pay for new deals, as if they were cash.',bb:'pass', me:'You know a cheque isn’t cash yet.'},

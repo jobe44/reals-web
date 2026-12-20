@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const W_OYSTER=w=>EG(w,`<path d="M62 18 H98 L94 62 H66 Z M66 138 H94 L98 176 H62 Z" fill="#1F5C46"/><circle cx="80" cy="100" r="42" fill="#F2B33D"/><circle cx="80" cy="100" r="32" fill="#FFFBF2"/><path d="M80 100 V78 M80 100 L94 108" stroke-width="5"/><rect x="122" y="94" width="8" height="12" rx="2" fill="#F2B33D"/><path d="M8 150 Q26 138 44 150 T80 150 T116 150 T152 150 V186 H8 Z" fill="#7FB8C9"/><circle cx="38" cy="122" r="5" fill="#FFFBF2"/><circle cx="130" cy="62" r="4" fill="#FFFBF2"/><circle cx="140" cy="44" r="3" fill="#FFFBF2"/>`);
 const CALLS=[
- {when:'1999',pre:'You’re setting up who controls the family company after you die. You have four adult children.',q:'How do you split control?',
+ {when:'1999',pre:'You’re setting up who controls the family company after you die. You have four children.',q:'How do you split control?',
   o:[['equal','Give the four equal votes',-1,'Equal votes'],['one','Name one heir, and explain why',1,'Named one heir'],['board','Let an independent board decide',0,'Independent board']],
   vs:{equal:'Same as Murdoch: four equal votes.',one:'You beat Murdoch: one clear heir.',board:'You chose a board. Murdoch chose equal votes.'},
   E:{equal:'Fair today, but a split vote is waiting.',one:'Some may be upset, but everyone knows the plan.',board:'Neutral, but the family loses its grip.'},
@@ -303,7 +303,7 @@ const S=[
   {cls:'cream', fx:'hum', art:M_NEWS('28%'), kicker:'1999', lines:['You’re <b>Rupert Murdoch</b>. You’ve built newspapers and TV channels across the world.','You’re dividing up control after a divorce.'], chips:['📰 Media empire','👨‍👩‍👧‍👦 Four eldest children'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Money word', lines:['A <b>trust</b> holds shares and follows fixed rules about who controls them.','An “irrevocable” trust is meant to be impossible to change.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'2019', lines:['You sell a big part of the business to Disney for <b>$71 billion</b>.','Each of your six children receives about $2 billion.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'2019', lines:['You sell a big part of the business to Disney for <b>$71 billion</b>.','Each of your six children, including your two younger daughters, receives about $2 billion.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'Nevada', lines:['The family fights behind closed doors in a Nevada court.','The plan’s code name was <b>“Project Family Harmony”</b>.']},
   {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'June 2024', lines:['A court official says the trust can be changed, but only in <b>good faith</b>.','The real test is still to come.']},

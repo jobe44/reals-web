@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1992',pre:'You put your $12,000 savings into your first play. Only about 30 people come.',q:'What do you do?',
-  o:[['quit','Take the loss, and find a steady job.',0,'Quit'],['rework','Keep reworking the play, year after year.',1,'Kept going'],['borrow','Borrow big for a fancier show.',-1,'Borrowed big']],
+  o:[['rework','Keep reworking the play, year after year.',1,'Kept going'],['quit','Take the loss, and find a steady job.',0,'Quit'],['borrow','Borrow big for a fancier show.',-1,'Borrowed big']],
   vs:{quit:'You quit. Perry kept reworking it.',rework:'Same as Perry: you kept reworking it.',borrow:'You borrowed big. Perry kept reworking it.'},
   E:{quit:'Safe, but the dream ends.',rework:'Slow and hard, but it gets better.',borrow:'More debt on an idea that isn’t working yet.'},
   did:'He kept rewriting and restaging it for six years.',bb:'rework', me:'You fix it, and keep going.'},
@@ -139,7 +139,7 @@ const CALLS=[
   E:{check:'Paid once, then it’s theirs.',own:'You keep earning, and keep control.',stars:'Exciting, but it’s still their film.'},
   did:'He kept ownership of everything he made.',bb:'own', me:'You keep what you create.'},
  {when:'2015',pre:'You need more space. A huge old army base in Atlanta is for sale.',q:'What do you do?',
-  o:[['rent','Keep renting studio space.',0,'Kept renting'],['buy','Buy the land, and build your own studio.',1,'Bought it'],['la','Move everything to Los Angeles.',-1,'Moved to LA']],
+  o:[['rent','Keep renting studio space.',0,'Kept renting'],['la','Move everything to Los Angeles.',-1,'Moved to LA'],['buy','Buy the land, and build your own studio.',1,'Bought it']],
   vs:{rent:'You kept renting. Perry bought the land.',buy:'Same as Perry: you bought the land.',la:'You moved. Perry bought the land.'},
   E:{rent:'Flexible, but you pay someone else.',buy:'A giant cost, and a giant asset.',la:'Closer to Hollywood, further from home.'},
   did:'He bought the base to build his own studio.',bb:'buy', me:'You own the place you work.'}];

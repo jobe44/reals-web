@@ -216,9 +216,9 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Ramses</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Two strangers told a pharaoh exactly what he <b>wanted to hear</b>.']},
+  {cls:'deep open', lines:['A young pharaoh marched north to take <b>one city</b>.']},
   {cls:'deep open', lines:['It led to the <b>biggest chariot battle</b> of the ancient world.']},
-  {cls:'deep open', lines:['This is how Egypt’s greatest king learned to <b>make peace</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Ramses the Great</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:E_PYRAMID('30%'), lines:['The Spies'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_SUN('28%'), kicker:'Egypt, 1274 BC', lines:['You’re Ramses II, the young pharaoh of Egypt.','You march north with four big army groups to take the city of Kadesh from the Hittites.'], chips:['🏹 Big army','🏙️ City to win'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_WHEEL('30%'), kicker:'Strategy word', lines:['A <b>chariot</b> is a fast two‑wheeled cart pulled by horses.','It was the tank of the ancient world.']},

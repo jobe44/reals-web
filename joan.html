@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1429',pre:'English forts have surrounded the city of Orléans for six months. The French commanders want to wait and avoid big fights.',q:'What do you push for?',
-  o:[['wait','Wait for a bigger army before moving.',0,'Waited'],['attack','Attack the English forts, one by one, now.',1,'Attacked'],['truce','Offer the English a truce.',-1,'Offered truce']],
+  o:[['attack','Attack the English forts, one by one, now.',1,'Attacked'],['wait','Wait for a bigger army before moving.',0,'Waited'],['truce','Offer the English a truce.',-1,'Offered truce']],
   vs:{wait:'You waited. Joan attacked.',attack:'Same as Joan: you attacked.',truce:'You offered a truce. Joan attacked.'},
   E:{wait:'Safe, but the city may starve first.',attack:'Bold, and it wakes up a beaten army.',truce:'The English hold on to what they’ve won.'},
   did:'She pushed for attacks on the English forts.',bb:'attack', me:'You act while others are still waiting.'},
@@ -139,7 +139,7 @@ const CALLS=[
   E:{paris:'A huge city, and very hard to take.',reims:'A crowned king is a real king in people’s eyes.',south:'He stays a king in name only.'},
   did:'She urged him to be crowned at Reims.',bb:'reims', me:'You win people’s belief, not just land.'},
  {when:'1430',pre:'The town of Compiègne is under attack. You slip inside with a few hundred men.',q:'What do you do?',
-  o:[['sortie','Lead a surprise attack outside the walls.',-1,'Rode out'],['defend','Defend from inside the walls.',1,'Stayed inside'],['help','Slip away to bring back more troops.',0,'Got help']],
+  o:[['sortie','Lead a surprise attack outside the walls.',-1,'Rode out'],['help','Slip away to bring back more troops.',0,'Got help'],['defend','Defend from inside the walls.',1,'Stayed inside']],
   vs:{sortie:'Same as Joan: you rode out.',defend:'You beat Joan: you stayed inside the walls.',help:'You went for help. Joan rode out.'},
   E:{sortie:'Brave, but you could be cut off.',defend:'The walls protect you while help comes.',help:'Safer, but the town loses its leader.'},
   did:'She led an attack outside the walls.',bb:'sortie', me:'You’re bold, but keep a way back.'}];
