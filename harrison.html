@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1750s',pre:'Your third big sea clock has taken you 19 years. It still isn’t good enough.',q:'Where do you put your effort now?',
-  o:[['big','Keep perfecting the big clock',0,'Kept the big clock'],['small','Try a small watch instead',1,'Went small'],['quit','Sell your designs and stop',-1,'Sold the designs']],
+  o:[['big','Keep perfecting the big clock.',0,'Kept the big clock'],['small','Try a small watch instead.',1,'Went small'],['quit','Sell your designs and stop.',-1,'Sold the designs']],
   vs:{big:'You stayed big. Harrison went small.',small:'Same as Harrison: he went small.',quit:'You gave up. Harrison kept going.'},
   E:{big:'Years more work, and still not good enough.',small:'A fresh idea can beat years of polishing.',quit:'You walk away just before the breakthrough.'},
   did:'A small watch made for him ran so well that he built H4, a watch just 13 cm wide.',bb:'small', me:'You try a new idea instead of polishing the old one.'},
  {when:'1765',pre:'H4 has passed two long sea trials. The Board offers half the prize if you show experts how it works. The rest comes only once others can copy it.',q:'What do you do?',
-  o:[['half','Take half now, keep fighting for the rest',1,'Took half'],['wait','Wait and hope the Board changes its mind',0,'Waited'],['refuse','Refuse and keep your design a secret',-1,'Kept it secret']],
+  o:[['half','Take half now, keep fighting for the rest.',1,'Took half'],['wait','Wait and hope the Board changes its mind.',0,'Waited'],['refuse','Refuse and keep your design a secret.',-1,'Kept it secret']],
   vs:{half:'Same as Harrison: take the money, keep fighting.',wait:'You waited. Harrison took half and kept pushing.',refuse:'You kept the secret. Harrison shared it and got paid.'},
   E:{half:'Money in hand, and you’re still in the fight.',wait:'Years pass, and you get nothing.',refuse:'No sharing means no prize money at all.'},
   did:'He showed experts how H4 worked and was paid half the prize.',bb:'half', me:'You bank what you can and keep fighting for the rest.'},
  {when:'1772',pre:'You’re 79 years old. The Board still won’t pay the rest.',q:'Who do you turn to?',
-  o:[['court','Take the Board to court',-1,'Went to court'],['papers','Tell your story to the newspapers',0,'Went to the papers'],['king','Ask the King to test your watch',1,'Asked the King']],
+  o:[['court','Take the Board to court.',-1,'Went to court'],['papers','Tell your story to the newspapers.',0,'Went to the papers'],['king','Ask the King to test your watch.',1,'Asked the King']],
   vs:{court:'You went to court. Harrison went to the King.',papers:'You went public. Harrison went to the King.',king:'Same as Harrison: straight to the top.'},
   E:{court:'Slow and costly, with no sure win.',papers:'Loud, but it doesn’t change the Board’s mind.',king:'One powerful person can open every door.'},
   did:'His son William wrote to King George III, who tested Harrison’s newest watch himself.',bb:'king', me:'You take your proof to someone with the power to act.'}];

@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1927',pre:'You’ve built a sealed watch case. But buyers have heard “waterproof” promises before.',q:'How do you prove it?',
-  o:[['swim','Have a swimmer wear it on a long sea swim',1,'Swimmer wore it'],['lab','Test it in your workshop and print the results',0,'Tested it in-house'],['louder','Say “waterproof” louder in all your ads',-1,'Louder ads']],
+  o:[['swim','Have a swimmer wear it on a long sea swim.',1,'Swimmer wore it'],['lab','Test it in your workshop and print the results.',0,'Tested it in-house'],['louder','Say “waterproof” louder in all your ads.',-1,'Louder ads']],
   vs:{swim:'Same as Wilsdorf: a real test, in public.',lab:'You tested it in private. Wilsdorf tested it in public.',louder:'You just said it louder. Wilsdorf proved it.'},
   E:{swim:'Everyone can see the result for themselves.',lab:'True, but buyers still have to take your word for it.',louder:'Big claims with no proof make people doubt you more.'},
   did:'He gave an Oyster to swimmer Mercedes Gleitze.',bb:'swim', me:'You prove it where everyone can see.'},
  {when:'Oct 1927',pre:'The swimmer spends over 10 hours in icy sea water. When she comes out, the watch is still working perfectly.',q:'What do you do with this?',
-  o:[['quiet','Stay quiet and let word spread',-1,'Stayed quiet'],['letter','Write to your shops about it',0,'Told the shops'],['ad','Buy a big newspaper ad about it',1,'Bought a big ad']],
+  o:[['quiet','Stay quiet and let word spread.',-1,'Stayed quiet'],['letter','Write to your shops about it.',0,'Told the shops'],['ad','Buy a big newspaper ad about it.',1,'Bought a big ad']],
   vs:{quiet:'You waited. Wilsdorf told the whole country.',letter:'You told the shops. Wilsdorf told the whole country.',ad:'Same as Wilsdorf: big news, big ad.'},
   E:{quiet:'A great moment, and almost nobody hears about it.',letter:'Your shops know, but their customers don’t.',ad:'One true story, in front of millions of readers.'},
   did:'He bought the front page of the Daily Mail to tell the story.',bb:'ad', me:'You turn one moment into big news.'},
  {when:'Later',pre:'Shoppers have read about it. But in a shop, the Oyster looks like any other watch.',q:'How do you help shoppers believe it?',
-  o:[['promise','Give every buyer a written guarantee',0,'Wrote a guarantee'],['tank','Show Oysters ticking in tanks of water',1,'Water tanks'],['cheap','Cut the price so more people try it',-1,'Cut the price']],
+  o:[['promise','Give every buyer a written guarantee.',0,'Wrote a guarantee'],['tank','Show Oysters ticking in tanks of water.',1,'Water tanks'],['cheap','Cut the price so more people try it.',-1,'Cut the price']],
   vs:{promise:'You wrote a promise. Wilsdorf let shoppers see it.',tank:'Same as Wilsdorf: proof right in the shop.',cheap:'You cut the price. Wilsdorf showed the proof.'},
   E:{promise:'Nice, but it’s still just words on paper.',tank:'Anyone walking past can see it work.',cheap:'A cheaper watch doesn’t make people trust it more.'},
   did:'Oysters were shown ticking away inside tanks of water.',bb:'tank', me:'You let shoppers see the proof.'}];

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Merch Mistake</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Beatlemania for Sale</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -133,11 +133,11 @@ const CALLS=[
   vs:{few:'You picked a few. Epstein handed it all over.',handoff:'Same as Epstein: you handed it over.',own:'You beat Epstein: you built your own team.'},
   E:{few:'Safe, but you leave money on the table.',handoff:'Easy, but someone else sets the terms.',own:'More work, but you stay in control.'},
   did:'He handed it to Nicky Byrne’s new company, Seltaeb.',bb:'handoff', me:'You stay in control.'},
- {when:'Late 1963',pre:'Byrne’s company is to keep 90%. A normal deal would give your side about 75% to 80%.',q:'What do you do?',
+ {when:'Late 1963',pre:'Byrne’s company is to keep 90%. Your side gets 10%.',q:'What do you do?',
   o:[['counter','Say no, and ask for at least 75%.',1,'Pushed back'],['half','Meet him halfway, and settle at 50%.',0,'Met halfway'],['sign','Sign it. Merch is just a sideshow.',-1,'Signed it']],
   vs:{counter:'You beat Epstein: you pushed back.',half:'You met halfway. Epstein signed at 10%.',sign:'Same as Epstein: you signed.'},
-  E:{counter:'One “no” could be worth millions.',half:'Better, but still less than normal.',sign:'Quick, and very costly.'},
-  did:'The deal was signed with just 10% for his side.',bb:'sign', me:'You always counter.'},
+  E:{counter:'One “no” could be worth millions.',half:'Better, but you still give away half.',sign:'Quick, and very costly.'},
+  did:'The deal was signed with just 10% for his side. A normal deal gave about 75% to 80%.',bb:'sign', me:'You always counter.'},
  {when:'Aug 1964',pre:'You now know the deal is a disaster.',q:'What do you do?',
   o:[['quiet','Keep quiet, and hope no one notices.',-1,'Kept quiet'],['court','Rush to court to cancel the whole deal.',0,'Went to court'],['renego','Renegotiate now for a much bigger share.',1,'Renegotiated']],
   vs:{quiet:'You kept quiet. Epstein renegotiated.',court:'You went to court. Epstein renegotiated first.',renego:'Same as Epstein: you renegotiated.'},
@@ -277,10 +277,10 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Epstein</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The world’s biggest band <b>gave away</b> its merch money.']},
-  {cls:'deep open', lines:['Their side of the deal was just <b>10%</b>.']},
-  {cls:'deep open', lines:['This is how Brian Epstein <b>signed a bad deal</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_BADGE('30%'), lines:['The Merch Mistake'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 1963, <b>everyone wanted</b> the Beatles’ name.']},
+  {cls:'deep open', lines:['The requests for toys, wigs and badges <b>kept coming</b>.']},
+  {cls:'deep open', lines:['This is how Brian Epstein handled <b>the band’s name</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:D_BADGE('30%'), lines:['Beatlemania for Sale'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_MIC('28%'), kicker:'Liverpool, 1963', lines:['You’re Brian Epstein, manager of a rising band, <b>the Beatles</b>.','Companies keep asking to put the band’s name on toys, wigs and badges.'], chips:['🎸 Hot band','📦 Flood of requests'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:F_JERSEY('30%'), kicker:'Money word', lines:['<b>Merch</b> is short for merchandise: T-shirts, toys and anything with a star’s name on it.','The star usually earns a share of every sale.']},
   {cls:'green', call:0},

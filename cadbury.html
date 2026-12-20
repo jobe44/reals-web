@@ -128,7 +128,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Sep 2009',pre:'You offer 745p a share, about £10.2 billion. Cadbury’s chairman turns it down within days.',q:'What do you do?',
+ {when:'Sep 2009',pre:'You offer about £10.2 billion, or £7.45 a share. Cadbury’s chairman turns it down within days.',q:'What do you do?',
   o:[['public','Go public, and ask shareholders directly.',1,'Went public'],['bigger','Double down with a much bigger offer.',-1,'Bid way higher'],['drop','Drop it, and look for another target.',0,'Walked away']],
   vs:{public:'Same as Rosenfeld: you went public.',bigger:'You bid much higher. Rosenfeld went public.',drop:'You walked away. Rosenfeld went public.'},
   E:{public:'Now the owners, not just the board, decide.',bigger:'You might win, but you overpay.',drop:'Safe, but you lose the prize.'},
@@ -139,10 +139,10 @@ const CALLS=[
   E:{borrow:'Strong offer, but heavy debts.',sell:'Fresh cash, with no new debt.',wait:'Hershey could get there first.'},
   did:'She sold Kraft’s frozen pizza business to Nestlé for $3.7 billion.',bb:'sell', me:'You raise cash smartly.'},
  {when:'Jan 2010',pre:'Cadbury’s big shareholders want a deal. The board will say yes at the right price.',q:'What do you offer?',
-  o:[['same','The same price. They’ll come round.',0,'Same price'],['huge','A huge raise, to win for sure.',-1,'Huge raise'],['small','A small raise, to 840p a share.',1,'Small raise']],
+  o:[['same','The same price. They’ll come round.',0,'Same price'],['huge','A huge raise, to win for sure.',-1,'Huge raise'],['small','A small raise, to £8.40 a share.',1,'Small raise']],
   vs:{same:'You held firm. Rosenfeld raised a little.',huge:'You raised a lot. Rosenfeld raised a little.',small:'Same as Rosenfeld: a small raise.'},
   E:{same:'Bold, but Hershey may still jump in.',huge:'You win, but you overpay.',small:'Enough to win, without overpaying.'},
-  did:'She raised it a little, to 840p a share, about £11.5 billion.',bb:'small', me:'You pay just enough.'}];
+  did:'She raised it a little, to £8.40 a share, about £11.5 billion.',bb:'small', me:'You pay just enough.'}];
 const YRS=['Start','Sep 2009','Dec 2009','Jan 2010'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -301,7 +301,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_BADGE('26%')}</div><p class="kicker">Up next</p><p class="line">The world’s biggest band gave away its merch money.</p><p class="small">The Merch Mistake · 1963</p><a class="again" href="epstein.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_BADGE('26%')}</div><p class="kicker">Up next</p><p class="line">In 1963, everyone wanted the Beatles’ name.</p><p class="small">Beatlemania for Sale · 1963</p><a class="again" href="epstein.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Rosenfeld’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

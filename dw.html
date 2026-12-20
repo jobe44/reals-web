@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2011',pre:'Big watch brands spend millions on magazine ads and famous faces. You have about $15,000.',q:'How do you get noticed?',
-  o:[['mags','Buy a few small magazine ads',0,'Bought ads'],['insta','Send free watches to people on Instagram',1,'Free watches'],['shop','Open one shop in Stockholm',-1,'Opened a shop']],
+  o:[['mags','Buy a few small magazine ads.',0,'Bought ads'],['insta','Send free watches to people on Instagram.',1,'Free watches'],['shop','Open one shop in Stockholm.',-1,'Opened a shop']],
   vs:{mags:'You bought ads. Tysander gave watches away.',insta:'Same as Tysander: free watches, real posts.',shop:'You opened a shop. Tysander went online.'},
   E:{mags:'Your small ads get lost next to the giants’ big ones.',insta:'Every post puts your watch on a real wrist, in front of fans.',shop:'Rent eats your money, and only locals see it.'},
   did:'He sent free watches to people on Instagram instead of buying ads.',bb:'insta', me:'You spend on people, not ads.'},
  {when:'Early on',pre:'The free watches are working. Now you choose who gets them.',q:'Who do you send them to?',
-  o:[['many','Lots of people with loyal followers',1,'Many smaller names'],['stars','Only a few huge celebrities',0,'Only stars'],['anyone','Anyone who asks for one',-1,'Anyone']],
+  o:[['many','Lots of people with loyal followers.',1,'Many smaller names'],['stars','Only a few huge celebrities.',0,'Only stars'],['anyone','Anyone who asks for one.',-1,'Anyone']],
   vs:{many:'Same as Tysander: lots of real people.',stars:'You picked stars. Tysander picked lots of everyday names.',anyone:'You sent them to anyone. Tysander chose people with real fans.'},
   E:{many:'Lots of trusted voices reach lots of different fans.',stars:'Big reach, but fans know stars get paid to post.',anyone:'Many posts reach almost nobody.'},
   did:'He sent watches to lots of Instagram users, not just big stars.',bb:'many', me:'You spread your bet across many real voices.'},
  {when:'Later',pre:'Posts are everywhere now. But which ones actually sell watches?',q:'How do you find out?',
-  o:[['likes','Count the likes on each post',-1,'Counted likes'],['survey','Ask buyers where they heard of you',0,'Asked buyers'],['code','Give each person their own discount code',1,'Personal codes']],
+  o:[['likes','Count the likes on each post.',-1,'Counted likes'],['survey','Ask buyers where they heard of you.',0,'Asked buyers'],['code','Give each person their own discount code.',1,'Personal codes']],
   vs:{likes:'You counted likes. Tysander tracked sales.',survey:'You asked. Tysander matched each sale to a post.',code:'Same as Tysander: a code for every voice.'},
   E:{likes:'Likes feel good, but they aren’t sales.',survey:'Helpful, but people forget or guess.',code:'Every sale shows exactly who brought it in.'},
   did:'Followers got a discount with each poster’s own code.',bb:'code', me:'You measure what really sells.'}];

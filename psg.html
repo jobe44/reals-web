@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Release Clause</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Not for Sale</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -128,7 +128,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Jul 2017',pre:'Barcelona won’t even talk. But his contract says he can leave for €222 million.',q:'What do you do?',
+ {when:'Jul 2017',pre:'Barcelona won’t even talk. But there’s a price in his contract: €222 million, more than double the world record.',q:'What do you do?',
   o:[['talk','Keep trying to talk Barcelona down.',-1,'Kept talking'],['other','Forget him, and buy another star.',0,'Moved on'],['pay','Pay the full €222 million clause.',1,'Paid the clause']],
   vs:{talk:'You kept talking. PSG went for the clause.',other:'You moved on. PSG went for the clause.',pay:'Same as PSG: you went for the clause.'},
   E:{talk:'They’ve said no. Talking won’t change it.',other:'Cheaper, but not the player you wanted.',pay:'Huge, but they can’t say no.'},
@@ -280,10 +280,10 @@ const S=[
   {cls:'deep open', lines:['One club said its star was <b>not for sale</b>.']},
   {cls:'deep open', lines:['Weeks later, he was <b>gone</b>.']},
   {cls:'deep open', lines:['This is how PSG <b>got their man</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_CASE('30%'), lines:['The Release Clause'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:D_CASE('30%'), lines:['Not for Sale'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_JERSEY('28%'), kicker:'Paris, 2017', lines:['You’re Nasser Al-Khelaifi, president of <b>Paris Saint-Germain</b>.','You want Barcelona’s Brazilian star, Neymar.'], chips:['💰 Deep pockets','⚽ Big dreams'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Money word', lines:['A <b>release clause</b> is a price written into a player’s contract.','Pay it, and the player can leave, even if his club says no.']},
   {cls:'green', call:0},
+  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Money word', lines:['A <b>release clause</b> is a price written into a player’s contract.','Pay it, and the player can leave, even if his club says no.']},
   {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'Aug 2017', lines:['Neymar tells Barcelona he <b>wants to leave</b>.','The club says only the full clause will do.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'Aug 4, 2017', lines:['Neymar becomes the <b>most expensive</b> player ever.','The old record was €105 million.']},

@@ -138,11 +138,11 @@ const CALLS=[
   vs:{obey:'You made demands. Zheng He brought gifts.',gifts:'Same as Zheng He: you brought gifts.',trade:'You just traded. Zheng He brought gifts.'},
   E:{obey:'They give in, then turn against you later.',gifts:'Nervous rulers become friends.',trade:'Fine, but no lasting ties.'},
   did:'He brought gifts and invited rulers to send envoys.',bb:'gifts', me:'You lead with generosity.'},
- {when:'1407',pre:'At Palembang, the pirate chief Chen Zuyi offers to surrender. A local man secretly warns you it’s a trap.',q:'What do you do?',
+ {when:'1407',pre:'At Palembang, the pirate chief Chen Zuyi offers to surrender.',q:'What do you do?',
   o:[['trust','Accept his surrender, and relax.',-1,'Trusted him'],['avoid','Avoid him, and sail on.',0,'Sailed on'],['ready','Stay ready, and strike when he moves.',1,'Stayed ready']],
   vs:{trust:'You trusted him. Zheng He stayed ready.',avoid:'You sailed on. Zheng He stayed ready.',ready:'Same as Zheng He: you stayed ready.'},
   E:{trust:'If it’s a trap, it springs on you.',avoid:'Safe, but the pirates keep attacking ships.',ready:'If he attacks, you’re the one waiting.'},
-  did:'He stayed ready, and beat the pirate when he attacked.',bb:'ready', me:'You’re generous, but never naive.'}];
+  did:'A local man warned him it was a trap. He stayed ready, and beat the pirate when he attacked.',bb:'ready', me:'You’re generous, but never naive.'}];
 const YRS=['Start','1405','1405','1407'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);

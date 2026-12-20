@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2004',pre:'You want to hire a star natural gas trader. He has made big profits before, but once lost $51 million in a single week.',q:'What do you do?',
-  o:[['limits','Hire him, with strict loss limits and a second pair of eyes on his trades.',1,'Hired, with limits'],['free','Hire him, and give him freedom. Stars do their best work unboxed.',-1,'Free rein'],['pass','Pass on him. A bad week like that is a warning sign.',0,'Passed']],
+  o:[['limits','Hire him, with strict loss limits and a second pair of eyes on his trades.',1,'Hired, with limits'],['free','Hire him, and give him freedom. Stars do their best work without rules.',-1,'Free rein'],['pass','Pass on him. A bad week like that is a warning sign.',0,'Passed']],
   vs:{limits:'You beat Amaranth: you hired him with limits.',free:'Same as Amaranth: you gave him free rein.',pass:'You passed. Amaranth hired him, and gave him room.'},
   E:{limits:'He may grumble, but one bad week can’t sink you.',free:'He can make a fortune, or lose one.',pass:'Safe, but you may miss a real talent.'},
   did:'Amaranth hired Brian Hunter, and later let him run its energy trading from Calgary, in Canada.',bb:'free', me:'You give stars limits, not free rein.'},

@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1932',pre:'The Great Depression has crushed watch sales. Patek Philippe, one of Geneva’s finest watchmakers, may have to sell.',q:'What do you do?',
-  o:[['stop','Stop supplying them before they can’t pay',-1,'Stopped supplying'],['lend','Lend them money to get through',0,'Lent money'],['buy','Buy control of the company',1,'Bought control']],
+  o:[['stop','Stop supplying them before they can’t pay.',-1,'Stopped supplying'],['lend','Lend them money to get through.',0,'Lent money'],['buy','Buy control of the company.',1,'Bought control']],
   vs:{stop:'You walked away. The Sterns stepped in.',lend:'You lent money. The Sterns bought control.',buy:'Same as the Sterns: they bought control.'},
   E:{stop:'Safe today, but you lose your best customer.',lend:'Helpful, but you have no say in how it’s run.',buy:'Risky, but now you can steer it.'},
   did:'Charles and Jean Stern bought a majority of Patek Philippe.',bb:'buy', me:'You buy quality when others are scared.'},
  {when:'1932',pre:'You make dials, not whole watches. Someone has to run Patek.',q:'Who leads it?',
-  o:[['selves','Run it yourselves and learn fast',-1,'Ran it yourselves'],['pro','Hire a top watch expert to lead it',1,'Hired an expert'],['old','Keep the old managers in charge',0,'Kept the old team']],
+  o:[['selves','Run it yourselves and learn fast.',-1,'Ran it yourselves'],['pro','Hire a top watch expert to lead it.',1,'Hired an expert'],['old','Keep the old managers in charge.',0,'Kept the old team']],
   vs:{selves:'You ran it. The Sterns hired an expert.',pro:'Same as the Sterns: they hired an expert.',old:'You kept the old team. The Sterns brought in a new leader.'},
   E:{selves:'Brave, but you’re learning on the job.',pro:'The right expert, with owners who back him.',old:'Steady, but nothing changes.'},
   did:'They put watch expert Jean Pfister in charge.',bb:'pro', me:'You hire the best person for the job.'},
  {when:'1930s',pre:'Like many watchmakers, Patek buys its movements, the working heart of each watch, from other firms.',q:'Where should that heart be made?',
-  o:[['own','In Patek’s own workshops',1,'Made in-house'],['keep','Keep buying from other firms',0,'Kept buying'],['cheap','From the cheapest supplier',-1,'Cheapest parts']],
+  o:[['own','In Patek’s own workshops.',1,'Made in-house'],['keep','Keep buying from other firms.',0,'Kept buying'],['cheap','From the cheapest supplier.',-1,'Cheapest parts']],
   vs:{own:'Same as the Sterns: they made it in-house.',keep:'You kept buying. Patek began making its own.',cheap:'You went cheap. Patek went in-house.'},
   E:{own:'You control the quality of every watch.',keep:'Fine, but your watches are like everyone else’s inside.',cheap:'Saves money, but a top name can’t risk it.'},
   did:'Patek began making its own movements.',bb:'own', me:'You keep the most important work in your own hands.'}];
