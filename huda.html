@@ -128,7 +128,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2013',pre:'Your sister Alya lends you $6,000 to make your own product.',q:'What do you make first?',
+ {when:'2013',pre:'Your sister Alya lends you $6,000. That’s not much to start a beauty brand.',q:'What do you make first?',
   o:[['kit','A small kit with a bit of everything.',0,'A small kit'],['line','A full makeup line, like the big brands.',-1,'A full line'],['lashes','Just false lashes.',1,'False lashes']],
   vs:{kit:'You made a kit. Huda made lashes.',line:'You made a full line. Huda started with lashes.',lashes:'Same as Huda: you started with lashes.'},
   E:{kit:'A bit of everything, but nothing stands out.',line:'$6,000 won’t go far across a whole line.',lashes:'One thing, done really well, that you already know.'},
@@ -324,7 +324,7 @@ const S=[
   {cls:'deep open', lines:['Twelve years later, she faced <b>a big choice</b> about who owns her company.']},
   {cls:'deep open', lines:['This is the story of <b>Huda Kattan</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:K_LASH('30%'), lines:['The $6,000 Loan'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_EYE('28%'), kicker:'Dubai, 2013', lines:['You’re Huda Kattan, a makeup artist with a <b>hugely popular</b> beauty blog.','Your fans copy every look you post.'], chips:['💄 Millions of fans','👭 Your sisters help'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_EYE('28%'), kicker:'Dubai, 2013', lines:['You’re Huda Kattan, a makeup artist with a <b>hugely popular</b> beauty blog.','Shop lashes never look right, so you mix and trim your own. Clients keep asking where they’re from.'], chips:['💄 Millions of fans','👭 Your sisters help'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:K_LASH('30%'), kicker:'The name', lines:['You call it <b>Huda Beauty</b>.','Your sisters and your husband run it with you.']},
   {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'2014 to 2016', lines:['Lipsticks, eyeshadows and foundation <b>follow</b>.','Your followers keep growing.']},
