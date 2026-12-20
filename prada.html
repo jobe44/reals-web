@@ -328,7 +328,7 @@ const S=[
   {cls:'cream', fx:'hum', art:K_TRUNK('28%'), kicker:'Milan, 1978', lines:['You’re Miuccia Prada, 29. You studied politics. Now you’re taking over your grandfather’s <b>leather shop</b>.','It has sold fine bags and trunks to rich travellers since 1913.'], chips:['👜 An old luxury shop','🕰️ An old-fashioned style'], chipsLabel:'Your situation'},
   {cls:'cream', fx:'buzz', art:D_CASE('28%'), kicker:'A new partner', lines:['At a trade fair, you meet <b>Patrizio Bertelli</b>.','He runs his own leather business, and he has a sharp head for selling.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_TENT('30%'), kicker:'Pocone', lines:['You find a tough, light nylon called <b>pocone</b>.','It’s cheap. It’s used to make army tents.']},
+  {cls:'deep', fx:'thud', art:E_TENT('30%'), kicker:'Pocone', lines:['You find a tough, light nylon called <b>pocone</b>.','It’s waterproof and cheap, and it’s used for army tents. No luxury brand uses it.']},
   {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Money word', lines:['<b>Brand equity</b> is the value of how people feel about your brand.','It’s why people pay more for one name than another.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:K_PACK('30%'), kicker:'The backpack', lines:['At first, fashion people think it’s odd. Then <b>everyone wants one</b>.','In 1988, you start making clothes too.']},
@@ -356,7 +356,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
   if(s.lesson){ film.innerHTML=`<div class="wrap hero">
     <div class="art">${K_PACK('18%')}</div>
     <p class="kicker">What you’ll remember</p>
-    <p class="line hero-t">Her own ideas made Prada. Borrowed money to buy other labels brought debt.</p>
+    <p class="line hero-t">Her own ideas made Prada. Buying other labels with borrowed money left heavy debt.</p>
     <div class="rule"><span>Your rule</span><b>Grow what you built before you borrow to buy what others built.</b></div>
     <div class="vals"><div><span>1978</span><b>An old leather shop</b></div><i>→</i><div><span>Today</span><b>A global fashion house</b></div></div>
   </div>`; return; }

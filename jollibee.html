@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'Mid-1970s',pre:'Your regulars keep asking for something warm to eat. But ice cream is what your shop is known for.',q:'What do you do?',
-  o:[['snacks','Add a few hot snacks, but keep ice cream first.',0,'A few snacks'],['follow','Follow the customers: hot meals and burgers.',1,'Followed the customers'],['stay','Stay an ice cream shop. That’s your brand.',-1,'Stayed with ice cream']],
+  o:[['snacks','Add a few hot snacks, but keep ice cream first.',0,'A few snacks'],['follow','Switch to hot meals and burgers.',1,'Switched to hot food'],['stay','Stay an ice cream shop. That’s your brand.',-1,'Stayed with ice cream']],
   vs:{snacks:'You added a few snacks. Tony followed the customers.',follow:'Same as Tony: you followed the customers.',stay:'You stayed with ice cream. Tony followed the customers.'},
   E:{snacks:'Safe, but you’re half listening.',follow:'Your customers just told you what they’ll pay for.',stay:'Loyal to your idea, but the hungry regulars go elsewhere.'},
   did:'He added hot meals and sandwiches. Soon burgers were outselling ice cream.',bb:'follow', me:'You build what customers ask for.'},
@@ -326,9 +326,9 @@ const S=[
   {cls:'green', title:true, art:K_CONE('30%'), lines:['The Ice Cream Shop'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:K_CONE('28%'), kicker:'Manila, 1975', lines:['You’re Tony Tan Caktiong, 22. You and your brothers and sisters run the family’s <b>ice cream shop</b>.','Regulars come in every day.'], chips:['🍦 One small shop','👨‍👩‍👧 A family team'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:K_BURGER('30%'), kicker:'1978', lines:['Your shops become a burger chain. You call it <b>Jollibee</b>.','Jolly, and busy like a bee.']},
+  {cls:'deep', fx:'thud', art:K_BURGER('30%'), kicker:'1978', lines:['By now you have a few shops. You turn them into a burger chain called <b>Jollibee</b>.','Jolly, and busy like a bee.']},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['<b>Market share</b> is your slice of all the sales in a market.','If people spend $100 on fast food and $30 is with you, your share is 30%.']},
-  {cls:'cream', fx:'buzz', art:E_STAR('28%'), kicker:'1981', lines:['<b>McDonald’s</b> opens its first store in the Philippines.','Big ads, a famous menu, and a lot of money behind it.']},
+  {cls:'cream', fx:'buzz', art:E_STAR('28%'), kicker:'1981', lines:['<b>McDonald’s</b> opens its first store in the Philippines.','It has big ads and lots of money, and it serves the same menu as in America.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'The 1980s', lines:['Jollibee becomes the <b>biggest</b> fast-food chain in the country.','It stays ahead of McDonald’s.']},
   {cls:'deep', fx:'thud', art:N_SHOP('30%'), kicker:'The 1990s', lines:['Other local food chains <b>come up for sale</b>.','Some have fans as loyal as yours.']},
