@@ -488,7 +488,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "Two sons."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "Two sons. One empire. And their father has never said who\u2019s next."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
@@ -522,7 +522,7 @@ async function card(){const K=3.086,W=1080,Hh=1852,c=document.createElement('can
  let cf=17;g.font=`900 ${cf}px ${F}`;while(g.measureText(m.cta).width>CW-80&&cf>12){cf--;g.font=`900 ${cf}px ${F}`}
  g.fillStyle='#F7F2E8';g.fillText(m.cta,X,572);g.globalAlpha=.75;g.font=`600 10.5px ${DM}`;const ft='90 sec · free',fw=g.measureText(ft).width;g.fillText(ft,X+CW-fw,571);g.globalAlpha=1;
  g.strokeStyle='rgba(247,242,232,.2)';g.lineWidth=1;g.beginPath();g.moveTo(X,546);g.lineTo(X+CW,546);g.stroke();
- g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,2);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
+ g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,3);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
  const {t,y}=info();const kY=hookY-22;g.fillStyle='#F2B33D';g.font=`800 10px ${DM}`;const kk=(t+(y?' · '+y:'')).toUpperCase();g.save();if(g.letterSpacing!==undefined)g.letterSpacing='1.6px';g.fillText(kk.length>38?kk.slice(0,37)+'…':kk,X,kY);g.restore();
  // pills
  const p=pts();g.font=`800 20px ${DM}`;const pw=p?g.measureText(p).width+8:0;const pB=kY-24,pT=pB-26,gw=6,pwid=(CW-pw-2*gw)/3;

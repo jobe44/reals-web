@@ -127,6 +127,7 @@ const MONEY=`<svg viewBox="0 0 300 150" width="84%" aria-hidden="true">${[[30,30
 const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const on=new Set(); while(on.size<n) on.add(Math.floor(r()*100));
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
+const D_PADDLE=w=>EG(w,`<path d="M74 118 L68 182 H92 L86 118 Z" fill="#C98A5E"/><ellipse cx="80" cy="78" rx="44" ry="48" fill="#F2B33D"/><ellipse cx="80" cy="78" rx="30" ry="34" fill="#FFFBF2" stroke-width="3"/><text x="80" y="96" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="900" fill="#1F5C46" stroke="none">$</text><path d="M128 40 l12 -8 M132 62 h14 M24 40 l-12 -8 M28 62 h-14" stroke-width="4"/>`);
 const CALLS=[
  {when:'1920',pre:'Charles Ponzi promises 50% profit in 45 days by trading postal coupons. Your neighbour got paid.',q:'What do you do?',
   o:[['little','Invest a little, to test it.',0,'Small test'],['invest','Invest your savings with Ponzi.',-1,'Invested'],['ask','Ask how it really works first.',1,'Asked first']],
@@ -301,7 +302,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_COOKIE('26%')}</div><p class="kicker">Up next</p><p class="line">A boss tried to buy his own company on the cheap.</p><p class="small">The Boardroom Auction · 1988</p><a class="again" href="nabisco.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_PADDLE('26%')}</div><p class="kicker">Up next</p><p class="line">A boss decided to buy his own company.</p><p class="small">The Bidding War · 1988</p><a class="again" href="nabisco.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">The crowd’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
@@ -470,7 +471,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "A man promises 50% profit in 45 days."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "A man promises 50% profit in 45 days. Your neighbour just got paid."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
@@ -504,7 +505,7 @@ async function card(){const K=3.086,W=1080,Hh=1852,c=document.createElement('can
  let cf=17;g.font=`900 ${cf}px ${F}`;while(g.measureText(m.cta).width>CW-80&&cf>12){cf--;g.font=`900 ${cf}px ${F}`}
  g.fillStyle='#F7F2E8';g.fillText(m.cta,X,572);g.globalAlpha=.75;g.font=`600 10.5px ${DM}`;const ft='90 sec · free',fw=g.measureText(ft).width;g.fillText(ft,X+CW-fw,571);g.globalAlpha=1;
  g.strokeStyle='rgba(247,242,232,.2)';g.lineWidth=1;g.beginPath();g.moveTo(X,546);g.lineTo(X+CW,546);g.stroke();
- g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,2);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
+ g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,3);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
  const {t,y}=info();const kY=hookY-22;g.fillStyle='#F2B33D';g.font=`800 10px ${DM}`;const kk=(t+(y?' · '+y:'')).toUpperCase();g.save();if(g.letterSpacing!==undefined)g.letterSpacing='1.6px';g.fillText(kk.length>38?kk.slice(0,37)+'…':kk,X,kY);g.restore();
  // pills
  const p=pts();g.font=`800 20px ${DM}`;const pw=p?g.measureText(p).width+8:0;const pB=kY-24,pT=pB-26,gw=6,pwid=(CW-pw-2*gw)/3;

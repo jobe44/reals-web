@@ -393,7 +393,7 @@ async function card(){const K=3.086,W=1080,Hh=1852,c=document.createElement('can
  let cf=17;g.font=`900 ${cf}px ${F}`;while(g.measureText(m.cta).width>CW-80&&cf>12){cf--;g.font=`900 ${cf}px ${F}`}
  g.fillStyle='#F7F2E8';g.fillText(m.cta,X,572);g.globalAlpha=.75;g.font=`600 10.5px ${DM}`;const ft='90 sec · free',fw=g.measureText(ft).width;g.fillText(ft,X+CW-fw,571);g.globalAlpha=1;
  g.strokeStyle='rgba(247,242,232,.2)';g.lineWidth=1;g.beginPath();g.moveTo(X,546);g.lineTo(X+CW,546);g.stroke();
- g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,2);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
+ g.font=`600 14px ${DM}`;let hl=wrap(g,m.hook,CW).slice(0,3);const hookY=530-(hl.length-1)*19;g.globalAlpha=.9;hl.forEach((l,k)=>g.fillText(l,X,hookY+k*19));g.globalAlpha=1;
  const {t,y}=info();const kY=hookY-22;g.fillStyle='#F2B33D';g.font=`800 10px ${DM}`;const kk=(t+(y?' · '+y:'')).toUpperCase();g.save();if(g.letterSpacing!==undefined)g.letterSpacing='1.6px';g.fillText(kk.length>38?kk.slice(0,37)+'…':kk,X,kY);g.restore();
  // pills
  const p=pts();g.font=`800 20px ${DM}`;const pw=p?g.measureText(p).width+8:0;const pB=kY-24,pT=pB-26,gw=6,pwid=(CW-pw-2*gw)/3;
