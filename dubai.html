@@ -328,7 +328,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsT">window.WBT={"default": "Failing to repay a debt on time."}</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsT">window.WBT={"default": "Failing to repay a debt on time."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
@@ -346,11 +346,11 @@ function grab(s){const L=s.lines||[];for(let n=0;n<L.length;n++){const l=L[n];co
  else if(L[n+1])m=txt(L[n+1]);
  else m=pre.replace(/[,\s]*(it’s|it's|this is|that’s|that's|is called|are called|called)\s+(a|an|the)?\s*$/i,'').trim()||t;
  m=m.trim();m=m.charAt(0).toUpperCase()+m.slice(1);if(!/[.!?]$/.test(m))m+='.';
- return {w:w.charAt(0).toUpperCase()+w.slice(1),m}}return null}
+ return {w:(w.charAt(0).toUpperCase()+w.slice(1)).replace(/\u2011/g,'-'),m}}return null}
 const BM=f=>`<svg viewBox="0 0 24 24" fill="${f?'#F2B33D':'none'}" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
-function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k]})}}return out}
-function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'){const g=grab(s);if(g)G=[g]}else G=inline(s);if(!G.length)return;const g=G[0];
- let a=load();for(const q of G){if(!a.find(x=>x.w.toLowerCase()===q.w.toLowerCase()))a.push({w:q.w,m:q.m,f:slug,t:title,ts:Date.now(),fav:false,nw:true})}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
+function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k],k:(window.WBS||[]).includes(k)?'s':'m'})}}return out}
+function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'||s.kicker==='Strategy word'){const g=grab(s);if(g){g.k=s.kicker==='Strategy word'?'s':'m';G=[g]}}else G=inline(s);if(!G.length)return;const g=G[0];
+ let a=load();for(const q of G){const o=a.find(x=>x.w.toLowerCase()===q.w.toLowerCase());if(!o)a.push({w:q.w,m:q.m,k:q.k,f:slug,t:title,ts:Date.now(),fav:false,nw:true});else if(!o.k)o.k=q.k}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
  const lite=(s.cls||'')==='cream';
  const w=document.querySelector('#film .wrap');if(!w||w.querySelector('.wbrow'))return;
  const r=document.createElement('div');r.className='wbrow';

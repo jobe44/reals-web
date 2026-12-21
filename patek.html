@@ -127,20 +127,19 @@ const MONEY=`<svg viewBox="0 0 300 150" width="84%" aria-hidden="true">${[[30,30
 const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const on=new Set(); while(on.size<n) on.add(Math.floor(r()*100));
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
-const K_CONE=w=>EG(w,`<path d="M56 94 L80 182 L104 94 Z" fill="#E8C39E"/><path d="M62 112 H98 M68 134 H92 M74 156 H86" stroke-width="3"/><circle cx="80" cy="84" r="28" fill="#F7F2E8"/><circle cx="80" cy="50" r="22" fill="#F3A48F"/><circle cx="80" cy="24" r="6" fill="#F2B33D"/>`);
 const CALLS=[
  {when:'1932',pre:'The Great Depression has crushed watch sales. Patek Philippe, one of Geneva’s finest watchmakers, may have to sell.',q:'What do you do?',
-  o:[['stop','Stop supplying them before they can’t pay.',-1,'Stopped supplying'],['lend','Lend them money to get through.',0,'Lent money'],['buy','Buy control of the company.',1,'Bought control']],
+  o:[['stop','Stop supplying them before they can’t pay',-1,'Stopped supplying'],['lend','Lend them money to get through',0,'Lent money'],['buy','Buy control of the company',1,'Bought control']],
   vs:{stop:'You walked away. The Sterns stepped in.',lend:'You lent money. The Sterns bought control.',buy:'Same as the Sterns: they bought control.'},
   E:{stop:'Safe today, but you lose your best customer.',lend:'Helpful, but you have no say in how it’s run.',buy:'Risky, but now you can steer it.'},
   did:'Charles and Jean Stern bought a majority of Patek Philippe.',bb:'buy', me:'You buy quality when others are scared.'},
  {when:'1932',pre:'You make dials, not whole watches. Someone has to run Patek.',q:'Who leads it?',
-  o:[['selves','Run it yourselves and learn fast.',-1,'Ran it yourselves'],['pro','Hire a top watch expert to lead it.',1,'Hired an expert'],['old','Keep the old managers in charge.',0,'Kept the old team']],
+  o:[['selves','Run it yourselves and learn fast',-1,'Ran it yourselves'],['pro','Hire a top watch expert to lead it',1,'Hired an expert'],['old','Keep the old managers in charge',0,'Kept the old team']],
   vs:{selves:'You ran it. The Sterns hired an expert.',pro:'Same as the Sterns: they hired an expert.',old:'You kept the old team. The Sterns brought in a new leader.'},
   E:{selves:'Brave, but you’re learning on the job.',pro:'The right expert, with owners who back him.',old:'Steady, but nothing changes.'},
   did:'They put watch expert Jean Pfister in charge.',bb:'pro', me:'You hire the best person for the job.'},
  {when:'1930s',pre:'Like many watchmakers, Patek buys its movements, the working heart of each watch, from other firms.',q:'Where should that heart be made?',
-  o:[['own','In Patek’s own workshops.',1,'Made in-house'],['keep','Keep buying from other firms.',0,'Kept buying'],['cheap','From the cheapest supplier.',-1,'Cheapest parts']],
+  o:[['own','In Patek’s own workshops',1,'Made in-house'],['keep','Keep buying from other firms',0,'Kept buying'],['cheap','From the cheapest supplier',-1,'Cheapest parts']],
   vs:{own:'Same as the Sterns: they made it in-house.',keep:'You kept buying. Patek began making its own.',cheap:'You went cheap. Patek went in-house.'},
   E:{own:'You control the quality of every watch.',keep:'Fine, but your watches are like everyone else’s inside.',cheap:'Saves money, but a top name can’t risk it.'},
   did:'Patek began making its own movements.',bb:'own', me:'You keep the most important work in your own hands.'}];
@@ -337,7 +336,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${K_CONE('26%')}</div><p class="kicker">Up next</p><p class="line">In 1975, a family opened a small ice cream shop in Manila.</p><p class="small">The Ice Cream Shop · 1981</p><a class="again" href="jollibee.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${E_SHIELD('26%')}</div><p class="kicker">Tomorrow</p><p class="line">In 1948, a country decided to get rid of its army.</p><p class="small">The Missing Army · 1948</p><a class="again" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Sterns’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
@@ -463,7 +462,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
@@ -481,11 +480,11 @@ function grab(s){const L=s.lines||[];for(let n=0;n<L.length;n++){const l=L[n];co
  else if(L[n+1])m=txt(L[n+1]);
  else m=pre.replace(/[,\s]*(it’s|it's|this is|that’s|that's|is called|are called|called)\s+(a|an|the)?\s*$/i,'').trim()||t;
  m=m.trim();m=m.charAt(0).toUpperCase()+m.slice(1);if(!/[.!?]$/.test(m))m+='.';
- return {w:w.charAt(0).toUpperCase()+w.slice(1),m}}return null}
+ return {w:(w.charAt(0).toUpperCase()+w.slice(1)).replace(/\u2011/g,'-'),m}}return null}
 const BM=f=>`<svg viewBox="0 0 24 24" fill="${f?'#F2B33D':'none'}" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
-function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k]})}}return out}
-function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'){const g=grab(s);if(g)G=[g]}else G=inline(s);if(!G.length)return;const g=G[0];
- let a=load();for(const q of G){if(!a.find(x=>x.w.toLowerCase()===q.w.toLowerCase()))a.push({w:q.w,m:q.m,f:slug,t:title,ts:Date.now(),fav:false,nw:true})}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
+function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k],k:(window.WBS||[]).includes(k)?'s':'m'})}}return out}
+function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'||s.kicker==='Strategy word'){const g=grab(s);if(g){g.k=s.kicker==='Strategy word'?'s':'m';G=[g]}}else G=inline(s);if(!G.length)return;const g=G[0];
+ let a=load();for(const q of G){const o=a.find(x=>x.w.toLowerCase()===q.w.toLowerCase());if(!o)a.push({w:q.w,m:q.m,k:q.k,f:slug,t:title,ts:Date.now(),fav:false,nw:true});else if(!o.k)o.k=q.k}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
  const lite=(s.cls||'')==='cream';
  const w=document.querySelector('#film .wrap');if(!w||w.querySelector('.wbrow'))return;
  const r=document.createElement('div');r.className='wbrow';

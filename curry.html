@@ -132,8 +132,8 @@ const CALLS=[
   o:[['stay','Stay with Nike, the biggest brand there is.',0,'Stayed Nike'],['ua','Talk to Under Armour, a smaller rival.',1,'Under Armour'],['quit','Skip shoe deals, and just play basketball.',-1,'No deal']],
   vs:{stay:'You stayed. Curry went to Under Armour.',ua:'Same as Curry: you went to Under Armour.',quit:'You skipped it. Curry went to Under Armour.'},
   E:{stay:'Safe, but you’re their second-tier star.',ua:'Smaller, but you could be their top star.',quit:'You leave money and fans on the table.'},
-  did:'He took Under Armour’s offer seriously.',bb:'ua', me:'You go where you’re truly valued.'},
- {when:'2013',pre:'Nike could match Under Armour’s offer, but would keep you behind its bigger stars.',q:'What matters most?',
+  did:'He signed with Under Armour.',bb:'ua', me:'You go where you’re truly valued.'},
+ {when:'2013',pre:'Under Armour offers less than $4 million a year. Nike could match it, but would keep you behind its bigger stars.',q:'What matters most?',
   o:[['cash','The biggest paycheck you can get.',0,'Most cash'],['long','The longest contract, whatever the terms.',-1,'Longest deal'],['face','Being the main face of the brand.',1,'Being the face']],
   vs:{cash:'You chased cash. Curry chose to be the face.',long:'You chased length. Curry chose to be the face.',face:'Same as Curry: you chose to be the face.'},
   E:{cash:'Money now, but a smaller role.',long:'Years locked in, whatever happens.',face:'The brand grows around you.'},
@@ -284,13 +284,13 @@ const S=[
   {cls:'cream', fx:'hum', art:F_SHOE('28%'), kicker:'California, 2013', lines:['You’re Stephen Curry, 25, a skinny shooter for the Golden State Warriors.','Your shoe deal with <b>Nike</b> is about to end.'], chips:['🏀 Rising star','👟 Deal ending'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['An <b>endorsement</b> is when a brand pays a star to wear and promote its products.','The star sells the brand. The brand pays the star.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Late 2013', lines:['Under Armour offers less than <b>$4 million</b> a year.','Nike has the right to match it, and keep you.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Late 2013', lines:['Nike could match the offer, but it <b>doesn’t</b>.','You sign with Under Armour.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:E_CROWN('30%'), kicker:'2015', lines:['You win MVP and your first <b>NBA title</b>.','Your first signature shoe, the Curry One, comes out.']},
   {cls:'cream', fx:'buzz', art:F_CHART('28%'), kicker:'Under Armour', lines:['A brand known for gym shirts suddenly matters in basketball.','One analyst says you could be worth up to <b>$14 billion</b> to it.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:F_JERSEY('30%'), kicker:'Dec 2020', lines:['Under Armour launches <b>Curry Brand</b>.','It’s a whole line with your name on it.']},
-  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Being someone’s <b>top choice</b> beat being someone’s backup.','In 2025, you and Under Armour part ways, and you keep the Curry Brand.']},
+  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Nike’s meeting became a famous lesson in sports business.','Being someone’s <b>top choice</b> beat being someone’s backup.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -427,7 +427,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
@@ -445,11 +445,11 @@ function grab(s){const L=s.lines||[];for(let n=0;n<L.length;n++){const l=L[n];co
  else if(L[n+1])m=txt(L[n+1]);
  else m=pre.replace(/[,\s]*(it’s|it's|this is|that’s|that's|is called|are called|called)\s+(a|an|the)?\s*$/i,'').trim()||t;
  m=m.trim();m=m.charAt(0).toUpperCase()+m.slice(1);if(!/[.!?]$/.test(m))m+='.';
- return {w:w.charAt(0).toUpperCase()+w.slice(1),m}}return null}
+ return {w:(w.charAt(0).toUpperCase()+w.slice(1)).replace(/\u2011/g,'-'),m}}return null}
 const BM=f=>`<svg viewBox="0 0 24 24" fill="${f?'#F2B33D':'none'}" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
-function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k]})}}return out}
-function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'){const g=grab(s);if(g)G=[g]}else G=inline(s);if(!G.length)return;const g=G[0];
- let a=load();for(const q of G){if(!a.find(x=>x.w.toLowerCase()===q.w.toLowerCase()))a.push({w:q.w,m:q.m,f:slug,t:title,ts:Date.now(),fav:false,nw:true})}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
+function inline(s){const W=window.WBT;if(!W||!s||s.call!=null||s.q||s.end||(s.cls||'').includes('open'))return [];const out=[];for(const l of (s.lines||[])){for(const m of l.matchAll(/<b>(.*?)<\/b>/g)){const k=txt(m[1]).toLowerCase().replace(/\u2011/g,'-');if(W[k]&&!out.find(o=>o.w.toLowerCase()===k))out.push({w:txt(m[1]).replace(/\u2011/g,'-').replace(/^./,c=>c.toUpperCase()),m:W[k],k:(window.WBS||[]).includes(k)?'s':'m'})}}return out}
+function deco(){try{const s=S[i];if(!s)return;let G=[];if(s.kicker==='Money word'||s.kicker==='Strategy word'){const g=grab(s);if(g){g.k=s.kicker==='Strategy word'?'s':'m';G=[g]}}else G=inline(s);if(!G.length)return;const g=G[0];
+ let a=load();for(const q of G){const o=a.find(x=>x.w.toLowerCase()===q.w.toLowerCase());if(!o)a.push({w:q.w,m:q.m,k:q.k,f:slug,t:title,ts:Date.now(),fav:false,nw:true});else if(!o.k)o.k=q.k}save(a);let e=a.find(x=>x.w.toLowerCase()===g.w.toLowerCase());
  const lite=(s.cls||'')==='cream';
  const w=document.querySelector('#film .wrap');if(!w||w.querySelector('.wbrow'))return;
  const r=document.createElement('div');r.className='wbrow';

@@ -139,17 +139,17 @@ const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transf
 const K_TOWERS=w=>EG(w,`<path d="M30 186 V70 L62 50 L72 186 Z" fill="#F7F2E8"/><path d="M130 186 V70 L98 50 L88 186 Z" fill="#F2B33D"/><path d="M80 40 L76 70 L84 96 L76 124 L84 150 L80 186" stroke="#F3A48F" stroke-width="4"/><path d="M42 86 h14 M42 110 h16 M42 134 h18 M42 158 h20 M104 86 h14 M102 110 h16 M100 134 h18 M98 158 h20" stroke-width="3"/>`);
 const CALLS=[
  {when:'Step 1',pre:'Talal and Yusuf want something of their own. They know what they love: investing, negotiating and great case studies.',q:'What should they build?',
-  o:[['learn','Something around what they love.',1,'What they love'],['brand','Another clothing brand, done right.',-1,'Another brand'],['family','A side business in their families’ field.',0,'Family field']],
+  o:[['learn','Something around what they love',1,'What they love'],['brand','Another clothing brand, done right',-1,'Another brand'],['family','A side business in their families’ field',0,'Family field']],
   vs:{brand:'You picked another brand. They picked what they love.',family:'You played it safe. They picked what they love.',learn:'Same as Talal & Yusuf: build what you love.'},
   E:{brand:'A second try, but the spark still isn’t there.',family:'Safer, but it’s more of the day job.',learn:'Now the work feels like play.'},
   did:'They chose to build around what they love learning.',bb:'learn', me:'You build what you love.'},
  {when:'Step 2',pre:'Everybody wants to learn. But most learning feels like homework.',q:'How should learning feel?',
-  o:[['course','Long, deep courses.',0,'Long courses'],['story','Short, fun stories you play.',1,'Fun stories'],['tips','A daily feed of quick tips.',-1,'Quick tips']],
+  o:[['course','Long, deep courses',0,'Long courses'],['story','Short, fun stories you play',1,'Fun stories'],['tips','A daily feed of quick tips',-1,'Quick tips']],
   vs:{course:'You went deep. They went short and fun.',tips:'You went quick. They made it a story.',story:'Same as Talal & Yusuf: short and fun.'},
   E:{course:'Rich, but few people finish.',tips:'Easy to read, easy to forget.',story:'Fun enough to finish, and you remember it.'},
   did:'They chose short, fun stories you play in 90 seconds.',bb:'story', me:'You make learning fun.'},
  {when:'Step 3',pre:'The stories work. Now they choose what the stories should be about.',q:'What should Reals cover?',
-  o:[['invest','Only investing, for experts.',-1,'Only investing'],['family','Only lessons from family businesses.',0,'Family lessons'],['themes','Many fun themes, so it suits everyone.',1,'Many themes']],
+  o:[['invest','Only investing, for experts',-1,'Only investing'],['family','Only lessons from family businesses',0,'Family lessons'],['themes','Many fun themes, so it suits everyone',1,'Many themes']],
   vs:{invest:'You kept it narrow. They opened it up.',family:'You kept it close to home. They opened it up.',themes:'Same as Talal & Yusuf: something for everyone.'},
   E:{invest:'Deep, but only a few people would play.',family:'Real lessons, but a small audience.',themes:'Sports fans, history fans and investors all find a story.'},
   did:'They chose many themes, from sports stars to empires.',bb:'themes', me:'You build for everyone.'}];
