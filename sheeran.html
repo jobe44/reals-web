@@ -138,10 +138,10 @@ const CALLS=[
   vs:{wait:'You waited. Ed released it himself.',free:'You gave them away. Ed released an EP himself.',ep:'Same as Ed: you released it yourself.'},
   E:{wait:'Safe, but the deal may never come.',free:'More people hear it, but nobody pays.',ep:'No label, but you prove that people will buy it.'},
   did:'In January 2011, he released No. 5 Collaborations Project himself. It reached No. 2 on the iTunes chart, with no label behind him.',bb:'ep', me:'You show what you can do, without waiting.'},
- {when:'2015',pre:'You’re offered three nights at Wembley, London’s giant stadium. Big stadium acts bring a band.',q:'What do you do?',
-  o:[['band','Hire a full band for the stadium.',0,'Hired a band'],['solo','Play it alone, with your guitar and loop pedal.',1,'Played it alone'],['small','Turn it down, and stick to arenas for now.',-1,'Turned it down']],
-  vs:{band:'You hired a band. Ed played it alone.',solo:'Same as Ed: you played it alone.',small:'You waited. Ed took Wembley, alone.'},
-  E:{band:'A bigger sound, but it’s not what made fans love you.',solo:'Huge pressure, but it’s exactly how fans know you.',small:'Safe, but the biggest stage goes to someone else.'},
+ {when:'2015',pre:'You’re offered three nights at Wembley, London’s giant stadium. No one has ever played three nights there alone. Every big stadium act brings a band.',q:'What do you do?',
+  o:[['band','Hire a full band. A stadium needs a big sound.',0,'Hired a band'],['solo','Play it alone, and trust what got you here.',1,'Played it alone'],['small','Say yes to one night only, to be safe.',-1,'One night only']],
+  vs:{band:'You hired a band. Ed played it alone.',solo:'Same as Ed: you played it alone.',small:'You played one night. Ed took all three, alone.'},
+  E:{band:'A bigger sound, but it’s not what made fans love you.',solo:'Huge pressure, but it’s exactly how fans know you.',small:'Less pressure, but you give up two huge nights.'},
   did:'He played all three nights alone, with his guitar and loop pedal.',bb:'solo', me:'You stay true to what made you.'}];
 const YRS=['Start','2010','Late 2010','2015'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
