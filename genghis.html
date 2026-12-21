@@ -133,16 +133,16 @@ const CALLS=[
   vs:{clans:'You kept the clans. Genghis mixed them.',family:'You chose family. Genghis promoted by skill.',merit:'Same as Genghis: you promoted by skill.'},
   E:{clans:'Familiar, but old rivals stay rivals.',family:'Loyal at first, but talent goes elsewhere.',merit:'Old feuds fade, and the best people rise.'},
   did:'He mixed the tribes and promoted by skill.',bb:'merit', me:'You promote people for what they can do.'},
+ {when:'1219',pre:'Before you ride to war, your two eldest sons get into a fistfight over who should rule after you.',q:'Who do you name as your heir?',
+  o:[['eldest','Your eldest son, as tradition says.',0,'The eldest'],['calm','Your third son, calm and liked by all.',1,'The calm one'],['fighter','Your second son, the toughest fighter.',-1,'The fighter']],
+  vs:{eldest:'You chose the eldest. Genghis chose the calm one.',calm:'Same as Genghis: you chose the calm one.',fighter:'You chose the fighter. Genghis chose the calm one.'},
+  E:{eldest:'Tradition, but his brother has said he won’t accept him.',calm:'Both brothers can live with him, so the empire holds.',fighter:'Tough, but the family may split in two.'},
+  did:'He named his third son, Ögedei.',bb:'calm', me:'You pick the leader everyone can follow.'},
  {when:'1219',pre:'You invade the empire of the Shah who killed your messengers. His soldiers are spread out across many walled cities.',q:'How do you attack?',
   o:[['big','Hit his biggest city with your whole army.',-1,'All on one city'],['many','Strike from several sides at once.',1,'Several sides'],['lure','Wait for him to come out and fight.',0,'Waited']],
   vs:{big:'You hit one city. Genghis struck from several sides.',many:'Same as Genghis: you struck from several sides.',lure:'You waited. Genghis struck from several sides.'},
   E:{big:'The other cities send help while you’re busy.',many:'Each city is alone, and none can help the others.',lure:'He may never come out.'},
-  did:'He attacked from several directions at once.',bb:'many', me:'You keep your rival too busy to gather.'},
- {when:'1219',pre:'Your two eldest sons get into a fistfight over who should rule after you.',q:'Who do you name as your heir?',
-  o:[['eldest','Your eldest son, as tradition says.',0,'The eldest'],['calm','Your third son, calm and liked by all.',1,'The calm one'],['fighter','Your second son, the toughest fighter.',-1,'The fighter']],
-  vs:{eldest:'You chose the eldest. Genghis chose the calm one.',calm:'Same as Genghis: you chose the calm one.',fighter:'You chose the fighter. Genghis chose the calm one.'},
-  E:{eldest:'Tradition, but his brother has said he won’t accept him.',calm:'Both brothers can live with him, so the empire holds.',fighter:'Tough, but the family may split in two.'},
-  did:'He named his third son, Ögedei.',bb:'calm', me:'You pick the leader everyone can follow.'}];
+  did:'He attacked from several directions at once.',bb:'many', me:'You keep your rival too busy to gather.'}];
 const YRS=['Start','1206','1219','1219'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -226,10 +226,10 @@ const S=[
   {cls:'deep', fx:'thud', art:E_ARROWS('30%'), kicker:'The arrow', lines:['Years earlier, an enemy archer shot your horse in battle. Later, he admitted it to your face.','You didn’t punish him. You named him Jebe, “the arrow”, and made him a <b>general</b>.']},
   {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'1218', lines:['You send a trade caravan to a rich empire in Central Asia.','Its governor kills your merchants. When you send messengers, the Shah has them <b>killed too</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1219 to 1221', lines:['Your armies arrive from different directions. The Shah’s cities fall one by one.','The Shah flees, and <b>his empire collapses</b>.']},
+  {cls:'cream', fx:'buzz', art:E_HORSE('28%'), kicker:'1219', lines:['Your army is <b>ready</b>.','The Shah’s soldiers are spread out across many walled cities.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'After you', lines:['You die in 1227. Ögedei takes over, and the brothers <b>accept him</b>.','Under your sons and grandsons, the empire keeps growing.']},
-  {cls:'green', art:E_MAP('30%'), kicker:'The real story', lines:['The Mongol Empire became the <b>largest</b> connected land empire in history.','It stretched from Korea to Eastern Europe.']},
+  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1219 to 1221', lines:['Your armies arrive from different directions. The Shah’s cities fall one by one.','The Shah flees, and <b>his empire collapses</b>.']},
+  {cls:'green', art:E_MAP('30%'), kicker:'The real story', lines:['You die in 1227. Ögedei takes over, and the brothers <b>accept him</b>.','The Mongol Empire becomes the largest connected land empire in history.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -366,7 +366,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

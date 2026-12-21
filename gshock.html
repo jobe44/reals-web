@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1982',pre:'For months you’ve tried thicker and thicker cases. They still crack when they hit the ground.',q:'What do you try next?',
-  o:[['thick','Make the case even thicker',-1,'Even thicker'],['lower','Lower the goal to a shorter fall',0,'Lowered the goal'],['float','Let the inside float, safe from the hit',1,'Floating inside']],
+  o:[['thick','Make the case even thicker.',-1,'Even thicker'],['lower','Lower the goal to a shorter fall.',0,'Lowered the goal'],['float','Let the inside float, safe from the hit.',1,'Floating inside']],
   vs:{thick:'You went thicker. Ibe changed the whole idea.',lower:'You lowered the bar. Ibe kept the 10-metre goal.',float:'Same as Ibe: the heart of the watch floats.'},
   E:{thick:'Heavier and bulkier, and it still breaks.',lower:'Easier, but it’s not the watch you promised.',float:'The hit never reaches the parts that matter.'},
   did:'He let the inside float in a shock-absorbing case.',bb:'float', me:'You change the idea, not just the effort.'},
  {when:'1983',pre:'Your G-Shock is out. But in Japan, most people want thin, elegant watches. Sales are slow.',q:'Where do you push it?',
-  o:[['usa','Push it hard in America',1,'Pushed in America'],['thin','Make a thinner one for Japan',0,'Made it thinner'],['drop','Stop it and try something else',-1,'Stopped it']],
+  o:[['usa','Push it hard in America.',1,'Pushed in America'],['thin','Make a thinner one for Japan.',0,'Made it thinner'],['drop','Stop it and try something else.',-1,'Stopped it']],
   vs:{usa:'Same as Casio: they found fans in America.',thin:'You made it thinner. Casio kept it tough.',drop:'You stopped. Casio found new fans abroad.'},
   E:{usa:'Find the buyers who want exactly what you made.',thin:'Thinner means weaker, and that kills the whole idea.',drop:'Your best idea never gets its chance.'},
   did:'Casio pushed it in the US with ads showing how tough it was.',bb:'usa', me:'You find the buyers who want what you made.'},
  {when:'Mid-1980s',pre:'In a US TV ad, a hockey player hits the watch like a puck. Some viewers say it must be fake.',q:'What do you do?',
-  o:[['pull','Quietly pull the ad',-1,'Pulled the ad'],['stand','Stand by it and let it be tested',1,'Stood by it'],['explain','Make a new ad explaining how it’s built',0,'Explained it']],
+  o:[['pull','Quietly pull the ad.',-1,'Pulled the ad'],['stand','Stand by it and let it be tested.',1,'Stood by it'],['explain','Make a new ad explaining how it’s built.',0,'Explained it']],
   vs:{pull:'You backed down. Casio stood by it.',stand:'Same as Casio: let the test speak.',explain:'You explained. Casio let it be tested.'},
   E:{pull:'People decide the ad really was fake.',stand:'A real test is stronger than any ad.',explain:'Clear, but people still have to trust you.'},
   did:'Casio stood by the ad. A TV show tested it on ice, and the watch survived.',bb:'stand', me:'You let a real test prove you right.'}];
@@ -461,7 +461,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

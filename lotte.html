@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'Early 2010s',pre:'You’re in your 90s. Your elder son runs Lotte in Japan. Your younger son runs Lotte in Korea.',q:'Do you name an heir?',
-  o:[['name','Name one heir now, in writing',1,'Named an heir'],['guess','Keep both sons guessing',-1,'Kept them guessing'],['halves','Give each son his own half',0,'Split in halves']],
+  o:[['name','Name one heir now, in writing.',1,'Named an heir'],['guess','Keep both sons guessing.',-1,'Kept them guessing'],['halves','Give each son his own half.',0,'Split in halves']],
   vs:{name:'You beat Shin: you named an heir.',guess:'Same as Shin: you kept them guessing.',halves:'You split it. Shin kept them guessing.'},
   E:{name:'Clear and calm. The fight has nothing to feed on.',guess:'Both sons start buying shares to win.',halves:'Peaceful, but the empire gets smaller.'},
   did:'He never clearly named one son as heir.',bb:'guess', me:'You name your heir early.'},
  {when:'July 2015',pre:'Your younger son now leads the group. Your elder son, recently pushed out, asks you to step in.',q:'What do you do?',
-  o:[['fly','Fly to Tokyo and fire your younger son',-1,'Fired a son'],['board','Let the board and owners decide',1,'Let the board decide'],['talk','Call both sons to one room',0,'Called a meeting']],
+  o:[['fly','Fly to Tokyo and fire your younger son.',-1,'Fired a son'],['board','Let the board and owners decide.',1,'Let the board decide'],['talk','Call both sons to one room.',0,'Called a meeting']],
   vs:{board:'You beat Shin: you let the process work.',fly:'Same as Shin: you tried to fire your son.',talk:'You called a meeting. Shin flew to Tokyo.'},
   E:{board:'Hard to watch, but fair and steady.',fly:'The family war goes public.',talk:'Better, but the sons are too far apart.'},
   did:'He flew to Tokyo and tried to remove his younger son from the board.',bb:'fly', me:'You let the rules decide.'},
  {when:'Aug 2015',pre:'The owners of the holding company vote. They back your younger son.',q:'What now?',
-  o:[['quiet','Stay on, but stay quiet',0,'Stayed quiet'],['courts','Keep fighting in the courts',-1,'Kept fighting'],['accept','Accept the vote, and step back',1,'Accepted the vote']],
+  o:[['quiet','Stay on, but stay quiet.',0,'Stayed quiet'],['courts','Keep fighting in the courts.',-1,'Kept fighting'],['accept','Accept the vote, and step back.',1,'Accepted the vote']],
   vs:{accept:'You beat Shin: you accepted the vote.',courts:'Same as Shin’s side: the fight went to court.',quiet:'You stayed quiet. Shin’s side kept fighting.'},
   E:{accept:'The family can start to heal.',courts:'Years of lawsuits, in two countries.',quiet:'Calmer, but nothing is resolved.'},
   did:'The fight went on in courts in Japan and Korea.',bb:'courts', me:'You accept the result with grace.'}];
@@ -445,7 +445,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

@@ -186,7 +186,7 @@ const CALLS=[
   vs:{cross:'Same as Caesar: you crossed the river.',talk:'You kept talking. Caesar crossed the river.',obey:'You went home alone. Caesar crossed the river.'},
   E:{cross:'No going back. But speed catches your rivals unready.',talk:'Safer, but your enemies get time to raise armies.',obey:'Lawful, but alone you’re at their mercy.'},
   did:'He crossed the Rubicon with his army.',bb:'cross', me:'You move fast once the choice is made.'},
- {when:'45 BC',pre:'Some senators hate your power. Friends warn you that a plot is forming, and urge you to keep your guards.',q:'What do you do?',
+ {when:'45 BC',pre:'Some senators hate your power. Friends warn you that a plot is forming, You still have your bodyguards.',q:'What do you do?',
   o:[['look','Find out who is plotting before you decide.',0,'Investigated'],['guards','Keep your guards close, and stay alert.',1,'Kept guards'],['trust','Send the guards away. Show Rome you’re not afraid.',-1,'No guards']],
   vs:{look:'You looked into it. Caesar sent his guards away.',guards:'You beat Caesar: you kept your guards close.',trust:'Same as Caesar: you sent the guards away.'},
   E:{look:'Smart, but the plotters may move first.',guards:'Less popular, but much harder to attack.',trust:'A proud signal, but it leaves you exposed.'},
@@ -375,7 +375,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsT">window.WBT={"siege": "Surrounding a city or fort to cut it off until it gives in.", "pardon": "Officially forgiving someone, instead of punishing them."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsT">window.WBT={"siege": "Surrounding a city or fort to cut it off until it gives in.", "pardon": "Officially forgiving someone, instead of punishing them."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

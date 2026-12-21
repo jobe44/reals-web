@@ -138,7 +138,7 @@ const CALLS=[
   vs:{switch:'You beat France: you switched now.',push:'Same as France: you pushed on.',pause:'You paused. France pushed on.'},
   E:{switch:'You change course while you can still afford to.',push:'More money poured into a plan that isn’t working.',pause:'Safer, but workers and investors start to leave.'},
   did:'France pushed on with sea level.',bb:'push', me:'You change course when the facts change.'},
- {when:'Dec 1901',pre:'You now run a new French company that owns the half‑dug canal. You ask the US for $109 million, but its experts now prefer Nicaragua.',q:'What do you do?',
+ {when:'Dec 1901',pre:'Years have passed. You now lead the new French company that owns the half‑dug canal. You ask the US for $109 million, but its experts prefer Nicaragua.',q:'What do you do?',
   o:[['hold','Hold firm at $109 million. They need you.',-1,'Held firm'],['drop','Drop to $40 million, before they choose Nicaragua.',1,'Dropped price'],['dig','Refuse to sell, and keep digging alone.',0,'Dug alone']],
   vs:{hold:'You held firm. France dropped its price.',drop:'Same as France: you dropped the price.',dig:'You kept digging. France sold.'},
   E:{hold:'If they pick Nicaragua, your canal is worth almost nothing.',drop:'You get something real, instead of nothing.',dig:'More years, more money, and little hope.'},
@@ -328,7 +328,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
@@ -371,7 +371,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "You built Suez through flat desert. Panama has mountains, jungle and heavy rain."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "beat", "h": "Suez was dug through flat desert. Panama has mountains, jungle and heavy rain."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';

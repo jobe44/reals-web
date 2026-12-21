@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'Feb 1993',pre:'In a Los Angeles store, your products sit dusty in a corner. Sony and others get the best shelves.',q:'What do you do?',
-  o:[['cut','Cut prices so they sell faster',-1,'Cut prices'],['ads','Spend more on adverts',0,'More adverts'],['apart','Study them to find what’s wrong',1,'Found the flaws']],
+  o:[['cut','Cut prices so they sell faster.',-1,'Cut prices'],['ads','Spend more on adverts.',0,'More adverts'],['apart','Study them to find what’s wrong.',1,'Found the flaws']],
   vs:{cut:'You went cheaper. Lee looked for the flaws.',ads:'You spent on ads. Lee looked for the flaws.',apart:'Same as Lee: you looked for the flaws.'},
   E:{cut:'They sell, but stay “cheap”.',ads:'More eyes on the same weak products.',apart:'Now you see the real problem: quality.'},
   did:'He had 78 products opened up in a hotel room, to show his team what was wrong.',bb:'apart', me:'You face the real problem.'},
  {when:'June 1993',pre:'Your managers are proud. They think Samsung is doing fine.',q:'How do you change them?',
-  o:[['slow','Small changes, year by year',-1,'Small changes'],['all','Tell them to change everything',1,'Changed everything'],['hire','Replace them with outsiders',0,'Hired outsiders']],
+  o:[['slow','Small changes, year by year.',-1,'Small changes'],['all','Tell them to change everything.',1,'Changed everything'],['hire','Replace them with outsiders.',0,'Hired outsiders']],
   vs:{slow:'You went slow. Lee demanded total change.',all:'Same as Lee: change everything.',hire:'You replaced people. Lee changed how everyone thinks.'},
   E:{slow:'Comfortable, but nothing really shifts.',all:'A shock that wakes everyone up.',hire:'New faces, but the old habits stay.'},
   did:'In Frankfurt he told them: “Change everything except your wife and children.”',bb:'all', me:'You shake up a proud team.'},
  {when:'Mar 1995',pre:'Your new phones have too many faults. 150,000 sit in a warehouse.',q:'What do you do with them?',
-  o:[['sell','Sell them cheaply',-1,'Sold them cheap'],['fix','Fix them quietly',0,'Fixed quietly'],['burn','Scrap them in front of your workers',1,'Scrapped them publicly']],
+  o:[['sell','Sell them cheaply.',-1,'Sold them cheap'],['fix','Fix them quietly.',0,'Fixed quietly'],['burn','Scrap them in front of your workers.',1,'Scrapped them publicly']],
   vs:{sell:'You sold them. Lee scrapped them publicly.',fix:'You fixed them quietly. Lee made it loud.',burn:'Same as Lee: you scrapped them publicly.'},
   E:{sell:'Some money back, but your name gets worse.',fix:'Sensible, but nobody feels the shock.',burn:'Painful, and nobody ever forgets it.'},
   did:'He had the faulty phones scrapped in front of about 2,000 workers, to show quality comes first.',bb:'burn', me:'You make quality unforgettable.'}];
@@ -445,7 +445,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

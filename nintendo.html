@@ -129,17 +129,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1949',pre:'Your grandfather has had a stroke. He asks you to leave university and run Nintendo.',q:'What do you say?',
-  o:[['cond','Yes, if you’re the only family member there',1,'Yes, with a condition'],['share','Yes, and share power with your cousin',0,'Shared power'],['no','No, finish university first',-1,'Said no']],
+  o:[['cond','Yes, but no other family member can work there.',1,'Yes, with a condition'],['share','Yes, and share power with your cousin.',0,'Shared power'],['no','No, finish university first.',-1,'Said no']],
   vs:{cond:'Same as Yamauchi: yes, with one condition.',share:'You shared power. Yamauchi wanted sole control.',no:'You said no. Yamauchi said yes.'},
   E:{cond:'Clear authority. No family rivals inside.',share:'Fair, but who has the final say?',no:'The company has no leader.'},
   did:'He agreed, if he was the only family member at Nintendo. His older cousin had to leave.',bb:'cond', me:'You take clear charge.'},
  {when:'Early 1950s',pre:'You’re young, and many staff don’t take you seriously.',q:'How do you lead?',
-  o:[['please','Keep everyone happy, change nothing',-1,'Changed nothing'],['team','Replace old managers with your own team',1,'Own team'],['ask','Let the old managers run it for you',0,'Old managers run it']],
+  o:[['please','Keep everyone happy, change nothing.',-1,'Changed nothing'],['team','Replace old managers with your own team.',1,'Own team'],['ask','Let the old managers run it for you.',0,'Old managers run it']],
   vs:{please:'You kept the peace. Yamauchi took charge.',team:'Same as Yamauchi: your own team.',ask:'You stepped back. Yamauchi took charge.'},
   E:{please:'Calm, but the company drifts.',team:'Tough, but now you can move fast.',ask:'Easy, but you’re boss in name only.'},
   did:'He replaced managers from his grandfather’s time.',bb:'team', me:'You build your own team.'},
  {when:'1960s',pre:'Playing cards are a small, shrinking business.',q:'What do you do?',
-  o:[['cards','Stick to cards. It’s what we know',-1,'Stuck to cards'],['explore','Try new things, even if some fail',1,'Tried new things'],['sell','Sell the company',0,'Sold up']],
+  o:[['cards','Stick to cards. It’s what we know.',-1,'Stuck to cards'],['explore','Try new things, even if some fail.',1,'Tried new things'],['sell','Sell the company.',0,'Sold up']],
   vs:{cards:'You stayed with cards. Yamauchi tried new things.',explore:'Same as Yamauchi: you kept trying new things.',sell:'You sold. Yamauchi kept searching.'},
   E:{cards:'Safe, but slowly shrinking.',explore:'Some flops, but one hit changes everything.',sell:'Cash now, but someone else finds the future.'},
   did:'He tried taxis, hotels and even instant rice. Most of them flopped.',bb:'explore', me:'You keep searching for the next hit.'}];
@@ -444,7 +444,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

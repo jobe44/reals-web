@@ -180,7 +180,7 @@ const S=[
   {cls:'green', title:true, art:HOTDOG('40%'), lines:['The $1.50 Hot Dog'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:CARDM('40%'), kicker:'2009', lines:['You’re Craig Jelinek.','You’re one of the top bosses at Costco, the giant warehouse store where shoppers pay a yearly fee to get in.','Its food court sells a hot dog and a drink for $1.50, the same price since the 1980s.']},
   {cls:'green', call:0},
-  {cls:'cream', art:PLANT('44%'), kicker:'2009', lines:['Figure it out.','You once asked co-founder Jim Sinegal if you could raise the price.','His answer, in much stronger words: don’t. Find another way.']},
+  {cls:'cream', art:PLANT('44%'), kicker:'2009', lines:['Figure it out.','Later, you tell people what happened when you asked co-founder Jim Sinegal to raise the price.','His answer, in much stronger words: don’t. Find another way.']},
   {cls:'green', call:1},
   {cls:'cream', art:MARKUP('46%'), kicker:'How Costco prices', lines:['Thin on purpose.','A <b>markup</b> is what a shop adds on top of what it paid for something.','Most shops add as much as shoppers will pay. Costco asks what it can do without.']},
   {cls:'green', call:2},
@@ -195,7 +195,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${ISLEB('40%')}</div><p class="kicker">Up next</p><p class="line">A tiny island was thrown out of its country. It had no army, no water and no natural resources.</p><p class="small">The Country Nobody Wanted · 1965</p><a class="again" href="island.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${ISLEB('40%')}</div><p class="kicker">Up next</p><p class="line">A tiny island was <b>thrown out</b> of its country. It had no army, no water and no natural resources.</p><p class="small">The Country Nobody Wanted · 1965</p><a class="again" href="island.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Costco’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
@@ -322,7 +322,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsT">window.WBT={"markup": "How much more you charge than something costs you."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsT">window.WBT={"markup": "How much more you charge than something costs you."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

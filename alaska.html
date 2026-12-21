@@ -133,7 +133,7 @@ const CALLS=[
   vs:{buy:'Same as America: you made an offer.',wait:'You waited. America made an offer.',pass:'You passed. America made an offer.'},
   E:{buy:'Huge, rare land with a coast on the Pacific. You can work out the price later.',wait:'Maybe cheaper, but Russia could sell to someone else, like Britain.',pass:'Ice today. But nobody knows yet what’s under it.'},
   did:'Seward jumped at it. Secret talks with Stoeckl began around 11 March 1867.',bb:'buy', me:'You grab rare chances when they appear.'},
- {when:'March 1867',pre:'You opened at $5 million. Stoeckl is holding out for more. You don’t know it, but Russia has told him to accept no less than $5 million.',q:'What do you do?',
+ {when:'March 1867',pre:'You opened at $5 million. Stoeckl is holding out for more. You don’t know his lowest price.',q:'What do you do?',
   o:[['walk','Walk away. Any price is too much for ice.',-1,'Walked off'],['firm','Hold close to $5 million. Russia wants to sell too.',1,'Held firm'],['close','Raise your offer to $7.2 million and close fast.',0,'Paid up']],
   vs:{firm:'You held firm. America raised to $7.2 million.',close:'Same as America: you paid $7.2 million.',walk:'You walked away. America paid $7.2 million.'},
   E:{firm:'Russia needs this sale. Patience could save you millions.',close:'You pay $2.2 million more than Russia’s lowest price. But the deal is locked in.',walk:'You save money today and lose a whole territory.'},
@@ -172,7 +172,7 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
   return `<svg viewBox="0 0 290 96" width="100%" role="img" aria-label="Your road and America’s road so far"><line x1="10" x2="${X(n)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#2A4D43" stroke-dasharray="3 4"/>
    <path d="${d(bb)}" stroke="#F3A48F" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="${d(me)}" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="${X(n)}" cy="${Y(bb[n])}" r="4" fill="#F3A48F"/><circle cx="${X(n)}" cy="${Y(me[n])}" r="6" fill="#F2B33D"/>
-   ${same?tip(me[n],'Same pick','#F2B33D',Math.min(0,76-Y(me[n]))):(()=>{ const up=me[n]>bb[n], dm=up?-5:5, db=up?5:-5, lo=Math.max(Y(me[n])+dm,Y(bb[n])+db), sh=Math.min(0,76-lo); return tip(me[n],'You','#F2B33D',dm+sh)+tip(bb[n],'America','#F3A48F',db+sh); })()}
+   ${same?tip(me[n],'Same pick','#F2B33D',Math.min(Math.max(0,14-Y(me[n])),70-Y(me[n]))):(()=>{ const up=me[n]>bb[n], c=v=>Math.min(70,Math.max(14,v)); let ya=c(Y(me[n])+(up?-5:5)), yb=c(Y(bb[n])+(up?5:-5)); if(Math.abs(ya-yb)<13){ if(up){ ya=Math.min(ya,yb-13); if(ya<14){ ya=14; yb=27; } } else { yb=Math.min(yb,ya-13); if(yb<14){ yb=14; ya=27; } } } return tip(me[n],'You','#F2B33D',ya-Y(me[n]))+tip(bb[n],'America','#F3A48F',yb-Y(bb[n])); })()}
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>America</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
@@ -326,7 +326,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsT">window.WBT={"negotiation": "Talking your way to a deal both sides can accept."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsT">window.WBT={"negotiation": "Talking your way to a deal both sides can accept."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

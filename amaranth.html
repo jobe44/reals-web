@@ -129,7 +129,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2004',pre:'You want to hire a star natural gas trader. He has made big profits before, but once lost $51 million in a single week.',q:'What do you do?',
-  o:[['limits','Hire him, with strict loss limits and a second pair of eyes on his trades.',1,'Hired, with limits'],['free','Hire him, and give him freedom. Stars do their best work unboxed.',-1,'Free rein'],['pass','Pass on him. A bad week like that is a warning sign.',0,'Passed']],
+  o:[['limits','Hire him, with strict loss limits and a second pair of eyes on his trades.',1,'Hired, with limits'],['free','Hire him, and give him freedom. Stars do their best work without rules.',-1,'Free rein'],['pass','Pass on him. A bad week like that is a warning sign.',0,'Passed']],
   vs:{limits:'You beat Amaranth: you hired him with limits.',free:'Same as Amaranth: you gave him free rein.',pass:'You passed. Amaranth hired him, and gave him room.'},
   E:{limits:'He may grumble, but one bad week can’t sink you.',free:'He can make a fortune, or lose one.',pass:'Safe, but you may miss a real talent.'},
   did:'Amaranth hired Brian Hunter, and later let him run its energy trading from Calgary, in Canada.',bb:'free', me:'You give stars limits, not free rein.'},
@@ -328,7 +328,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsT">window.WBT={"concentration risk": "The danger of having too much riding on one bet."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsT">window.WBT={"concentration risk": "The danger of having too much riding on one bet."}</script><script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>

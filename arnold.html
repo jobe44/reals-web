@@ -137,7 +137,7 @@ const CALLS=[
   o:[['building','Use it to buy an apartment building, with a loan.',1,'Bought building'],['save','Keep it safe in the bank, just in case.',0,'Kept in bank'],['house','Buy a big house to live in, and enjoy it.',-1,'Big house']],
   vs:{building:'Same as Arnold: you bought a building.',save:'You kept it in the bank. Arnold bought a building.',house:'You bought a home. Arnold bought a building.'},
   E:{building:'Tenants’ rent helps pay the loan, and the building can grow in value.',save:'Safe, but rising prices eat it slowly.',house:'Nice to live in, but it costs you every month.'},
-  did:'He bought an apartment building.',bb:'building', me:'You buy things that pay you every month.'},
+  did:'He bought an apartment building. His mentor, Joe Weider, had told him property was one of the best investments.',bb:'building', me:'You buy things that pay you every month.'},
  {when:'1988',pre:'You want to try comedy. The studio thinks an action star in a comedy is a big risk.',q:'How do you get paid?',
   o:[['usual','Take your usual big salary, as normal.',0,'Usual salary'],['share','Take no salary, for a share of the profits.',1,'Took a share'],['more','Ask for extra pay, because it’s risky for you.',-1,'Asked for more']],
   vs:{usual:'You took the salary. Arnold took a share.',share:'Same as Arnold: you took a share.',more:'You asked for more. Arnold took a share.'},
@@ -184,7 +184,7 @@ const S=[
   {cls:'cream', fx:'hum', art:TROPHY('28%'), kicker:'Los Angeles, 1968', lines:['You’re Arnold Schwarzenegger, 21, a champion bodybuilder from Austria.','You dream of being a movie star, but you’re <b>far from rich</b>.'], chips:['🏆 Champion','🎬 Movie dreams'], chipsLabel:'What you have'},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:BRICKS('30%'), kicker:'The side business', lines:['You and your gym friend Franco Columbu start a <b>bricklaying</b> business, building walls and patios.','Franco knows bricks, you handle the business, and rich clients pay top prices for two bodybuilder builders.']},
-  {cls:'cream', fx:'buzz', art:RENT('28%'), kicker:'Money word', lines:['Your mentor, Joe Weider, tells you property is one of the best investments.','<b>Cash flow</b> is money something pays you regularly, like rent from tenants.']},
+  {cls:'cream', fx:'buzz', art:RENT('28%'), kicker:'Money word', lines:['<b>Cash flow</b> is the money coming in and going out, month after month.','When more comes in than goes out, you can plan ahead.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:MAINST('30%'), kicker:'Trading up', lines:['You buy a small apartment building, with about $27,500 down.','You later say you sold it two years on for <b>$400,000</b>, then bought more on Main Street in Santa Monica.']},
   {cls:'cream', fx:'hum', art:STARM('28%'), kicker:'1982 to 1984', lines:['Conan the Barbarian, then The Terminator, make you a <b>star</b>.','You say you were already a millionaire from property before either one.']},
@@ -327,7 +327,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "dynasty", "empire", "guerrilla", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "prestige", "reputation", "sea lanes", "siege", "soft power", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
