@@ -349,7 +349,7 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Jay-Z</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1995, no big label would sign <b>Jay-Z</b>.']},
+  {cls:'deep open', lines:['In 1995, <b>no big label</b> would sign him.']},
   {cls:'deep open', lines:['In 2019, he became hip-hop’s <b>first billionaire</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Jay-Z</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_TRUNK('30%'), lines:['No Deal'], small:'A Reals story · 90 seconds'},
