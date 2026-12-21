@@ -129,9 +129,9 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1995',pre:'He meets lots of young racers. Most of them just ask for his autograph.',q:'What do you do?',
-  o:[['ask','Get his autograph, and thank him.',-1,'Got an autograph'],['tell','Tell him you’ll race for his team one day.',1,'Told him your goal'],['dad','Let your dad talk to him for you.',0,'Let Dad talk']],
-  vs:{ask:'You got an autograph. Lewis told him his goal.',tell:'Same as Lewis: you told him your goal.',dad:'Your dad spoke. Lewis spoke up himself.'},
-  E:{ask:'A nice memory, but he won’t remember you.',tell:'Bold, and he won’t forget you.',dad:'Polite, but it’s your dream, not your dad’s.'},
+  o:[['ask','Say hello, and ask for a photo.',-1,'Asked for a photo'],['tell','Tell him you’ll race for his team one day.',1,'Told him your goal'],['dad','Let your dad talk to him for you.',0,'Let Dad talk']],
+  vs:{ask:'You asked for a photo. Lewis told him his goal.',tell:'Same as Lewis: you told him your goal.',dad:'Your dad spoke. Lewis spoke up himself.'},
+  E:{ask:'A nice moment, but he meets hundreds of kids.',tell:'Bold, and he won’t forget you.',dad:'Polite, but it’s your dream, not your dad’s.'},
   did:'He told Dennis he wanted to race for McLaren one day. Dennis wrote in his autograph book: phone me in nine years.',bb:'tell', me:'You say your goal out loud.'},
  {when:'2006',pre:'McLaren offers you a race seat for 2007. Your team-mate would be Fernando Alonso, the two-time world champion.',q:'What do you do?',
   o:[['test','Spend a year as a test driver first.',0,'Tested first'],['small','Race for a smaller team, with less pressure.',-1,'Went smaller'],['seat','Take the seat, and race the champion.',1,'Took the seat']],

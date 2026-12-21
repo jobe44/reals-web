@@ -128,22 +128,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1971',pre:'Two Hong Kong film studios want you. Shaw Brothers is the biggest, and offers a long contract with low pay. Golden Harvest is new and small.',q:'What do you do?',
-  o:[['shaw','Sign a long contract with the biggest studio.',0,'Signed with Shaw'],['gh','Sign with the new studio for two films, for more money.',1,'Went with the newcomer'],['stay','Stay in Hollywood, and keep trying for a lead.',-1,'Stayed in Hollywood']],
-  vs:{shaw:'You signed with Shaw. Bruce chose Golden Harvest.',gh:'Same as Bruce: you chose Golden Harvest.',stay:'You stayed. Bruce flew to Hong Kong.'},
-  E:{shaw:'A big name, but low pay and little say.',gh:'A smaller studio, but more money and more say.',stay:'Close to your dream, but the lead roles aren’t coming.'},
+ {when:'1971',pre:'Two Hong Kong film studios want you. The biggest one offers steady work for years. A new, small one offers better pay, but only for two films.',q:'What do you do?',
+  o:[['shaw','Sign a long contract with the biggest studio.',0,'Signed with Shaw'],['gh','Sign with the new studio for just two films.',1,'Went with the newcomer'],['stay','Stay in Hollywood, and keep trying for a lead.',-1,'Stayed in Hollywood']],
+  vs:{shaw:'You chose the big studio. Bruce chose Golden Harvest.',gh:'Same as Bruce: you chose Golden Harvest.',stay:'You stayed. Bruce flew to Hong Kong.'},
+  E:{shaw:'Steady work, but low pay and little say.',gh:'A smaller studio, but more money and more say.',stay:'Close to your dream, but the lead roles aren’t coming.'},
   did:'He signed with Golden Harvest: $15,000 for two films.',bb:'gh', me:'You go where you can be the hero.'},
  {when:'1972',pre:'After two record hits, every studio wants you.',q:'What do you do next?',
   o:[['own','Start your own film company, and write and direct.',1,'Started a company'],['fee','Take a much bigger fee to act for another studio.',0,'Took a bigger fee'],['back','Go back to Hollywood, and take any role offered.',-1,'Went back']],
   vs:{own:'Same as Bruce: you started your own company.',fee:'You took a fee. Bruce started his own company.',back:'You went back. Bruce built his own company.'},
   E:{own:'More work, but you control the film and share its profits.',fee:'Good money, but someone else calls the shots.',back:'Back to small roles, after all that success.'},
   did:'He set up a company, Concord, with Raymond Chow of Golden Harvest. In The Way of the Dragon, he wrote, directed and starred.',bb:'own', me:'You own what you create.'},
- {when:'1972',pre:'Hollywood finally wants you.',q:'What do you do?',
-  o:[['hk','Say no. Keep making films only in Hong Kong.',0,'Stayed in Hong Kong'],['any','Say yes, and play whatever role they offer.',-1,'Took any role'],['lead','Say yes, as the star of the film.',1,'Said yes, as the star']],
-  vs:{hk:'You stayed. Bruce teamed up with Hollywood.',any:'You took any role. Bruce made sure he was the star.',lead:'Same as Bruce: you said yes, as the star.'},
-  E:{hk:'Safe, but the rest of the world may never see you.',any:'You’re in, but maybe as a sidekick again.',lead:'Hollywood gets you, on your terms.'},
-  did:'He said yes. Enter the Dragon was shot in Hong Kong, with Bruce as the star.',bb:'lead', me:'You say yes on your own terms.'}];
-const YRS=['Start','1971','1972','1972'];
+ {when:'Late 1972',pre:'Hollywood finally wants you.',q:'What do you do?',
+  o:[['hk','Say no. Keep making your own films in Hong Kong.',0,'Stayed in Hong Kong'],['any','Say yes, and let Hollywood make it their way.',-1,'Let Hollywood run it'],['lead','Say yes, as a team-up with your own company.',1,'Teamed up']],
+  vs:{hk:'You stayed. Bruce teamed up with Hollywood.',any:'You let Hollywood run it. Bruce teamed up with them.',lead:'Same as Bruce: you teamed up with Hollywood.'},
+  E:{hk:'Safe, but the rest of the world may never see you.',any:'Their way might make you a sidekick again.',lead:'Hollywood’s reach, and you still have a say.'},
+  did:'He said yes. Warner Bros. and Bruce’s company made Enter the Dragon together, in Hong Kong, with Bruce as the star.',bb:'lead', me:'You say yes on your own terms.'}];
+const YRS=['Start','1971','1972','Late 1972'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

@@ -133,10 +133,10 @@ const CALLS=[
   vs:{own:'Same as the brothers: you built your own.',sell:'You sold the design. The brothers built their own.',job:'You took jobs. The brothers built their own.'},
   E:{own:'Risky, but the car and the glory are yours.',sell:'Quick money, but someone else gets the glory.',job:'Safe pay, but your dream ends here.'},
   did:'They built it themselves. Alfieri drove the first Maserati in the 1926 Targa Florio race, and won his class.',bb:'own', me:'You back your own work.'},
- {when:'1937',pre:'A rich businessman, Adolfo Orsi, wants to buy the company, name and all. You’d stay on as engineers for 10 years.',q:'What do you do?',
-  o:[['no','Say no, and keep going on your own.',-1,'Said no'],['plan','Sell, but agree now what happens to your name later.',1,'Protected your name'],['all','Sell it all, name included, and keep building cars.',0,'Sold it all']],
-  vs:{no:'You said no. The brothers sold.',plan:'You protected your name. The brothers sold it with the company.',all:'Same as the brothers: you sold it all.'},
-  E:{no:'Proud, but the business worries don’t go away.',plan:'You get the money, and you still have a say over your name.',all:'Safe money, and you keep doing what you love, for now.'},
+ {when:'1937',pre:'A rich businessman, Adolfo Orsi, wants to buy the company, name and all. He’d run the business. You’d stay on to build cars for 10 years.',q:'What do you do?',
+  o:[['no','Say no, and keep going on your own.',-1,'Said no'],['plan','Sell, but keep the right to use your name if you leave.',1,'Kept your name rights'],['all','Sell it all, name included, and keep building cars.',0,'Sold it all']],
+  vs:{no:'You said no. The brothers sold.',plan:'You kept your name rights. The brothers sold the name with the company.',all:'Same as the brothers: you sold it all.'},
+  E:{no:'Proud, but the business worries don’t go away.',plan:'You get the money, and your name stays yours to use.',all:'Safe money, and you keep doing what you love, for now.'},
   did:'They sold everything to the Orsi family, including the Maserati name.',bb:'all', me:'You protect your name before you sell.'},
  {when:'1947',pre:'Your 10 years are up. The Orsis have moved Maserati to the city of Modena.',q:'What do you do?',
   o:[['stay','Stay at Maserati as paid engineers.',0,'Stayed on'],['fight','Leave, and go to court for your name.',-1,'Went to court'],['new','Leave, and start a new company in Bologna.',1,'Started again']],
@@ -341,7 +341,7 @@ const S=[
   {cls:'deep', fx:'thud', art:K_KEYS('30%'), kicker:'The 1920s', lines:['You design racing cars for another carmaker, <b>Diatto</b>.','Then the deal with Diatto ends.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'The badge', lines:['Your brother Mario, an artist, draws the badge: a <b>trident</b>.','It comes from the statue of Neptune in Bologna’s main square.']},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'1932', lines:['Alfieri dies in 1932. You’re now <b>Ernesto Maserati</b>, running it with your brothers.','Your cars win races. But running a business is hard.']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'1932', lines:['Alfieri dies in 1932. You’re now <b>Ernesto Maserati</b>, running it with your brothers.','Your cars win races. But without Alfieri, running the company is harder.']},
   {cls:'deep', fx:'thud', art:D_PIE('30%'), kicker:'Money word', lines:['A <b>brand</b> is a name people know and trust.','A strong one can be worth more than the factory.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1939', lines:['A car you designed wins the <b>Indianapolis 500</b> in America.','Then it wins again in 1940.']},
@@ -373,7 +373,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <div class="vals"><div><span>1926</span><b>Their name on a car</b></div><i>→</i><div><span>1947</span><b>Starting again as OSCA</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
-    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as the brothers: brave builders, start to finish.':strong.length===3?'You beat the brothers: you kept your name safe.':strong.length?CALLS[strong[0][1]].me:'Now you know: your name is worth protecting.';
+    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as the brothers: brave builders, start to finish.':strong.length===3?'You beat the brothers: you protected your name.':strong.length?CALLS[strong[0][1]].me:'Now you know: your name is worth protecting.';
     const road0=pk=>{ let v=0; return [0,...pk.map((p,k)=>v+=R_(k,p))]; }, X=k=>30+k*80, Y=v=>60-v*16, path=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
     const me=road0(P), bb=road0(CALLS.map(c=>c.bb));
     film.innerHTML=`<div class="wrap left"><p class="kicker">Your verdict</p><p class="line sm">${head}</p>

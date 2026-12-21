@@ -129,20 +129,20 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2000',pre:'The UFC still has a famous name and loyal fans. Your old school friend Lorenzo Fertitta runs casinos with his brother, Frank.',q:'What do you do?',
-  o:[['buy','Get your friends to buy the UFC, and run it.',1,'Bought the UFC'],['manage','Keep managing fighters. It’s safer.',0,'Kept managing'],['league','Start your own fight league from scratch.',-1,'Started a new league']],
+  o:[['buy','Convince your friends to buy the UFC, and run it for them.',1,'Bought the UFC'],['manage','Keep managing fighters. It’s safer.',0,'Kept managing'],['league','Start your own fight league from scratch.',-1,'Started a new league']],
   vs:{buy:'Same as Dana: you got your friends to buy it.',manage:'You played it safe. Dana called his friends.',league:'You started from zero. Dana bought a famous name.'},
   E:{buy:'A famous name and loyal fans, for a small price.',manage:'Steady work, but you miss the big chance.',league:'No name, no fans, and you start from nothing.'},
   did:'He called Lorenzo. In January 2001, the brothers bought the UFC for $2 million and made Dana its president.',bb:'buy', me:'You buy a big name when it’s cheap.'},
  {when:'2004',pre:'Young people love reality TV. But most people still don’t know who your fighters are.',q:'What do you do?',
-  o:[['sell','Sell the UFC, and stop the losses.',-1,'Sold up'],['cut','Cut back to fewer, cheaper fight nights.',0,'Cut back'],['show','Make a reality TV show about young fighters.',1,'Made a TV show']],
+  o:[['sell','Tell the brothers to sell, and stop the losses.',-1,'Sold up'],['cut','Tell them to cut back to fewer, cheaper fight nights.',0,'Cut back'],['show','Pitch them a reality TV show about young fighters.',1,'Pitched a TV show']],
   vs:{sell:'You sold up. Dana and the brothers kept going.',cut:'You cut back. Dana bet on a TV show.',show:'Same as Dana: you bet on a reality show.'},
   E:{sell:'The losses stop, but so does your shot.',cut:'Smaller losses, but nothing really changes.',show:'Fans get to know the fighters as real people.'},
   did:'They bet on a new idea: The Ultimate Fighter, a reality show about young fighters.',bb:'show', me:'You find a new way to reach fans.'},
- {when:'2004',pre:'No TV channel will pay for the show. One channel, Spike, will show it if you cover the cost.',q:'What do you do?',
-  o:[['pitch','Keep pitching until a channel pays.',0,'Kept pitching'],['pay','Pay about $10 million to make it yourselves.',1,'Paid for it'],['drop','Drop the show, and save your money.',-1,'Dropped it']],
-  vs:{pitch:'You kept pitching. Dana’s team paid for it.',pay:'Same as Dana: you paid to get on TV.',drop:'You dropped it. Dana’s team paid for it.'},
-  E:{pitch:'Maybe someone pays one day, but the money is running out.',pay:'A big bet, but it puts your fighters in millions of homes.',drop:'You save money, and lose your best idea.'},
-  did:'The brothers paid about $10 million to make the show. Spike aired it in 2005.',bb:'pay', me:'You back yourself when no one else will.'}];
+ {when:'2004',pre:'No TV channel will pay to make the show. And your losses are already huge.',q:'What do you do?',
+  o:[['cheap','Make a much cheaper version of the show.',0,'Went cheap'],['pay','Convince the brothers to pay about $10 million to make it.',1,'Paid for it'],['drop','Drop the show, and save your money.',-1,'Dropped it']],
+  vs:{cheap:'You went cheap. Dana’s team paid for the full show.',pay:'Same as Dana: the brothers paid to get on TV.',drop:'You dropped it. Dana’s team paid for it.'},
+  E:{cheap:'Less risk, but a cheap show may not win a channel, or fans.',pay:'A huge bet, but a channel will air a show that costs it nothing.',drop:'You save money, and lose your best idea.'},
+  did:'The brothers paid about $10 million to make the show. A channel called Spike aired it in 2005.',bb:'pay', me:'You back yourself when no one else will.'}];
 const YRS=['Start','2000','2004','2004'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
