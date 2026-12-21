@@ -138,11 +138,11 @@ const CALLS=[
   vs:{drop:'You dropped it. Ruth kept pushing.',own:'Same as Ruth: you made your own doll.',lilli:'You sold someone else’s doll. Ruth made her own.'},
   E:{drop:'No risk, and no new doll.',own:'Hard work, but the doll and its outfits are yours.',lilli:'Quick, but it’s not a toy for girls, and it’s not yours.'},
   did:'She kept pushing, and Mattel made its own doll. Ruth named it Barbie, after Barbara.',bb:'own', me:'You back your idea when others doubt it.'},
- {when:'1959',pre:'Lots of toy shops order just a few dolls, or none.',q:'What do you do?',
-  o:[['price','Cut the price, to tempt the shops.',0,'Cut the price'],['wait','Wait for the shops to come round.',-1,'Waited'],['ad','Show Barbie straight to girls, in a TV ad.',1,'Made a TV ad']],
-  vs:{price:'You cut the price. Ruth went straight to girls.',wait:'You waited. Ruth went straight to girls.',ad:'Same as Ruth: you went straight to girls.'},
-  E:{price:'Shops might buy, but each doll earns less.',wait:'Free, but shelves stay empty in the meantime.',ad:'It costs money, but the girls you made it for get to see it.'},
-  did:'Mattel ran a Barbie ad on the Mickey Mouse Club, aimed straight at girls.',bb:'ad', me:'You let your real fans decide.'}];
+ {when:'1959',pre:'The Toy Fair is weeks away. You need to decide how to sell Barbie.',q:'What do you do?',
+  o:[['box','One big boxed set: the doll with all her outfits.',0,'Sold a boxed set'],['pricey','Make her a pricey doll, so she feels special.',-1,'Made her pricey'],['split','Sell the doll cheap, and her outfits one by one.',1,'Sold outfits apart']],
+  vs:{box:'You sold it all at once. Ruth sold the outfits one by one.',pricey:'You made her pricey. Ruth kept the doll cheap.',split:'Same as Ruth: a cheap doll, outfits sold apart.'},
+  E:{box:'One big sale, but then girls have nothing new to buy.',pricey:'She feels special, but fewer families can afford her.',split:'Easy to start, and girls come back for every new outfit.'},
+  did:'Barbie cost $3. Her outfits were sold separately, so girls kept coming back for more.',bb:'split', me:'You make it easy to start, then easy to come back.'}];
 const YRS=['Start','1955','1956','1959'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -354,10 +354,10 @@ const S=[
   {cls:'deep', fx:'thud', art:K_PAPERDOLL('30%'), kicker:'At home', lines:['Your daughter <b>Barbara</b> plays with paper dolls of grown-up women.','Most dolls for girls are babies. But when you suggest a grown-up doll, Elliot and his team aren’t keen.']},
   {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'Switzerland, 1956', lines:['On a family trip, you spot a German doll of a <b>grown woman</b>, called Lilli.','It’s sold as a joke gift for adults. But you buy some to take home.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:N_SHOP('30%'), kicker:'Money word', lines:['A <b>buyer</b> chooses which products a shop will sell.','If buyers say no, your product never reaches the shelves.']},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'New York, March 1959', lines:['At the big <b>Toy Fair</b>, you show Barbie: a teenage fashion model, $3 each.','You later said: “Half of our buyers really didn’t like it.”']},
+  {cls:'deep', fx:'thud', art:N_SHOP('30%'), kicker:'Money word', lines:['A <b>buyer</b> chooses which products a shop will sell.','Every year, buyers pick their toys at the big Toy Fair in New York.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['In her first year, girls buy about <b>300,000</b> Barbies.','In 1961 she gets a boyfriend, Ken, named after your son. And in 2023, a Barbie film is the world’s biggest film of the year.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'New York, March 1959', lines:['At the Toy Fair, you show Barbie, a teenage <b>fashion model</b>.','You later said: “Half of our buyers really didn’t like it.”']},
+  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['But your TV ads reach girls at home. In her first year, they buy about <b>300,000</b> Barbies.','In 1961 she gets a boyfriend, Ken, named after your son. And in 2023, a Barbie film is the world’s biggest film of the year.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
