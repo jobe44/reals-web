@@ -346,12 +346,14 @@ svg[stroke="currentColor"][viewBox="0 0 160 200"]{color:#13302A}.tdk svg[stroke=
 .pv2 .ph{font-size:21px!important}
 .pv2 .pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;border:0;font:inherit;font-weight:800;font-size:17px;border-radius:99px;padding:16px;background:#F2B33D;color:#13302A}
 .pv2 .pbtn i{width:0;height:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.pv2 .pbar{height:6px;border-radius:6px;background:rgba(247,242,232,.15);margin-top:16px}.pv2 .pbar i{display:block;height:100%;border-radius:6px;background:#F2B33D}
 
 .pv2{align-items:center!important;justify-content:center;padding:18px}
 .pv2 .sh2{border-radius:26px!important;max-height:88%!important;width:100%;max-width:420px;padding:16px 18px 20px!important;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .pv2 .grab{display:none}
 .pv2 .pa{height:min(28vh,220px)!important;margin-top:0!important}
+.pv2 .cbar3{margin:18px 0 0}.pv2 .cbar3 i{background:rgba(247,242,232,.18)}.pv2 .cbar3 i.on{background:#F2B33D}
+/* short phones: the main button must always show, so the picture gives way */
+@media (max-height:720px){.pv2 .sh2{max-height:100%!important;display:flex;flex-direction:column}.pv2 .sh2>*{flex:0 0 auto}.pv2 .sh2>.pa{flex:0 1 187px;height:auto!important;min-height:96px}.pv2 .sh2>span:not(.cbar3),.pv2 .sh2>.pplayed,.pv2 .sh2>[class*=chip]{align-self:flex-start}.pv2 .sh2>.pplayed{margin-left:0!important}}
 .vc .vp.lk{background:#13302A;color:#F7F2E8}
 .post .chip{display:inline-flex;align-items:center;gap:6px}.tdot{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;flex:none;box-sizing:border-box}.p0 .tdot,.p1 .tdot{box-shadow:inset 0 0 0 1.5px #F7F2E8}
 .post.tf{background:#F4C75E}.tf .disc{background:#F8D98E}.tf .chip,.tf .play{background:#13302A;color:#F7F2E8}.tf .kick{color:#13302A}
@@ -768,8 +770,9 @@ let played=store.get('played',[]);
 let prog=store.get('prog',{});
 const inProg=s=>!!prog[s.f];
 const callsMade=s=>((prog[s.f]||{}).P||[]).filter(k=>k!=null).length;
+const callBars=s=>`<span class="cbar3">${[0,1,2].map(k=>`<i class="${k<callsMade(s)?'on':''}"></i>`).join('')}</span>`;
+const contTo=n=>n<3?'Continue to call '+(n+1):'Continue to your verdict';
 const nextCall=n=>['Call 1 is next','1 of 3 calls made · Call 2 is next','2 of 3 calls made · Call 3 is next','All 3 calls made · See your verdict'][n];
-const pct=s=>prog[s.f]?Math.round(prog[s.f].i/(prog[s.f].n-1)*100):0;
 const rank=s=>inProg(s)?0:played.includes(s.f)?2:1;
 const byRank=(a,b)=>rank(a)-rank(b)||(rank(a)===0?prog[b.f].t-prog[a.f].t:b.n-a.n);
 let trial=store.get('trial',false);
@@ -809,7 +812,7 @@ function renderFeed(){const o=feedOrder(),feed=document.getElementById('feed');
  const hk=hero===cur?'Continue':trial&&hero===free?'Free today':isNew(hero)?'New this week':'Today’s pick';
  const cand=[...news,...pickPool.filter(x=>!isNew(x)),...ST.filter(x=>!isNew(x)&&!pickPool.includes(x))].filter((x,i,a)=>x!==hero&&a.indexOf(x)===i);
  const rest=[];while(rest.length<6&&cand.length){const pg=rest.slice(rest.length<3?0:3),avoid=[...pg.map(x=>x.th),rest.length?rest[rest.length-1].th:hero.th];let i=cand.findIndex(x=>!avoid.includes(x.th));if(i<0)i=cand.findIndex(x=>x.th!==avoid[avoid.length-1]);if(i<0)i=0;rest.push(cand.splice(i,1)[0])}
- const heroH=`<button class="hero2" data-f="${hero.f}"><span class="h2t ${hero.th==='Deals & Rivals'?'tco':''}" style="background:${THC[hero.th]}">${art(hero)}</span><span class="h2x"><span class="h2k">${hk} · ${hero.th}</span><b>${hero.t}</b><span class="h2p">${hero===cur?`<span class="cbar3">${[0,1,2].map(k=>`<i class="${k<callsMade(cur)?'on':''}"></i>`).join('')}</span>${nextCall(callsMade(cur))}`:(hero.ph||hero.hook)}</span></span><span class="h2go">${isLocked(hero)?LOCK:'<i></i>'}</span></button>`;
+ const heroH=`<button class="hero2" data-f="${hero.f}"><span class="h2t ${hero.th==='Deals & Rivals'?'tco':''}" style="background:${THC[hero.th]}">${art(hero)}</span><span class="h2x"><span class="h2k">${hk} · ${hero.th}</span><b>${hero.t}</b><span class="h2p">${hero===cur?`${callBars(cur)}${nextCall(callsMade(cur))}`:(hero.ph||hero.hook)}</span></span><span class="h2go">${isLocked(hero)?LOCK:'<i></i>'}</span></button>`;
  const minis=r=>r.map(s=>`<button class="mini2" data-f="${s.f}"><span class="m2t ${s.th==='Deals & Rivals'?'tco':''}" style="background:${THC[s.th]}">${art(s)}${isLocked(s)?'<span class="m2l">'+LOCK+'</span>':''}</span><b>${s.t}</b></button>`).join('');
  const cover=`<article class="post cover"><div class="top"><span class="brand">Reals<i class="rbdot">.</i></span>${scPillHTML()}</div>
   <div class="cv3"><h1 class="hi">${greet()},<br>${uname||'friend'}.</h1>
@@ -840,8 +843,8 @@ function preview(s){const C=inProg(s),P=!C&&played.includes(s.f),L=isLocked(s);
  <p class="pk">${s.th} · ${s.y}</p><h2>${s.t}</h2>
  <p class="ph">${s.ph||s.hook}</p>
  <p class="pm">${s.pm||s.ex}</p>${pchip(s)}${P?'<p class="pplayed">'+CHECK+' Played</p>':''}
- ${C?`<div class="pbar"><i style="width:${pct(s)}%"></i></div>`:''}
- <button class="pbtn">${L?LOCK+' Unlock all stories':C?'<i></i>Continue · '+pct(s)+'% done':P?'<i></i>Play again':'<i></i>Play'}</button>`;
+ ${C&&!L?callBars(s):''}
+ <button class="pbtn">${L?LOCK+' Unlock all stories':C?'<i></i>'+contTo(callsMade(s)):P?'<i></i>Play again':'<i></i>Play'}</button>`;
  const pv=document.getElementById('pv2');pv.classList.add('on');
  pv.querySelector('.x2').onclick=()=>pv.classList.remove('on');
  pv.onclick=e=>{if(e.target===pv)pv.classList.remove('on')};
