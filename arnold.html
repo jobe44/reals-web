@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1969',pre:'Bodybuilding wins you titles, but hardly any money.',q:'How do you earn more?',
+ {when:'1969',pre:'Bodybuilding wins you titles, but hardly any money. And the rent is due.',q:'How do you earn more?',
   o:[['wait','Wait. Prize money and film roles will come.',0,'Waited'],['car','Borrow for a flashy car, so you look like a star.',-1,'Flashy car'],['bricks','Start a side business with a gym friend.',1,'Side business']],
   vs:{wait:'You waited. Arnold started a business.',car:'You bought the car. Arnold started a business.',bricks:'Same as Arnold: you started a side business.'},
   E:{wait:'Hoping isn’t a plan, and rent is due.',car:'Debt for a look, with no income to pay it.',bricks:'Your own money, while you chase the dream.'},
   did:'He started a bricklaying business.',bb:'bricks', me:'You make your own money while you chase a dream.'},
- {when:'Early 1970s',pre:'You’ve saved about $27,500 from bricks and prizes.',q:'What do you do with it?',
+ {when:'Early 1970s',pre:'Brick by brick, and prize by prize, you’ve saved about $27,500.',q:'What do you do with it?',
   o:[['building','Use it to buy an apartment building, with a loan.',1,'Bought building'],['save','Keep it safe in the bank, just in case.',0,'Kept in bank'],['house','Buy a big house to live in, and enjoy it.',-1,'Big house']],
   vs:{building:'Same as Arnold: you bought a building.',save:'You kept it in the bank. Arnold bought a building.',house:'You bought a home. Arnold bought a building.'},
   E:{building:'Tenants’ rent helps pay the loan, and the building can grow in value.',save:'Safe, but rising prices eat it slowly.',house:'Nice to live in, but it costs you every month.'},
   did:'He bought an apartment building. His mentor, Joe Weider, had told him property was one of the best investments.',bb:'building', me:'You buy things that pay you every month.'},
- {when:'1988',pre:'You want to try comedy. The studio thinks an action star in a comedy is a big risk.',q:'How do you get paid?',
+ {when:'1988',pre:'Now you want to try comedy. The studio is nervous. An action star in a comedy is a big risk.',q:'How do you get paid?',
   o:[['usual','Take your usual big salary, as normal.',0,'Usual salary'],['share','Take no salary, for a share of the profits.',1,'Took a share'],['more','Ask for extra pay, because it’s risky for you.',-1,'Asked for more']],
   vs:{usual:'You took the salary. Arnold took a share.',share:'Same as Arnold: you took a share.',more:'You asked for more. Arnold took a share.'},
   E:{usual:'A safe payday, but nothing extra if it’s a hit.',share:'The studio’s risk drops, and you win big if it works.',more:'The studio may just say no.'},
@@ -181,18 +181,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Arnold</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1968, a young man arrived in America with <b>huge muscles</b>.']},
-  {cls:'deep open', lines:['And <b>very little money</b>.']},
-  {cls:'deep open', lines:['He planned to <b>get rich</b> before he got famous.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['He also had big dreams, and <b>very little money</b>.']},
+  {cls:'deep open', lines:['This is how <b>Arnold Schwarzenegger</b> started out.'], small:'Tap to begin'},
   {cls:'green', title:true, art:DUMBB('30%'), lines:['Muscle Money'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:TROPHY('28%'), kicker:'Los Angeles, 1968', lines:['You’re Arnold Schwarzenegger, 21, a champion bodybuilder from Austria.','You dream of being a movie star, but you’re <b>far from rich</b>.'], chips:['🏆 Champion','🎬 Movie dreams'], chipsLabel:'What you have'},
+  {cls:'cream', fx:'hum', art:TROPHY('28%'), kicker:'Los Angeles, 1968', lines:['You’re Arnold Schwarzenegger, 21, a champion bodybuilder from Austria.','You dream of being a movie star. For now, you’re <b>far from rich</b>.'], chips:['🏆 Champion','🎬 Movie dreams'], chipsLabel:'What you have'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:BRICKS('30%'), kicker:'The side business', lines:['You and your gym friend Franco Columbu start a <b>bricklaying</b> business, building walls and patios.','Franco knows bricks, you handle the business, and rich clients pay top prices for two bodybuilder builders.']},
+  {cls:'deep', fx:'thud', art:BRICKS('30%'), kicker:'The side business', lines:['You and your gym friend Franco Columbu start a <b>bricklaying</b> business, building walls and patios.','Franco knows bricks. You handle the business. And rich clients pay top prices to have two bodybuilders build their walls.']},
   {cls:'cream', fx:'buzz', art:RENT('28%'), kicker:'Money word', lines:['<b>Cash flow</b> is the money coming in and going out, month after month.','When more comes in than goes out, you can plan ahead.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:MAINST('30%'), kicker:'Trading up', lines:['You buy a small apartment building, with about $27,500 down.','You later say you sold it two years on for <b>$400,000</b>, then bought more on Main Street in Santa Monica.']},
-  {cls:'cream', fx:'hum', art:STARM('28%'), kicker:'1982 to 1984', lines:['Conan the Barbarian, then The Terminator, make you a <b>star</b>.','You say you were already a millionaire from property before either one.']},
+  {cls:'deep', fx:'thud', art:MAINST('30%'), kicker:'Trading up', lines:['You put about $27,500 down on a small apartment building.','Two years later, by your own account, you sell it for <b>$400,000</b>. Then you buy more, on Main Street in Santa Monica.']},
+  {cls:'cream', fx:'hum', art:STARM('28%'), kicker:'1982 to 1984', lines:['Then Hollywood catches on. Conan the Barbarian and The Terminator make you a <b>star</b>.','You say you were already a millionaire from property before either one.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:SPLIT0('30%'), kicker:'The deal', lines:['You, co‑star Danny DeVito and the director all skip their salaries. The studio <b>says yes</b>.','Twins makes $216 million worldwide, on a budget of about $18 million.']},
+  {cls:'deep', fx:'thud', art:SPLIT0('30%'), kicker:'The deal', lines:['You, co‑star Danny DeVito and the director all skip their salaries. The studio <b>says yes</b>.','The film, Twins, makes $216 million worldwide, on a budget of about $18 million.']},
   {cls:'green', art:PAYDAY('30%'), kicker:'The real story', lines:['You later say Twins paid you more than <b>$40 million</b>, your biggest payday ever.','Bricks and buildings came first. Then you could afford to bet on yourself.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -217,7 +217,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">Get rich slowly, then bet on yourself.</p>
     <div class="rule"><span>Your rule</span><b>Own things that pay you, so you can take your big chance when it comes.</b></div>
-    <div class="vals"><div><span>Down payment, 1970s</span><b>$27.5K</b></div><i>→</i><div><span>Twins payday, 1988</span><b>$40M+</b></div></div>
+    <div class="vals"><div><span>Down payment, 1970s</span><b>$27.5K</b></div><i>→</i><div><span>Twins payday, he says</span><b>$40M+</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
     const head=P.every((p,k)=>p===CALLS[k].bb)?'You played it like Arnold: bricks, buildings, then a big bet.':strong.length===3?'You played it like Arnold: bricks, buildings, then a big bet.':strong.length?CALLS[strong[0][1]].me:'Now you know to get rich slowly, then bet on yourself.';

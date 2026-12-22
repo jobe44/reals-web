@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2013',pre:'Your Nike deal is ending. At their pitch, someone says your name wrong, and a slide shows another player’s name. Under Armour, a smaller brand, wants to build its basketball shoes around you.',q:'What do you do?',
+ {when:'2013',pre:'Nike pitches to keep you. But someone says your name wrong, and a slide shows another player’s name. Under Armour, a smaller brand, wants to build its basketball shoes around you.',q:'What do you do?',
   o:[['stay','Stay with Nike, the biggest brand there is.',0,'Stayed Nike'],['ua','Talk to Under Armour, a smaller rival.',1,'Under Armour'],['quit','Skip shoe deals, and just play basketball.',-1,'No deal']],
   vs:{stay:'You stayed. Curry went to Under Armour.',ua:'Same as Curry: you went to Under Armour.',quit:'You skipped it. Curry went to Under Armour.'},
   E:{stay:'Safe, but you’re their second-tier star.',ua:'Smaller, but you could be their top star.',quit:'You leave money and fans on the table.'},
   did:'He took Under Armour’s offer seriously.',bb:'ua', me:'You go where you’re truly valued.'},
- {when:'2013',pre:'Nike could match Under Armour’s offer, but would keep you behind its bigger stars.',q:'What matters most?',
+ {when:'2013',pre:'Nike could match the money, but would keep you behind its bigger stars.',q:'What matters most?',
   o:[['cash','The biggest paycheck you can get.',0,'Most cash'],['long','The longest contract, whatever the terms.',-1,'Longest deal'],['face','Being the main face of the brand.',1,'Being the face']],
   vs:{cash:'You chased cash. Curry chose to be the face.',long:'You chased length. Curry chose to be the face.',face:'Same as Curry: you chose to be the face.'},
   E:{cash:'Money now, but a smaller role.',long:'Years locked in, whatever happens.',face:'The brand grows around you.'},
   did:'He chose to be the brand’s main star.',bb:'face', me:'You pick the role, not just the paycheck.'},
- {when:'2020',pre:'You’ve won titles and MVPs. Your shoes sell around the world.',q:'What’s your next move?',
+ {when:'2020',pre:'By now, you’ve won titles and MVPs, and your shoes sell around the world.',q:'What’s your next move?',
   o:[['line','Get your own brand line inside the company.',1,'Own brand'],['switch','Switch to Nike for a bigger contract.',0,'Switched'],['stop','Stop doing shoe deals at all.',-1,'Stopped']],
   vs:{line:'Same as Curry: you got your own brand.',switch:'You switched. Curry got his own brand.',stop:'You stopped. Curry got his own brand.'},
   E:{line:'Your name on a whole line, not one shoe.',switch:'More money, but back in the line.',stop:'You walk away from what you built.'},
@@ -280,16 +280,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Curry</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The biggest shoe brand on Earth had him <b>first</b>.']},
-  {cls:'deep open', lines:['Then one meeting <b>changed everything</b>.']},
-  {cls:'deep open', lines:['This is how Steph Curry <b>picked his team</b> off the court.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2013, the biggest shoe brand on Earth met a <b>young star</b>.']},
+  {cls:'deep open', lines:['Someone in the room got <b>his name wrong</b>.']},
+  {cls:'deep open', lines:['This is the story of Steph Curry’s <b>next move</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_HOOP('30%'), lines:['The Wrong Name'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_SHOE('28%'), kicker:'California, 2013', lines:['You’re Stephen Curry, 25, a skinny shooter for the Golden State Warriors.','Your shoe deal with <b>Nike</b> is about to end.'], chips:['🏀 Rising star','👟 Deal ending'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['An <b>endorsement</b> is when a brand pays a star to wear and promote its products.','The star sells the brand. The brand pays the star.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Late 2013', lines:['Under Armour offers less than <b>$4 million</b> a year.','Nike has the right to match it, and keep you.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Late 2013', lines:['Under Armour offers less than <b>$4 million</b> a year.','But there’s a catch. Nike has the right to match it, and keep you.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_CROWN('30%'), kicker:'2015', lines:['You win MVP and your first <b>NBA title</b>.','Your first signature shoe, the Curry One, comes out.']},
+  {cls:'deep', fx:'thud', art:E_CROWN('30%'), kicker:'2015', lines:['Your first signature shoe, the Curry One, comes out.','The same year, you win MVP and your first <b>NBA title</b>.']},
   {cls:'cream', fx:'buzz', art:F_CHART('28%'), kicker:'Under Armour', lines:['A brand known for gym shirts suddenly matters in basketball.','One analyst says you could be worth up to <b>$14 billion</b> to it.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:F_JERSEY('30%'), kicker:'Dec 2020', lines:['Under Armour launches <b>Curry Brand</b>.','It’s a whole line with your name on it.']},
