@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'May 2010',pre:'New bitcoins are earned by <b>mining</b>: computers do the work that keeps the network running. You find a way to mine much faster with a graphics card.',q:'What do you do with your trick?',
+ {when:'May 2010',pre:'New bitcoins are earned by <b>mining</b>: computers do the work that keeps the network running. Then you crack it: a way to mine much faster, with a graphics card.',q:'What do you do with your trick?',
   o:[['quit','Stop mining. It wastes power on money nobody uses.',-1,'Quit mining'],['share','Share it free, so the network grows stronger.',1,'Shared it'],['secret','Keep it secret and mine as much as you can.',0,'Kept it secret']],
   vs:{share:'Same as Laszlo: you shared it.',secret:'You kept it secret. Laszlo shared it.',quit:'You quit. Laszlo shared his trick.'},
   E:{share:'More miners make the network safer and more useful, and that helps every coin you own.',secret:'You get more coins for now. But a tiny, weak network may never be worth much.',quit:'Cheap and safe. But you walk away from the ground floor of something new.'},
   did:'Laszlo shared his graphics-card mining trick with the bitcoin community in May 2010.',bb:'share', me:'You help the thing you own grow.'},
- {when:'18 May 2010',pre:'You have thousands of bitcoins and nothing to spend them on. You want to prove bitcoin works as real money.',q:'What do you do?',
+ {when:'18 May 2010',pre:'You have thousands of bitcoins, and nothing to spend them on. You want to prove that bitcoin works as real money.',q:'How do you put bitcoin to the test?',
   o:[['stash','Buy dinner with some, and lock away a stash you never spend.',1,'Kept a stash'],['pizza','Offer 10,000 bitcoins to anyone who’ll buy you two pizzas.',0,'Pizza deal'],['savings','Use your savings to buy lots more bitcoin.',-1,'Bet savings']],
   vs:{pizza:'Same as Laszlo: you made the pizza deal.',stash:'You kept a stash. Laszlo just made the pizza deal.',savings:'You bet your savings. Laszlo made a pizza deal.'},
   E:{pizza:'You prove bitcoin can buy real things, and that matters. But you’re spending as if it will never be worth more.',stash:'You help bitcoin and still keep a slice, just in case it grows.',savings:'Bitcoin is an untested experiment. Betting money you need on it is a big risk.'},
   did:'On 22 May 2010, someone took the deal. Laszlo paid 10,000 bitcoins, then worth about $41, for two pizzas.',bb:'pizza', me:'You keep a slice for the future.'},
- {when:'Later in 2010',pre:'It worked. People now accept your bitcoins, and you keep mining more.',q:'What do you do with the new coins?',
+ {when:'Later in 2010',pre:'It worked. People now accept your bitcoins. And you’re still mining more.',q:'What do you do with the new coins?',
   o:[['sell','Sell them all for dollars.',-1,'Sold all'],['spend','Keep spending them on pizza and other things.',0,'Kept spending'],['save','Spend some, and save part of every batch.',1,'Saved some']],
   vs:{spend:'Same as Laszlo: you kept spending.',save:'You saved some. Laszlo kept spending.',sell:'You sold everything. Laszlo kept spending.'},
   E:{spend:'You keep bitcoin moving, which helps it grow. But your own stash shrinks fast.',save:'You enjoy it now and still own some later. That balance is hard to beat.',sell:'Safe today. But if bitcoin grows, you own none of it.'},
@@ -178,18 +178,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Laszlo</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2010, a man paid 10,000 bitcoins for <b>two pizzas</b>.']},
-  {cls:'deep open', lines:['By 2025, those bitcoins were worth <b>over $1 billion</b>.']},
+  {cls:'deep open', lines:['In 2010, almost nobody used <b>bitcoin</b>.']},
+  {cls:'deep open', lines:['Then a programmer in Florida wanted <b>two pizzas</b>.']},
   {cls:'deep open', lines:['This is how <b>dinner</b> became history.'], small:'Tap to begin'},
   {cls:'green', title:true, art:PIZZA('44%'), lines:['The Pizza Bitcoins'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:COIN('34%'), kicker:'Spring 2010', lines:['You’re Laszlo Hanyecz, a programmer in Florida.','You’ve found bitcoin, a new digital money run by a network of computers, with no bank in charge. It’s a <b>cryptocurrency</b>.','Almost nobody uses it yet. One bitcoin is worth less than a penny.']},
   {cls:'green', call:0},
-  {cls:'cream', art:GPU('52%'), kicker:'May 2010', lines:['Faster mining, more coins.','Graphics-card mining spreads, and you earn thousands of bitcoins.']},
+  {cls:'cream', art:GPU('52%'), kicker:'May 2010', lines:['Faster mining, more coins.','Graphics-card mining spreads, and you earn thousands of bitcoins. There’s just one problem: where do you spend them?']},
   {cls:'green', call:1},
-  {cls:'cream', art:PIZZA('40%'), kicker:'22 May 2010', lines:['Two pizzas arrive.','It’s the first known time bitcoin buys a real thing. Today, 22 May is celebrated as Bitcoin Pizza Day.']},
+  {cls:'cream', art:PIZZA('40%'), kicker:'22 May 2010', lines:['Two pizzas arrive.','It’s the first known time bitcoin buys a real thing. Today, 22 May is celebrated as Bitcoin Pizza Day. But you’re not done yet.']},
   {cls:'green', call:2},
-  {cls:'deep', art:SWING, kicker:'2011', lines:['Wild swings.','In June 2011, bitcoin jumps to about $32. By late 2011, it’s near $2.','Big, fast price swings like these are called <b>volatility</b>.']},
-  {cls:'cream', art:COIN('30%'), kicker:'The real story', lines:['No regrets.','Laszlo has said he doesn’t regret the pizzas. As he told CNN: “Someone had to start it.”','His graphics-card trick changed bitcoin mining, and his pizzas are celebrated every year.']},
+  {cls:'deep', art:SWING, kicker:'2011', lines:['Then, wild swings.','In June 2011, bitcoin rockets to about $32. By late 2011, it crashes to near $2.','Big, fast price swings like these are called <b>volatility</b>.']},
+  {cls:'cream', art:COIN('30%'), kicker:'The real story', lines:['No regrets.','By 2025, those 10,000 bitcoins were worth over $1 billion. But Laszlo has said he doesn’t regret the pizzas. As he told CNN: “Someone had to start it.”','His graphics-card trick changed bitcoin mining, and his pizzas are celebrated every year.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

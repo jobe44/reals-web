@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Winter 1636',pre:'A friend made money flipping tulip deals.',q:'What do you do?',
+ {when:'Winter 1636',pre:'A friend just made money flipping tulip deals: buying them, then selling them on for more. Now there’s a deal on the table for you.',q:'How much do you put into tulips?',
   o:[['big','Sign a big deal. Prices only go up.',-1,'Went big'],['small','Sign one small deal you can afford.',0,'Small bet'],['out','Stay out. Buyers don’t even want the flowers.',1,'Stayed out']],
   vs:{big:'Same as the crowd: you jumped in big.',small:'You dipped a toe in. The crowd jumped in.',out:'You asked what the bulb is for. The crowd didn’t.'},
   E:{big:'You promised to pay a huge price later. You’re counting on someone paying even more.',small:'A sensible size. But you’re still buying only because the price is rising.',out:'For most buyers, the bulb was only for selling on. That’s a warning sign.'},
   did:'Many buyers signed deals at higher and higher prices, planning to sell them on.',bb:'big', me:'You ask what a thing is really for.'},
- {when:'Early Feb 1637',pre:'Your neighbour offers you his tulip deal for twice what he paid.',q:'What do you do?',
+ {when:'Early Feb 1637',pre:'Then your neighbour makes you an offer: his tulip deal, for twice what he paid.',q:'What do you tell your neighbour?',
   o:[['buy','Buy it. Prices are still climbing.',0,'Bought it'],['test','Pass, unless you can name who’d pay you more.',1,'Next-buyer test'],['borrow','Borrow money to buy it, and sell fast.',-1,'Borrowed']],
   vs:{buy:'Same as the crowd: you bought because prices were rising.',test:'You asked who the next buyer is. The crowd kept buying.',borrow:'You went further than most: you borrowed to buy.'},
   E:{buy:'It might work. But you’re betting the next buyer pays even more.',test:'A deal is only worth what the next buyer will pay. If buyers stop coming, it’s worth almost nothing.',borrow:'If prices fall, you still owe the money. That’s how a fun bet turns into debt.'},
   did:'Buyers kept trading deals into early February 1637, when prices hit their peak.',bb:'buy', me:'You ask who the next buyer is.'},
- {when:'February 1637',pre:'Say you promised to pay a high price for a bulb. Now nobody wants tulips.',q:'What do you do?',
+ {when:'February 1637',pre:'Say you promised to pay a high price for a bulb. Now nobody wants tulips. And the seller is waiting.',q:'How do you handle your promise?',
   o:[['pay','Pay in full. A deal is a deal.',0,'Paid in full'],['settle','Offer the seller a small payment to cancel.',1,'Settled'],['run','Refuse to pay. The bulb is now worthless.',-1,'Walked away']],
   vs:{settle:'Same as the crowd: you found a fair way out.',pay:'You kept your word in full. Most people settled.',run:'You walked away. Most people settled instead.'},
   E:{pay:'Honest. But you pay a peak price for something now worth a sliver of it.',settle:'Both sides lose a little, but the deal is closed and your name stays good.',run:'You save money, but you break a promise. In 1637, that cost people friends and their good name.'},
@@ -176,15 +176,15 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>The crowd</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1637, the rarest tulip bulbs cost about as much as <b>a house</b>.']},
-  {cls:'deep open', lines:['Then, almost overnight, <b>nobody wanted</b> to buy.']},
-  {cls:'deep open', lines:['This is the story of the world’s <b>most famous bubble</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['1637. The rarest tulip bulbs cost about as much as <b>a house</b>.']},
+  {cls:'deep open', lines:['Buyers signed deals for bulbs still <b>in the ground</b>.']},
+  {cls:'deep open', lines:['This is the story of the world’s most famous <b>flower craze</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:TULIP('34%'), lines:['Tulip Fever'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:TULIP('28%'), kicker:'Winter 1636', lines:['You’re a merchant in Haarlem, Holland.','Rare striped tulips are the hottest thing in town. Buyers meet in taverns to sign deals for bulbs still in the ground.','Each deal is a promise to buy later, at a price fixed today. That’s a <b>futures contract</b>.']},
+  {cls:'cream', art:TULIP('28%'), kicker:'Winter 1636', lines:['You’re a merchant in Haarlem, Holland.','Rare striped tulips are the hottest thing in town. In the taverns, buyers sign deals for bulbs still in the ground.','Each deal is a promise to buy later, at a price fixed today. That’s a <b>futures contract</b>. And the prices keep climbing.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SPIKE, kicker:'January 1637', lines:['Prices are flying.','One striped tulip, the Switser, rises about <b>12 times</b> in price in a single month.','Most buyers never plan to plant a bulb. Buying just to sell higher is called <b>speculation</b>.']},
+  {cls:'cream', art:SPIKE, kicker:'January 1637', lines:['Prices are flying.','One striped tulip, the Switser, rises about <b>12 times</b> in price in a single month.','Most buyers never plan to plant a bulb. Buying just to sell higher is called <b>speculation</b>. And they keep buying.']},
   {cls:'green', call:1},
-  {cls:'deep', art:EMPTY('62%'), kicker:'3 February 1637', lines:['Then a sale goes quiet.','A pamphlet from the time says nobody bids at a tulip sale in Haarlem. Within days, the trade stops.','The <b>bubble</b> has burst.']},
+  {cls:'deep', art:EMPTY('62%'), kicker:'3 February 1637', lines:['Then, silence.','At a tulip sale in Haarlem, nobody bids, says a pamphlet from the time. Within days, the trade stops.','Prices flew far too high. Now they crash. The <b>bubble</b> has burst.']},
   {cls:'green', call:2},
   {cls:'cream', art:BOOK('52%'), kicker:'The real story', lines:['Holland came through fine.','A famous 1841 book said tulips ruined the country. Historians who checked the old records found the damage was far smaller.','Most buyers were well-off merchants. The real cost was trust between friends.']},
   {cls:'amber last', lesson:true},

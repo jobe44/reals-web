@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'April 1720',pre:'Your shares cost about £128 each in January. Now they’re worth more than £300.',q:'What do you do?',
+ {when:'April 1720',pre:'In January, your shares cost about £128 each. It’s only April, and they’re worth more than £300.',q:'What happens to your shares?',
   o:[['hold','Hold. It could go even higher.',0,'Held on'],['sell','Sell and lock in your gain.',1,'Sold'],['borrow','Borrow money to buy more.',-1,'Borrowed more']],
   vs:{sell:'Same as Newton: you cashed in your gain.',hold:'You held on. Newton sold and banked his profit.',borrow:'You borrowed to buy more. Newton cashed out.'},
   E:{sell:'A paper profit only becomes real money when you sell. Now it’s yours.',hold:'Fair. The price may keep rising, but your gain is still only on paper.',borrow:'If the price falls, you still owe the loan. You could lose more than you put in.'},
   did:'Newton sold his South Sea shares in April 1720, for a profit of about £20,000.',bb:'sell', me:'You lock in a gain when you have one.'},
- {when:'June 1720',pre:'Say you sold in April. Since then, the price has more than tripled. Friends who held on are getting rich.',q:'What do you do now?',
+ {when:'June 1720',pre:'Say you sold in April. Since then, the price has more than tripled. Friends who held on are getting rich. And you’re watching from the outside.',q:'Where does your money go now?',
   o:[['small','Buy a little, only what you can afford to lose.',0,'Small bet'],['all','Buy back in, with almost everything you have.',-1,'Went all in'],['out','Stay out. You sold for a reason.',1,'Stayed out']],
   vs:{all:'Same as Newton: you went all in near the top.',small:'You bought a little. Newton went all in.',out:'You stayed out. Newton jumped back in.'},
   E:{all:'You pay about three times what you sold for, and almost everything you own now rides on one stock.',small:'You won’t lose much. But you’re still buying only because the price went up.',out:'The price changed, but your reason for selling didn’t. Feeling left out isn’t a reason to buy.'},
   did:'Newton sold his safe government bonds and moved almost all his money back into South Sea shares.',bb:'all', me:'You don’t chase a price you already sold.'},
- {when:'Sept 1720',pre:'Say you own shares bought near the top. Now the price is falling fast.',q:'What do you do?',
+ {when:'Sept 1720',pre:'Say you bought shares near the top. Now the price is falling fast, and nobody knows where it stops.',q:'What’s your plan for the crash?',
   o:[['sell','Sell now, even at a loss.',1,'Sold at a loss'],['hold','Hold and wait for it to come back.',0,'Held on'],['more','Buy more. It’s on sale now.',-1,'Bought more']],
   vs:{sell:'You cut your loss. Newton held on.',hold:'Same as Newton: you held on and hoped.',more:'You bought more. Newton held on.'},
   E:{sell:'Selling for less than you paid hurts. But a small loss now beats a bigger one later.',hold:'You don’t lock in a loss. But hope isn’t a plan, and the price kept falling.',more:'Cheaper isn’t the same as cheap. If the price keeps falling, you lose more.'},
@@ -179,18 +179,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Newton</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1720, Isaac Newton <b>lost a fortune</b> on one stock.']},
-  {cls:'deep open', lines:['The strange part? He had <b>already sold it</b>, for a big profit.']},
+  {cls:'deep open', lines:['In 1720, London fell for <b>one stock</b>.']},
+  {cls:'deep open', lines:['Even <b>Isaac Newton</b>, the great scientist, bought in.']},
   {cls:'deep open', lines:['This is the story of the trap that <b>caught a genius</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:NEWTON('34%'), lines:['Even Newton Lost'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CERT('52%'), kicker:'January 1720', lines:['You’re an investor in London.','You own shares in the South Sea Company. A <b>share</b> is a small piece of a company. When its price rises, your piece is worth more.','The company has a bold plan: take over a huge part of Britain’s government debt. Investors love it.']},
-  {cls:'cream', art:PRICE(2), kicker:'April 1720', lines:['The price is flying.','Your gain looks great on paper, but it isn’t in your pocket yet. Until you sell, it’s only a <b>paper profit</b>.']},
+  {cls:'cream', art:CERT('52%'), kicker:'January 1720', lines:['You’re an investor in London.','You own shares in the South Sea Company. A <b>share</b> is a small piece of a company. When its price rises, your piece is worth more.','The company has a bold plan: take over a huge part of Britain’s government debt. Investors love it, and the price starts to climb.']},
+  {cls:'cream', art:PRICE(2), kicker:'April 1720', lines:['Up. Up. Up.','Your gain looks great on paper. But it isn’t in your pocket yet. Until you sell, it’s only a <b>paper profit</b>.']},
   {cls:'green', call:0},
   {cls:'cream', art:PRICE(3), kicker:'June 1720', lines:['Then London goes wild.','By late June, one share costs about <b>£1,050</b>. That’s eight times its January price.','Everyone seems to be getting rich. That itch of being left behind is called <b>FOMO</b>: fear of missing out.']},
   {cls:'green', call:1},
-  {cls:'deep', art:PRICE(4,1), kicker:'September 1720', lines:['Then the floor gives way.','A <b>crash</b> is a sudden, steep fall in prices. By October, a share is worth less than a quarter of its peak.']},
+  {cls:'deep', art:PRICE(4,1), kicker:'September 1720', lines:['Then the floor gives way.','A <b>crash</b> is a sudden, steep fall in prices. And South Sea shares are crashing.']},
   {cls:'green', call:2},
-  {cls:'cream', art:COINS('46%'), kicker:'The real story', lines:['Newton was fine.','He lost about a third of his fortune, but he stayed well-off and kept his top job running the Royal Mint.','From 1724, he spread his money across other investments too. That’s called <b>diversifying</b>.']},
+  {cls:'cream', art:COINS('46%'), kicker:'The real story', lines:['Newton was fine.','By October, a share was worth less than a quarter of its peak. Newton lost about a third of his fortune, but he stayed well-off and kept his top job running the Royal Mint.','From 1724, he spread his money across other investments too. That’s called <b>diversifying</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
