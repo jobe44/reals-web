@@ -136,12 +136,12 @@ const CALLS=[
   vs:{sell:'You sold the rights. Khama gave them to the nation.',tribe:'You kept them for your tribe. Khama gave them to the nation.',nation:'Same as Khama: the diamonds belong to everyone.'},
   E:{sell:'Fast money, but a fraction of what the diamonds are worth.',tribe:'Fair to your people, but other tribes feel left out, and a young country can split.',nation:'Your own tribe gives something up, but the whole country pulls together.'},
   did:'Khama backed a 1967 law that gave the country, not the tribes, the rights to what’s under the ground.',bb:'nation', me:'You share the win, so the whole country pulls together.'},
- {when:'1969',pre:'De Beers wants to build the mine. You have no miners, no money, and no way to sell diamonds yourself.',q:'What deal do you make?',
+ {when:'1969',pre:'De Beers wants to build the mine. You have no miners and no money. And you have no way to sell diamonds yourself.',q:'What deal do you make?',
   o:[['take','Take the mine over yourselves, and hire foreign experts to run it.',-1,'Took over'],['joint','Set up a company together: you own a slice and share the profits.',1,'Joint company'],['tax','Let De Beers own it all, and collect taxes and fees on every diamond.',0,'Taxes only']],
   vs:{take:'You took it over. Khama set up a joint company.',joint:'Same as Khama: a company you own together.',tax:'You took taxes only. Khama set up a joint company.'},
   E:{take:'Bold, but you can’t mine or sell diamonds yet, and De Beers walks away.',joint:'You learn the business from the inside, and share in the profits.',tax:'Steady money, but you have no seat at the table.'},
   did:'Botswana and De Beers set up a mining company together. Botswana owned a slice of it and shared the profits.',bb:'joint', me:'You partner with the expert, and get a seat at the table.'},
- {when:'1975',pre:'Your diamonds are now worth far more to De Beers than in 1969. But you’ve already signed a deal.',q:'What do you do?',
+ {when:'1975',pre:'Say you set up a joint company too. Now your diamonds are worth far more to De Beers than in 1969. But you’ve already signed a deal.',q:'What do you do about the deal?',
   o:[['renego','Ask to renegotiate, and push for a much bigger share.',1,'Renegotiated'],['honour','Keep the deal you signed. A promise is a promise.',0,'Kept deal'],['kick','Threaten to throw De Beers out and find a new partner.',-1,'Threatened']],
   vs:{renego:'Same as Khama: you renegotiated.',honour:'You kept the old deal. Khama renegotiated.',kick:'You threatened them. Khama renegotiated.'},
   E:{renego:'Your hand is much stronger now, and you stay partners.',honour:'Honest, but you leave a lot of your country’s money on the table.',kick:'Risky: no one else can mine and sell at this size.'},
@@ -180,9 +180,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Khama</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1966, this country had just <b>12 km</b> of paved road.']},
-  {cls:'deep open', lines:['Then it found something under its desert <b>worth billions</b>.']},
-  {cls:'deep open', lines:['This is how a poor country <b>played its hand</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1966, Botswana had just <b>12 km</b> of paved road.']},
+  {cls:'deep open', lines:['Then <b>diamonds</b> were found under its desert.']},
+  {cls:'deep open', lines:['This is the story of <b>Seretse Khama</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:DUNEB('38%'), lines:['Under the Sand'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:BAOBAB('30%'), kicker:'30 September 1966', lines:['You’re Seretse Khama, first president of Botswana.','Your country is the size of France. It has about <b>100</b> secondary-school graduates.'], chips:['🐄 Cattle','🏜️ Desert','🕊️ Peace'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:DIAMT('30%'), kicker:'July 1967', lines:['Under the Kalahari sand: <b>diamonds</b>.','De Beers, the world’s biggest diamond company, finds them at Orapa, on the land of the Ngwato: <b>your own people</b>.']},

@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1975',pre:'Phosphate money is pouring in, but one day the rock will run out.',q:'What do you do with the money?',
+ {when:'1975',pre:'Phosphate money is pouring in. But one day, the rock will run out.',q:'What do you do with the money?',
   o:[['build','Buy big buildings, hotels and an airline, all run by the government.',-1,'Bought big'],['spread','Put it in many safe investments abroad, and spend only what they earn.',1,'Spread it out'],['skills','Spend most of it on schools and training for life after mining.',0,'Schools first']],
   vs:{build:'Same as Nauru: you bought big.',spread:'You beat Nauru: you spread the money out.',skills:'You backed schools. Nauru bought big.'},
   E:{build:'Impressive, but running hotels and airlines is hard, and losses add up.',spread:'Less exciting, but the money keeps growing after the rock runs out.',skills:'Smart, but without savings the income still stops one day.'},
   did:'Nauru’s fund bought property around the world, and the country ran its own airline.',bb:'build', me:'You save a windfall, and live off what it earns.'},
- {when:'1993',pre:'A producer in London wants backers for a new musical about Leonardo da Vinci’s love life.',q:'Do you invest?',
+ {when:'1993',pre:'A producer in London wants backers for a new musical about Leonardo da Vinci’s love life.',q:'What do you tell the producer?',
   o:[['pass','Say no. Your country’s money isn’t for show business.',1,'Said no'],['musical','Back it. A London hit would bring money and fame.',-1,'Backed it'],['small','Put in a small amount, just in case it’s a hit.',0,'A small bet']],
   vs:{pass:'You beat Nauru: you said no.',musical:'Same as Nauru: you backed the musical.',small:'You made a small bet. Nauru backed the musical.'},
   E:{pass:'No headlines, and no losses.',musical:'Exciting, but most new shows lose money, and you know nothing about theatre.',small:'Less risk, but it’s still a gamble outside what you know.'},
   did:'Nauru’s government backed the musical, and more than 100 officials flew to London for opening night.',bb:'musical', me:'You only invest in what you understand.'},
- {when:'Late 1990s',pre:'The phosphate is running out, and the fund is shrinking fast. You still have properties abroad.',q:'What now?',
+ {when:'Late 1990s',pre:'Now the phosphate is running out. The fund is shrinking fast. But you still have properties abroad.',q:'How do you keep Nauru going?',
   o:[['borrow','Borrow money against your properties to keep spending as before.',-1,'Borrowed'],['sell','Sell everything, and share the cash out to every family.',0,'Sold up'],['cut','Cut spending hard, and protect what’s left of the fund.',1,'Cut back']],
   vs:{borrow:'Same as Nauru: you borrowed to keep spending.',sell:'You sold up. Nauru borrowed to keep spending.',cut:'You beat Nauru: you cut back.'},
   E:{borrow:'Life feels normal for now, but the debts eat what’s left.',sell:'A one‑time boost, and then nothing is left for later.',cut:'Painful today, but you keep something for the future.'},
@@ -181,7 +181,7 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1975, a tiny island was one of the <b>richest countries</b> on Earth.']},
   {cls:'deep open', lines:['Its fortune came from rock made of ancient <b>bird droppings</b>.']},
-  {cls:'deep open', lines:['This time, <b>you’re</b> in charge of the money.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Nauru</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:ISLANDB('38%'), lines:['The Richest Island'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:ROCKST('30%'), kicker:'Nauru, 1975', lines:['You’re a leader of Nauru.','A Pacific island of just 21 km². It sells pure phosphate for fertiliser, and income per person is second only to <b>Saudi Arabia</b>.'], chips:['🪨 Phosphate','💰 $1B+ fund','🏝️ Tiny island'], chipsLabel:'What you have'},
   {cls:'deep', fx:'thud', kicker:'The catch', lines:['The phosphate <b>won’t last forever</b>.','Mining is stripping the island bare. When the rock runs out, so does the money.']},

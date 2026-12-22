@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The $15 Million Map</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — One Port</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -135,18 +135,19 @@ const CALLS=[
   o:[['war','Prepare for war, and take New Orleans by force.',-1,'War prep'],['accept','Accept it, and hope France keeps the river open.',0,'Accepted it'],['buy','Offer to buy New Orleans, so trade can flow freely.',1,'Offered to buy']],
   vs:{war:'You prepared for war. America offered to buy.',accept:'You accepted it. America offered to buy.',buy:'Same as America: you offered to buy.'},
   E:{war:'Bold, but France has one of the strongest armies on Earth.',accept:'Peaceful, but your farmers depend on France’s goodwill.',buy:'Costly, but it fixes the problem without a fight.'},
-  did:'President Jefferson sent James Monroe to Paris to help you, with permission to spend up to $10 million on New Orleans and nearby land.',bb:'buy', me:'You solve a threat with a deal, not a war.'},
- {when:'11 April 1803',pre:'France suddenly asks what you would pay for all of Louisiana. You’re only allowed to buy New Orleans, and a letter home takes weeks by sea.',q:'What do you do?',
+  did:'President Jefferson sent James Monroe to Paris to help Livingston, with permission to spend up to $10 million on New Orleans and nearby land.',bb:'buy', me:'You solve a threat with a deal, not a war.'},
+ {when:'11 April 1803',pre:'Say you offered to buy the port too. Now France suddenly asks what you’d pay for all of Louisiana. But you’re only allowed to buy New Orleans. And a letter home takes weeks by sea.',q:'How do you answer France?',
   o:[['whole','Start talks for the whole territory now, beyond your instructions.',1,'Went for it all'],['only','Say you can only discuss New Orleans: that’s all you’re allowed.',0,'Stuck to orders'],['wait','Write home for permission, and wait for the answer.',-1,'Waited']],
   vs:{whole:'Same as America: you went for it all.',only:'You stuck to orders. America went for it all.',wait:'You waited. America went for it all.'},
   E:{whole:'Risky to go beyond orders, but the chance may not last.',only:'By the book, but you may never see this offer again.',wait:'Careful, but Napoleon could change his mind first.'},
   did:'Livingston and Monroe opened talks at once, and on 30 April 1803 signed a deal for all of Louisiana.',bb:'whole', me:'You act while the window is open.'},
- {when:'1803',pre:'The price is $15 million, more than the young country can pay in cash.',q:'How do you pay?',
+ {when:'1803',pre:'Say you went for it all too. The price is $15 million. That’s more than the young country can pay in cash.',q:'How do you pay?',
   o:[['tax','Raise taxes sharply, and pay France in cash.',-1,'Taxed'],['bonds','Pay with government bonds, sold to investors by big banks abroad.',1,'Paid in bonds'],['smaller','Ask for a smaller piece of land you can afford.',0,'Bought less']],
   vs:{tax:'You raised taxes. America paid in bonds.',bonds:'Same as America: you paid in bonds.',smaller:'You bought less. America paid in bonds.'},
   E:{tax:'Debt-free, but angry citizens and a weaker economy.',bonds:'You borrow, but the land is worth far more than the debt.',smaller:'Cheaper, but you give up most of the bargain.'},
   did:'America paid mainly with government <b>bonds</b>: loans investors buy and are repaid with interest. Banks in London and Amsterdam sold them.',bb:'bonds', me:'You borrow wisely to grab a once-in-a-lifetime bargain.'}];
 const YRS=['Start','1802','Apr 1803','1803'];
+const MAPPLAIN=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M30 30 L80 20 L140 34 L190 24 V120 L140 130 L80 116 L30 126 Z" fill="#E3C49A" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M80 20 V116 M140 34 V130" stroke="#13302A" stroke-width="2" opacity=".4"/><path d="M60 50 Q100 70 90 100 Q120 80 160 96" stroke="#1F5C46" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 const MAPB=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M30 30 L80 20 L140 34 L190 24 V120 L140 130 L80 116 L30 126 Z" fill="#E3C49A" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M80 20 V116 M140 34 V130" stroke="#13302A" stroke-width="2" opacity=".4"/><path d="M60 50 Q100 70 90 100 Q120 80 160 96" stroke="#1F5C46" stroke-width="4" fill="none" stroke-linecap="round"/><text x="150" y="62" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="13" fill="#13302A">$15m</text></svg>`;
 const RIVER=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M100 10 Q80 40 110 60 Q140 80 100 104 Q80 118 110 140" stroke="#D9EEF0" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M100 10 Q80 40 110 60 Q140 80 100 104 Q80 118 110 140" stroke="#13302A" stroke-width="2" fill="none" opacity=".4"/><path d="M60 64 H90 L84 72 H66 Z" fill="#C98B5B" stroke="#13302A" stroke-width="2.5" stroke-linejoin="round"/><rect x="66" y="56" width="18" height="8" fill="#F2B33D" stroke="#13302A" stroke-width="2"/><g fill="#F3A48F" stroke="#13302A" stroke-width="2.5"><rect x="120" y="120" width="40" height="22"/><path d="M118 120 L140 106 L162 120 Z"/></g></svg>`;
 const SHIPS=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M10 118 Q60 110 110 118 T210 118" stroke="#13302A" stroke-width="3" fill="none"/><path d="M50 100 H150 L138 118 H62 Z" fill="#C98B5B" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M80 100 V30 M120 100 V40" stroke="#13302A" stroke-width="3"/><path d="M80 34 Q100 50 80 70 Z M120 44 Q140 60 120 80 Z" fill="#F7F2E8" stroke="#13302A" stroke-width="2.5"/><path d="M170 40 q10 10 0 20 q-10 10 0 20" stroke="#F3A48F" stroke-width="3" fill="none"/></svg>`;
@@ -177,14 +178,14 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>America</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A young country only wanted to buy <b>one city</b>.']},
-  {cls:'deep open', lines:['Then the seller made a very <b>different offer</b>.']},
-  {cls:'deep open', lines:['This is how a young country <b>doubled in size</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:MAPB('38%'), lines:['The $15 Million Map'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 1802, one port controlled America’s <b>farm trade</b>.']},
+  {cls:'deep open', lines:['It had just <b>changed hands</b> in secret.']},
+  {cls:'deep open', lines:['This is the story of <b>New Orleans</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:MAPPLAIN('38%'), lines:['One Port'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:RIVER('40%'), kicker:'1802', lines:['You’re Robert Livingston.','You’re America’s minister in Paris, sent by President Thomas Jefferson.','Your job: protect the Mississippi River, the road to market for America’s western farmers.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SHIPS('46%'), kicker:'Early 1803', lines:['Napoleon’s problem.','France’s plans in the Caribbean are failing, after a slave revolt in Haiti and yellow fever destroyed its army there.','A new war with Britain is coming. Napoleon needs money, more than he needs land in America.']},
   {cls:'green', call:1},
+  {cls:'cream', art:SHIPS('46%'), kicker:'Early 1803', lines:['Napoleon’s problem.','France’s plans in the Caribbean are failing, after a slave revolt in Haiti and yellow fever destroyed its army there.','And a new war with Britain is coming. Napoleon needs money, more than he needs land in America.']},
   {cls:'cream', art:QUILL('42%'), kicker:'30 April 1803', lines:['Three cents an acre.','For $15 million, America gets about 828,000 square miles. That works out at roughly three to four cents an acre.','Now it has to find a way to pay.']},
   {cls:'green', call:2},
   {cls:'cream', art:DOUBLE('46%'), kicker:'The real story', lines:['Twice the size.','The purchase doubled the size of the United States, covering all or part of 15 of today’s states.','France sold only its claim. Native American nations lived across this land, and paid a heavy price as the country spread west.']},
