@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Late February 2020',pre:'You believe the virus will shut down much of the world. But stock markets are still near record highs.',q:'What do you do?',
+ {when:'Late February 2020',pre:'You believe the virus will shut down much of the world. But stock markets are still near record highs.',q:'How do you prepare for the storm?',
   o:[['sell','Sell all your stocks now, before everyone else panics.',-1,'Sold it all'],['hedge','Keep your stocks, and buy cheap insurance that pays if markets crash.',1,'Insured'],['stay','Do nothing. Markets always bounce back in the end.',0,'Sat tight']],
   vs:{sell:'You sold it all. Ackman bought insurance.',hedge:'Same as Ackman: you bought insurance.',stay:'You sat tight. Ackman bought insurance.'},
   E:{sell:'Safe from the crash, but you must guess when to buy back in.',hedge:'You stay invested, and the insurance cushions a fall.',stay:'True in the long run, but you take the full hit on the way down.'},
   did:'Ackman thought about selling everything, but bought insurance instead.',bb:'hedge', me:'You protect yourself without running away.'},
- {when:'Early March 2020',pre:'Insurance against companies failing to pay their debts is cheap right now. Few people are worried yet.',q:'How much do you spend?',
+ {when:'Early March 2020',pre:'Say you want insurance too: cover in case companies can’t pay their debts. It’s cheap right now. Few people are worried yet.',q:'How much do you spend?',
   o:[['half','A medium amount, enough to cover about half your fund.',0,'Half cover'],['big','A lot. If the crash comes, you want to make a fortune.',-1,'Bet big'],['small','A tiny slice of your fund, for a huge payout if things go wrong.',1,'Small cost']],
   vs:{half:'You spent a medium amount. Ackman spent a tiny slice.',big:'You bet big. Ackman spent a tiny slice.',small:'Same as Ackman: a small cost.'},
   E:{half:'Reasonable, but it costs more than you need to.',big:'Huge payout if you’re right, but a big loss if the crash never comes.',small:'If you’re wrong, you lose very little. If you’re right, it pays off hugely.'},
   did:'Ackman paid about $27 million for his insurance.',bb:'small', me:'You pay a little for a lot of protection.'},
- {when:'23 March 2020',pre:'Markets are down about 30%. Your insurance is now worth billions.',q:'What now?',
+ {when:'23 March 2020',pre:'Say you bought that insurance too. Markets are down about 30%. And your insurance is now worth billions.',q:'How do you play a 30% crash?',
   o:[['shop','Cash in, and buy great companies at bargain prices.',1,'Shopped'],['keep','Keep the insurance. The crash could get even worse.',0,'Kept it'],['cash','Cash in, and sit safely in cash until things calm down.',-1,'Sat in cash']],
   vs:{shop:'Same as Ackman: you went shopping.',keep:'You kept the insurance. Ackman went shopping.',cash:'You sat in cash. Ackman went shopping.'},
   E:{shop:'Scary, but bargains like this are rare.',keep:'It might pay more, but the price of insurance can drop fast.',cash:'Safe, but you may miss the rebound.'},
@@ -181,8 +181,8 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Ackman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In early 2020, <b>a new virus</b> began spreading around the world.']},
-  {cls:'deep open', lines:['One investor <b>saw the storm</b> before most of the crowd.']},
-  {cls:'deep open', lines:['This time, <b>you</b> see it coming.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['One investor saw <b>a storm</b> coming.']},
+  {cls:'deep open', lines:['This is the story of <b>one stormy month</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:UMBRB('32%'), lines:['Umbrella'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:HOTELA('24%'), kicker:'New York, early 2020', lines:['You’re Bill Ackman, boss of the investment fund Pershing Square.','You own <b>big stakes</b> in hotels, restaurants and stores.'], chips:['🏨 Hotel stocks','🍔 Restaurant stocks','🔎 Deep research'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:STORMA('26%'), kicker:'January 2020', lines:['You start following the virus closely.','By February, you believe much of the world will have to <b>shut down</b>.']},

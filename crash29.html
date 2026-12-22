@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Summer 1929',pre:'Your broker says: put down just 10%, and borrow the rest from me.',q:'How do you invest your $1,000?',
+ {when:'Summer 1929',pre:'Your broker, who buys stocks for you, says: put down just 10%, and borrow the rest from me.',q:'How do you invest your $1,000?',
   o:[['cash','Buy $1,000 of stock, with no loan.',1,'No loan'],['margin','Put it all down, and buy $10,000 of stock.',-1,'Borrowed 90%'],['bank','Leave it in the bank for now.',0,'Waited']],
   vs:{cash:'You beat the crowd: no loan.',margin:'Same as the crowd: you borrowed 90%.',bank:'You waited. The crowd borrowed to buy.'},
   E:{cash:'Smaller gains, but no wipe‑out.',margin:'Ten times the gains, and ten times the risk.',bank:'Safe for now, but you miss the boom.'},
   did:'Hundreds of thousands bought on loans.',bb:'margin', me:'You never let a loan decide your fate.'},
- {when:'25 Oct 1929',pre:'The bankers stopped the panic. Prices are almost back where they were.',q:'What do you do?',
+ {when:'25 Oct 1929',pre:'Say you own stocks too. The bankers stopped the panic. And prices are almost back where they were.',q:'What happens to your stocks now?',
   o:[['half','Sell half, and keep the rest.',0,'Sold half'],['hold','Hold on. The bankers have it under control.',-1,'Held on'],['sell','Use the bounce to sell, and pay off any loans.',1,'Sold out']],
   vs:{half:'You sold half. The crowd held on.',hold:'Same as the crowd: you held on.',sell:'You beat the crowd: you sold.'},
   E:{half:'A middle path, with half still at risk.',hold:'If the rescue works, you’re fine. If not…',sell:'You may miss a rebound, but you’re safe.'},
   did:'The panic seemed over, and many held on.',bb:'hold', me:'You take a second chance when it comes.'},
- {when:'July 1932',pre:'Stocks are down 89% from the top. Nobody wants them.',q:'What do you do?',
+ {when:'July 1932',pre:'Almost three years have passed. Stocks are down 89% from the top. Nobody wants them.',q:'What are stocks worth to you now?',
   o:[['never','Stay away from stocks. They burned everyone.',-1,'Stayed away'],['slow','Buy a little each month, in many strong companies.',1,'Bought slowly'],['all','Put all your savings in at once. It can’t get worse.',0,'All in']],
   vs:{never:'Same as the crowd: you stayed away.',slow:'You beat the crowd: you bought slowly.',all:'You went all in. The crowd stayed away.'},
   E:{never:'No more pain, but no recovery either.',slow:'Scary, but you buy near the bottom, bit by bit.',all:'Bold, but if it drops more, it all hurts.'},
@@ -182,10 +182,10 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1929, America was sure stock prices could <b>only go up</b>.']},
   {cls:'deep open', lines:['Then came <b>one week</b> in October.']},
-  {cls:'deep open', lines:['Now <b>you</b> are in the crowd.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>the crowd</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:TICKER29('30%'), lines:['Black Thursday'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:CLERK29('26%'), kicker:'New York, 1929', lines:['You’re a young office clerk with $1,000 saved (an example).','Everyone you know seems to be <b>getting rich</b> on stocks.'], chips:['💵 $1,000','📈 A hot market','🗞️ Hot tips'], chipsLabel:'What you have'},
-  {cls:'cream', fx:'buzz', art:UP29('28%'), kicker:'The boom', lines:['In nine years, the Dow has risen about <b>tenfold</b>.','A newspaper says public demand for stocks seems endless.']},
+  {cls:'cream', fx:'buzz', art:UP29('28%'), kicker:'The boom', lines:['In nine years, the Dow, America’s main share index, has risen about <b>tenfold</b>.','A newspaper says public demand for stocks seems endless.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:LOAN29('30%'), kicker:'Money word', lines:['A <b>margin call</b> is when your broker demands more cash because your stocks fell.','If you can’t pay, they sell your stocks, at any price.']},
   {cls:'cream', fx:'buzz', art:PANIC29('28%'), kicker:'24 October 1929', lines:['Panic. A record 12.9 million shares change hands.','At noon, top bankers send a man to buy big blocks of stock. <b>Prices bounce back.</b>']},

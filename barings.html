@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'July 1992',pre:'A new teammate sells 20 contracts instead of buying them. The mistake costs £20,000.',q:'What do you do?',
+ {when:'July 1992',pre:'A new teammate sells 20 contracts instead of buying them. The mistake costs £20,000. And nobody else has noticed.',q:'What happens to the mistake?',
   o:[['hide','Park it in a quiet error account, and fix it later.',-1,'Hid it'],['tell','Report it to London today. Small loss, owned fast.',1,'Told London'],['win','Make a quick trade to win it back, then tell London.',0,'Won it back']],
   vs:{hide:'Same as Leeson: you hid it.',tell:'You beat Leeson: you told London.',win:'You traded first. Leeson hid it.'},
   E:{hide:'No awkward call today, but now there’s a secret.',tell:'An awkward call, but nothing to hide.',win:'Might work, but you risk more to fix it.'},
   did:'Leeson hid it in error account 88888.',bb:'hide', me:'You own mistakes while they’re small.'},
- {when:'Late 1994',pre:'The hole needs cash, fast. London still thinks your Japan bets are making a fortune.',q:'What do you do?',
+ {when:'Late 1994',pre:'Say you’re hiding those losses too. The hole needs cash, fast. And London still thinks your Japan bets are making a fortune.',q:'How do you deal with the hole?',
   o:[['slow','Try to win it back slowly, with small, careful trades.',0,'Small trades'],['calm','Sell options that pay you now, if Japan’s market stays calm.',-1,'Bet calm'],['confess','Tell London everything, before it gets any bigger.',1,'Confessed']],
   vs:{slow:'You went slow. Leeson bet on calm.',calm:'Same as Leeson: you bet on calm.',confess:'You beat Leeson: you confessed.'},
   E:{slow:'Safer, but the hole stays hidden and keeps costing.',calm:'Quick cash, but a shock could cost a fortune.',confess:'Painful, but the bank can still fix it.'},
   did:'He sold options betting Japan’s market stays calm.',bb:'calm', me:'You come clean before it grows.'},
- {when:'Jan 1995',pre:'Days after the earthquake, Japan’s market is sliding. Your bets are losing.',q:'What do you do?',
+ {when:'Jan 1995',pre:'Days after the earthquake, Japan’s market is sliding. And your bets are losing.',q:'What happens to your Japan bets?',
   o:[['cut','Close the bets now, and take the loss.',1,'Cut'],['hedge','Keep the bets, but buy protection from bigger falls.',0,'Hedged'],['more','Buy far more, betting Japan bounces back.',-1,'Doubled']],
   vs:{cut:'You beat Leeson: you cut your losses.',hedge:'You hedged. Leeson bought more.',more:'Same as Leeson: you bought more.'},
   E:{cut:'It hurts, but the bleeding stops.',hedge:'Costly, but it limits the damage.',more:'If Japan rebounds, you’re saved. If not, the bank is gone.'},
@@ -179,16 +179,16 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Leeson</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1995, one young man broke a bank that had stood for <b>233 years</b>.']},
+  {cls:'deep open', lines:['One British bank had stood for <b>over 200 years</b>.']},
   {cls:'deep open', lines:['Even the <b>Queen</b> banked there.']},
-  {cls:'deep open', lines:['Now <b>you</b> are that young man.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of its <b>rising star</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:SCREEN8('34%'), lines:['Five Eights'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:PITF('28%'), kicker:'Singapore, 1992', lines:['You’re Nick Leeson, 25, running Barings Bank’s new trading desk.','From Singapore, your desk bets on Japan’s stock market. You also run the team that <b>checks the trades</b>.'], chips:['📈 Traders','🧾 Checkers','⭐ Trust'], chipsLabel:'What you have'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:SPLITB('30%'), kicker:'Money word', lines:['The <b>back office</b> checks every trade the traders make.','You run both sides. So nobody really checks you.']},
-  {cls:'cream', fx:'buzz', art:HOLEB('28%'), kicker:'End of 1994', lines:['The hidden losses have grown to <b>£208 million</b>.','London thinks your desk is making big profits.']},
+  {cls:'deep', fx:'thud', art:SPLITB('30%'), kicker:'Money word', lines:['The <b>back office</b> checks every trade the traders make.','Leeson runs both sides. So nobody really checks him.']},
+  {cls:'cream', fx:'buzz', art:HOLEB('28%'), kicker:'End of 1994', lines:['The hidden losses have grown to <b>£208 million</b>.','But London thinks his desk is making big profits.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:QUAKEC('30%'), kicker:'17 January 1995', lines:['A deadly <b>earthquake</b> strikes Kobe, Japan.','Japan’s stock market, the one your bets ride on, starts to fall.']},
+  {cls:'deep', fx:'thud', art:QUAKEC('30%'), kicker:'17 January 1995', lines:['A deadly <b>earthquake</b> strikes Kobe, Japan.','Japan’s stock market, the one Leeson’s bets ride on, starts to fall.']},
   {cls:'green', call:2},
   {cls:'cream', fx:'thud', art:ONEPB('28%'), kicker:'February 1995', lines:['London finds account 88888. Losses: <b>£827 million</b>.','Barings collapses, and a Dutch bank, ING, buys it for £1.']},
   {cls:'green', art:GUARDB('28%'), kicker:'The real story', lines:['Banks around the world <b>learned from it</b>.','Today, the people who trade and the people who check them are kept apart.']},

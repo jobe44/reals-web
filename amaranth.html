@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2004',pre:'You want to hire a star natural gas trader. He has made big profits before, but once lost $51 million in a single week.',q:'What do you do?',
+ {when:'2004',pre:'You could hire a star natural gas trader. He has made big profits before. But he once lost $51 million in a single week.',q:'How do you deal with this star?',
   o:[['limits','Hire him, with strict loss limits and a second pair of eyes on his trades.',1,'Hired, with limits'],['free','Hire him, and give him freedom. Stars do their best work without rules.',-1,'Free rein'],['pass','Pass on him. A bad week like that is a warning sign.',0,'Passed']],
   vs:{limits:'You beat Amaranth: you hired him with limits.',free:'Same as Amaranth: you gave him free rein.',pass:'You passed. Amaranth hired him, and gave him room.'},
   E:{limits:'He may grumble, but one bad week can’t sink you.',free:'He can make a fortune, or lose one.',pass:'Safe, but you may miss a real talent.'},
   did:'Amaranth hired Brian Hunter, and later let him run its energy trading from Calgary, in Canada.',bb:'free', me:'You give stars limits, not free rein.'},
- {when:'Early 2006',pre:'Your star made about $1 billion last year. He wants much more of the fund’s money to trade.',q:'What do you do?',
+ {when:'Early 2006',pre:'Say he works for you too. He made about $1 billion last year. Now he wants much more of the fund’s money to trade.',q:'How much do you trust him with?',
   o:[['cap','Keep his share capped, however well he does.',1,'Capped'],['match','Grow his desk, but only as fast as the rest of the fund.',0,'Grew slowly'],['more','Give him much more. Back your best performer.',-1,'Gave him more']],
   vs:{cap:'You beat Amaranth: you kept him capped.',match:'You grew him slowly. Amaranth let his bets grow huge.',more:'Same as Amaranth: you gave him more.'},
   E:{cap:'He may want to leave, but no single desk can sink the fund.',match:'Sensible, but his share still grows bigger every year.',more:'His profits grow, but so does your risk.'},
   did:'Amaranth let natural gas bets grow until they dominated the whole fund.',bb:'more', me:'You cap any one bet, however well it’s doing.'},
- {when:'Late August 2006',pre:'Your star is up about $2 billion this year. His bets are still huge.',q:'What do you do?',
+ {when:'Late August 2006',pre:'Your star is up about $2 billion this year. And his bets are still huge.',q:'What happens to his giant bets?',
   o:[['half','Keep the bets, but set a loss limit that forces a cut.',0,'Set a limit'],['hold','Keep the bets running. He’s been right before.',-1,'Kept going'],['bank','Shrink the bets hard now, and lock in most of the $2 billion.',1,'Banked it']],
   vs:{half:'You set a limit. Amaranth kept the bets running.',hold:'Same as Amaranth: you kept going.',bank:'You beat Amaranth: you banked it.'},
   E:{half:'Better than nothing, but gas prices can jump past a limit in a single day.',hold:'It worked before, but gains on paper can vanish fast.',bank:'You may leave money behind, but you keep what you’ve won.'},
@@ -181,8 +181,8 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Amaranth</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2006, a <b>$9 billion</b> fund trusted one young trader.']},
-  {cls:'deep open', lines:['Within weeks, it had lost about <b>two‑thirds</b> of its money.']},
-  {cls:'deep open', lines:['This time, <b>you</b> run the fund.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In one week, his old team had lost <b>$51 million</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a star</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:FLAMEB('30%'), lines:['Gas Leak'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:DESKA('28%'), kicker:'Connecticut, 2004', lines:['You run Amaranth Advisors, a fast‑growing hedge fund.','It makes money from <b>many different kinds</b> of trades.'], chips:['💰 Billions to invest','📊 Many strategies','🏆 Star traders'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:STARA('24%'), kicker:'The star', lines:['Brian Hunter, a young Canadian, is a natural gas <b>trading whiz</b>.','But in one week in 2003, his team at Deutsche Bank lost $51 million.']},
@@ -192,7 +192,7 @@ const S=[
   {cls:'deep', fx:'thud', art:BASKETA('30%'), kicker:'The big idea', lines:['<b>Concentration risk</b> is when too much money rides on one kind of bet.','If that bet goes wrong, everything goes wrong together.']},
   {cls:'cream', fx:'buzz', art:SUMMERA('26%'), kicker:'Summer 2006', lines:['In May, Hunter loses nearly $1 billion. Over the summer, he wins it back, and more.','By late August, he’s up about <b>$2 billion</b> for the year.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:DROPA('28%'), kicker:'September 2006', lines:['Mild weather, no big hurricanes, and plenty of gas in storage. <b>Prices fall.</b>','The fund loses more than $6 billion, and closes.']},
+  {cls:'deep', fx:'thud', art:DROPA('28%'), kicker:'September 2006', lines:['Mild weather. No big hurricanes. Plenty of gas in storage. <b>Prices fall.</b>','The fund loses more than $6 billion, and closes.']},
   {cls:'green', art:BACKA('28%'), kicker:'The real story', lines:['The damage <b>didn’t spread</b>. Markets took it in their stride.','Over the next ten years, about 90% of the fund’s remaining money was returned to its investors.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
