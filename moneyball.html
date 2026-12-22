@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Winter 2001',pre:'Your three best players have left for richer teams. You have about $40 million for the whole team.',q:'How do you replace them?',
+ {when:'Winter 2001',pre:'Three stars gone. A new season is coming. And you have about $40 million for the whole team.',q:'How do you replace them?',
   o:[['star','Spend most of the budget on one proven star.',-1,'One star'],['obp','Sign cheap players whose stats show they get on base.',1,'Cheap'],['youth','Rebuild with young players from your own system.',0,'Youth']],
   vs:{star:'You bought a star. Beane went cheap and smart.',obp:'Same as Beane: you went cheap and smart.',youth:'You went young. Beane went cheap and smart.'},
   E:{star:'Fans love it. But one injury, and your season is gone.',obp:'Other teams ignore these players, so they’re cheap. But they win games.',youth:'Good for the future. But kids rarely win right away.'},
   did:'Beane signed overlooked players like Scott Hatteberg and David Justice, who were good at getting on base.',bb:'obp', me:'You find value where others don’t look.'},
- {when:'Spring 2002',pre:'Your experienced scouts don’t like your picks. They judge players by how they look and play.',q:'Whose view wins?',
+ {when:'Spring 2002',pre:'Your scouts, the experts who find new players, don’t like your picks. They judge players by how they look and play.',q:'Whose view wins?',
   o:[['scouts','Let the scouts decide. They know the game best.',-1,'Scouts'],['data','Overrule them, and pick players by the numbers.',0,'Numbers'],['both','Use numbers to shortlist, and scouts to check them.',1,'Use both']],
   vs:{scouts:'You trusted the scouts. Beane trusted the numbers.',data:'Same as Beane: you trusted the numbers.',both:'You used both. Beane leaned on the numbers.'},
   E:{scouts:'Experience matters. But everyone else is doing the same.',data:'Bold, and cheap. But you lose what a good eye can see.',both:'Numbers find the hidden gems. Scouts catch what numbers miss.'},
   did:'Beane leaned hard on statistics, often over his scouts’ views.',bb:'data', me:'You mix numbers with experience.'},
- {when:'May 2002',pre:'After 46 games, your team has won just 20. Fans and reporters say your idea has failed.',q:'What do you do?',
+ {when:'May 2002',pre:'46 games played. Only 20 won. Fans and reporters say your idea has failed.',q:'What do you do?',
   o:[['stick','Stick with the plan, and make small fixes.',1,'Stayed'],['trade','Trade young talent for a big-name star, fast.',-1,'Star trade'],['coach','Fire the manager, to shake the team up.',0,'Fired coach']],
   vs:{stick:'Same as Beane: you stuck with it.',trade:'You bought a star. Beane stuck with it.',coach:'You fired the coach. Beane stuck with it.'},
   E:{stick:'A long season evens out bad luck. Small fixes, not panic.',trade:'Feels like action, but costs your future, and your budget.',coach:'A fresh face can help, but the plan is still the same.'},
@@ -174,17 +174,17 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Beane</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A baseball team with one of the <b>smallest budgets</b> won 20 games in a row.']},
-  {cls:'deep open', lines:['Its secret was a number most <b>teams ignored</b>.']},
-  {cls:'deep open', lines:['This is how numbers <b>beat money</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This baseball team had one of the <b>smallest budgets</b>. It won 20 games in a row.']},
+  {cls:'deep open', lines:['The New York Yankees spent about <b>three times</b> as much.']},
+  {cls:'deep open', lines:['This is how the <b>underdogs</b> took on the giants.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BALL('42%'), lines:['Moneyball'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:SCALE('50%'), kicker:'2001', lines:['You’re Billy Beane, the boss of the Oakland A’s baseball team.','The New York Yankees spend about $126 million a year on players. You spend about $40 million.','And your three best players have just signed with richer teams.']},
+  {cls:'cream', art:SCALE('50%'), kicker:'2001', lines:['You’re Billy Beane, the boss of the Oakland A’s baseball team.','Teams score runs by getting players round the bases, and the best players cost a lot. The New York Yankees spend about $126 million a year on players. You have about $40 million.','And your three best players? Gone, to richer teams.']},
   {cls:'green', call:0},
-  {cls:'cream', art:BOARD('46%'), kicker:'The secret', lines:['Getting on base.','Your team values <b>on-base percentage</b>: how often a batter reaches base. Getting on base leads to runs.','Other teams pay more for big swings and speed. So players who just get on base are <b>undervalued</b>: worth more than their price.']},
+  {cls:'cream', art:BOARD('46%'), kicker:'The secret', lines:['Getting on base.','Your team values <b>on-base percentage</b>: how often a batter reaches base. Getting on base leads to runs.','Other teams pay more for big swings and speed. So players who just get on base are <b>undervalued</b>: worth more than their price.','But not everyone in your own team is convinced.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SCOUT('44%'), kicker:'May 2002', lines:['A bad start.','The season starts badly. Reporters say your numbers don’t work.']},
+  {cls:'cream', art:SCOUT('44%'), kicker:'May 2002', lines:['A bad start.','The new season starts, and you lose more games than you win.','Reporters say your numbers don’t work. Now the pressure is on you.']},
   {cls:'green', call:2},
-  {cls:'cream', art:STREAK('54%'), kicker:'The real story', lines:['A record run.','From August to September, the A’s won 20 games in a row, an American League record. They finished with 103 wins, as many as the Yankees.','The Red Sox then offered Beane $12.5 million over five years to join them. He stayed. Boston used his ideas, and in 2004 won its first World Series in 86 years.']},
+  {cls:'cream', art:STREAK('54%'), kicker:'The real story', lines:['Twenty in a row.','From August to September, the A’s won 20 straight games, an American League record at the time. They finished with 103 wins, as many as the Yankees.','The Red Sox then offered Beane $12.5 million over five years to join them. He stayed. Boston used his ideas, and in 2004 won its first World Series in 86 years.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

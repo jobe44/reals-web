@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Mid-1970s',pre:'Your last film was a hit, so you’re in demand. Your agent says you could ask Fox for far more than the $150,000 you agreed to direct.',q:'What do you ask for?',
+ {when:'Mid-1970s',pre:'You agreed to direct Star Wars for $150,000. Then your last film became a hit. Your agent says you could now ask Fox for far more.',q:'What do you ask for?',
   o:[['box','Ask for a share of the ticket sales, like top directors do.',0,'Ticket share'],['rights','Keep your fee, and ask to own the toys and any sequels.',1,'Kept the rights'],['shop','Take it to another studio. You’re hot now; get a bigger offer.',-1,'Shopped around']],
   vs:{box:'You asked for a ticket share. Lucas kept the rights.',rights:'Same as Lucas: you kept the rights.',shop:'You shopped around. Lucas kept the rights.'},
   E:{box:'Smart. But ticket money stops when the film leaves cinemas.',rights:'Toys and sequels can earn for decades, if the film is a hit.',shop:'Other studios had already said no. The film might never get made.'},
   did:'Lucas kept his $150,000 fee and asked to keep the merchandising and sequel rights. Fox agreed.',bb:'rights', me:'You bet on your own idea.'},
- {when:'1978',pre:'Your sequel rights go back to Fox unless the next film starts within two years. A sequel will cost millions.',q:'How do you make it?',
+ {when:'1978',pre:'The clock is ticking. Start the next film within two years, or your sequel rights go back to Fox. And it will cost millions.',q:'How do you make it?',
   o:[['fox','Let Fox pay for it, and take a share of the profits.',0,'Fox paid'],['stop','Stop at one film, and enjoy the money you made.',-1,'Stopped'],['self','Pay for it yourself, with bank loans, and keep control.',1,'Paid for it']],
   vs:{fox:'You let Fox pay. Lucas paid for it himself.',stop:'You stopped at one. Lucas paid for it himself.',self:'Same as Lucas: you paid for it yourself.'},
   E:{fox:'Less risk for you. But Fox gets a big say, and a big share.',stop:'No risk. But the rights go back, and so does the future.',self:'Huge risk if it flops. But if it works, it’s all yours.'},
   did:'Lucas paid for the sequel himself, using his profits and bank loans.',bb:'self', me:'You keep control of what you build.'},
- {when:'2012',pre:'You’re 68 and want to step back. Disney offers $4.05 billion for your company, half in cash, half in Disney shares.',q:'What do you do?',
+ {when:'2012',pre:'You’re 68 and want to step back. Disney puts $4.05 billion on the table for your company, Lucasfilm. Half in cash, half in Disney shares.',q:'What do you do?',
   o:[['cash','Ask for all of it in cash.',0,'All cash'],['keep','Refuse, and keep running it yourself.',-1,'Kept running it'],['shares','Accept, with half in Disney shares.',1,'Took shares']],
   vs:{cash:'You took all cash. Lucas took shares.',keep:'You kept running it. Lucas sold.',shares:'Same as Lucas: you took shares.'},
   E:{cash:'Simple and certain. But you miss Disney’s growth.',keep:'Your baby stays yours, but who runs it after you?',shares:'You still own a piece of what comes next.'},
@@ -175,18 +175,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Lucas</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A young director turned down a big <b>pay rise</b>.']},
-  {cls:'deep open', lines:['He asked for <b>the toys</b> instead.']},
-  {cls:'deep open', lines:['This is how a small ask <b>made billions</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A young director wanted to make <b>a space film</b>.']},
+  {cls:'deep open', lines:['Even the studio <b>wasn’t sure</b> about it.']},
+  {cls:'deep open', lines:['This is how one deal <b>made billions</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:TOY('34%'), lines:['Toy Rights'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CLAP('42%'), kicker:'The 1970s', lines:['You’re George Lucas.','Your film American Graffiti is a surprise hit. Now 20th Century Fox will make your space adventure, Star Wars.','Fox isn’t sure about it. And films back then rarely made money from toys.']},
-  {cls:'cream', art:DEAL('44%'), kicker:'The fine print', lines:['Two kinds of rights.','<b>Merchandising rights</b> let you control the toys, T-shirts and games made from your film.','<b>Sequel rights</b> let you decide what happens next.']},
+  {cls:'cream', art:CLAP('42%'), kicker:'The 1970s', lines:['You’re George Lucas.','Your film American Graffiti is a surprise hit. Now 20th Century Fox will make your space adventure, Star Wars.','But Fox isn’t sure about it. And in the 1970s, films rarely make money from toys.']},
+  {cls:'cream', art:DEAL('44%'), kicker:'The fine print', lines:['Two kinds of rights.','<b>Merchandising rights</b> let you control the toys, T-shirts and games made from your film.','<b>Sequel rights</b> let you decide what happens next.','Now it’s time to talk money.']},
   {cls:'green', call:0},
-  {cls:'cream', art:EMPTYBOX('46%'), kicker:'Christmas 1977', lines:['The empty box.','Star Wars is a giant hit. The toy maker Kenner can’t make figures in time for Christmas.','So it sells a box with a certificate for figures to come. Kids buy it anyway.']},
+  {cls:'cream', art:EMPTYBOX('46%'), kicker:'Christmas 1977', lines:['The empty box.','Star Wars is a giant hit. But Christmas is coming, and the toy maker Kenner can’t make the figures in time.','So it sells a box with a certificate for figures to come. Kids buy it anyway. Now, what about the next film?']},
   {cls:'green', call:1},
-  {cls:'cream', art:REEL('48%'), kicker:'The sequel', lines:['A big bet.','The Empire Strikes Back goes over budget, from $15 million to $33 million. The banks get nervous, and Fox helps secure the loan.','It becomes a hit, and Lucas keeps control.']},
+  {cls:'cream', art:REEL('48%'), kicker:'The sequel', lines:['The bet gets bigger.','The Empire Strikes Back goes over budget, from $15 million to $33 million. The banks get nervous. Fox steps in to help secure the loan.','Then the film opens. It’s a hit, and you keep control. Decades later, a giant comes calling.']},
   {cls:'green', call:2},
-  {cls:'cream', art:GALAXY('54%'), kicker:'The real story', lines:['The rules changed.','Lucas sold Lucasfilm, which he owned 100%, to Disney for $4.05 billion.','Today, studios plan the toys, games and sequels from day one. Lucas helped write that playbook.']},
+  {cls:'cream', art:GALAXY('54%'), kicker:'The real story', lines:['The rules changed.','Lucas owned 100% of Lucasfilm. Disney paid $4.05 billion for it.','Today, studios plan the toys, games and sequels from day one. Lucas helped write that playbook.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

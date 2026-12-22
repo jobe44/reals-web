@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'October 2010',pre:'LVMH says it wants to be a friendly, long-term shareholder. Your share price has jumped.',q:'How do you respond?',
+ {when:'October 2010',pre:'LVMH says it comes as a friend, a long-term shareholder. Your share price has jumped. Now your family has to answer.',q:'How do you respond?',
   o:[['welcome','Welcome them. A strong partner could help you grow.',0,'Welcomed them'],['refuse','Say clearly they’re not welcome, and stay independent.',1,'Said no'],['sell','Sell some of your own shares while the price is high.',-1,'Sold some']],
   vs:{welcome:'You welcomed them. Hermès said no.',refuse:'Same as Hermès: you said no.',sell:'You sold some. Hermès said no.'},
   E:{welcome:'Friendly, but each share they buy brings them closer to control.',refuse:'A clear signal: the family isn’t for sale.',sell:'Nice profit, but every share you sell could end up with LVMH.'},
   did:'Hermès called the move hostile and made clear the family wanted to stay independent.',bb:'refuse', me:'You know what you won’t sell.'},
- {when:'2011',pre:'LVMH passes 20%. Your family owns about 70%, but it’s spread across about 50 relatives. Any of them could sell.',q:'How do you protect control?',
+ {when:'2011',pre:'LVMH passes 20%. Your family still owns about 70%. But that’s spread across about 50 relatives, and any of them could sell.',q:'How do you protect control?',
   o:[['pool','Pool over half the shares in a family company, locked for 20 years.',1,'Pooled shares'],['trust','Trust each relative to keep their shares.',-1,'Trusted relatives'],['issue','Issue new shares to shrink LVMH’s slice.',0,'Issued shares']],
   vs:{pool:'Same as Hermès: you pooled the shares.',trust:'You trusted relatives. Hermès pooled the shares.',issue:'You issued shares. Hermès pooled the shares.'},
   E:{pool:'Nobody can sell alone. Control is locked in.',trust:'Family feels united, but it takes only a few sellers.',issue:'LVMH’s slice shrinks, but so does the family’s.'},
   did:'The family put 50.2% of Hermès into a holding company called H51, locked for 20 years.',bb:'pool', me:'You lock in control before it’s tested.'},
- {when:'September 2014',pre:'A senior judge proposes a deal: LVMH gives all its Hermès shares to its own shareholders, and can’t buy any for five years.',q:'What do you do?',
+ {when:'September 2014',pre:'Almost four years in, a way out. A senior judge proposes a deal: LVMH gives all its Hermès shares to its own shareholders, and can’t buy any for five years.',q:'What do you do?',
   o:[['buy','Offer to buy LVMH’s whole stake yourselves.',-1,'Bought it back'],['sue','Refuse, and keep suing to punish LVMH.',0,'Kept suing'],['accept','Accept, and get back to making things.',1,'Accepted']],
   vs:{buy:'You bought it back. Hermès accepted.',sue:'You kept suing. Hermès accepted.',accept:'Same as Hermès: you accepted.'},
   E:{buy:'Total control, but it would cost billions of euros.',sue:'Satisfying, but years more of court, and no clear prize.',accept:'The threat goes away, and you can focus on the business.'},
@@ -176,18 +176,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hermès</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A luxury giant <b>quietly</b> bought a big slice of a family fashion house.']},
+  {cls:'deep open', lines:['A luxury giant quietly bought <b>a big slice</b> of a family fashion house.']},
   {cls:'deep open', lines:['The boss found out <b>just hours before</b> the world did.']},
-  {cls:'deep open', lines:['This is how a family <b>defended</b> its house.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of a <b>family under siege</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:GIFTBOX('40%'), lines:['The Hermès Raid'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:SCARF('46%'), kicker:'October 2010', lines:['You’re part of the Hermès family.','Your family has run the French luxury house for generations, famous for its scarves and handbags.','Together, your relatives own around 70% of the shares.']},
-  {cls:'cream', art:PIE2('50%'), kicker:'The surprise', lines:['A stake in the dark.','LVMH, the world’s biggest luxury group, reveals it owns about 17% of Hermès.','It used <b>equity swaps</b>: deals that track a share’s price without owning it yet, so the stake didn’t have to be announced.']},
+  {cls:'cream', art:SCARF('46%'), kicker:'October 2010', lines:['You’re part of the Hermès family.','For generations, your family has run this French luxury house, famous for its scarves and handbags.','Together, your relatives own around 70% of the shares. That sounds safe.']},
+  {cls:'cream', art:PIE2('50%'), kicker:'The surprise', lines:['A stake in the dark.','Then LVMH, the world’s biggest luxury group, drops a bombshell. It owns about 17% of Hermès.','It used <b>equity swaps</b>: deals that track a share’s price without owning it yet, so the stake didn’t have to be announced.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SHOP('50%'), kicker:'2011', lines:['Still buying.','LVMH keeps buying shares from the public. If enough relatives sell, it could one day take control.']},
+  {cls:'cream', art:SHOP('50%'), kicker:'2011', lines:['Still buying.','Friend or not, LVMH keeps buying shares from the public.','If enough of your relatives sell too, it could one day take control. And you have a lot of relatives.']},
   {cls:'green', call:1},
-  {cls:'cream', art:GAVEL('46%'), kicker:'2013', lines:['The watchdog.','France’s market regulator fines LVMH €8 million for failing to tell the market how it built its stake. It’s the regulator’s biggest fine of its kind.']},
+  {cls:'cream', art:GAVEL('46%'), kicker:'2013', lines:['The watchdog bites.','France’s market regulator fines LVMH €8 million for failing to tell the market how it built its stake. It’s the regulator’s biggest fine of its kind.','But LVMH still has its shares.']},
   {cls:'green', call:2},
-  {cls:'cream', art:LOCK2('34%'), kicker:'The real story', lines:['Still in the family.','LVMH handed out its Hermès shares in December 2014, and still made a gain of around €3 billion on them.','Hermès stayed independent, with the family in control.']},
+  {cls:'cream', art:LOCK2('34%'), kicker:'The real story', lines:['Still in the family.','LVMH handed out its Hermès shares in December 2014. It still made a gain of around €3 billion on them.','And Hermès? Still independent, with the family in control.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

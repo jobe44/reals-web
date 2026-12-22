@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'January 1999',pre:'LVMH now owns 34% of Gucci. Arnault says he’s friendly, and wants seats on your board.',q:'How do you respond?',
+ {when:'January 1999',pre:'LVMH owns 34% of Gucci. Arnault says he’s friendly. But he also wants seats on your board, the group with a say in Gucci’s biggest decisions.',q:'How do you respond?',
   o:[['buy','Offer to buy his shares back, at a small premium.',0,'Bought back'],['trust','Take him at his word. He says he’s only investing.',-1,'Trusted him'],['sign','Ask him to sign a deal that caps his stake and seats.',1,'Asked to sign']],
   vs:{buy:'You offered to buy back. De Sole asked him to sign.',trust:'You trusted him. De Sole asked him to sign.',sign:'Same as De Sole: you asked him to sign.'},
   E:{buy:'Could end it fast, but it costs Gucci a lot of cash.',trust:'Polite. But nothing stops him buying more shares tomorrow.',sign:'A friendly investor signs easily. If he won’t, you learn his plan.'},
   did:'De Sole sent Arnault a written deal to cap his stake. It came back unsigned.',bb:'sign', me:'You test promises by putting them in writing.'},
- {when:'February 1999',pre:'Arnault won’t sign, and he could keep buying. You need to act fast.',q:'What do you do?',
+ {when:'February 1999',pre:'Arnault won’t sign. He could buy more shares any day. You need to move fast.',q:'What do you do?',
   o:[['esop','Issue new shares to an employee trust, to shrink his vote.',0,'New shares'],['full','Tell him to bid for all of Gucci, at a full price.',1,'Full bid'],['press','Go public, and rally other shareholders against him.',-1,'Went public']],
   vs:{esop:'Same as De Sole: you issued new shares.',full:'You asked for a full bid. De Sole issued new shares.',press:'You went public. De Sole issued new shares.'},
   E:{esop:'It works fast. But it starts a long, costly fight in court.',full:'If he wants control, every shareholder should be paid for it.',press:'Loud, but shareholders can’t stop him buying shares.'},
   did:'De Sole gave an employee trust the right to buy up to 37 million new Gucci shares.',bb:'esop', me:'You make sure control isn’t taken for free.'},
- {when:'March 1999',pre:'Another billionaire, François Pinault, offers $3 billion for 40% of Gucci, in new shares at $75 each.',q:'What do you do?',
+ {when:'March 1999',pre:'Pinault puts $3 billion on the table. In return, he wants 40% of Gucci, in new shares at $75 each.',q:'What do you do?',
   o:[['pinault','Take Pinault’s deal. Your team stays in charge.',1,'Took Pinault'],['wait','Wait. LVMH might soon offer more for everyone.',-1,'Waited'],['auction','Hold out, and ask both giants to bid higher.',0,'Held out']],
   vs:{pinault:'Same as De Sole: you took Pinault’s deal.',wait:'You waited. De Sole took Pinault’s deal.',auction:'You held out. De Sole took Pinault’s deal.'},
   E:{pinault:'$3 billion in cash, a strong partner, and the team that built Gucci stays.',wait:'Maybe. But Arnault keeps buying while you wait.',auction:'Could raise the price, but it could also scare Pinault away.'},
@@ -174,19 +174,19 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>De Sole</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A rival bought <b>a third</b> of Gucci without asking.']},
-  {cls:'deep open', lines:['So Gucci’s boss found <b>another billionaire</b>.']},
+  {cls:'deep open', lines:['A luxury giant grabbed <b>a third</b> of Gucci, without asking.']},
+  {cls:'deep open', lines:['Within weeks, <b>$3 billion</b> was on the table.']},
   {cls:'deep open', lines:['This is how Gucci <b>fought back</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BAG('48%'), lines:['The Gucci Battle'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:BAG('38%'), kicker:'1999', lines:['You’re Domenico De Sole, the boss of Gucci.','With designer Tom Ford, you’ve made Gucci exciting again. Sales are nearly $1 billion a year.','Gucci is on the stock market, so anyone can buy its shares.']},
-  {cls:'cream', art:PHONE('46%'), kicker:'The phone call', lines:['A surprise buyer.','LVMH, the world’s biggest luxury group, has been buying Gucci shares. Its boss, Bernard Arnault, calls it just an investment.','But it keeps buying. Soon it owns a 34% <b>stake</b>: the share of a company you own.']},
+  {cls:'cream', art:BAG('38%'), kicker:'1999', lines:['You’re Domenico De Sole, the boss of Gucci.','With designer Tom Ford, you’ve made Gucci exciting again. Sales are nearly $1 billion a year.','But Gucci is on the stock market. Anyone can buy its shares. Anyone.']},
+  {cls:'cream', art:PHONE('46%'), kicker:'The phone call', lines:['Someone is buying Gucci.','It’s LVMH, the world’s biggest luxury group. Its boss, Bernard Arnault, calls it just an investment.','But LVMH doesn’t stop. Soon it owns a 34% <b>stake</b>: the share of a company you own.']},
   {cls:'green', call:0},
-  {cls:'deep', art:UNSIGNED('40%'), kicker:'February 1999', lines:['No signature.','The deal comes back, but Arnault hasn’t signed it.','Now you know he wants more than an investment.']},
+  {cls:'deep', art:UNSIGNED('40%'), kicker:'February 1999', lines:['No signature.','The deal comes back. Arnault hasn’t signed it.','Now you know: he wants more than an investment.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SLICE('56%'), kicker:'How it works', lines:['A smaller slice.','When a company issues new shares, each old share owns a smaller part of it. That’s called <b>dilution</b>.','LVMH still has its shares, but they count for less. Arnault takes Gucci to court.']},
-  {cls:'cream', art:KNIGHT('34%'), kicker:'A white knight', lines:['A second billionaire calls.','François Pinault, Arnault’s great rival, wants to invest in Gucci too.','A friendly buyer who saves a company from a hostile one is called a <b>white knight</b>.']},
+  {cls:'cream', art:SLICE('56%'), kicker:'How it works', lines:['A smaller slice.','When a company issues new shares, each old share owns a smaller part of it. That’s called <b>dilution</b>.','LVMH still has its shares, but they count for less. Arnault hits back: he takes Gucci to court.']},
+  {cls:'cream', art:KNIGHT('34%'), kicker:'A white knight', lines:['Enter a second billionaire.','François Pinault, Arnault’s great rival, wants a piece of Gucci too. And he’s bringing billions.','A friendly buyer who saves a company from a hostile one is called a <b>white knight</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', art:BAG('38%'), kicker:'The real story', lines:['Everyone gets paid.','After two and a half years of court fights, they settled in 2001. Pinault’s company took control of Gucci.','Other shareholders were offered $101.50 a share, more than LVMH’s $85 bid. And LVMH sold its shares at a profit.']},
+  {cls:'cream', art:BAG('38%'), kicker:'The real story', lines:['Everyone gets paid.','The court fights dragged on for two and a half years. In 2001, they finally settled. Pinault’s company took control of Gucci.','Other shareholders were offered $101.50 a share, more than LVMH’s $85 bid. And LVMH sold its shares at a profit.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

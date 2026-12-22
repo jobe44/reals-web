@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'June 2023',pre:'A Saudi club reportedly offers about $400 million a year. Barcelona can’t afford you right now. Inter Miami, a young US club, can’t match the money, but has a different idea.',q:'What do you do?',
+ {when:'June 2023',pre:'A Saudi club reportedly offers about $400 million a year. Barcelona, your old club, can’t afford you right now. Inter Miami, a young US club, can’t match the money. But it has a different idea.',q:'What do you do?',
   o:[['miami','Join Inter Miami, and share in the growth you bring the league.',1,'Chose Miami'],['saudi','Take the Saudi offer, the biggest pay in football history.',0,'Chose Saudi'],['barca','Wait for Barcelona to find the money to bring you home.',-1,'Waited']],
   vs:{miami:'Same as Messi: you chose Miami.',saudi:'You chose Saudi. Messi chose Miami.',barca:'You waited for Barcelona. Messi chose Miami.'},
   E:{miami:'Less guaranteed money, but a whole league’s growth to share in.',saudi:'Enormous, certain money, but your earnings stop at the contract.',barca:'Your dream move, if the money ever appears. It might not.'},
   did:'Messi turned down the bigger offer and signed with Inter Miami.',bb:'miami', me:'You follow the growth, not just the biggest cheque.'},
- {when:'July 2023',pre:'You need a way to be paid well, inside the league’s rules.',q:'How do you get paid?',
+ {when:'July 2023',pre:'You’re giving up a fortune to be here. Now you need a way to be paid well, without breaking the league’s rules.',q:'How do you get paid?',
   o:[['salary','Push the club to pay the highest fixed salary it possibly can.',0,'Max salary'],['bonus','Take a huge one-off signing bonus, and a normal salary.',-1,'Big bonus'],['share','Take a smaller salary, plus a cut of new TV subscribers and shirt sales.',1,'A cut of sales']],
   vs:{salary:'You maxed the salary. Messi took a cut of sales.',bonus:'You took a bonus. Messi took a cut of sales.',share:'Same as Messi: you took a cut of sales.'},
   E:{salary:'Safe pay, but the rules cap how high it can go.',bonus:'Big money on day one, and nothing extra if you’re a hit.',share:'Less certain, but every new fan who signs up pays you too.'},
   did:'Messi’s deal included a share of new subscribers to the league’s Apple TV pass, and a deal with Adidas.',bb:'share', me:'You get paid for the growth you create.'},
- {when:'July 2023',pre:'Your playing days won’t last forever. The club offers one more thing for after you retire.',q:'What do you choose?',
+ {when:'July 2023',pre:'You’re 36. Your playing days won’t last forever. So the club puts one more thing on the table, for after you retire.',q:'What do you choose?',
   o:[['cash','A big cash bonus on the day you retire.',0,'Cash bonus'],['stake','The option to own a slice of the club once you retire.',1,'A slice'],['none','Nothing extra. Just enjoy your last years on the pitch.',-1,'Nothing']],
   vs:{cash:'You took cash. Messi took a slice of the club.',stake:'Same as Messi: you took a slice of the club.',none:'You took nothing. Messi took a slice of the club.'},
   E:{cash:'Simple and certain, but it doesn’t grow.',stake:'Worth more if the club grows, and you’re about to help it grow.',none:'Simple, but you leave value on the table.'},
@@ -175,16 +175,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Messi</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The world’s best footballer turned down <b>hundreds of millions</b> a year.']},
-  {cls:'deep open', lines:['Instead, he signed a deal <b>no player</b> had ever signed before.']},
-  {cls:'deep open', lines:['This is how a footballer got paid <b>a new way</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['The world’s most wanted footballer was <b>free to leave</b>.']},
+  {cls:'deep open', lines:['A Saudi club reportedly offered <b>$400 million</b> a year.']},
+  {cls:'deep open', lines:['This is how Messi made <b>his next move</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:TVW('42%'), lines:['Paid Per Fan'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:GOLDCUP('28%'), kicker:'June 2023', lines:['You’re Lionel Messi.','Many call you the greatest footballer ever. You’ve just won the World Cup with Argentina.','Your contract in Paris is ending, and offers are pouring in.']},
+  {cls:'cream', art:GOLDCUP('28%'), kicker:'June 2023', lines:['You’re Lionel Messi.','Many call you the greatest footballer ever. And you’ve just won the World Cup with Argentina.','Now your contract in Paris is ending, and the offers are pouring in.']},
   {cls:'green', call:0},
-  {cls:'cream', art:OFFERS('50%'), kicker:'July 2023', lines:['Welcome to Miami.','You join Inter Miami, a club that only started playing in 2020.','The league has strict limits on what clubs can pay players, so a normal salary can’t come close to the Saudi offer.']},
+  {cls:'cream', art:OFFERS('50%'), kicker:'July 2023', lines:['Welcome to Miami.','You join Inter Miami, a club that only started playing in 2020.','But there’s a catch. The league has strict limits on what clubs can pay players. A normal salary can’t come close to the Saudi offer.']},
   {cls:'green', call:1},
   {cls:'cream', art:SHARE('40%'), kicker:'Money words', lines:['A slice of the takings.','A <b>revenue share</b> gives you a percentage of the money something earns. The more it sells, the more you get.']},
-  {cls:'cream', art:SIGNUPS('42%'), kicker:'July 2023', lines:['The Messi effect.','On the day of your first game, more than 110,000 people sign up to watch on Apple TV.','By the end of 2023, subscribers have more than doubled.']},
+  {cls:'cream', art:SIGNUPS('42%'), kicker:'July 2023', lines:['The Messi effect.','It’s the day of your first game. More than 110,000 people sign up to watch on Apple TV.','By the end of 2023, subscribers have more than doubled. Everyone can see what you bring.']},
   {cls:'green', call:2},
   {cls:'cream', art:GOLDCUP('26%'), kicker:'The real story', lines:['Champions.','Inter Miami’s yearly revenue nearly doubled after you arrived, and it expected over $200 million in 2024.','In 2025 the club won the MLS Cup, and you signed on until 2028.']},
   {cls:'amber last', lesson:true},

@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'April 1924',pre:'The offer: the Wertheimers get 70%. Bader gets 20%. You get 10%, and they can use your name on perfume.',q:'What do you do?',
+ {when:'April 1924',pre:'The Wertheimers get 70%. Bader gets 20%. You get 10%. And they can use your name on perfume.',q:'What do you do?',
   o:[['refuse','Refuse. Keep No. 5 small, and all yours.',-1,'Refused'],['counter','Counter. Ask for more, or a cut of every bottle.',1,'Countered'],['sign','Sign. 10% of a global hit beats 100% of a shop.',0,'Signed']],
   vs:{refuse:'You refused. Chanel signed.',counter:'You countered. Chanel signed.',sign:'Same as Chanel: you signed.'},
   E:{refuse:'You keep control, but most of the world never smells it.',counter:'They need your formula and your name. That’s leverage.',sign:'You get money and reach. But 10% gives you little say.'},
   did:'Chanel signed. The Wertheimers took 70%, Bader 20%, and Chanel 10%.',bb:'sign', me:'You know what you bring to the table.'},
- {when:'1946',pre:'No. 5 is a global hit. You own 10% and have no say. You live in Switzerland now.',q:'How do you fight back?',
+ {when:'1946',pre:'No. 5 is a global hit. You own just 10%, with no say. You live in Switzerland now, and you’re not done.',q:'How do you fight back?',
   o:[['talk','Offer peace in return for a share of every sale.',1,'Offered a deal'],['court','Go to court again to cancel the 1924 deal.',-1,'Went to court'],['rival','Make your own rival perfumes to put on pressure.',0,'Rival perfumes']],
   vs:{talk:'You offered a deal. Chanel made rival perfumes.',court:'You went to court. Chanel made rival perfumes.',rival:'Same as Chanel: you made rival perfumes.'},
   E:{talk:'You show them what peace is worth. They want it too.',court:'Courts take years, and signed contracts usually hold.',rival:'It gets their attention, but it invites a lawsuit.'},
   did:'Chanel made her own perfumes in Switzerland. The Wertheimers sued in 1946, but wanted to settle.',bb:'rival', me:'You turn a fight into a deal.'},
- {when:'May 1947',pre:'Their offer: $400,000 now, 2% of No. 5 sales worldwide, and your bills paid for life.',q:'What do you do?',
+ {when:'May 1947',pre:'After 23 years, a new offer: $400,000 now, 2% of No. 5 sales worldwide, and your bills paid for life.',q:'What do you do?',
   o:[['cash','Ask for more cash now, instead of the 2%.',0,'More cash'],['fight','Refuse. Keep fighting for full control.',-1,'Kept fighting'],['accept','Accept. A slice of every bottle, for life.',1,'Accepted']],
   vs:{cash:'You asked for cash. Chanel accepted.',fight:'You kept fighting. Chanel accepted.',accept:'Same as Chanel: you accepted.'},
   E:{cash:'Safe money today. But you miss out as sales grow.',fight:'More years of lawyers, with no promise you’ll win.',accept:'As long as No. 5 sells, you get paid.'},
@@ -175,18 +175,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Chanel</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A designer made the world’s <b>most famous perfume</b>.']},
-  {cls:'deep open', lines:['Then she <b>signed away 90%</b> of it.']},
-  {cls:'deep open', lines:['This is how a famous scent <b>slipped away</b> from its maker.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A Paris designer made the world’s <b>most famous perfume</b>.']},
+  {cls:'deep open', lines:['It started a fight that lasted <b>over 20 years</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Chanel No. 5</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:PERFUME('40%'), lines:['The Perfume Deal'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:ATELIER('46%'), kicker:'1921', lines:['You’re Coco Chanel, a fashion designer in Paris.','You launch a perfume called Chanel No. 5. Your best customers love it.','To sell it worldwide, you need factories, shops and money you don’t have.']},
-  {cls:'cream', art:PIE('52%'), kicker:'1924', lines:['The offer.','Brothers Pierre and Paul Wertheimer run a big perfume business. They will pay for making, advertising and shipping No. 5.','Théophile Bader, the store owner who introduced you, wants a share too. <b>Equity</b> means owning a piece of a company.']},
+  {cls:'cream', art:ATELIER('46%'), kicker:'1921', lines:['You’re Coco Chanel, a fashion designer in Paris.','You launch a perfume called Chanel No. 5. Your best customers love it.','The whole world could be next. But that takes factories, shops and money you don’t have.']},
+  {cls:'cream', art:PIE('52%'), kicker:'1924', lines:['Then comes an offer.','Brothers Pierre and Paul Wertheimer run a big perfume business. They’ll pay to make, advertise and ship No. 5.','Théophile Bader, the store owner who introduced you, wants a share too. <b>Equity</b> means owning a piece of a company. So how big is your piece?']},
   {cls:'green', call:0},
-  {cls:'cream', art:BOTTLES('54%'), kicker:'The years after', lines:['A global hit.','No. 5 becomes one of the best-selling perfumes in the world. The Wertheimers run the business.','For more than 20 years, you try to win back more control. It doesn’t work.']},
+  {cls:'cream', art:BOTTLES('54%'), kicker:'The years after', lines:['A global hit.','No. 5 becomes one of the best-selling perfumes in the world. The Wertheimers run the business.','For more than 20 years, you fight to win back more control. Nothing works.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SCALE('48%'), kicker:'The fight', lines:['Leverage.','<b>Leverage</b> is something you have that the other side wants, or wants to stop.','In real life, Chanel’s Swiss perfumes carried her name. The Wertheimers wanted that stopped.']},
+  {cls:'cream', art:SCALE('48%'), kicker:'The fight', lines:['Leverage.','<b>Leverage</b> is something you have that the other side wants, or wants to stop.','Your Swiss perfumes carry your name. The Wertheimers want that stopped. Now they’re ready to talk.']},
   {cls:'green', call:2},
-  {cls:'cream', art:ALPS('54%'), kicker:'The real story', lines:['A slice of every bottle.','The 1947 deal paid Chanel for the rest of her life. In 1954, the Wertheimers backed her fashion comeback, and gained the Chanel name for everything.','Today, the Wertheimer family still owns all of Chanel. No. 5 is still on sale, over 100 years later.']},
+  {cls:'cream', art:ALPS('54%'), kicker:'The real story', lines:['A slice of every bottle.','The 1947 deal paid Chanel for the rest of her life. In 1954, the Wertheimers backed her fashion comeback, and gained the Chanel name for everything.','Over 100 years later, No. 5 is still on sale. And the Wertheimer family still owns all of Chanel.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
