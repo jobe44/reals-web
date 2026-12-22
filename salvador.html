@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Bitcoin Country</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The New Money</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'June 2021',pre:'Most people have no bank account, and many families depend on money sent from abroad.',q:'What do you do about Bitcoin?',
+ {when:'June 2021',pre:'Most people have no bank account. And many families depend on money sent from abroad.',q:'What do you do about Bitcoin?',
   o:[['force','Make it official money that every shop must accept.',-1,'Made it official'],['allow','Allow it, and let people choose whether to use it.',1,'Allowed it'],['ban','Ban it. It’s too risky for a small country.',0,'Banned it']],
   vs:{force:'Same as El Salvador: you made it official.',allow:'You beat El Salvador: you let people choose.',ban:'You banned it. El Salvador made it official.'},
   E:{force:'Forcing a new money on people rarely wins them over.',allow:'People try it, and you see what they really want.',ban:'Safe, but you shut the door on a new idea.'},
   did:'El Salvador made every shop accept it.',bb:'force', me:'You let people choose new ideas.'},
- {when:'Sept 2021',pre:'The law starts. Bitcoin’s price swings wildly from week to week.',q:'How much public money goes into Bitcoin?',
+ {when:'Sept 2021',pre:'The law starts. But Bitcoin’s price swings wildly from week to week.',q:'How much public money goes into Bitcoin?',
   o:[['small','A small amount you could afford to lose.',1,'Bought a little'],['big','Lots, and keep buying as the price climbs.',-1,'Bought lots'],['none','None. Spend it on schools and roads instead.',0,'Bought none']],
   vs:{small:'You beat El Salvador: you bought a little.',big:'Same as El Salvador: you bought lots.',none:'You bought none. El Salvador bought lots.'},
   E:{small:'You learn, without risking much public money.',big:'One big swing could cost the country millions.',none:'Safe, but you miss any upside.'},
   did:'El Salvador bought lots of Bitcoin.',bb:'big', me:'You test small before you bet big.'},
- {when:'Dec 2024',pre:'The IMF offers a $1.4 billion loan. One condition: shops no longer have to accept Bitcoin.',q:'What do you do?',
+ {when:'Dec 2024',pre:'Now the IMF, which lends to countries in trouble, offers a $1.4 billion loan. One condition: shops no longer have to accept Bitcoin.',q:'How do you answer the IMF?',
   o:[['refuse','Say no. Keep Bitcoin exactly as it is.',-1,'Said no'],['sellall','Take the loan, and sell all your Bitcoin.',0,'Sold it all'],['loan','Take the loan, make Bitcoin optional, keep your coins.',1,'Made it optional']],
   vs:{refuse:'You said no. El Salvador took the loan.',sellall:'You sold it all. El Salvador kept its coins.',loan:'Same as El Salvador: you made it optional.'},
   E:{refuse:'Pride costs the country cheaper borrowing.',sellall:'You fix the loan, but give up any upside.',loan:'You get the loan, and keep your bet alive.'},
@@ -180,16 +180,16 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>El Salvador</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2021, a small country made <b>a world‑first bet</b>.']},
-  {cls:'deep open', lines:['On a money whose price can <b>swing wildly</b>.']},
-  {cls:'deep open', lines:['<b>The whole world</b> was watching.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:COINE('30%'), lines:['The Bitcoin Country'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 2021, most people in one small country had <b>no bank account</b>.']},
+  {cls:'deep open', lines:['Its president wanted to try <b>Bitcoin</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>El Salvador</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:COINE('30%'), lines:['The New Money'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:TOWNP('28%'), kicker:'El Salvador, 2021', lines:['You lead El Salvador, a small country that uses the US dollar.','Money sent home by family abroad makes up <b>nearly a quarter</b> of the economy.'], chips:['💵 US dollars','🏦 Few banks','📱 Lots of phones'], chipsLabel:'What you have'},
   {cls:'deep', fx:'thud', art:SCROLL('30%'), kicker:'Money word', lines:['<b>Legal tender</b> is money that, by law, can be used to pay.','If Bitcoin becomes legal tender, shops have to accept it.']},
   {cls:'green', call:0},
   {cls:'cream', fx:'buzz', art:APP30('28%'), kicker:'7 Sept 2021', lines:['Bitcoin becomes legal tender. Anyone who signs up to the government app, Chivo, gets <b>$30</b> in Bitcoin.','On day one, the app glitches, and protesters march in the capital.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:DROP70('30%'), kicker:'2022', lines:['Bitcoin falls more than <b>70%</b> from its peak. The country’s coins lose most of their value.','In November, you announce: one more bitcoin every day.']},
+  {cls:'deep', fx:'thud', art:DROP70('30%'), kicker:'2022', lines:['Bitcoin falls more than <b>70%</b> from its peak. The country’s coins lose most of their value.','In November, the government announces: one more bitcoin every day.']},
   {cls:'cream', fx:'hum', art:PIE1('28%'), kicker:'2024', lines:['After the first rush, most people stop using the app.','By 2024, crypto is only about <b>1%</b> of the money sent home.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:TOGGLE('30%'), kicker:'Early 2025', lines:['The law changes. Shops can choose, and taxes can no longer be paid in Bitcoin.','But the buying goes on. The country holds over <b>6,000</b> bitcoins.']},
