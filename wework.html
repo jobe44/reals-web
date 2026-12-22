@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'August 2017',pre:'WeWork wants billions. Its boss says it’s a tech company, but most of its money comes from renting out desks.',q:'What do you do?',
+ {when:'August 2017',pre:'WeWork wants billions. Its boss says it’s a tech company, but most of its money comes from renting out desks.',q:'What’s your offer to WeWork?',
   o:[['all','Invest billions, and value it like a fast‑growing tech company.',-1,'Went all in'],['price','Invest only at a price that fits an office landlord.',1,'Landlord price'],['small','Invest a small amount at their price, and see how it goes.',0,'Small bet']],
   vs:{all:'Same as SoftBank: you went all in.',price:'You beat SoftBank: you paid a landlord’s price.',small:'You made a small bet. SoftBank went all in.'},
   E:{all:'Exciting, but you’re paying tech prices for a landlord business.',price:'You might lose the deal, but you won’t overpay.',small:'Careful, but you still pay a sky‑high price.'},
   did:'SoftBank and its fund invested $4.4 billion, valuing WeWork at about $20 billion.',bb:'all', me:'You pay for what a business really is.'},
- {when:'January 2019',pre:'WeWork lost $723 million in just the first half of 2018. Your own fund’s backers are nervous.',q:'What do you do?',
+ {when:'January 2019',pre:'Say you invested too. WeWork lost $723 million in just the first half of 2018. And your own fund’s backers are nervous.',q:'How much more do you put in?',
   o:[['more','Put in $2 billion more, at a new, higher value of $47 billion.',-1,'Paid more'],['cheap','Invest more only if the price comes down from last time.',0,'Lower price'],['pause','Add nothing until it shows it can make a profit.',1,'Paused']],
   vs:{more:'Same as SoftBank: you paid more.',cheap:'You asked for a lower price. SoftBank paid more.',pause:'You beat SoftBank: you paused.'},
   E:{more:'It shows faith, but a higher price doesn’t fix the losses.',cheap:'Smarter, but you’re still adding to a loss‑maker.',pause:'Your stake doesn’t grow, but you stop feeding the losses.'},
   did:'SoftBank put in $2 billion more, valuing WeWork at $47 billion.',bb:'more', me:'You wait for proof before adding more.'},
- {when:'October 2019',pre:'The share sale has collapsed. Without new money, WeWork could run out of cash within weeks.',q:'What now?',
+ {when:'October 2019',pre:'Say you put in more too. The share sale has collapsed. Without new money, WeWork could run out of cash within weeks.',q:'How far do you go to save WeWork?',
   o:[['stop','Add nothing more. Let its bank lead a smaller rescue.',1,'Stopped'],['rescue','Rescue it with billions, and pay the founder to step aside.',-1,'Big rescue'],['little','Lend just enough to keep it going for a few months.',0,'Small loan']],
   vs:{stop:'You beat SoftBank: you stopped.',rescue:'Same as SoftBank: you went for a big rescue.',little:'You lent a little. SoftBank went for a big rescue.'},
   E:{stop:'It hurts to walk away, but you stop throwing good money after bad.',rescue:'You take control, but you pour billions more into a shaky business.',little:'It buys time, but not a fix.'},
@@ -181,9 +181,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>SoftBank</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2019, a company <b>renting out desks</b> was one of America’s most valuable startups.']},
-  {cls:'deep open', lines:['Months later, its biggest backer was <b>scrambling</b> to save it.']},
-  {cls:'deep open', lines:['This time, you hold <b>the checkbook</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2017, a company renting out desks <b>wanted billions</b>.']},
+  {cls:'deep open', lines:['Its founder said it would change how <b>the world works</b>.']},
+  {cls:'deep open', lines:['This is the story of one <b>big promise</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:DESKB('32%'), lines:['Hot Desk'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:FUNDW('24%'), kicker:'Tokyo, 2017', lines:['You invest for SoftBank, one of the world’s biggest tech investors.','Its new fund has nearly <b>$100 billion</b> to spend.'], chips:['💰 A huge fund','🚀 Big dreams','⏱️ Fast deals'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:FLOORW('26%'), kicker:'The pitch', lines:['WeWork rents whole office floors for years, then rents out desks <b>month by month</b>.','Its founder, Adam Neumann, says it will change the way the world works.']},
@@ -191,7 +191,7 @@ const S=[
   {cls:'deep', fx:'thud', art:SCALEW('34%'), kicker:'The big idea', lines:['A <b>valuation</b> is what investors agree a whole company is worth.','Tech firms often get huge valuations. Landlords get much smaller ones.']},
   {cls:'cream', fx:'buzz', art:CLOCKW('26%'), kicker:'The legend', lines:['SoftBank’s boss, Masayoshi Son, reportedly toured WeWork for just <b>12 minutes</b>.','Then he invited Neumann into his car to keep talking.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:BELLW('24%'), kicker:'August 2019', lines:['WeWork tries to sell shares to the public. Its papers show a <b>$1.9 billion</b> loss in 2018.','Investors balk. Neumann steps down as boss, and the share sale is pulled.']},
+  {cls:'cream', fx:'buzz', art:BELLW('24%'), kicker:'August 2019', lines:['WeWork tries to sell shares to the public. Its papers show a <b>$1.9 billion</b> loss in 2018.','Investors back away. Neumann steps down as boss, and the share sale is pulled.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:`<div class="vs">${V47W('100%')}<span>→</span>${V8W('100%')}</div>`, kicker:'The fall', lines:['The rescue values WeWork at under $8 billion. In 2023, after the pandemic empties offices, it files for <b>bankruptcy</b>.','SoftBank’s losses on it are estimated at over $11 billion.']},
   {cls:'green', art:PLANTW('26%'), kicker:'The real story', lines:['WeWork came out of bankruptcy in 2024, <b>much smaller</b>, and still rents out desks.','Renting a desk by the month turned out to be a real business, just not a $47 billion one.']},

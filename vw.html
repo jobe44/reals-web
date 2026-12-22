@@ -136,12 +136,12 @@ const CALLS=[
   vs:{big:'Same as the hedge funds: you bet big.',skip:'You beat the hedge funds: you skipped it.',small:'You bet small. The hedge funds bet big.'},
   E:{big:'The logic sounds right, but with so few shares for sale, a surprise could trap you.',skip:'You miss a possible win, but you dodge a hidden trap.',small:'Safer, but you’re still in a crowded trade.'},
   did:'Many hedge funds bet big against VW. About 12% of its shares were sold short.',bb:'big', me:'You check how many shares are really for sale.'},
- {when:'Mid‑Oct 2008',pre:'You’re betting against VW. Its price is jumping around, and rumours say Porsche wants more.',q:'What do you do?',
+ {when:'Mid‑Oct 2008',pre:'Say you bet against VW too. Its price is jumping around. And rumours say Porsche wants more.',q:'How do you handle your bet?',
   o:[['more','Bet even more. Porsche has said it doesn’t plan to take control.',-1,'Bet more'],['stop','Stay in, but set a price where you’ll get out.',0,'Set a limit'],['out','Get out now, while the loss is still small.',1,'Got out']],
   vs:{more:'Same as the hedge funds: you bet more.',stop:'You set a limit. The hedge funds bet more.',out:'You beat the hedge funds: you got out.'},
   E:{more:'Bold, but you’re trusting words over numbers.',stop:'Sensible, but in a squeeze, prices can leap past your limit.',out:'It stings, but a small loss can’t grow into a huge one.'},
   did:'Short sellers kept piling into VW, even as the price rose.',bb:'more', me:'You trust numbers over promises.'},
- {when:'28 Oct 2008',pre:'VW’s price has jumped almost five times in two days. Your broker wants more money to cover your bet.',q:'What now?',
+ {when:'28 Oct 2008',pre:'Say you stayed in too. VW’s price has jumped almost five times in two days. Now your broker wants more money to cover your bet.',q:'How do you react to the jump?',
   o:[['steps','Buy back in steps over a few days, not all at the top.',1,'In steps'],['panic','Buy back everything now, at any price, to end the pain.',-1,'At the top'],['hold','Hold on, and hope Porsche or the regulators step in.',0,'Held on']],
   vs:{steps:'You beat the hedge funds: you bought back in steps.',panic:'Same as the hedge funds: you bought at the top.',hold:'You held on. Many hedge funds bought at the top.'},
   E:{steps:'Still a loss, but you don’t buy everything at the very peak.',panic:'The pain ends, but you lock in the worst price.',hold:'It might work, but if the price keeps rising, your loss has no limit.'},
@@ -180,9 +180,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hedge funds</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2008, a carmaker briefly became the <b>most valuable</b> company on Earth.']},
-  {cls:'deep open', lines:['Some of the world’s smartest traders <b>lost billions</b>.']},
-  {cls:'deep open', lines:['This time, you’re in the <b>trading room</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2008, the world was in a <b>financial crisis</b>.']},
+  {cls:'deep open', lines:['But one carmaker’s shares <b>still looked expensive</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>one big bet</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:CARB('36%'), lines:['Car Crash'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:LONDONV('26%'), kicker:'London, 2008', lines:['You run a hedge fund, a fund that makes big, bold bets for rich investors.','The world is in a <b>financial crisis</b>.'], chips:['💼 A big fund','📉 Bets on falls','⚡ Fast trades'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:CARSV('28%'), kicker:'Your target', lines:['Car sales are falling, but Volkswagen’s shares <b>still look expensive</b>.','Many traders think they’re due to drop.']},

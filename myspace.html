@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'August 2006',pre:'Google offers at least $900 million over about four years, if your sites hit traffic targets.',q:'What do you do?',
+ {when:'August 2006',pre:'Google offers at least $900 million over about four years. The catch: your sites must hit traffic targets, a set number of visits.',q:'How do you answer Google?',
   o:[['targets','Sign, and add more ads and pages to hit every target.',-1,'Chased targets'],['smaller','Take a smaller deal, with no traffic targets attached.',1,'Smaller deal'],['own','Say no, and build your own ad team to keep all the money.',0,'Own ads']],
   vs:{targets:'Same as News Corp: you chased the targets.',smaller:'You beat News Corp: you took the smaller deal.',own:'You built your own ads. News Corp chased targets.'},
   E:{targets:'Guaranteed money, but crowded, slow pages push users away.',smaller:'Less money, but you keep the site fast and fun.',own:'You keep all the money, but building an ad team takes time.'},
   did:'News Corp signed the Google deal, tied to traffic targets. MySpace pages filled up with ads.',bb:'targets', me:'You protect your users before chasing targets.'},
- {when:'May 2007',pre:'Facebook just let outside developers build apps and games on its site.',q:'What do you do?',
+ {when:'May 2007',pre:'Facebook just let outside developers build apps and games on its site.',q:'Who builds your new features?',
   o:[['open','Do the same: let anyone build apps on MySpace, and share the money.',1,'Opened up'],['buy','Buy the best app makers, and run their apps yourself.',0,'Bought them'],['own','Keep control. Your own team builds every new feature.',-1,'Kept control']],
   vs:{open:'You beat News Corp: you opened up.',buy:'You bought app makers. MySpace kept control.',own:'Same as News Corp: you kept control.'},
   E:{open:'You lose some control, but thousands of builders work for you.',buy:'Faster than building, but you can’t buy everyone.',own:'Safer, but one team can’t keep up with thousands.'},
   did:'MySpace kept control at first. It opened up to outside developers in early 2008, about nine months after Facebook.',bb:'own', me:'You let others build on your platform.'},
- {when:'Spring 2009',pre:'Your users are drifting to Facebook, and ad money is falling.',q:'What now?',
+ {when:'Spring 2009',pre:'Your users are drifting to Facebook. And ad money is falling.',q:'What’s next for MySpace?',
   o:[['reboot','Bring in a new boss, cut staff, and fight to win users back.',-1,'Fought back'],['music','Stop chasing Facebook. Focus on music, where you still lead.',0,'Went music'],['sell','Sell now, while it’s still big, to a buyer with fresh ideas.',1,'Sold early']],
   vs:{reboot:'Same as News Corp: you fought back.',music:'You went music. News Corp fought back.',sell:'You beat News Corp: you sold early.'},
   E:{reboot:'Brave, but people rarely come back once their friends have moved.',music:'Focused, but a smaller site earns much less.',sell:'It hurts, but a fading site is worth less every month you wait.'},
@@ -184,8 +184,8 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>News Corp</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2005, a media giant bought <b>the hottest website</b> on Earth.']},
-  {cls:'deep open', lines:['Six years later, it sold for <b>a fraction</b> of the price.']},
-  {cls:'deep open', lines:['This time, <b>you</b> run it.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A year later, it had <b>100 million</b> accounts.']},
+  {cls:'deep open', lines:['This is the story of a very <b>big crowd</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:FRIENDB('32%'), lines:['Everyone’s First Friend'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:GUITARM('26%'), kicker:'Los Angeles, 2005', lines:['You run MySpace for News Corp.','Rupert Murdoch’s media giant just paid <b>$580 million</b> for it, plus some sister sites.'], chips:['🎸 Music fans','📈 Fast growth','💰 A rich owner'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:CROWDM('26%'), kicker:'Summer 2006', lines:['MySpace hits <b>100 million</b> accounts.','By one count, it’s now the most visited website in America.']},

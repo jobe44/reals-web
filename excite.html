@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Too Expensive</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — One Condition</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Early 1999',pre:'Two Stanford students offer you their search engine for $1 million. One condition: you replace your own search with theirs.',q:'What do you do?',
+ {when:'Early 1999',pre:'Two Stanford students offer you their search engine for $1 million. But there’s one condition: you replace your own search with theirs.',q:'What do you tell the two students?',
   o:[['buy','Buy it, and swap in their search, even if your team hates it.',1,'Bought it'],['license','Don’t buy, but pay to try their search on part of your site.',0,'Tried it'],['pass','Say no. Your own search works, and your team built it.',-1,'Said no']],
   vs:{buy:'You beat Excite: you bought it.',license:'You tried it out. Excite said no.',pass:'Same as Excite: you said no.'},
   E:{buy:'A tiny price for search that’s clearly better than yours.',license:'You learn how good it is, but someone else may buy it first.',pass:'You protect your team’s work, and miss something far better.'},
@@ -147,6 +147,7 @@ const CALLS=[
   E:{card:'Lots of visitors, but you’re paying a bubble price with bubble shares.',no:'You keep your shares, and your focus.',own:'Cheaper, but still a distraction from search.'},
   did:'Excite, now merged with a cable company as Excite@Home, bought the card site for $780 million.',bb:'card', me:'You keep your focus, and your money.'}];
 const YRS=['Start','Early ’99','1999','Oct ’99'];
+const LENS=w=>`<svg viewBox="0 0 160 176" width="${w}" aria-hidden="true"><circle cx="80" cy="100" r="66" fill="#D9EEF0" stroke="#13302A" stroke-width="6"/><circle cx="72" cy="92" r="30" fill="#F7F2E8" stroke="#13302A" stroke-width="7"/><path d="M94 114 L124 144" stroke="#13302A" stroke-width="12" stroke-linecap="round"/></svg>`;
 const NOSIGN=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><circle cx="80" cy="100" r="66" fill="#D9EEF0" stroke="#13302A" stroke-width="6"/><circle cx="72" cy="92" r="30" fill="#F7F2E8" stroke="#13302A" stroke-width="7"/><path d="M94 114 L124 144" stroke="#13302A" stroke-width="12" stroke-linecap="round"/><text x="80" y="206" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="30" fill="#13302A">$750K</text></svg>`;
 const HOMEPG=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M8 212 H152" stroke="#13302A" stroke-width="4"/><rect x="14" y="30" width="132" height="120" rx="10" fill="#F7F2E8" stroke="#13302A" stroke-width="6"/><path d="M14 54 H146" stroke="#13302A" stroke-width="5"/><g fill="#F3A48F"><circle cx="28" cy="42" r="5"/><circle cx="42" cy="42" r="5"/><circle cx="56" cy="42" r="5"/></g><rect x="26" y="66" width="108" height="16" rx="8" fill="#D9EEF0" stroke="#13302A" stroke-width="4"/><g fill="#F2B33D" stroke="#13302A" stroke-width="3"><rect x="26" y="92" width="32" height="24"/><rect x="64" y="92" width="32" height="24"/><rect x="102" y="92" width="32" height="24"/><rect x="26" y="120" width="32" height="20"/><rect x="64" y="120" width="32" height="20"/><rect x="102" y="120" width="32" height="20"/></g><path d="M66 150 L60 186 H100 L94 150" fill="#C4D4CC" stroke="#13302A" stroke-width="5" stroke-linejoin="round"/><rect x="40" y="186" width="80" height="14" rx="4" fill="#13302A"/></svg>`;
 const SPARKT=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M80 18 L92 82 L152 100 L92 118 L80 190 L68 118 L8 100 L68 82 Z" fill="#F2B33D" stroke="#13302A" stroke-width="6" stroke-linejoin="round"/><path d="M128 26 L132 42 L148 46 L132 50 L128 66 L124 50 L108 46 L124 42 Z" fill="#7FD49B" stroke="#13302A" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="176" r="10" fill="#F3A48F" stroke="#13302A" stroke-width="4"/></svg>`;
@@ -180,15 +181,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Excite</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1999, two students tried to sell their search engine for under <b>$1 million</b>.']},
-  {cls:'deep open', lines:['Today, that company is <b>worth trillions</b>.']},
-  {cls:'deep open', lines:['This time, <b>you’re</b> the buyer.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:NOSIGN('36%'), lines:['Too Expensive'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['The buyer already had <b>its own</b> search.']},
+  {cls:'deep open', lines:['This is the story of <b>one condition</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:LENS('36%'), lines:['One Condition'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:HOMEPG('30%'), kicker:'Silicon Valley, 1999', lines:['You’re George Bell, boss of Excite.','It’s the web’s <b>number two</b> search site. Millions of people start their day on your homepage.'], chips:['🔎 Your own search','📰 News & email','📈 Soaring shares'], chipsLabel:'What you have'},
   {cls:'green', call:0},
   {cls:'cream', fx:'buzz', art:SPARKT('30%'), kicker:'The students', lines:['They were Larry Page and Sergey Brin. Their search engine was <b>Google</b>.','They even dropped the price to <b>$750,000</b>. Excite still said no.']},
   {cls:'deep', fx:'thud', art:EYEST('56%'), kicker:'How websites made money', lines:['Sites like yours chase <b>eyeballs</b>: how many people see your ads, and for how long.','So every extra minute a visitor stays is worth money.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:CARDT('30%'), kicker:'Late 1999', lines:['Your shares are worth a fortune.','Now you can use them like cash, to <b>buy other websites</b>.']},
+  {cls:'cream', fx:'buzz', art:CARDT('30%'), kicker:'Late 1999', lines:['Excite’s shares are worth a fortune.','Now it can use them like cash, to <b>buy other websites</b>.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:FALLT('28%'), kicker:'2001', lines:['The share price falls from about <b>$128</b> to <b>$1</b>.','Excite@Home goes bankrupt. The card site is sold for just <b>$35 million</b>.']},
   {cls:'green', art:GLOBET('30%'), kicker:'The real story', lines:['Excite was later sold for under <b>$10 million</b>.','Google became how the world searches. Its founders once offered it for less than the price of a house.']},
