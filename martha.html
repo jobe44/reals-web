@@ -132,16 +132,16 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'Dec 2001',pre:'You own shares in ImClone, a drug company run by your friend. Now your broker’s assistant is on the phone. Your friend is selling his.',q:'What do you tell your broker?',
-  o:[['sell','Sell your shares right away.',-1,'Sold'],['ask','Don’t trade on a private tip.',1,'Held off'],['hold','Keep your shares, and wait.',0,'Kept them']],
-  vs:{sell:'Same as Martha: you sold.',ask:'You beat Martha: you didn’t trade on the tip.',hold:'You kept them. Martha sold.'},
-  E:{sell:'You save money, on a private tip.',ask:'Clean hands, nothing to hide.',hold:'You lose a little when it drops.'},
+  o:[['sell','Sell too. He knows the company best.',-1,'Sold'],['ask','Hold them, until everyone knows what he knows.',1,'Held off'],['hold','Ask why he’s selling, then decide.',0,'Asked why']],
+  vs:{sell:'Same as Martha: you sold.',ask:'You beat Martha: you held on.',hold:'You asked why. Martha sold.'},
+  E:{sell:'You may dodge a loss. But you know something others don’t.',ask:'You may lose money. But you have nothing to hide.',hold:'It sounds careful. But now you’d know even more that others don’t.'},
   did:'She sold almost 4,000 shares that day.',bb:'sell', me:'You never trade on a private tip.'},
- {when:'2002',pre:'The timing looks suspicious. Investigators want to know what happened that day.',q:'What do you tell them?',
-  o:[['truth','The whole truth, even if it hurts.',1,'Full truth'],['order','You had a plan to sell if it fell.',-1,'A sell plan'],['quiet','Nothing, until your lawyers arrive.',0,'Said nothing']],
-  vs:{truth:'You beat Martha: you told the truth.',order:'Same as Martha: you said you had a plan.',quiet:'You stayed quiet. Martha gave a story.'},
-  E:{truth:'Painful now, but it ends there.',order:'If they don’t believe it, it gets worse.',quiet:'Allowed, but it buys time, not trust.'},
-  did:'She said she had a standing order to sell.',bb:'order', me:'You tell the truth early.'},
- {when:'2005',pre:'You’re free again. But after five months in prison, your brand has taken a big hit.',q:'What do you do now?',
+ {when:'2002',pre:'Say you sold too. The timing looks suspicious, and investigators want to know what happened that day.',q:'How do you explain the sale?',
+  o:[['truth','Admit the phone call, and risk a case.',1,'Admitted the call'],['order','Say you’d already planned to sell below $60.',-1,'A sell plan'],['quiet','Let your lawyers do the talking.',0,'Used lawyers']],
+  vs:{truth:'You beat Martha: you admitted the call.',order:'Same as Martha: you said you had a plan.',quiet:'Your lawyers spoke. Martha said she had a plan.'},
+  E:{truth:'It could cost you now. But there’s nothing left to hide.',order:'It sounds neat. But if they don’t believe it, it gets worse.',quiet:'Careful. But it buys time, not trust.'},
+  did:'She said she’d planned to sell if the price fell below $60.',bb:'order', me:'You tell the truth early.'},
+ {when:'2005',pre:'You’re free again. But after five months in prison, your brand has taken a big hit.',q:'What happens to your brand now?',
   o:[['hide','Stay out of sight for a few years.',0,'Laid low'],['back','Get back to work, with new TV shows.',1,'Came back'],['sell','Sell your company, and walk away.',-1,'Sold up']],
   vs:{hide:'You laid low. Martha came straight back.',back:'Same as Martha: you came straight back.',sell:'You sold. Martha came straight back.'},
   E:{hide:'Quiet, but people move on.',back:'You face it, and rebuild in public.',sell:'You lose the brand you built.'},
@@ -320,7 +320,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <div class="vals"><div><span>2001</span><b>Saved ~$46,000</b></div><i>→</i><div><span>2004</span><b>Five months in prison</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
-    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Martha: a quick trade, then a long road back.':strong.length===3?'You beat Martha: a clean trade and straight answers.':strong.length?CALLS[strong[0][1]].me:'Now you know: the cover-up costs more.';
+    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Martha: a quick trade, then a long road back.':strong.length===3?'You beat Martha: clean hands and straight answers.':strong.length?CALLS[strong[0][1]].me:'Now you know: the cover-up costs more.';
     const road0=pk=>{ let v=0; return [0,...pk.map((p,k)=>v+=R_(k,p))]; }, X=k=>30+k*80, Y=v=>60-v*16, path=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
     const me=road0(P), bb=road0(CALLS.map(c=>c.bb));
     film.innerHTML=`<div class="wrap left"><p class="kicker">Your verdict</p><p class="line sm">${head}</p>

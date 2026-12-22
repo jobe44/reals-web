@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Oct 2000',pre:'Enron’s shares are near $90. Everyone calls it a star.',q:'What’s your first step with Enron?',
-  o:[['buy','Buy some shares. Everyone says it’s a winner.',-1,'Bought shares'],['dig','Read its reports, and check how it really earns.',1,'Read reports'],['skip','Ignore it. It’s too complicated to bother with.',0,'Ignored it']],
-  vs:{buy:'You bought in. Chanos read the reports.',dig:'Same as Chanos: you read the reports.',skip:'You ignored it. Chanos read the reports.'},
-  E:{buy:'You trust the headlines, not the numbers.',dig:'You check the business, not the hype.',skip:'Safe, but you miss what’s hiding in plain sight.'},
+ {when:'Oct 2000',pre:'Enron’s shares are near $90, and everyone calls it a star. Then a newspaper article makes you wonder about its profits.',q:'What’s your first step with Enron?',
+  o:[['buy','Bet the shares will fall, before others notice.',-1,'Bet early'],['dig','Read its reports, and check how it really earns.',1,'Read reports'],['skip','Ignore it. It’s too complicated to bother with.',0,'Ignored it']],
+  vs:{buy:'You bet early. Chanos read the reports first.',dig:'Same as Chanos: you read the reports.',skip:'You ignored it. Chanos read the reports.'},
+  E:{buy:'You might be right. But you’re guessing, not checking.',dig:'You check the business, not the hype.',skip:'Safe, but you miss what’s hiding in plain sight.'},
   did:'He read Enron’s reports closely.',bb:'dig', me:'You check how a company really earns.'},
- {when:'Nov 2000',pre:'Enron says profits are booming. But its own reports say it barely earns enough to cover its costs.',q:'How sure are you about Enron?',
+ {when:'Nov 2000',pre:'Enron says profits are booming. But its own reports suggest it earns less than its money costs.',q:'How sure are you about Enron?',
   o:[['short','Bet against it, with a careful part of your fund.',1,'Bet against it'],['allin','Bet your whole fund against it, right now.',-1,'Bet it all'],['wait','Wait for more proof before doing anything.',0,'Waited']],
   vs:{short:'Same as Chanos: you bet against it.',allin:'You bet it all. Chanos bet carefully.',wait:'You waited. Chanos bet against it.'},
   E:{short:'You act on your research, but can survive being early.',allin:'If the price rises first, you could be wiped out.',wait:'Safe, but you let a strong idea slip.'},
