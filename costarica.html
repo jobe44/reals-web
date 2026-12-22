@@ -131,21 +131,21 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1948',pre:'You’re in charge now. But a man named Otilio Ulate won the last election, and never got to take office.',q:'What do you do?',
+ {when:'1948',pre:'You’re in charge now. But a man named Otilio Ulate won the last election. And he never got to take office.',q:'Who runs the country now?',
   o:[['keep','Rule until the country is calm, with no end date.',-1,'Ruled with no end date'],['vote','Hold a new election right away.',0,'Held a new election'],['deal','Rule for 18 months to fix things, then hand power to Ulate.',1,'Made a deal']],
   vs:{keep:'You kept power. Figueres set a date to hand it over.',vote:'You called a new vote. Figueres made a deal with Ulate.',deal:'Same as Figueres: you made a deal with Ulate.'},
   E:{keep:'You can do a lot, but people start to fear you.',vote:'Fair, but the country is still split and angry.',deal:'Time to fix things, and a promise everyone can see.'},
   did:'He signed a deal with Ulate: 18 months to rebuild, then Ulate would take over.',bb:'deal', me:'You set a date, and keep your word.'},
- {when:'Dec 1948',pre:'Nine days after the army is gone, armed men cross the border from Nicaragua. But a year ago, you signed a treaty with the countries of the Americas: if one is attacked, the others step in.',q:'What do you do?',
+ {when:'Dec 1948',pre:'Now, nine days after the army is gone, armed men cross the border from Nicaragua. But a year ago, you signed a treaty with the countries of the Americas: if one is attacked, the others step in.',q:'Who defends the country?',
   o:[['army','Rebuild the army, fast.',-1,'Rebuilt the army'],['oas','Use the treaty, and ask your neighbours to step in.',1,'Used the treaty'],['alone','Gather volunteers, and fight them on your own.',0,'Fought alone']],
   vs:{army:'You rebuilt the army. Figueres used the treaty.',oas:'Same as Figueres: you used the treaty.',alone:'You fought alone. Figueres used the treaty.'},
   E:{army:'It feels safe, but you’ve broken your big promise.',alone:'Brave, but small and alone.',oas:'Your neighbours now have to help keep the peace.'},
-  did:'Costa Rica asked the OAS for help, using a treaty signed just a year before. Its team arrived within a week, and the fighting soon ended.',bb:'oas', me:'You let friends help you stay strong.'},
- {when:'1949',pre:'The army cost a lot of money every year. Now that money is free.',q:'What do you do?',
+  did:'Costa Rica asked the OAS, a group of countries in the Americas, for help. Its team arrived within a week, and the fighting soon ended.',bb:'oas', me:'You let friends help you stay strong.'},
+ {when:'1949',pre:'The army cost a lot of money every year. Now that money is free.',q:'What happens to the army’s money?',
   o:[['schools','Spend it on schools and health.',1,'Schools and health'],['taxes','Cut taxes, and let people keep it.',0,'Cut taxes'],['police','Build a much bigger police force, just in case.',-1,'A bigger police force']],
   vs:{schools:'Same as Figueres: you chose schools and health.',taxes:'You cut taxes. Figueres chose schools and health.',police:'You built up the police. Figueres chose schools and health.'},
   E:{schools:'Slow to pay off, but it changes every family’s future.',taxes:'Popular today, but nothing new gets built.',police:'It feels safer, but it starts to look like an army again.'},
-  did:'The money went into schools and health. The new constitution banned a permanent army.',bb:'schools', me:'You spend on your people.'}];
+  did:'The money went into schools and health. Even the fortress keys went to the schools. The new constitution banned a permanent army.',bb:'schools', me:'You spend on your people.'}];
 const YRS=['Start','1948','Dec 1948','1949'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -343,19 +343,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Figueres</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1948, a country decided to <b>get rid of its army</b>.']},
-  {cls:'deep open', lines:['Nine days later, it was <b>invaded</b>.']},
+  {cls:'deep open', lines:['Its neighbours <b>all had soldiers</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Costa Rica</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:N_SLEDGE('30%'), lines:['The Missing Army'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_MAP('28%'), kicker:'Costa Rica, 1948', lines:['You’re José Figueres, 41, a farmer. Your side has just won a <b>short civil war</b>.','Your small country is tired, and split.'], chips:['🌾 A farmer','🇨🇷 A tired country'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'The election', lines:['The war started over <b>an election</b>.','Congress threw out the result, and fighting began.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:N_SLEDGE('30%'), kicker:'December 1, 1948', lines:['At the army’s old fortress, you take a <b>sledgehammer</b> to the wall.','You end the army, and hand the fortress keys to the schools.']},
+  {cls:'deep', fx:'thud', art:N_SLEDGE('30%'), kicker:'December 1, 1948', lines:['At the army’s old fortress, Figueres takes a <b>sledgehammer</b> to the wall.','He ends the army.']},
   {cls:'cream', fx:'buzz', art:E_SHIELD('28%'), kicker:'No army', lines:['You have <b>no soldiers</b> now. Just police.','Your neighbours have armies. Some people think you’ve gone mad.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>budget</b> is a plan for how money will be spent.','What a country spends on shows what it cares about.']},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'1949', lines:['The fighting is over. A new constitution, the country’s <b>main rulebook</b>, is being written.','Now you decide what the country spends its money on.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In November 1949, you hand power to Ulate, <b>as promised</b>.','Costa Rica has had no army since 1948. Its old fortress is now the National Museum, and it’s one of the most peaceful countries in the Americas.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In November 1949, Figueres hands power to Ulate, <b>as promised</b>.','Costa Rica has had no army since 1948. Its old fortress is now the National Museum, and it’s one of the most peaceful countries in the Americas.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
