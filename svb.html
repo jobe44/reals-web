@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2021',pre:'Your customers’ cash has tripled. You need to put it somewhere that earns interest.',q:'What do you do?',
+ {when:'2021',pre:'Your customers’ cash has tripled. You need to put it somewhere that earns interest.',q:'How do you put the cash to work?',
   o:[['long','Buy long-term bonds. They pay a bit more interest.',0,'Bought long-term bonds'],['short','Buy short-term bonds. Less interest, but the cash comes back soon.',1,'Bought short-term bonds'],['lend','Lend most of it to young startups.',-1,'Lent it out']],
   vs:{long:'Same as SVB: you bought long-term bonds.',short:'You beat SVB: you kept your money close.',lend:'You lent it out. SVB bought long-term bonds.'},
   E:{long:'More interest, but your cash is locked up for years.',short:'Less interest, but you can get your cash back soon.',lend:'High interest, but young startups often fail.'},
   did:'SVB put much of the cash into long-term bonds.',bb:'long', me:'You keep money ready for the day people want it back.'},
- {when:'2022',pre:'Your hedges protect you if rates keep rising. But they cost money, and eat into profit.',q:'What do you do?',
+ {when:'2022',pre:'Your hedges protect you if rates keep rising. But they cost money, and eat into profit.',q:'What happens to your hedges?',
   o:[['keep','Keep the hedges, even if profit dips.',1,'Kept them'],['drop','Remove them. Rates may soon fall again.',-1,'Removed them'],['half','Keep half, and save some money.',0,'Kept half']],
   vs:{keep:'You beat SVB: you kept your protection.',drop:'Same as SVB: you removed the hedges.',half:'You kept half. SVB removed them.'},
   E:{keep:'Lower profit, but you’re protected.',drop:'Higher profit now, but no protection if rates keep rising.',half:'Some savings, some protection.'},
   did:'SVB removed its hedges. Rates kept rising.',bb:'drop', me:'You protect yourself before you need it.'},
- {when:'2023',pre:'You need cash, and fresh money to cover the loss.',q:'What do you do?',
+ {when:'2023',pre:'Say you face that loss too. You need cash, and fresh money to cover it.',q:'How do you cover the loss?',
   o:[['borrow','Borrow against the bonds, and wait for calmer days.',0,'Borrowed'],['announce','Sell the bonds, and announce a plan to raise money from investors.',-1,'Announced it'],['quiet','Line up a big investor first, then announce it all as done.',1,'Lined up help first']],
   vs:{borrow:'You borrowed. SVB announced its plan.',announce:'Same as SVB: you announced your plan.',quiet:'You beat SVB: you had help ready first.'},
   E:{borrow:'Buys time, but the losses don’t go away.',announce:'Honest and fast, but news of a loss can scare people.',quiet:'Slower, but people hear the fix with the problem.'},
@@ -353,7 +353,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>SVB</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2021, a bank for startups had <b>more cash</b> than ever.']},
-  {cls:'deep open', lines:['In 2023, it was gone in <b>two days</b>.']},
+  {cls:'deep open', lines:['All that cash had to go <b>somewhere</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Silicon Valley Bank</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_LINE('30%'), lines:['The Startup Bank'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:N_BANK('28%'), kicker:'California, 2021', lines:['You run <b>Silicon Valley Bank</b>, the bank for tech startups.','Startups keep their cash with you.'], chips:['🏦 A bank for startups','🚀 Startup customers'], chipsLabel:'Your situation'},

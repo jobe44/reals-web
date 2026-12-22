@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2022',pre:'Your trading firm, Alameda, needs money for its bets. Customers’ money is sitting at FTX.',q:'What do you do?',
+ {when:'2022',pre:'Your trading firm, Alameda, needs money for its bets. Customers’ money is sitting at FTX.',q:'What’s your answer to Alameda?',
   o:[['loan','Get Alameda a bank loan instead.',0,'Bank loan'],['lend','Let Alameda use customers’ money.',-1,'Used it'],['separate','Keep customers’ money separate. Always.',1,'Kept it separate']],
   vs:{loan:'You got a loan. Bankman-Fried used customers’ money.',lend:'Same as Bankman-Fried: you used customers’ money.',separate:'You beat Bankman-Fried: you kept it separate.'},
   E:{loan:'Costly, but honest.',lend:'Easy money, that isn’t yours.',separate:'Customers’ money stays safe, whatever happens.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{truth:'You beat Bankman-Fried: you told the truth.',fine:'Same as Bankman-Fried: you said all was fine.',silent:'You stayed quiet. Bankman-Fried said all was fine.'},
   E:{truth:'Hard, but you keep some trust.',fine:'Calms people, until it isn’t true.',silent:'Silence makes people panic more.'},
   did:'He tweeted: “FTX is fine. Assets are fine.”',bb:'fine', me:'You tell the truth in a crisis.'},
- {when:'Late 2022',pre:'FTX is bankrupt. Customers are missing billions. Reporters want to talk to you.',q:'What do you do?',
+ {when:'Late 2022',pre:'FTX is bankrupt. Customers are missing billions. Reporters want to talk to you.',q:'How do you face what happened?',
   o:[['apologise','Apologise once, then stay quiet.',0,'Apologised'],['help','Hand everything to the new managers.',1,'Handed over'],['talk','Give lots of interviews to explain.',-1,'Did interviews']],
   vs:{apologise:'You apologised. Bankman-Fried kept talking.',talk:'Same as Bankman-Fried: you kept talking.',help:'You beat Bankman-Fried: you handed over.'},
   E:{apologise:'Humble, but customers want answers.',talk:'Every word can be used against you.',help:'Helps customers get money back sooner.'},
@@ -281,18 +281,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bankman-Fried</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['He was called the next <b>Warren Buffett</b>.']},
-  {cls:'deep open', lines:['Then his company collapsed in about <b>a week</b>.']},
-  {cls:'deep open', lines:['This is how FTX <b>ran out of money</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['He was 30, and worth about <b>$26 billion</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a crypto star</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_TOKEN('30%'), lines:['The Vanishing Exchange'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'Bahamas, 2022', lines:['You’re Sam Bankman-Fried, founder of FTX, a giant crypto exchange.','You’re 30, and worth about <b>$26 billion</b>.'], chips:['🪙 Crypto star','💰 Billionaire'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'Money word', lines:['An <b>exchange</b> is a place where people buy and sell, like crypto coins.','Customers leave their money and coins there between trades.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'Nov 2, 2022', lines:['A news site leaks Alameda’s accounts.','Much of its money is in <b>FTT</b>, a coin your own company created.']},
+  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'Nov 2, 2022', lines:['A news site leaks Alameda’s accounts.','Much of its money is in <b>FTT</b>, a coin that FTX itself created.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:D_BROKE('28%'), kicker:'72 hours', lines:['Customers pull out about <b>$6 billion</b>.','On Nov 8, FTX stops withdrawals.']},
   {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Nov 8 to 11', lines:['CZ agrees to buy FTX, then <b>walks away</b> a day later.','FTX files for bankruptcy.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'Nov 2023', lines:['A jury finds him guilty of <b>fraud</b>.','He is later sentenced to 25 years in prison.']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'Nov 2023', lines:['A jury finds Bankman-Fried guilty of <b>fraud</b>.','He is later sentenced to 25 years in prison.']},
   {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['FTX had about $900 million in assets, against $9 billion owed.','Using customers’ money for <b>other bets</b> turned a bad week into a collapse.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
