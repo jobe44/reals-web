@@ -136,17 +136,17 @@ const CALLS=[
   vs:{small:'You beat Big Shot: you kept it small.',huge:'Same as Big Shot: you bet huge.',none:'You stayed out. Big Shot bet huge.'},
   E:{small:'Protection, without the danger.',huge:'Huge profits if right, huge losses if not.',none:'No danger, but no protection either.'},
   did:'He built a giant bet that nickel prices would fall.',bb:'huge', me:'You keep safety bets small.'},
- {when:'March 7, 2022',pre:'Nickel jumps from $30,000 to over $50,000 a tonne in a day. Your brokers want more cash.',q:'What do you do?',
+ {when:'Mar 7, 2022',pre:'Nickel jumps from $30,000 to over $50,000 a tonne in a day. Your brokers want more cash.',q:'What do you do?',
   o:[['borrow','Borrow more to pay the brokers.',0,'Borrowed more'],['cut','Cut part of the bet, and take the loss.',1,'Cut it'],['hold','Hold firm, and hope prices drop back.',-1,'Held firm']],
   vs:{borrow:'You borrowed. Big Shot held firm.',cut:'You beat Big Shot: you cut it.',hold:'Same as Big Shot: you held firm.'},
   E:{borrow:'Buys time, but adds debt.',cut:'Painful, but you stay in control.',hold:'If prices jump again, you can’t pay.'},
   did:'He held firm, but struggled to pay his brokers.',bb:'hold', me:'You cut a bet before it cuts you.'},
- {when:'March 2022',pre:'Trading is frozen. Bankers want their money, now.',q:'What do you do?',
+ {when:'Mar 2022',pre:'Trading is frozen. Bankers want their money, now.',q:'What do you do?',
   o:[['fight','Refuse to pay until prices fall.',-1,'Refused'],['sell','Sell parts of your company to pay.',0,'Sold assets'],['deal','Agree a deal with the banks to buy time.',1,'Made a deal']],
   vs:{fight:'You refused. Big Shot made a deal.',deal:'Same as Big Shot: you made a deal.',sell:'You sold assets. Big Shot made a deal.'},
   E:{fight:'The banks could seize everything.',deal:'Time to breathe, and to pay back.',sell:'You pay, but lose part of your empire.'},
   did:'He agreed a deal with his banks to buy time.',bb:'deal', me:'You negotiate under pressure.'}];
-const YRS=['Start','Late 2021','March 7, 2022','March 2022'];
+const YRS=['Start','Late 2021','Mar 7, 2022','Mar 2022'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -535,6 +535,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

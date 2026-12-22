@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2018',pre:'Your Nike deal is ending, and Nike wants to pay less. Uniqlo offers $300 million over 10 years.',q:'What do you do?',
+ {when:'2018',pre:'Your Nike deal is ending, and Nike wants to pay less. Then Uniqlo, a Japanese clothing brand, offers $300 million over 10 years.',q:'What do you do?',
   o:[['stay','Stay with Nike, your brand since 1994.',0,'Stayed Nike'],['uniqlo','Sign with Uniqlo for the big deal.',1,'Uniqlo'],['none','Go without any clothing deal.',-1,'No deal']],
   vs:{stay:'You stayed. Federer signed with Uniqlo.',uniqlo:'Same as Federer: you signed with Uniqlo.',none:'You went without. Federer signed with Uniqlo.'},
   E:{stay:'Loyal, but for less money.',uniqlo:'$30 million a year, even after you retire.',none:'Freedom, but no income from it.'},
   did:'He signed with Uniqlo.',bb:'uniqlo', me:'You follow the better deal, not habit.'},
- {when:'2019',pre:'Uniqlo doesn’t make shoes. A young Swiss running brand, On, wants to work with you.',q:'What kind of deal do you want?',
+ {when:'2019',pre:'You still need a shoe brand. Then On, a young Swiss running brand, wants to work with you.',q:'What kind of deal do you want?',
   o:[['fee','A normal sponsorship fee.',0,'Just a fee'],['stake','Invest, and own a piece of the company.',1,'Took a stake'],['nike','Go back to Nike for shoes.',-1,'Nike shoes']],
   vs:{fee:'You took a fee. Federer took a stake.',stake:'Same as Federer: you took a stake.',nike:'You went back. Federer took a stake.'},
   E:{fee:'Paid, but only while it lasts.',stake:'If On grows, your piece grows too.',nike:'Familiar, but no upside.'},
   did:'He bought a stake of about 3% in On.',bb:'stake', me:'You ask for a piece, not just a paycheck.'},
- {when:'2021',pre:'On is going public on the New York Stock Exchange. Your stake suddenly has a price.',q:'What do you do?',
+ {when:'2021',pre:'On is going public on the New York Stock Exchange. Soon anyone can buy its shares, and your stake suddenly has a price.',q:'What do you do?',
   o:[['sell','Sell your shares, and cash out.',0,'Cashed out'],['more','Borrow money to buy many more.',-1,'Borrowed more'],['hold','Keep your shares for the long run.',1,'Kept them']],
   vs:{sell:'You cashed out. Federer kept his stake.',more:'You borrowed big. Federer kept his stake.',hold:'Same as Federer: you kept your stake.'},
   E:{sell:'A nice win, but no more growth.',more:'Bigger bet, bigger danger.',hold:'You stay in for the long run.'},
@@ -280,20 +280,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Federer</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He wore one brand for <b>24 years</b>.']},
-  {cls:'deep open', lines:['His smartest move happened <b>off the court</b>.']},
-  {cls:'deep open', lines:['This is how Roger Federer became a <b>billionaire</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['He wore the same brand for <b>24 years</b>.']},
+  {cls:'deep open', lines:['Then it wanted to <b>pay him less</b>.']},
+  {cls:'deep open', lines:['This is the story of Roger Federer, <b>off the court</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_RACKET('30%'), lines:['Off the Court'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_STAR('28%'), kicker:'Switzerland, 2018', lines:['You’re Roger Federer, 36, with 20 Grand Slam titles.','You’ve worn <b>Nike</b> since 1994.'], chips:['🎾 Legend','👕 Deal ending'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_STAR('28%'), kicker:'Switzerland, 2018', lines:['You’re Roger Federer, 36. You’ve won 20 Grand Slams, the biggest prizes in tennis.','You’ve worn <b>Nike</b> since 1994.'], chips:['🎾 Legend','👕 Deal ending'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Money word', lines:['<b>Equity</b> means owning a piece of a company.','If the company grows, your piece grows too.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_SHOE('30%'), kicker:'Wimbledon, 2018', lines:['You walk out in Uniqlo clothes, but still in Nike <b>shoes</b>.','Uniqlo will pay you even after you retire.']},
+  {cls:'deep', fx:'thud', art:F_SHOE('30%'), kicker:'Wimbledon, 2018', lines:['Federer walks out in Uniqlo clothes, but still in Nike <b>shoes</b>.','And nobody is paying him to wear them.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'2019', lines:['You buy a stake of about <b>3%</b> in On.','You help design its first tennis shoe.']},
-  {cls:'cream', fx:'buzz', art:E_GLOBE('28%'), kicker:'Growing fast', lines:['On’s sales reach about <b>$425 million</b> in 2020.','Runners love its cloud-like soles.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'2019', lines:['Federer buys a stake of about <b>3%</b> in On.','He even helps design its first tennis shoe.']},
+  {cls:'cream', fx:'buzz', art:E_GLOBE('28%'), kicker:'Growing fast', lines:['Runners love On’s cloud-like soles.','In 2020, its sales reach about <b>$425 million</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'Sept 2021', lines:['On’s shares <b>jump</b> on their first day of trading.','Your stake is now worth hundreds of millions.']},
-  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['You become a <b>billionaire</b>, with more from deals than from prize money.','Your smartest shot was off the court.']},
+  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'Sept 2021', lines:['On’s shares <b>jump</b> on their first day of trading.','Federer’s stake is now worth hundreds of millions.']},
+  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['In 2025, Forbes names Federer a <b>billionaire</b>.','Most of it came from deals, not prize money. His smartest shot was off the court.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -535,6 +535,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

@@ -136,12 +136,12 @@ const CALLS=[
   vs:{quit:'You quit. Hawk started a company.',own:'Same as Hawk: you started a company.',wait:'You waited. Hawk started a company.'},
   E:{quit:'Safe pay, but you leave what you love.',own:'Risky, but you build something of your own.',wait:'You hope, but you don’t build.'},
   did:'He started Birdhouse, a skateboard company.',bb:'own', me:'You build when others give up.'},
- {when:'1999',pre:'Two studios want to make a skating game with you. One wants it super realistic. Activision wants it easy for anyone to play.',q:'Which do you choose?',
+ {when:'1999',pre:'Then comes a new chance. Two studios want to make a skating game with you. One wants it super realistic. Activision wants it easy for anyone to play.',q:'Which do you choose?',
   o:[['real','The realistic one, true to skating.',0,'Realistic'],['fun','Activision’s, easy for anyone to play.',1,'Activision'],['none','Neither. Games aren’t real skating.',-1,'Neither']],
   vs:{real:'You chose realistic. Hawk chose Activision.',fun:'Same as Hawk: you chose Activision.',none:'You said no. Hawk chose Activision.'},
   E:{real:'True to skating, but hard for most people.',fun:'Anyone can pick it up and play.',none:'You miss a whole new audience.'},
   did:'He chose Activision’s easier game.',bb:'fun', me:'You build for everyone, not just experts.'},
- {when:'1999',pre:'Activision offers you $500,000 once, for your name. Or a cut of every copy sold.',q:'Which do you take?',
+ {when:'1999',pre:'Just before launch, Activision makes an offer: $500,000 once, for your name. Or a cut of every copy sold.',q:'Which do you take?',
   o:[['cash','The $500,000, guaranteed.',0,'Took the cash'],['both','Ask for both, and risk the deal.',-1,'Asked for both'],['cut','A cut of every game sold.',1,'Took royalties']],
   vs:{cash:'You took the cash. Hawk took royalties.',cut:'Same as Hawk: you took royalties.',both:'You pushed too far. Hawk took royalties.'},
   E:{cash:'Safe money, and that’s all of it.',cut:'Risky, but you share in every hit.',both:'You might lose the deal entirely.'},
@@ -280,20 +280,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hawk</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Skateboarding was <b>out of fashion</b>, and money was tight.']},
-  {cls:'deep open', lines:['Then a game company <b>came calling</b>.']},
-  {cls:'deep open', lines:['This is how Tony Hawk <b>landed his best trick</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1992, skateboarding fell <b>out of fashion</b>.']},
+  {cls:'deep open', lines:['One of its biggest stars was <b>short of money</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Tony Hawk</b>, and his best trick.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_RAMP('30%'), lines:['The Best Trick'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_SUN('28%'), kicker:'California, 1992', lines:['You’re Tony Hawk, 24, one of the best skateboarders alive.','But skating’s first boom is <b>over</b>.'], chips:['🛹 Skate legend','📉 Fading sport'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_SUN('28%'), kicker:'California, 1992', lines:['You’re Tony Hawk, 24, one of the best skateboarders alive.','But the skating boom is <b>over</b>, and the money is drying up.'], chips:['🛹 Skate legend','📉 Fading sport'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>royalty</b> is a small cut you earn every time something sells.','A one-off fee is paid once, and that’s it.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1992', lines:['You start <b>Birdhouse</b>, a skateboard company, with a friend.','Money stays tight for years.']},
+  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1992', lines:['Hawk starts <b>Birdhouse</b>, a skateboard company, with a friend.','It’s no quick win. Money stays tight for years.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_GAMEPAD('30%'), kicker:'Sept 1999', lines:['Tony Hawk’s Pro Skater comes out, and players <b>love it</b>.','It’s easy to pick up and hard to put down.']},
-  {cls:'cream', fx:'buzz', art:F_MANSION('28%'), kicker:'The offer', lines:['You have a family, and you’ve just bought a new house.','You feel you can <b>afford a risk</b>.']},
+  {cls:'deep', fx:'thud', art:F_GAMEPAD('30%'), kicker:'Almost ready', lines:['The game has a name: <b>Tony Hawk’s Pro Skater</b>.','But it isn’t out yet. Nobody knows if it will sell.']},
+  {cls:'cream', fx:'buzz', art:F_MANSION('28%'), kicker:'At home', lines:['You have a family, and you’ve just bought a <b>new house</b>.','But money isn’t as tight as it used to be.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'After', lines:['Right after you turn down the check, Activision mentions a <b>sequel</b>.','Your deal runs for 16 years.']},
-  {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['The series earns over <b>$1.4 billion</b>.','You call saying no to the $500,000 the best money decision of your life.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'After', lines:['Right after Hawk turns down the check, Activision mentions a <b>sequel</b>.','Then the game comes out, and players love it. His deal runs for 16 years.']},
+  {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['The series goes on to earn over <b>$1.4 billion</b>.','Hawk calls saying no to the $500,000 the best money decision of his life.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -535,6 +535,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

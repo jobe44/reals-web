@@ -475,6 +475,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

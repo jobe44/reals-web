@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'January 532',pre:'At the races, both clubs beg you to spare the two men. The whole crowd is watching.',q:'What do you do?',
+ {when:'Jan 532',pre:'At the races, both clubs beg you to spare the two men. The whole crowd is watching.',q:'What do you do?',
   o:[['pardon','Pardon the two men there and then.',1,'Pardoned them'],['later','Promise to look at their case later.',0,'Promised later'],['silent','Say nothing, and let the races go on.',-1,'Said nothing']],
   vs:{pardon:'You beat Justinian: you spared them.',later:'You promised to look later. Justinian said nothing.',silent:'Same as Justinian: you said nothing.'},
   E:{pardon:'A small mercy, and both clubs cheer you.',later:'Better than silence, but the crowd wants an answer now.',silent:'Both clubs feel ignored, together.'},
   did:'He gave no answer.',bb:'silent', me:'You calm anger while it’s small.'},
- {when:'January 532',pre:'The two clubs are united against you, and the fires are spreading.',q:'What do you do?',
+ {when:'Jan 532',pre:'The two clubs are united against you, and the fires are spreading.',q:'What do you do?',
   o:[['troops','Refuse every demand, and send in soldiers.',-1,'Sent soldiers'],['blues','Win back the Blues, the club that always backed you.',1,'Won back the Blues'],['ministers','Remove the ministers the crowd hates.',0,'Removed ministers']],
   vs:{troops:'You sent soldiers. Justinian removed the ministers.',blues:'You beat Justinian: you split the clubs.',ministers:'Same as Justinian: you removed the ministers.'},
   E:{troops:'The fires spread even faster.',blues:'Split them, and the riot loses half its strength.',ministers:'A step back, but both clubs are still united.'},
   did:'He removed the ministers, but the riot went on.',bb:'ministers', me:'You split a crowd that’s united against you.'},
- {when:'January 532',pre:'The whole city is waiting to see what you do.',q:'Do you leave?',
+ {when:'Jan 532',pre:'The whole city is waiting to see what you do.',q:'Do you leave?',
   o:[['hide','Hide in the palace, and wait.',0,'Hid'],['flee','Board the ships, and leave the city.',-1,'Fled'],['stay','Stay in the city, and face the crisis.',1,'Stayed']],
   vs:{hide:'You hid. Justinian stayed and faced it.',flee:'You fled. Justinian stayed.',stay:'Same as Justinian: you stayed.'},
   E:{hide:'Safer than running, but the city decides without you.',flee:'Safe tonight, but an emperor who runs rarely returns.',stay:'You keep your throne, and your chance to rebuild.'},
   did:'He was ready to leave. Theodora urged him to stay, and he did.',bb:'stay', me:'You don’t run when it’s scary.'}];
-const YRS=['Start','January 532','January 532','January 532'];
+const YRS=['Start','Jan 532','Jan 532','Jan 532'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -586,6 +586,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

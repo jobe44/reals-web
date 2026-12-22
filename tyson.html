@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1988',pre:'You’re 21 and the heavyweight champion of the world. One fight can pay you millions.',q:'What do you do with the money?',
+ {when:'1988',pre:'The money is coming in fast, and it’s yours to do what you like with.',q:'What do you do with the money?',
   o:[['save','Save most of it, and spend a little.',1,'Saved most'],['spend','Buy mansions, cars, and even pet tigers.',-1,'Spent big'],['lend','Let friends and family manage it.',0,'Let others manage']],
   vs:{spend:'Same as Tyson: you spent big.',save:'You beat Tyson: you saved most of it.',lend:'You handed it over. Tyson spent big.'},
   E:{spend:'Fun now, but the fights won’t last forever.',save:'Less fun now, but it lasts.',lend:'Kind, but who checks the money?'},
   did:'He spent on mansions, cars and three tigers.',bb:'spend', me:'You save before you spend.'},
- {when:'1988',pre:'A famous promoter, Don King, wants to run your career. He also earns from the fights he promotes.',q:'What do you do?',
+ {when:'1988',pre:'Now Don King, a famous promoter, wants to run your career. He also earns from the fights he promotes.',q:'What do you do?',
   o:[['king','Let him run things. He’s the best.',-1,'Signed with King'],['own','Hire an adviser who works only for you.',1,'Own adviser'],['check','Use him, but check every contract.',0,'Checked contracts']],
   vs:{king:'Same as Tyson: you let King run things.',own:'You beat Tyson: you hired your own adviser.',check:'You checked everything. Tyson let King run things.'},
   E:{king:'Big fights, but whose side is he on?',own:'Someone whose only job is your interests.',check:'Safer, but hard to do alone.'},
   did:'He let Don King run his career.',bb:'king', me:'You keep advisers who work only for you.'},
- {when:'2012',pre:'You’re broke and retired, in your mid-40s. You’re too old to fight for big money.',q:'How do you earn again?',
+ {when:'2012',pre:'You’re in your mid-40s. The fortune is gone, and your boxing days look over.',q:'How do you earn again?',
   o:[['fight','Return to the ring for one more payday.',0,'Fought again'],['hide','Stay out of the public eye.',-1,'Stayed away'],['story','Tell your life story on stage.',1,'Stage show']],
   vs:{fight:'You fought again. Tyson took his story on stage.',story:'Same as Tyson: you took your story on stage.',hide:'You hid away. Tyson took his story on stage.'},
   E:{fight:'One payday, and a big risk to your body.',story:'Your past becomes your product.',hide:'Quiet, but no way to rebuild.'},
@@ -280,20 +280,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Tyson</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He earned over <b>$300 million</b> in the ring.']},
-  {cls:'deep open', lines:['By 37, he was <b>bankrupt</b>.']},
-  {cls:'deep open', lines:['This is how Mike Tyson <b>lost it all</b>, and fought back.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['At 20, he became the <b>youngest</b> heavyweight champion ever.']},
+  {cls:'deep open', lines:['Every fight made him <b>richer</b>.']},
+  {cls:'deep open', lines:['This is the story of Mike Tyson, and his <b>fortune</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_BELT('30%'), lines:['Iron and Gold'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'New York, 1988', lines:['You’re Mike Tyson, the <b>youngest</b> heavyweight champion ever.','Every fight earns you millions.'], chips:['🥊 Champion','💰 Huge purses'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'New York, 1988', lines:['You’re Mike Tyson, 21, the heavyweight champion of the <b>world</b>.','Every fight earns you millions.'], chips:['🥊 Champion','💰 Huge purses'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['A <b>conflict of interest</b> is when someone advising you also gains from a different choice.','Their advice can quietly lean their way.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'June 1988', lines:['You knock out Michael Spinks in <b>91 seconds</b>.','You’re paid about $22 million for it.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'June 1988', lines:['You knock out Michael Spinks in <b>91 seconds</b>.','You’re paid about $22 million. That’s around $240,000 a second.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_MANSION('30%'), kicker:'1990s', lines:['Your spending reaches about <b>$400,000 a month</b>.','You sue Don King for $100 million, saying he took far more than his share. It’s settled for much less.']},
-  {cls:'cream', fx:'buzz', art:E_COINS('28%'), kicker:'2003', lines:['You file for <b>bankruptcy</b>, about $23 million in debt.','Much of it is unpaid tax.']},
+  {cls:'deep', fx:'thud', art:F_MANSION('30%'), kicker:'1990s', lines:['Tyson’s spending reaches about <b>$400,000 a month</b>.','Then he sues Don King for $100 million, saying King took far more than his share. It’s settled for much less.']},
+  {cls:'cream', fx:'buzz', art:E_COINS('28%'), kicker:'2003', lines:['Tyson earned over $300 million in the ring. Now he files for <b>bankruptcy</b>.','He owes about $23 million, much of it in tax.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'2012', lines:['Your one-man show, Undisputed Truth, opens on <b>Broadway</b>.','Spike Lee directs it, and it tours the country.']},
-  {cls:'green', art:E_SUN('30%'), kicker:'The real story', lines:['You rebuild through shows, a podcast and business deals.','Your story becomes your <b>comeback</b>.']},
+  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'2012', lines:['Tyson’s one-man show, Undisputed Truth, opens on <b>Broadway</b>.','Spike Lee directs it. Then it tours the country.']},
+  {cls:'green', art:E_SUN('30%'), kicker:'The real story', lines:['Tyson rebuilds through shows, a podcast and business deals.','His own story becomes his <b>comeback</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -535,6 +535,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};

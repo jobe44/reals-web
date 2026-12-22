@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2011',pre:'Big watch brands spend millions on magazine ads and famous faces. You have about $15,000.',q:'How do you get noticed?',
+ {when:'2011',pre:'Your watch is ready. But first, people have to see it.',q:'How do you get noticed?',
   o:[['mags','Buy a few small magazine ads.',0,'Bought ads'],['insta','Send free watches to people on Instagram.',1,'Free watches'],['shop','Open one shop in Stockholm.',-1,'Opened a shop']],
   vs:{mags:'You bought ads. Tysander gave watches away.',insta:'Same as Tysander: free watches, real posts.',shop:'You opened a shop. Tysander went online.'},
   E:{mags:'Your small ads get lost next to the giants’ big ones.',insta:'Every post puts your watch on a real wrist, in front of fans.',shop:'Rent eats your money, and only locals see it.'},
   did:'He sent free watches to people on Instagram instead of buying ads.',bb:'insta', me:'You spend on people, not ads.'},
- {when:'Early on',pre:'The free watches are working. Now you choose who gets them.',q:'Who do you send them to?',
+ {when:'Early on',pre:'Free watches are getting the brand seen. Now it’s time to send out more.',q:'Who do you send them to?',
   o:[['many','Lots of people with loyal followers.',1,'Many smaller names'],['stars','Only a few huge celebrities.',0,'Only stars'],['anyone','Anyone who asks for one.',-1,'Anyone']],
   vs:{many:'Same as Tysander: lots of real people.',stars:'You picked stars. Tysander picked lots of everyday names.',anyone:'You sent them to anyone. Tysander chose people with real fans.'},
   E:{many:'Lots of trusted voices reach lots of different fans.',stars:'Big reach, but fans know stars get paid to post.',anyone:'Many posts reach almost nobody.'},
@@ -314,20 +314,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Tysander</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He started with about <b>$15,000</b>.']},
-  {cls:'deep open', lines:['Four years later, it was a <b>$200 million</b> business.']},
+  {cls:'deep open', lines:['He had one simple watch, and about <b>$15,000</b>.']},
+  {cls:'deep open', lines:['His rivals spent <b>millions</b> on ads.']},
   {cls:'deep open', lines:['This is how a young Swede <b>got noticed</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:W_STRAP('30%'), lines:['The Simple Watch'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_COINS('28%'), kicker:'Stockholm, 2011', lines:['You’re <b>Filip Tysander</b>. You’ve designed a simple watch with a cloth strap.','You have about $15,000 to launch it.'], chips:['⌚ One simple design','💸 A tiny budget'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_COINS('28%'), kicker:'Stockholm, 2011', lines:['You’re <b>Filip Tysander</b>. You’ve designed a simple watch with a cloth strap.','You have about $15,000 to launch it, and nobody knows your name.'], chips:['⌚ One simple design','💸 A tiny budget'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The giants', lines:['Big watch brands fill magazines with <b>glossy ads</b>.','You can’t outspend them. Not even close.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'thud', art:W_FEED('30%'), kicker:'Your brand', lines:['You call it <b>Daniel Wellington</b>, after a stylish Brit you met while traveling.','Soon your watch starts showing up on Instagram.']},
+  {cls:'cream', fx:'thud', art:W_FEED('30%'), kicker:'Your brand', lines:['Tysander calls it <b>Daniel Wellington</b>, after a stylish Brit he met while traveling.','Soon, the watch starts showing up on Instagram.']},
   {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Money word', lines:['An <b>influencer</b> is someone whose posts shape what their followers buy.','Brands pay them, or send them free things, to post.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:K_GIFT('30%'), kicker:'Everywhere at once', lines:['Your watch pops up on feeds <b>all over the world</b>.','You share the best customer photos on your own page.']},
+  {cls:'deep', fx:'thud', art:K_GIFT('30%'), kicker:'Everywhere at once', lines:['The watch pops up on feeds <b>all over the world</b>.','The brand shares the best customer photos on its own page.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:W_CODE('30%'), kicker:'Codes', lines:['Each code gives followers a <b>discount</b>.','And it shows you exactly which posts sell.']},
-  {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['In 2014, the brand sold over <b>a million</b> watches.','By 2015, it was a <b>$200 million</b> business, built mostly online.']},
+  {cls:'deep', fx:'thud', art:W_CODE('30%'), kicker:'Codes', lines:['Each code gives followers a <b>discount</b>.','And it shows the brand exactly which posts sell.']},
+  {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['In 2014, the brand sells over <b>a million</b> watches.','By 2015, it’s a <b>$200 million</b> business, built mostly online.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -569,6 +569,8 @@ async function openShare(){buzz&&buzz(10);let c=null;try{c=await card()}catch(e)
 function deco(){try{const ex=document.getElementById('explore');if(!ex||ex.dataset.vd)return;
  const d=document.createElement('div');d.className=ex.className.replace(/\btap\b/,'').trim()+' vd-chart';d.innerHTML=ex.innerHTML;d.id='explore';d.dataset.vd='1';ex.replaceWith(d);
  const st=d.querySelector('.sticker');if(st)st.remove();
+ // chart dates that would run past the edge are pulled back inside it
+ d.querySelectorAll('svg').forEach(v=>{const W=v.viewBox.baseVal.width;if(W)v.querySelectorAll('text').forEach(t=>{const b=t.getBBox();if(b.x+b.width>W-1){t.setAttribute('text-anchor','end');t.setAttribute('x',W-1)}})});
  const h=document.querySelector('#film .hint');const html=`<div class="vd-acts"><button class="wi" type="button">${IC_WI}What if?</button><button class="sr" type="button">${IC_SH}Share</button></div><p class="vd-nx">Tap anywhere else to continue ›</p>`;
  if(h)h.outerHTML=html;else d.insertAdjacentHTML('afterend',html);
  const w=document.querySelector('#film .vd-acts');w.querySelector('.wi').onclick=e=>{e.stopPropagation();openX()};w.querySelector('.sr').onclick=e=>{e.stopPropagation();openShare()};
