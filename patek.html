@@ -421,7 +421,7 @@ body:has(#xwrap) #xout{display:none}
   render=function(){ _render(); save(); };
   // resume where you left off
   const sv=get('prog',{})[F];
-  const okP=sv&&(!Array.isArray(sv.P)||sv.P.every((k,c)=>CALLS[c]&&CALLS[c].o.some(o=>o[0]===k)));
+  const okP=sv&&(!Array.isArray(sv.P)||sv.P.every((k,c)=>k==null||CALLS[c]&&CALLS[c].o.some(o=>o[0]===k)));
   if(sv&&okP&&sv.i>0&&sv.i<S.length&&sv.n===S.length){ i=sv.i; if(Array.isArray(sv.P)) P=sv.P; render(); }
   document.getElementById('xout').onclick=e=>{ e.stopPropagation(); save(); location.href='index.html'; };
 })();

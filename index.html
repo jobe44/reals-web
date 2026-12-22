@@ -316,6 +316,7 @@ svg[stroke="currentColor"][viewBox="0 0 160 200"]{color:#13302A}.tdk svg[stroke=
 .hero2 .h2go{position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#F2B33D;color:#13302A;display:flex;align-items:center;justify-content:center}
 .hero2 .h2go i{width:0;height:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .cbar2{display:block;height:6px;border-radius:6px;background:#E6DFCF;margin:6px 0 5px}.cbar2 i{display:block;height:100%;border-radius:6px;background:#F2B33D}
+.cbar3{display:flex;gap:5px;margin:7px 0 6px}.cbar3 i{flex:1;height:6px;border-radius:9px;background:#E4DCCB}.cbar3 i.on{background:#F2B33D}
 .mcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;overscroll-behavior-x:contain}.mcar::-webkit-scrollbar{display:none}
 .mcar .minis2{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .minis2{display:flex;gap:10px;align-items:flex-start}
@@ -766,6 +767,8 @@ var THF=[];const store={get(k,d){try{const v=localStorage.getItem('hs_'+k);retur
 let played=store.get('played',[]);
 let prog=store.get('prog',{});
 const inProg=s=>!!prog[s.f];
+const callsMade=s=>((prog[s.f]||{}).P||[]).filter(k=>k!=null).length;
+const nextCall=n=>['Call 1 is next','1 of 3 calls made · Call 2 is next','2 of 3 calls made · Call 3 is next','All 3 calls made · See your verdict'][n];
 const pct=s=>prog[s.f]?Math.round(prog[s.f].i/(prog[s.f].n-1)*100):0;
 const rank=s=>inProg(s)?0:played.includes(s.f)?2:1;
 const byRank=(a,b)=>rank(a)-rank(b)||(rank(a)===0?prog[b.f].t-prog[a.f].t:b.n-a.n);
@@ -806,7 +809,7 @@ function renderFeed(){const o=feedOrder(),feed=document.getElementById('feed');
  const hk=hero===cur?'Continue':trial&&hero===free?'Free today':isNew(hero)?'New this week':'Today’s pick';
  const cand=[...news,...pickPool.filter(x=>!isNew(x)),...ST.filter(x=>!isNew(x)&&!pickPool.includes(x))].filter((x,i,a)=>x!==hero&&a.indexOf(x)===i);
  const rest=[];while(rest.length<6&&cand.length){const pg=rest.slice(rest.length<3?0:3),avoid=[...pg.map(x=>x.th),rest.length?rest[rest.length-1].th:hero.th];let i=cand.findIndex(x=>!avoid.includes(x.th));if(i<0)i=cand.findIndex(x=>x.th!==avoid[avoid.length-1]);if(i<0)i=0;rest.push(cand.splice(i,1)[0])}
- const heroH=`<button class="hero2" data-f="${hero.f}"><span class="h2t ${hero.th==='Deals & Rivals'?'tco':''}" style="background:${THC[hero.th]}">${art(hero)}</span><span class="h2x"><span class="h2k">${hk} · ${hero.th}</span><b>${hero.t}</b><span class="h2p">${hero===cur?`<span class="cbar2"><i style="width:${pct(cur)}%"></i></span>${pct(cur)}% done`:(hero.ph||hero.hook)}</span></span><span class="h2go">${isLocked(hero)?LOCK:'<i></i>'}</span></button>`;
+ const heroH=`<button class="hero2" data-f="${hero.f}"><span class="h2t ${hero.th==='Deals & Rivals'?'tco':''}" style="background:${THC[hero.th]}">${art(hero)}</span><span class="h2x"><span class="h2k">${hk} · ${hero.th}</span><b>${hero.t}</b><span class="h2p">${hero===cur?`<span class="cbar3">${[0,1,2].map(k=>`<i class="${k<callsMade(cur)?'on':''}"></i>`).join('')}</span>${nextCall(callsMade(cur))}`:(hero.ph||hero.hook)}</span></span><span class="h2go">${isLocked(hero)?LOCK:'<i></i>'}</span></button>`;
  const minis=r=>r.map(s=>`<button class="mini2" data-f="${s.f}"><span class="m2t ${s.th==='Deals & Rivals'?'tco':''}" style="background:${THC[s.th]}">${art(s)}${isLocked(s)?'<span class="m2l">'+LOCK+'</span>':''}</span><b>${s.t}</b></button>`).join('');
  const cover=`<article class="post cover"><div class="top"><span class="brand">Reals<i class="rbdot">.</i></span>${scPillHTML()}</div>
   <div class="cv3"><h1 class="hi">${greet()},<br>${uname||'friend'}.</h1>
