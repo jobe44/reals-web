@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Late 1988',pre:'Coca‑Cola’s shares are cheaper than they have been in years. Its drinks sell in more countries every year.',q:'What do you do?',
+ {when:'Late 1988',pre:'Coca‑Cola’s shares are cheaper than they have been in years. Its drinks sell in more countries every year.',q:'What happens to your pile of cash?',
   o:[['spread','Buy small amounts of lots of cheap stocks, to stay safe.',0,'Spread it'],['big','Put about a fifth of your company’s money into Coca‑Cola.',1,'Bet big'],['wait','Wait in cash. After a crash, prices could fall even further.',-1,'Waited']],
   vs:{spread:'You spread it out. Buffett bet big.',big:'Same as Buffett: you bet big.',wait:'You waited. Buffett bet big.'},
   E:{spread:'Safer, but your best idea gets only a small slice.',big:'A huge bet, but on a business you understand and trust.',wait:'It feels safe, but the bargain may be gone by the time you feel brave.'},
   did:'Buffett spent over $1 billion on Coca‑Cola shares, more than a fifth of Berkshire’s net worth.',bb:'big', me:'You buy a great business when others are scared.'},
- {when:'1994',pre:'Coca‑Cola’s shares have climbed a lot since you bought. The company keeps growing around the world.',q:'What now?',
+ {when:'1994',pre:'Say you own Coca‑Cola too. Its shares have climbed a lot since you bought. And the company keeps growing around the world.',q:'How much Coca‑Cola do you want to own now?',
   o:[['more','Buy more. The business is still getting stronger.',1,'Bought more'],['sell','Sell and lock in your gains before they disappear.',-1,'Sold'],['half','Sell half, and let the rest keep growing.',0,'Sold half']],
   vs:{more:'Same as Buffett: you bought more.',sell:'You sold. Buffett bought more.',half:'You sold half. Buffett bought more.'},
   E:{more:'You pay a higher price, but for a business that keeps growing.',sell:'A nice profit, but you give up decades of future growth.',half:'A sensible middle path, but your best idea shrinks.'},
   did:'Buffett bought more, and finished building his stake in August 1994.',bb:'more', me:'You add to a winner that keeps growing.'},
- {when:'1998',pre:'The stock market is booming. Coca‑Cola’s shares now cost far more than its profits seem worth.',q:'What do you do?',
+ {when:'1998',pre:'The stock market is booming. And Coca‑Cola’s shares now cost far more than its profits seem worth.',q:'What’s your plan at these prices?',
   o:[['hold','Keep every share. You said you’d hold it forever.',0,'Held it all'],['more','Buy more. It’s the best‑known brand on Earth.',-1,'Bought more'],['trim','Sell some while the price is high, and keep the rest.',1,'Sold some']],
   vs:{hold:'Same as Buffett: you held it all.',more:'You bought more. Buffett held.',trim:'You beat Buffett here: you sold some.'},
   E:{hold:'Loyal and calm, but a sky‑high price can take years to come back.',more:'A great brand, but at a silly price.',trim:'You still own most of it, and you bank cash at the top.'},
@@ -181,9 +181,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Buffett</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1988, the world’s most famous investor made <b>his biggest bet</b> yet.']},
-  {cls:'deep open', lines:['It was on a drink you can <b>buy almost anywhere</b>.']},
-  {cls:'deep open', lines:['Now it’s <b>your money</b> on the line.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1987, the stock market <b>crashed</b>.']},
+  {cls:'deep open', lines:['A year later, one investor was watching <b>a drink</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Warren Buffett’s</b> next move.'], small:'Tap to begin'},
   {cls:'green', title:true, art:FIZZB('30%'), lines:['The Thirsty Bet'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:CRASHC('26%'), kicker:'Omaha, 1988', lines:['You’re Warren Buffett, boss of Berkshire Hathaway.','A year ago, the stock <b>market crashed</b>. Many investors are still scared.'], chips:['💵 Cash to invest','🧠 Patience','📚 Deep research'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:GLOBEC('28%'), kicker:'What you notice', lines:['People everywhere still buy Coca‑Cola, crash or no crash.','And it’s still selling in more and <b>more countries</b>.']},
@@ -191,9 +191,9 @@ const S=[
   {cls:'deep', fx:'thud', art:MOATC('32%'), kicker:'The big idea', lines:['A <b>moat</b> is a lasting advantage that rivals can’t easily cross.','For Coca‑Cola, it’s a name people everywhere know and trust.']},
   {cls:'cream', fx:'buzz', art:NEWSC('26%'), kicker:'March 1989', lines:['The news breaks: Berkshire now owns about <b>6%</b> of Coca‑Cola.','Buffett says he plans to hold it forever.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'hum', art:STACKC('24%'), kicker:'August 1994', lines:['Buffett finishes buying. In total, he has paid about <b>$1.3 billion</b>.','Today, after splits, that’s 400 million shares.']},
+  {cls:'cream', fx:'hum', art:STACKC('24%'), kicker:'August 1994', lines:['Buffett finishes buying. In total, he has paid about <b>$1.3 billion</b>.','Today, that stake is 400 million shares.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:`<div class="vs">${BUB98C('100%')}<span>→</span>${BUB14C('100%')}</div>`, kicker:'After the boom', lines:['Coca‑Cola’s shares fall when the bubble bursts.','Berkshire’s stake doesn’t climb back above its 1998 value <b>until 2014</b>.']},
+  {cls:'deep', fx:'thud', art:`<div class="vs">${BUB98C('100%')}<span>→</span>${BUB14C('100%')}</div>`, kicker:'After the boom', lines:['Then the boom ends, and Coca‑Cola’s shares fall.','Berkshire’s stake doesn’t climb back above its 1998 value <b>until 2014</b>.']},
   {cls:'green', art:CHECKC('34%'), kicker:'The real story', lines:['A <b>dividend</b> is a share of the profits, paid to owners in cash.','In 2025, Coca‑Cola paid Berkshire $816 million in dividends. That’s in one year.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},

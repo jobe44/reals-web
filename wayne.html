@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1 April 1976',pre:'They’ll each own 45%. They offer you 10%, to be the tie‑breaker when they disagree.',q:'Do you join?',
+ {when:'1 April 1976',pre:'They’ll each own 45%. They offer you 10%, to be the tie‑breaker when they disagree.',q:'What’s your answer to the 10%?',
   o:[['decline','Say no. Two young friends and a garage idea is too risky.',-1,'Said no'],['adviser','Help them as a paid adviser, but take no share.',0,'Adviser only'],['join','Join them, take the 10%, and help them build it.',1,'Joined']],
   vs:{decline:'You said no. Wayne joined.',adviser:'You took a fee. Wayne joined for 10%.',join:'Same as Wayne: you joined.'},
   E:{decline:'Nothing to lose, and nothing to gain.',adviser:'Safe money, but no share of whatever they build.',join:'A small slice of something that could become huge.'},
   did:'Wayne joined, wrote the partnership agreement, and even drew the company’s first logo.',bb:'join', me:'You take a slice of something that could become huge.'},
- {when:'April 1976',pre:'Jobs borrows $15,000 to fill an order from a computer shop known for not paying its bills. If it goes wrong, you could be on the hook.',q:'What do you do?',
+ {when:'April 1976',pre:'Say you joined too. Now Jobs borrows $15,000 to fill an order from a computer shop known for not paying its bills. If it goes wrong, you could owe the money.',q:'How do you handle the $15,000 risk?',
   o:[['corp','Push to turn the partnership into a company, so no one is personally liable.',1,'Made it a company'],['stay','Stay in, and hope the shop pays.',0,'Stayed in'],['quit','Quit, and give back your 10% for $800.',-1,'Quit']],
   vs:{corp:'You beat Wayne: you fixed the risk instead of leaving.',stay:'You stayed in. Wayne quit.',quit:'Same as Wayne: you quit.'},
   E:{corp:'You protect your home and keep your slice.',stay:'You keep your 10%, but your savings are at risk.',quit:'Your savings are safe, but your slice is gone.'},
   did:'Wayne quit after 12 days, and gave up his 10% for $800.',bb:'quit', me:'You fix the risk instead of fleeing the upside.'},
- {when:'1977',pre:'Apple is becoming a proper company. They offer you $1,500 to sign away any future claim.',q:'What do you do?',
+ {when:'1977',pre:'Say you left too. Now Apple is becoming a proper company, and they offer you $1,500 to sign away any future claim.',q:'What’s your signature worth?',
   o:[['sign','Sign, take the $1,500, and close the chapter.',-1,'Signed'],['stake','Ask for a small share of the new company instead of cash.',1,'Asked for shares'],['more','Sign, but only for a bigger cash payment.',0,'More cash']],
   vs:{sign:'Same as Wayne: you signed.',stake:'You beat Wayne: you asked for shares.',more:'You asked for more cash. Wayne signed.'},
   E:{sign:'Quick and clean, and your last link to the company is gone.',stake:'Even a tiny share of a growing company can be worth a lot.',more:'A little more money today, and still nothing tomorrow.'},
@@ -178,16 +178,16 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Wayne</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1976, a man owned <b>10%</b> of a brand‑new computer company.']},
-  {cls:'deep open', lines:['Twelve days later, he gave it up for <b>$800</b>.']},
-  {cls:'deep open', lines:['This time, you get to <b>decide</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1976, a man was offered <b>10%</b> of a brand‑new computer company.']},
+  {cls:'deep open', lines:['The offer came with <b>a catch</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the third man</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:CIRCUITB('34%'), lines:['Twelve Days'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:BENCHT('30%'), kicker:'California, 1976', lines:['You’re Ronald Wayne, 41.','You’re an engineer at the video‑game company Atari. Two young friends, Steve Jobs and Steve Wozniak, want to start a computer company.'], chips:['📐 Drafting','🧓 Experience','🏠 Savings'], chipsLabel:'What you have'},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:SIGN3T('28%'), kicker:'1 April 1976', lines:['You join, and write the partnership agreement.','You even draw the first logo. The company is called <b>Apple</b>.']},
-  {cls:'deep', fx:'thud', kicker:'The catch', lines:['Apple is a <b>partnership</b>, not a company.','Each partner can be personally on the hook for its debts. That’s called <b>unlimited liability</b>. If it fails, creditors can come for your savings.']},
+  {cls:'cream', fx:'buzz', art:SIGN3T('28%'), kicker:'1 April 1976', lines:['Wayne joins, and writes the partnership agreement.','He even draws the first logo, for a business called <b>Apple</b>.']},
+  {cls:'deep', fx:'thud', kicker:'The catch', lines:['But Apple is a <b>partnership</b>, not a company.','Each partner can personally owe its debts. That’s called <b>unlimited liability</b>. If it fails, the people it owes can come for a partner’s own savings.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:RECEIPTT('26%'), kicker:'12 April 1976', lines:['You quit after <b>12 days</b>.','You give back your 10% for <b>$800</b>, and your savings are safe.']},
+  {cls:'cream', fx:'buzz', art:RECEIPTT('26%'), kicker:'12 April 1976', lines:['Wayne quits after <b>12 days</b>.','He gives back his 10% for <b>$800</b>, and his savings are safe.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:RISEB('28%'), kicker:'December 1980', lines:['Apple sells its shares to the public, and is <b>worth billions</b>.','Today, a 10% stake would be worth up to <b>$400 billion</b>.']},
   {cls:'green', art:SUNB('30%'), kicker:'The real story', lines:['Wayne says he has <b>no regrets</b>.','If he’d stayed, he jokes, he might have been “the richest man in the cemetery.”']},
