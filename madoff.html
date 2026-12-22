@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The 1990s',pre:'Bernie Madoff’s fund shows steady gains year after year, in good markets and bad. It’s hard to get into, and your friends say you’re lucky to be asked.',q:'What do you do?',
+ {when:'The 1990s',pre:'Then Bernie Madoff’s fund invites you in. It shows steady gains year after year, in good markets and bad. Your friends say you’re lucky to be asked.',q:'How do you answer the invitation?',
   o:[['big','Invest a lot. His name is good enough.',-1,'Went big'],['small','Invest a little and see how it goes.',0,'Tested small'],['check','Ask how it makes money and who checks the books, before you invest.',1,'Checked first']],
   vs:{check:'You checked first. The crowd just invested.',small:'You tested small. The crowd invested big.',big:'Same as the crowd: you trusted the name.'},
   E:{check:'It might cost you a spot. But you’ll know what you’re buying.',small:'Less at risk. But a small test can’t show you what’s inside.',big:'A famous name is not proof. Steady gains in every market are rare.'},
   did:'Thousands invested. By 2008, Madoff had about 4,800 client accounts, and many more people invested through other funds.',bb:'big', me:'You look inside before you buy.'},
- {when:'Mid 2000s',pre:'You ask to see how the trading works. Madoff won’t explain it, and his books are checked by a tiny firm with one working accountant.',q:'What do you do?',
+ {when:'Mid 2000s',pre:'Say you’re in the fund. You ask to see how the trading works, but Madoff won’t explain it. And his books? Checked by a tiny firm with one working accountant.',q:'What happens to the charity’s money?',
   o:[['leave','Take your money out. If you can’t check it, don’t own it.',1,'Walked away'],['stay','Stay in, but don’t add any more.',0,'Stayed put'],['reinvest','Stay in and reinvest your gains. The results speak for themselves.',-1,'Reinvested']],
   vs:{leave:'You walked away. The crowd stayed and reinvested.',stay:'You stayed put. The crowd reinvested.',reinvest:'Same as the crowd: you reinvested.'},
   E:{leave:'You might miss more gains. But you won’t own something no one can check.',stay:'You stop adding. But everything you have is still in a box you can’t see inside.',reinvest:'If the gains aren’t real, you’re just putting more into the same box.'},
   did:'Most clients stayed. Many reinvested their gains and told friends and family about him.',bb:'reinvest', me:'You walk away from what you can’t check.'},
- {when:'Late 2008',pre:'Markets are crashing and big banks are failing. Your Madoff statements still look calm.',q:'What do you do?',
+ {when:'Late 2008',pre:'Markets are crashing. Big banks are failing. But your Madoff statements still look calm.',q:'How calm do you stay?',
   o:[['stay','Leave it all in. It’s the one calm spot.',-1,'Left it in'],['out','Ask for your money back now.',1,'Took it out'],['half','Take out half, just in case.',0,'Took half']],
   vs:{out:'Same as the crowd: you asked for your money.',half:'You took half. The crowd asked for its money.',stay:'You left it in. The crowd asked for its money.'},
   E:{out:'In a panic, cash you can hold is worth more than a calm statement.',half:'You protect some. But if the money isn’t there, half is still at risk.',stay:'Calm numbers in a storm are a warning sign, not a comfort.'},
@@ -178,17 +178,17 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>The crowd</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['For years, one fund showed <b>steady gains</b> in good markets and bad.']},
-  {cls:'deep open', lines:['In 2008, it turned out to be a <b>$65 billion lie</b>.']},
+  {cls:'deep open', lines:['Good markets. Bad markets. One fund kept showing <b>steady gains</b>.']},
+  {cls:'deep open', lines:['Being invited in felt like <b>a gift</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Bernie Madoff</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:GIFT('40%'), lines:['The Gift Nobody Checked'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:GIFT('30%'), kicker:'The 1990s', lines:['You manage money for a family charity.','A Wall Street star, Bernie Madoff, runs a fund that’s hard to get into. He was even chairman of the Nasdaq stock market.','Checking an investment carefully before you buy is called <b>due diligence</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', art:LENS('42%'), kicker:'2000 to 2005', lines:['Someone checks.','Harry Markopolos, a finance expert, studies Madoff’s numbers and decides they can’t be real.','He warns the SEC, America’s market watchdog, in 2000, 2001 and 2005. His 2005 report is called “The World’s Largest Hedge Fund is a Fraud.”']},
+  {cls:'deep', art:LENS('42%'), kicker:'2000 to 2005', lines:['Someone does the maths.','Harry Markopolos, a finance expert, studies Madoff’s numbers. They don’t add up.','He warns the SEC, America’s market watchdog, in 2000, 2001 and 2005. But the fund keeps running.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SHOP('44%'), kicker:'August 2007', lines:['Red flags.','Madoff’s auditor is a tiny firm in a storefront office outside New York.','One advisory firm, Aksia, digs in and warns its clients of “numerous red flags.”']},
+  {cls:'cream', art:SHOP('44%'), kicker:'August 2007', lines:['More red flags.','Madoff’s auditor is a tiny firm in a storefront office outside New York.','One advisory firm, Aksia, digs in and warns its clients of “numerous red flags.”']},
   {cls:'green', call:2},
-  {cls:'deep', art:GAP, kicker:'December 2008', lines:['The box is empty.','On 11 December, Madoff is arrested. There was no real trading: new investors’ money paid the old ones.','That’s called a <b>Ponzi scheme</b>.']},
+  {cls:'deep', art:GAP, kicker:'December 2008', lines:['The box is empty.','On 11 December, Madoff is arrested. His fund was a $65 billion lie. There was no real trading: new investors’ money paid the old ones.','That’s called a <b>Ponzi scheme</b>. Harry’s 2005 report had said it in the title: “The World’s Largest Hedge Fund is a Fraud.”']},
   {cls:'cream', art:GIFT('30%',1), kicker:'The real story', lines:['Money comes back.','A court-appointed trustee spends years chasing the money. By 2026, he has recovered over $15 billion.','Victims with approved claims have got back about 73% of what they lost, and more is still coming.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},

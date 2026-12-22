@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'December 1989',pre:'Your shares have made you richer than ever. Friends are borrowing against their homes to buy more.',q:'What do you do?',
+ {when:'December 1989',pre:'Your shares have made you richer than ever. And friends are borrowing against their homes to buy even more.',q:'What’s your move at a record high?',
   o:[['borrow','Borrow against your flat to buy more shares.',-1,'Borrowed more'],['spread','Take some profits, and spread money into other countries.',1,'Spread it out'],['hold','Keep your shares, and add a little more each month.',0,'Held on']],
   vs:{borrow:'Same as the crowd: you borrowed more.',spread:'You spread it out. The crowd borrowed more.',hold:'You held on. The crowd borrowed more.'},
   E:{borrow:'Bigger gains if it keeps rising, and bigger losses if it falls.',spread:'You lock in some gains, and don’t rely on one market.',hold:'Steady, but everything you own rides on one market.'},
   did:'Most investors kept buying, many with borrowed money.',bb:'borrow', me:'You take some chips off the table at the top.'},
- {when:'October 1990',pre:'Your shares have lost almost half their value. The bank wants its loan payments on time.',q:'What do you do?',
+ {when:'October 1990',pre:'Say you borrowed to buy shares. Now they’ve lost almost half their value. And the bank wants its loan payments on time.',q:'How do you deal with the fall?',
   o:[['double','Borrow more to buy cheap, because it always bounces back.',-1,'Doubled down'],['wait','Hold everything, and wait for a quick recovery.',0,'Waited'],['pay','Pay down your debt first, then keep a smaller, spread-out mix.',1,'Paid debt']],
   vs:{double:'You doubled down. The crowd waited.',wait:'Same as the crowd: you waited.',pay:'You paid your debt. The crowd waited.'},
   E:{double:'If it keeps falling, the debt grows heavier every month.',wait:'Fine if it bounces fast, painful if it doesn’t.',pay:'Less exciting, but nothing can force you to sell.'},
   did:'Many waited for a quick bounce. Instead, prices kept sliding for years.',bb:'wait', me:'You get rid of debt before it gets rid of you.'},
- {when:'March 2009',pre:'The market is 80% below its peak. Most people you know have given up on shares for good.',q:'What do you do?',
+ {when:'March 2009',pre:'Almost 20 years have passed. The market is 80% below its peak, and most people you know have given up on shares for good.',q:'What comes after the long slide?',
   o:[['steady','Start buying again slowly, a little every month.',1,'Bought slowly'],['never','Keep your savings in the bank, and stay away from shares.',-1,'Stayed away'],['all','Put everything back in at once to catch the bounce.',0,'All back in']],
   vs:{steady:'You bought slowly. The crowd stayed away.',never:'Same as the crowd: you stayed away.',all:'You went all in. The crowd stayed away.'},
   E:{steady:'You buy at low prices without betting it all on one day.',never:'Safe from losses, but you miss the long climb back.',all:'Great if this is the bottom, painful if it falls further.'},
@@ -179,18 +179,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>The crowd</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A stock market hit <b>a record high</b> on the last trading day of the 1980s.']},
-  {cls:'deep open', lines:['It took <b>34 years</b> to get back there.']},
-  {cls:'deep open', lines:['This is how a bubble <b>stole a generation</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['On the last trading day of the 1980s, Tokyo’s stock market hit <b>a record high</b>.']},
+  {cls:'deep open', lines:['Everyone seemed to be <b>getting rich</b>.']},
+  {cls:'deep open', lines:['This is the story of a very <b>long wait</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:PEAKW('44%'), lines:['The 34‑Year Wait'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CITY('50%'), kicker:'December 1989', lines:['You work in an office in Tokyo.','Everyone around you seems to be getting rich from shares and land.','The Nikkei, Japan’s main share index, has nearly tripled in four years.']},
-  {cls:'cream', art:BUBBLE('36%'), kicker:'Money words', lines:['Too good to be true?','A <b>bubble</b> is when prices climb far above what things are really worth, because everyone expects them to keep rising.','At the peak, the land under Tokyo’s Imperial Palace was said to be worth more than all the property in California.']},
+  {cls:'cream', art:CITY('50%'), kicker:'December 1989', lines:['You work in an office in Tokyo.','Shares are up. Land is up. And everyone around you seems to be getting rich.','The Nikkei, Japan’s main share index, has nearly tripled in four years.']},
+  {cls:'cream', art:BUBBLE('36%'), kicker:'Money words', lines:['How high can it go?','A <b>bubble</b> is when prices climb far above what things are really worth, because everyone expects them to keep rising.','At the peak, the land under Tokyo’s Imperial Palace was said to be worth more than all the property in California.']},
   {cls:'green', call:0},
-  {cls:'cream', art:RATE('46%'), kicker:'1990', lines:['The pop.','To cool things down, Japan’s central bank raises <b>interest rates</b>, the cost of borrowing, from 2.5% to 6%.','Shares start falling fast.']},
+  {cls:'cream', art:RATE('46%'), kicker:'1990', lines:['Then, the pop.','To cool things down, Japan’s central bank raises <b>interest rates</b>, the cost of borrowing, from 2.5% to 6%.','Shares start falling. Fast.']},
   {cls:'green', call:1},
   {cls:'cream', art:FLOOR('46%'), kicker:'The long slide', lines:['Down, down, down.','For years, every recovery fades. In March 2009, the Nikkei hits 7,054, more than 80% below its peak.']},
   {cls:'green', call:2},
-  {cls:'cream', art:RECORD('46%'), kicker:'The real story', lines:['The wait is over.','On 22 February 2024, the Nikkei finally closes at a new record: 39,098.','Anyone who bought near the 2009 low had over five times their money.']},
+  {cls:'cream', art:RECORD('46%'), kicker:'The real story', lines:['The wait is over.','On 22 February 2024, the Nikkei finally closes at a new record: 39,098. It took 34 years.','Anyone who bought near the 2009 low had over five times their money.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
