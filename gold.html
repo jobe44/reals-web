@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'December 1997',pre:'The old government signed a $58 billion rescue. It comes with painful rules: close weak banks, and let firms cut jobs. Lenders are watching to see if you can be trusted.',q:'What do you do?',
+ {when:'December 1997',pre:'The old government signed a $58 billion rescue. It comes with painful rules: close weak banks, and let firms cut jobs. Lenders are watching to see if you can be trusted.',q:'How do you answer the lenders?',
   o:[['stop','Stop paying foreign lenders for now, and keep the money at home.',-1,'Stopped paying'],['slow','Take the money, but go slow on the painful rules.',0,'Went slow'],['all','Take the money, and promise lenders you’ll follow every rule fast.',1,'Went all in']],
   vs:{stop:'You stopped paying. Kim went all in.',slow:'You went slow. Kim went all in.',all:'Same as Kim: you went all in.'},
   E:{stop:'It saves dollars today, but no lender will trust you for years.',slow:'Less pain now, but lenders may see it as stalling.',all:'Painful, but it shows lenders you mean it.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{pay:'Same as Kim: you paid for the gold.',gift:'You asked for gifts. Kim paid for the gold.',law:'You made it law. Kim paid for the gold.'},
   E:{pay:'Families help the country without going broke themselves.',gift:'Generous, but fewer families can afford to give.',law:'Fast, but forcing people kills the goodwill.'},
   did:'Kim’s team backed a drive that paid families in won for their gold. By mid-January, a million people had joined.',bb:'pay', me:'You make it easy for everyone to help.'},
- {when:'1999',pre:'Daewoo, the country’s second-biggest business group, is drowning in debt. It borrowed to grow too fast, the same habit that caused the crisis.',q:'What do you do?',
+ {when:'1999',pre:'Now Daewoo, the country’s second-biggest business group, is drowning in debt. It borrowed to grow too fast.',q:'What happens to Daewoo?',
   o:[['save','Save it with state money, because too many jobs depend on it.',-1,'Rescued it'],['fail','Let it break up, and make the other groups cut their debts.',1,'Let it fail'],['time','Give it a few more years of cheap loans to grow out of trouble.',0,'Gave it time']],
   vs:{save:'You rescued it. Kim let it fail.',fail:'Same as Kim: you let it fail.',time:'You gave it time. Kim let it fail.'},
   E:{save:'Jobs saved today, but every giant learns it will be rescued.',fail:'Hard, but it ends the habit that caused the crisis.',time:'Kinder, but more cheap loans can mean a bigger fall later.'},
@@ -178,15 +178,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kim</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A country ran <b>out of dollars</b>.']},
-  {cls:'deep open', lines:['Its people lined up with <b>their wedding rings</b>.']},
-  {cls:'deep open', lines:['This is how a country <b>paid its debts</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1997, South Korea was running out of <b>dollars</b>.']},
+  {cls:'deep open', lines:['Foreign lenders were <b>pulling out</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Kim Dae‑jung</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:GOLDBARS('40%'), lines:['The Gold Drive'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:VAULT('44%'), kicker:'December 1997', lines:['You’re Kim Dae‑jung.','You’ve just been elected president of South Korea, in the middle of a crisis.','Foreign lenders are pulling their money out. The country’s dollar savings are almost gone.']},
+  {cls:'cream', art:VAULT('44%'), kicker:'December 1997', lines:['You’re Kim Dae‑jung.','You’ve just been elected president of South Korea, in the middle of a crisis.','Foreign lenders are pulling their money out. And the country’s dollar savings are almost gone.']},
   {cls:'green', call:0},
   {cls:'cream', art:DROP('48%'), kicker:'Late 1997', lines:['Half its value.','The won, Korea’s money, falls from about 900 to nearly 2,000 per dollar.','The $58 billion rescue is called a <b>bailout</b>: emergency loans to a country or company in trouble, in return for strict rules.']},
   {cls:'green', call:1},
-  {cls:'cream', art:RINGS('44%'), kicker:'Spring 1998', lines:['227 tons.','About 3.5 million people, nearly a quarter of the country, brought in rings, medals and lucky keys.','The gold was worth about $2.1 billion. It was a small slice of the debt, but the world saw a country pulling together.']},
+  {cls:'cream', art:RINGS('44%'), kicker:'Spring 1998', lines:['227 tons.','About 3.5 million people, nearly a quarter of the country, brought in rings, medals and lucky keys.','The gold was worth about $2.1 billion. It was a small slice of the debt. But the world saw a country pulling together.']},
   {cls:'green', call:2},
   {cls:'cream', art:RISE('48%'), kicker:'The real story', lines:['Paid back early.','In August 2001, Korea paid back the last of its IMF loans, ahead of schedule.','The country that ran out of dollars had won back the world’s trust.']},
   {cls:'amber last', lesson:true},

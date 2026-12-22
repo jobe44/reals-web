@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — When Pearls Lost Their Shine</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Pearl Island</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1925',pre:'A visitor named Frank Holmes wants the right to look for oil. No one has ever found oil on the Arab side of the Gulf. He also offers to drill for fresh water.',q:'What do you do?',
+ {when:'1925',pre:'A visitor named Frank Holmes wants the right to look for oil. No one has ever found oil on the Arab side of the Gulf. He also offers to drill for fresh water.',q:'How do you answer Holmes?',
   o:[['no','Say no: pearls are what Bahrain knows, and oil is only a rumour.',-1,'Said no'],['yes','Grant the oil rights, and get water wells drilled in return.',1,'Granted rights'],['wait','Wait until someone proves there’s oil nearby, then decide.',0,'Waited']],
   vs:{no:'You said no. Bahrain granted the rights.',yes:'Same as Bahrain: you granted the rights.',wait:'You waited. Bahrain granted the rights.'},
   E:{no:'Safe today, but you close a door you may need later.',yes:'An unproven bet, but it costs little and you gain water now.',wait:'Careful, but others may get the first chance.'},
   did:'In 1925 Sheikh Hamad signed an oil concession with Holmes’s company, which agreed to drill for water too.',bb:'yes', me:'You open a second door while the first still works.'},
- {when:'1928',pre:'Cheap pearls grown on farms in Japan, called cultured pearls, are reaching the market. They look almost the same as natural Gulf pearls. Buyers start to worry about fakes.',q:'What do you do?',
+ {when:'1928',pre:'Cheap pearls grown on farms in Japan, called cultured pearls, are reaching the market. They look almost the same as natural Gulf pearls. And buyers start to worry about fakes.',q:'What do you do about cultured pearls?',
   o:[['ban','Ban cultured pearls in Bahrain, so buyers trust every pearl here.',1,'Banned them'],['farm','Start farming pearls in Bahrain too, to compete on price.',0,'Farmed pearls'],['ignore','Ignore them: no farm can copy a real Gulf pearl.',-1,'Ignored']],
   vs:{ban:'Same as Bahrain: you banned them.',farm:'You farmed pearls. Bahrain banned them.',ignore:'You ignored them. Bahrain banned them.'},
   E:{ban:'It can’t stop cheaper pearls abroad, but Bahrain’s name stays trusted.',farm:'Cheaper pearls, but you become one more farm among many.',ignore:'Proud, but buyers can’t always tell the difference.'},
   did:'In 1928 Bahrain banned selling or keeping cultured pearls for trade. The ban is still law today.',bb:'ban', me:'You protect the trust behind your name.'},
- {when:'1934',pre:'Oil is flowing, and the first shipment has left. Meanwhile, pearl diving is shrinking fast, and thousands of divers need work.',q:'What do you push for next?',
+ {when:'1934',pre:'Say you granted the oil rights too. Now oil is flowing, and the first shipment has left. But pearl diving is shrinking fast. Thousands of divers need work.',q:'What do you push for next?',
   o:[['prop','Spend oil money keeping pearl boats going, so the old way survives.',-1,'Saved boats'],['crude','Just sell crude oil abroad, and let others process it.',0,'Sold crude'],['refine','Build a refinery here too, so Bahrain earns more and creates jobs.',1,'Refinery']],
   vs:{prop:'You saved the boats. Bahrain built a refinery.',crude:'You sold crude. Bahrain built a refinery.',refine:'Same as Bahrain: you built a refinery.'},
   E:{prop:'Kind, but you pour money into a trade the world has left.',crude:'Simple, but most of the value is made elsewhere.',refine:'A huge project, but it keeps more value, and jobs, at home.'},
@@ -177,11 +177,11 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bahrain</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['For thousands of years, one island lived from <b>the sea</b>.']},
-  {cls:'deep open', lines:['Then a businessman in Japan learned how to <b>grow pearls</b>.']},
-  {cls:'deep open', lines:['This is how an island <b>found new treasure</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:PEARLB('34%'), lines:['When Pearls Lost Their Shine'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:DHOW('46%'), kicker:'1925', lines:['You’re Sheikh Hamad bin Isa Al Khalifa.','You rule Bahrain, the pearl capital of the Gulf. Each summer, hundreds of boats and thousands of divers head out to the oyster banks.','The whole trade runs on borrowed money: merchants lend to boat captains before the season, and get paid back in pearls.']},
+  {cls:'deep open', lines:['For thousands of years, Bahrain lived from <b>the sea</b>.']},
+  {cls:'deep open', lines:['Its treasure was <b>pearls</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Sheikh Hamad</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:PEARLB('34%'), lines:['The Pearl Island'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:DHOW('46%'), kicker:'1925', lines:['You’re Sheikh Hamad bin Isa Al Khalifa.','You rule Bahrain, the pearl capital of the Gulf. Each summer, hundreds of boats and thousands of divers head out to the oyster banks, where the pearls are found.','The whole trade runs on borrowed money: merchants lend to boat captains before the season, and get paid back in pearls.']},
   {cls:'green', call:0},
   {cls:'cream', art:BASKET('42%'), kicker:'1928', lines:['One basket.','Spreading your income across different sources, so one failure can’t sink you, is called <b>diversification</b>.','Bahrain had very little of it. A British adviser wrote that its prosperity, almost its very existence, depended on pearls.']},
   {cls:'green', call:1},

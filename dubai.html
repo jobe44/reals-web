@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Six-Month Pause</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Tallest Tower</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'November 2009',pre:'Dubai World can’t repay about $26 billion on time. A $4.1 billion bond is due in a few weeks.',q:'What do you do first?',
+ {when:'November 2009',pre:'Dubai World can’t repay about $26 billion on time. And a $4.1 billion bond is due in a few weeks.',q:'What do you do first?',
   o:[['help','Quietly line up support from your neighbours before going public.',1,'Lined up help'],['pause','Announce a six-month pause on repaying the $26 billion.',0,'Announced a pause'],['sell','Sell your best assets fast, at whatever price you can get.',-1,'Sold fast']],
   vs:{help:'You lined up help. Dubai announced a pause.',pause:'Same as Dubai: you announced a pause.',sell:'You sold fast. Dubai announced a pause.'},
   E:{help:'Slower, but the world hears the problem and the fix together.',pause:'Honest and quick, but a shock to lenders around the world.',sell:'Quick cash, but at crash prices you lose a fortune.'},
   did:'On 25 November 2009, Dubai World asked lenders for a six-month pause on about $26 billion.',bb:'pause', me:'You line up help before you share bad news.'},
- {when:'December 2009',pre:'An Islamic bond, a <b>sukuk</b>, of $4.1 billion is due on 14 December. Abu Dhabi offers $10 billion of support.',q:'What do you do?',
+ {when:'December 2009',pre:'An Islamic bond, a <b>sukuk</b>, of $4.1 billion is due on 14 December. Abu Dhabi offers $10 billion of support.',q:'What happens to the bond?',
   o:[['skip','Keep the $10 billion for bigger debts, and add the bond to the pause.',-1,'Skipped it'],['part','Pay part of the bond now, and keep cash for other lenders.',0,'Paid part'],['pay','Accept the support, and pay the bond in full on time.',1,'Paid in full']],
   vs:{skip:'You skipped it. Dubai paid in full.',part:'You paid part. Dubai paid in full.',pay:'Same as Dubai: you paid in full.'},
   E:{skip:'You keep the cash, but break a promise the whole world is watching.',part:'Better than nothing, but still a missed promise.',pay:'You keep your word when it matters most.'},
@@ -181,15 +181,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Dubai</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A city famous for building big ran <b>short of cash</b>.']},
-  {cls:'deep open', lines:['It asked its lenders for <b>a six‑month break</b>.']},
-  {cls:'deep open', lines:['This is how a city <b>bought time</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:CRANEW('46%'), lines:['The Six‑Month Pause'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 2009, Dubai was finishing the world’s <b>tallest tower</b>.']},
+  {cls:'deep open', lines:['Much of the city was built with <b>borrowed money</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Dubai’s debt</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:CRANEW('46%'), lines:['The Tallest Tower'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:PALM('46%'), kicker:'2009', lines:['You help run Dubai’s money.','Your city built islands shaped like palm trees, and is finishing the world’s tallest tower.','Much of it was built with borrowed money.']},
   {cls:'cream', art:DOWN('46%'), kicker:'The crash', lines:['Prices halve.','After the 2008 financial crisis, Dubai property prices fall by about half from their peak.','Dubai World, the city’s biggest company, owes about $59 billion.']},
-  {cls:'cream', kicker:'Money words', lines:['A broken promise.','A <b>default</b> is when a borrower misses a payment it promised to make. Lenders can stay wary for years afterwards.']},
   {cls:'green', call:0},
-  {cls:'cream', art:BONDP('42%'), kicker:'The next test', lines:['The world is watching.','News of the pause rattles stock markets around the world. Everyone wants to know: will Dubai pay its next big bond?']},
+  {cls:'cream', kicker:'Money words', lines:['A broken promise.','A <b>default</b> is when a borrower misses a payment it promised to make. Lenders can stay wary for years afterwards.']},
+  {cls:'cream', art:BONDP('42%'), kicker:'The next test', lines:['The world is watching.','News of Dubai’s pause rattles stock markets around the world. And everyone wants to know: will Dubai pay its next big bond?']},
   {cls:'green', call:1},
   {cls:'cream', art:SPIRE('30%'), kicker:'January 2010', lines:['A new name.','The world’s tallest tower opens. It’s named Burj Khalifa, after the UAE’s President, the ruler of Abu Dhabi.']},
   {cls:'green', call:2},
