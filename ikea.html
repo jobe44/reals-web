@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Missing Legs</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Boycott</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1950s',pre:'Rival shops are pressuring Swedish factories to stop selling to you. Without factories, you have nothing to sell.',q:'What do you do?',
+ {when:'1950s',pre:'The rivals lean on Swedish factories to stop selling to you. Without factories, you have nothing to sell.',q:'What do you do?',
   o:[['raise','Raise your prices to match the rivals, so they leave you alone.',-1,'Raised prices'],['court','Complain to the government, and hope it stops the pressure.',0,'Complained'],['own','Design your own furniture, and find factories outside Sweden.',1,'Went abroad']],
   vs:{raise:'You raised prices. Kamprad went abroad.',court:'You complained. Kamprad went abroad.',own:'Same as Kamprad: you went abroad.'},
   E:{raise:'Peace with rivals, but you lose the low prices that made you special.',court:'Fair, but it could take years, and you need furniture now.',own:'Hard work, but no rival can cut off your supply again.'},
   did:'Kamprad started designing IKEA’s own furniture, and in 1961 began buying from factories in Poland.',bb:'own', me:'You turn a blockade into a way around it.'},
- {when:'1956',pre:'You sell by mail order. Big furniture costs a fortune to ship, and too much arrives broken.',q:'What do you do?',
+ {when:'1956',pre:'1956. Big furniture costs a fortune to ship. And too much of it arrives broken.',q:'What do you do?',
   o:[['flat','Ship furniture in pieces, flat, and let customers put it together.',1,'Shipped flat'],['local','Only sell to towns close enough for your own vans.',-1,'Sold locally'],['crates','Pack furniture in strong wooden crates, so less of it breaks.',0,'Used crates']],
   vs:{flat:'Same as Kamprad: you shipped flat.',local:'You sold locally. Kamprad shipped flat.',crates:'You used crates. Kamprad shipped flat.'},
   E:{flat:'Customers do some work, but shipping gets far cheaper.',local:'Less damage, but you shrink your market.',crates:'Less breakage, but bigger, heavier, costlier boxes.'},
   did:'A designer took the legs off a table to fit it in a car. IKEA turned the idea into flat-pack furniture.',bb:'flat', me:'You find the cheap, simple fix.'},
- {when:'1970',pre:'A fire badly damages your huge Stockholm store. Crowds still arrive, and staff can’t fetch items fast enough.',q:'What do you do?',
+ {when:'1970',pre:'1970. A fire badly damages your Stockholm store. The crowds still come, and staff can’t fetch items fast enough.',q:'What do you do?',
   o:[['close','Close the store until it’s rebuilt, then reopen it as before.',-1,'Closed it'],['serve','Let customers pick up flat packs from the stockroom themselves.',1,'Self-service'],['hire','Hire lots more staff to fetch items for every customer.',0,'Hired staff']],
   vs:{close:'You closed it. Kamprad went self-service.',serve:'Same as Kamprad: you went self-service.',hire:'You hired staff. Kamprad went self-service.'},
   E:{close:'Safe, but you lose months of sales and customers.',serve:'Customers wait less, and prices stay low.',hire:'Customers are served, but costs rise and prices follow.'},
@@ -180,13 +180,13 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['Sweden’s furniture factories were pushed <b>to stop selling</b> to one young man.']},
   {cls:'deep open', lines:['He built one of the <b>best-known brands</b> on the planet.']},
-  {cls:'deep open', lines:['This is how one young man <b>got around</b> a boycott.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:TABLEB('36%'), lines:['The Missing Legs'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:BLOCKED('46%'), kicker:'1950s', lines:['You’re Ingvar Kamprad.','You started IKEA as a teenager in rural Sweden. Now you sell furniture by catalogue, cheaper than anyone.','Rival shops hate it. They want a <b>boycott</b>: everyone refusing to do business with you.']},
+  {cls:'deep open', lines:['This is the story of <b>Ingvar Kamprad</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:TABLEB('36%'), lines:['The Boycott'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:BLOCKED('46%'), kicker:'1950s', lines:['You’re Ingvar Kamprad.','You started IKEA as a teenager in rural Sweden. Now you sell furniture by catalogue, cheaper than anyone.','Rival shops hate it. Now they want a <b>boycott</b>: everyone refusing to do business with you.']},
   {cls:'green', call:0},
-  {cls:'cream', art:POST('46%'), kicker:'1953', lines:['Come and see.','IKEA opens a showroom in its small home town, Älmhult.','Customers can now touch the furniture and check the quality before they order it by mail.']},
+  {cls:'cream', art:POST('46%'), kicker:'1953', lines:['Come and see.','IKEA opens a showroom in its small home town, Älmhult.','Now customers can touch the furniture before they order it by mail. But getting it to them is another story.']},
   {cls:'green', call:1},
-  {cls:'cream', art:STORE('50%'), kicker:'1965', lines:['The round store.','IKEA opens a giant round store outside Stockholm, inspired by New York’s Guggenheim museum.','It’s the biggest furniture store in Northern Europe. The crowds are huge.']},
+  {cls:'cream', art:STORE('50%'), kicker:'1965', lines:['The round store.','Nine years later, IKEA opens a giant round store outside Stockholm, inspired by New York’s Guggenheim museum.','It’s the biggest furniture store in Northern Europe. The crowds pour in.']},
   {cls:'green', call:2},
   {cls:'cream', art:BOXES('44%'), kicker:'The real story', lines:['Flat, cheap, everywhere.','Flat packs and self-service became the heart of IKEA: lower costs, lower prices.','By 2023, IKEA had 231,000 co-workers around the world.']},
   {cls:'amber last', lesson:true},
