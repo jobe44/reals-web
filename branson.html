@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1991',pre:'Passengers say BA staff phoned them, claiming their Virgin flights were cancelled.',q:'What do you do?',
+ {when:'1991',pre:'Passengers say BA staff phoned them. The message: your Virgin flight is cancelled. It wasn’t true.',q:'How do you answer the phone calls?',
   o:[['match','Fight back with the same tricks.',-1,'Same tricks'],['proof','Collect proof, and take it public.',1,'Collected proof'],['ignore','Ignore it, and focus on service.',0,'Ignored it']],
   vs:{match:'You used tricks too. Branson collected proof.',proof:'Same as Branson: you collected proof.',ignore:'You ignored it. Branson collected proof.'},
   E:{match:'Now you’re the one who looks bad.',proof:'Slow, but proof is hard to argue with.',ignore:'Great service won’t stop the calls.'},
   did:'He gathered proof, and the story went on TV.',bb:'proof', me:'You fight with proof.'},
- {when:'1992',pre:'Your proof has been on TV. Now BA says your claims are just a publicity stunt.',q:'How do you answer?',
+ {when:'1992',pre:'Say you went public too. Your proof has been on TV. Now BA says your claims are just a publicity stunt.',q:'How do you answer?',
   o:[['ads','Mock them in funny adverts.',0,'Made adverts'],['drop','Let it go. Court is too risky.',-1,'Let it go'],['sue','Take them to court over it.',1,'Sued']],
   vs:{ads:'You made adverts. Branson went to court.',drop:'You let it go. Branson went to court.',sue:'Same as Branson: you went to court.'},
   E:{ads:'Funny, but it settles nothing.',drop:'Safe, but people may believe them.',sue:'Risky, but a court looks at the facts.'},
   did:'He sued BA for libel.',bb:'sue', me:'You stand up for the truth.'},
- {when:'Jan 1993',pre:'Just before the trial, BA offers to settle.',q:'What do you ask for?',
+ {when:'Jan 1993',pre:'Say you sued too. Just before the trial, BA offers to settle: to end the case with a deal.',q:'What do you ask for?',
   o:[['sorry','Money, plus a public apology.',1,'Got an apology'],['trial','Nothing. Go to trial and win more.',0,'Went to trial'],['quiet','Take the money and stay quiet.',-1,'Settled quietly']],
   vs:{sorry:'Same as Branson: money and a public apology.',trial:'You went to trial. Branson settled, with an apology.',quiet:'You stayed quiet. Branson got a public apology.'},
   E:{sorry:'You win, and everyone hears it.',trial:'Maybe more money, but months more cost and risk.',quiet:'Cash in hand, but nobody hears the truth.'},
@@ -316,17 +316,17 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['A giant rival wanted his small airline <b>grounded</b>.']},
   {cls:'deep open', lines:['He had just <b>a few planes</b>.']},
-  {cls:'deep open', lines:['This is how Richard Branson <b>took on a giant</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Richard Branson</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:D_TAILFIN('30%'), lines:['The Sky Fight'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_PLANE('28%'), kicker:'London, 1991', lines:['You’re Richard Branson. Your small airline, <b>Virgin Atlantic</b>, has just a few planes.','British Airways, the country’s giant airline, is watching you.'], chips:['✈️ Small airline','🦁 Huge rival'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:D_WINGS('30%'), kicker:'Head to head', lines:['In 1991, Virgin wins the right to fly from <b>Heathrow</b>, BA’s home airport.','Now you compete for the same passengers.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'What you find', lines:['BA had also hired <b>private detectives</b>.','They even went through your staff’s bins.']},
+  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'What Branson finds', lines:['BA had also hired <b>private detectives</b>.','They even went through his staff’s bins.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Libel</b> means publishing false things that hurt someone’s good name.','A court can make the other side pay, and say sorry.']},
-  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'The papers', lines:['The press calls it <b>“The Mother of All Libel Battles”</b>.','To keep your airline strong, you even sell Virgin Records.']},
+  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'The papers', lines:['The press calls it <b>“The Mother of All Libel Battles”</b>.','To keep his airline strong, Branson even sells Virgin Records.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The BA bonus', lines:['You share your £500,000 with your staff. You call it the <b>BA bonus</b>.','A small team just took on a giant, and won.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The BA bonus', lines:['Branson shares his £500,000 with his staff. He calls it the <b>BA bonus</b>.','A small team just took on a giant, and won.']},
   {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['BA also paid legal costs, reported at up to <b>£3 million</b>.','Virgin Atlantic is still flying today.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -338,7 +338,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_CONTRACT('26%')}</div><p class="kicker">Up next</p><p class="line">The richest man in the world wants Twitter. He wants a yes this week.</p><p class="small">No Way Back · 2022</p><a class="again" href="noway.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_CONTRACT('26%')}</div><p class="kicker">Up next</p><p class="line">The richest man in the world wants Twitter. He wants a yes this week.</p><p class="small">The $44 Billion Offer · 2022</p><a class="again" href="noway.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Branson’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

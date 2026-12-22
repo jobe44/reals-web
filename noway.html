@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — No Way Back</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The $44 Billion Offer</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Apr 2022',pre:'You offer $54.20 a share, about $44 billion. Checking Twitter’s books properly could take weeks.',q:'What do you do?',
+ {when:'Apr 2022',pre:'You offer $54.20 a share, about $44 billion. Checking Twitter’s books properly could take weeks.',q:'How much do you check first?',
   o:[['check','Check the books fully, even if it’s slower.',1,'Checked fully'],['quick','Do a quick check in a few days.',0,'Quick check'],['skip','Skip the check and sign right away.',-1,'Skipped checks']],
   vs:{check:'You beat Musk: you checked fully.',quick:'You did a quick check. Musk skipped it.',skip:'Same as Musk: you skipped the checks.'},
   E:{check:'Slower, but you know what you’re buying.',quick:'Better than nothing, but you could miss things.',skip:'Fast, but any surprise is now yours.'},
   did:'He dropped his right to check the books, and signed.',bb:'skip', me:'You check before you sign.'},
- {when:'Jul 2022',pre:'Markets have fallen. You now think the price is too high, and say Twitter has too many fake accounts.',q:'What do you do?',
+ {when:'Jul 2022',pre:'Say you signed too. Markets have fallen. Now you think the price is too high. And you say Twitter has too many fake accounts.',q:'What do you tell Twitter?',
   o:[['ask','Ask politely for a lower price.',0,'Asked for less'],['honour','Keep your word, and plan to close.',1,'Kept his word'],['quit','Announce that you’re pulling out.',-1,'Pulled out']],
   vs:{ask:'You asked for less. Musk pulled out.',honour:'You beat Musk: you kept your word.',quit:'Same as Musk: you pulled out.'},
   E:{ask:'Worth a try, but they can say no.',honour:'Costly, but no court fight.',quit:'The contract says you can’t just leave.'},
   did:'On July 8, he said he was ending the deal.',bb:'quit', me:'You keep your word.'},
- {when:'Oct 2022',pre:'You own it now, with about $13 billion of debt. Big advertisers are nervous.',q:'How do you run it?',
+ {when:'Oct 2022',pre:'Say you bought it too. You own it now, with about $13 billion of debt. And big advertisers are nervous.',q:'How do you run it?',
   o:[['fast','Change everything fast, your own way.',-1,'Changed it fast'],['partners','Bring in partners to share the load.',0,'Got partners'],['calm','Calm advertisers, and change things slowly.',1,'Went slowly']],
   vs:{fast:'Same as Musk: you changed it fast.',partners:'You got partners. Musk changed it fast.',calm:'You beat Musk: you went slowly.'},
   E:{fast:'Bold, but advertisers walk away.',partners:'Helpful, but the money worries stay.',calm:'Less drama, and the money keeps coming.'},
@@ -281,18 +281,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Musk</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['He offered <b>$44 billion</b> for a company.']},
-  {cls:'deep open', lines:['Then he tried to <b>walk away</b>.']},
-  {cls:'deep open', lines:['This is how Elon Musk <b>paid full price</b> anyway.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_CONTRACT('30%'), lines:['No Way Back'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['Checking its books could <b>take weeks</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Elon Musk</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:D_CONTRACT('30%'), lines:['The $44 Billion Offer'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:M_ROCKET('28%'), kicker:'2022', lines:['You’re Elon Musk, the world’s richest person.','You’ve quietly bought about <b>9%</b> of Twitter.'], chips:['🚀 Super rich','📱 Big user'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Money word', lines:['<b>Due diligence</b> means checking a company’s books before you buy it.','It’s how you find problems before you pay.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Spring 2022', lines:['Soon after you sign, stock markets <b>fall</b>.','Your Tesla shares, the core of your wealth, drop sharply.']},
+  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Spring 2022', lines:['Soon after Musk signs, stock markets <b>fall</b>.','His Tesla shares, the core of his wealth, drop sharply.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'July 12', lines:['Twitter <b>sues you</b> to make you buy.','The deal you signed has no easy way out.']},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Oct 27, 2022', lines:['Just before you’re due to be questioned under oath, you agree to <b>pay in full</b>.','Twitter is yours.']},
+  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'July 12', lines:['Twitter <b>sues Musk</b> to make him buy.','The deal he signed has no easy way out.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Oct 27, 2022', lines:['Just before he’s due to be questioned under oath, Musk agrees to <b>pay in full</b>.','Twitter is his.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'2024', lines:['One investor, Fidelity, values it at <b>under 25%</b> of what you paid.','Many big advertisers have pulled back.']},
+  {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'2024', lines:['One investor, Fidelity, values it at <b>under 25%</b> of what he paid.','Many big advertisers have pulled back.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['You can haggle all you like <b>before</b> you sign.','After you sign, your word holds you.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},

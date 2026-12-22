@@ -136,12 +136,12 @@ const CALLS=[
   vs:{low:'Same as Johnson: you started low.',mid:'You bid higher. Johnson started at $75.',high:'You beat Johnson: you bid strong from the start.'},
   E:{low:'Cheap, but it makes the company look like a bargain.',mid:'Better, but there’s still room to beat you.',high:'Costs more, but rivals see less of a bargain.'},
   did:'He offered $75 a share, about $17 billion.',bb:'low', me:'You bid strong from the start.'},
- {when:'Nov 1988',pre:'Newspapers find out your deal could make you and a few managers very rich. People are angry.',q:'How do you answer?',
+ {when:'Nov 1988',pre:'Newspapers find out your deal could make you and a few managers very rich. And people are angry.',q:'How do you answer?',
   o:[['cut','Give up most of your reward, and say so publicly.',1,'Cut his reward'],['pr','Hire a PR team to fix your image.',0,'Hired PR'],['ignore','Ignore it. Only the price matters.',-1,'Ignored it']],
   vs:{cut:'You beat Johnson: you cut your reward.',pr:'You fixed your image. Johnson ignored it.',ignore:'Same as Johnson: you ignored it.'},
   E:{cut:'The board starts to trust you.',pr:'Nicer headlines, but the deal’s the same.',ignore:'The board starts to doubt you.'},
   did:'He stood by his deal, and his board began to doubt him.',bb:'ignore', me:'You put fairness first.'},
- {when:'Nov 30, 1988',pre:'Final round. You bid $112 a share, KKR bids $109. But KKR guarantees its price and promises to keep the company together. You plan to sell parts.',q:'What do you do?',
+ {when:'Nov 30, 1988',pre:'Final round. You bid $112 a share. KKR bids $109. But KKR guarantees its price, and promises to keep the company together. You plan to sell parts.',q:'What’s your last move?',
   o:[['more','Raise your price again, to be sure.',0,'Raised again'],['match','Match their promises, and guarantee your price.',1,'Matched promises'],['firm','Stand firm. Your price is already higher.',-1,'Stood firm']],
   vs:{more:'You raised again. Johnson stood firm.',match:'You beat Johnson: you matched their promises.',firm:'Same as Johnson: you trusted your higher price.'},
   E:{more:'More money, but the board’s doubts remain.',match:'Now the board can say yes to you.',firm:'Money talks, but trust talks louder.'},
@@ -324,7 +324,7 @@ const S=[
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Four days later', lines:['Henry Kravis’s firm, <b>KKR</b>, jumps in at $90 a share.','The share price shoots up. A bidding war begins.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_TV('28%'), kicker:'The headlines', lines:['The headlines call your deal <b>greed</b>.','Your own board starts to see you as an outsider.']},
+  {cls:'cream', fx:'buzz', art:F_TV('28%'), kicker:'The headlines', lines:['The headlines call Johnson’s deal <b>greed</b>.','His own board starts to see him as an outsider.']},
   {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Six weeks', lines:['Offers go back and forth: $90, $94, <b>$100</b>…','Lawyers and bankers work day and night.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'Nov 30, 1988', lines:['The board picks <b>KKR at $109</b> a share, about $25 billion.','It’s the biggest buyout the world has ever seen.']},
@@ -339,7 +339,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_CRICKET('26%')}</div><p class="kicker">Up next</p><p class="line">You offered eight times the old price. Cricket’s bosses still said no.</p><p class="small">The Rebel League · 1976</p><a class="again" href="packer.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_CRICKET('26%')}</div><p class="kicker">Up next</p><p class="line">You offered eight times the old price. Cricket’s bosses still said no.</p><p class="small">Eight Times the Price · 1976</p><a class="again" href="packer.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Johnson’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

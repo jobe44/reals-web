@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Player Sale</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Babe</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1919',pre:'Your star, Babe Ruth, is hard to manage. Rich teams want to buy him.',q:'What do you do?',
+ {when:'1919',pre:'Your star, Babe Ruth, is hard to manage. And rich teams want to buy him.',q:'What happens to Babe Ruth?',
   o:[['keep','Keep him, and build the team around him.',1,'Kept Ruth'],['sell','Sell him for a record cash price.',-1,'Sold Ruth'],['trade','Trade him for a star and some cash.',0,'Traded him']],
   vs:{keep:'You beat Frazee: you kept Ruth.',sell:'Same as Frazee: you sold Ruth.',trade:'You traded him. Frazee took cash.'},
   E:{keep:'A headache, but he wins you games.',sell:'Your debts shrink, and so does your team.',trade:'At least you get a good player back.'},
   did:'He sold Ruth to the Yankees for $100,000, double any earlier sale.',bb:'sell', me:'You keep your star.'},
- {when:'1920',pre:'The Yankees offer more cash for your other good players.',q:'What do you do?',
+ {when:'1920',pre:'Say you sold him too. Now the Yankees offer more cash for your other good players.',q:'How do you answer the Yankees?',
   o:[['one','Sell just one more, and then stop.',0,'Sold one more'],['stop','Stop selling, and find cash elsewhere.',1,'Stopped selling'],['more','Sell them too. You need the cash.',-1,'Sold more']],
   vs:{one:'You sold one more. Frazee kept selling.',stop:'You beat Frazee: you stopped selling.',more:'Same as Frazee: you kept selling.'},
   E:{one:'Less damage, but your rival grows.',stop:'Harder now, but your team stays strong.',more:'Cash today, and a stronger rival tomorrow.'},
   did:'He kept selling his best players to the Yankees.',bb:'more', me:'You don’t arm your rival.'},
- {when:'1923',pre:'Your team is losing, fans are angry, and money is still tight.',q:'What now?',
+ {when:'1923',pre:'Say you kept selling too. Your team is losing. Fans are angry. And money is still tight.',q:'What happens to your team?',
   o:[['rebuild','Bring in partners, and rebuild slowly.',1,'Rebuilt'],['last','Sell your last good players for cash.',-1,'Sold the rest'],['leave','Sell the whole team, and move on.',0,'Sold the team']],
   vs:{rebuild:'You beat Frazee: you rebuilt.',last:'You sold the rest. Frazee sold the team.',leave:'Same as Frazee: you sold the team.'},
   E:{rebuild:'Slow, but the team has a future.',last:'Nothing left to build with.',leave:'A clean exit, but the damage is done.'},
@@ -280,17 +280,17 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Frazee</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He sold the best player in baseball <b>for cash</b>.']},
-  {cls:'deep open', lines:['His team didn’t win again for <b>86 years</b>.']},
-  {cls:'deep open', lines:['This is how one sale <b>changed baseball</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_BASEBALL('30%'), lines:['The Player Sale'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 1919, one team had the <b>best player</b> in baseball.']},
+  {cls:'deep open', lines:['Its owner had <b>big debts</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>one star</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:D_BASEBALL('30%'), lines:['The Babe'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_CURTAIN('28%'), kicker:'Boston, 1919', lines:['You’re Harry Frazee, a theatre producer who owns the <b>Red Sox</b>.','You still owe money from buying the team and its ballpark.'], chips:['⚾ Top team','💸 Big debts'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'Money word', lines:['A <b>loan</b> is money you borrow and must pay back, usually with extra on top.','If you can’t repay, you can lose what you promised.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Jan 1920', lines:['The Yankees pay <b>$100,000</b> for Ruth.','They also lend you $300,000, backed by your ballpark.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Jan 1920', lines:['The Yankees pay <b>$100,000</b> for Ruth.','They also lend Frazee $300,000, backed by his ballpark.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'New York, 1920', lines:['Ruth hits <b>54 home runs</b>, nearly double his own record.','The Yankees become the first team to draw a million fans in a season.']},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The years after', lines:['Your team <b>slides</b> down the table.','Your debts are still there.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The years after', lines:['Boston <b>slides</b> down the table.','And Frazee’s debts are still there.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'1923', lines:['The Yankees win their <b>first title</b>, led by Ruth.','Half their regular players came from Boston.']},
   {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['Boston waits <b>86 years</b> to win again, until 2004.','Fans blamed it on “the curse”.']},

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Rebel League</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Eight Times the Price</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1976',pre:'You offer 1.5 million Australian dollars for three years, eight times the old deal. The cricket board still says no.',q:'What do you do?',
+ {when:'1976',pre:'You offer 1.5 million Australian dollars for three years, eight times the old deal. The cricket board still says no.',q:'How do you answer the “no”?',
   o:[['ask','Raise your offer again, and keep asking.',0,'Asked again'],['own','Start your own matches with top players.',1,'Started his own'],['quit','Give up, and show other sports instead.',-1,'Gave up']],
   vs:{ask:'You kept asking. Packer started his own.',own:'Same as Packer: you started your own.',quit:'You gave up. Packer started his own.'},
   E:{ask:'Polite, but the board is loyal to its old partner.',own:'Bold, and now you control the show.',quit:'Easy, but you lose the sport you wanted.'},
   did:'He decided to set up his own cricket matches.',bb:'own', me:'You build your own door.'},
- {when:'Early 1977',pre:'Top players from Australia, England, the West Indies and more are signing with you.',q:'How do you handle it?',
+ {when:'Early 1977',pre:'Say you started your own matches too. Top players from Australia, England, the West Indies and more are signing with you.',q:'How do you handle it?',
   o:[['loud','Announce it now to build excitement.',-1,'Announced early'],['few','Sign just a few stars, then see.',0,'Signed a few'],['secret','Keep it secret until most have signed.',1,'Kept it secret']],
   vs:{loud:'You told everyone. Packer kept it secret.',few:'You signed a few. Packer kept signing in secret.',secret:'Same as Packer: you kept it secret.'},
   E:{loud:'Exciting, but the board can stop you early.',few:'Careful, but a few stars won’t fill a league.',secret:'By the time they know, it’s too late.'},
   did:'He kept it secret until May 1977, with over three dozen players signed.',bb:'secret', me:'You keep big moves quiet.'},
- {when:'1979',pre:'Two years in, cricket’s bosses are losing money, and their official team is weak without its stars. They want peace.',q:'What do you ask for?',
+ {when:'1979',pre:'Two years in, cricket’s bosses are losing money. Their official team is weak without its stars. And now, they want peace.',q:'What do you ask for?',
   o:[['cash','A big cash payment to end the fight.',0,'Took cash'],['more','Keep fighting until the board gives up.',-1,'Kept fighting'],['rights','The TV rights you wanted from the start.',1,'Got the rights']],
   vs:{cash:'You took cash. Packer asked for the TV rights.',more:'You kept fighting. Packer made peace.',rights:'Same as Packer: you got the TV rights.'},
   E:{cash:'Nice, but it’s not what you came for.',more:'Proud, but the fight costs everyone.',rights:'You win the very thing they refused you.'},
@@ -316,18 +316,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Packer</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['Cricket’s bosses told a TV boss <b>no</b>.']},
-  {cls:'deep open', lines:['What he did next <b>split the sport</b> in two.']},
-  {cls:'deep open', lines:['This is how Kerry Packer <b>changed cricket</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_CRICKET('30%'), lines:['The Rebel League'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['He had just offered <b>eight times</b> the old price.']},
+  {cls:'deep open', lines:['This is the story of <b>Kerry Packer</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:D_CRICKET('30%'), lines:['Eight Times the Price'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_TV('28%'), kicker:'Sydney, 1976', lines:['You’re Kerry Packer, owner of TV’s <b>Channel Nine</b>.','You want to show Australia’s cricket matches. But cricket’s bosses have always sold them to the public channel, ABC.'], chips:['📺 TV boss','🏏 Cricket fan'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Money word', lines:['<b>TV rights</b> are the right to show a sport on television.','The sport sells them, often for a lot of money.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Late 1976', lines:['To run your own matches, you need the <b>world’s top players</b>.','You offer them far better pay than cricket’s bosses do.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Late 1976', lines:['To run his own matches, Packer needs the <b>world’s top players</b>.','He offers them far better pay than cricket’s bosses do.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'May 1977', lines:['The news <b>shocks</b> cricket. Officials try to ban your players.','You fight it in London’s High Court, and win.']},
-  {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'1977 to 1979', lines:['Your matches add <b>night games</b> and coloured clothes.','Critics call it a circus. Fans come anyway.']},
+  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'May 1977', lines:['The news <b>shocks</b> cricket. Officials try to ban his players.','Packer fights it in London’s High Court. And he wins.']},
+  {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'1977 to 1979', lines:['Packer’s matches add <b>night games</b> and coloured clothes.','Critics call it a circus. Fans come anyway.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'May 1979', lines:['Peace is announced. Channel Nine gets the <b>TV rights</b>.','The very thing the board had refused you.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'May 1979', lines:['Peace is announced. Channel Nine gets the <b>TV rights</b>.','The very thing the board had refused him.']},
   {cls:'green', art:E_COMPASS('30%'), kicker:'The real story', lines:['Night games and coloured kits are now <b>normal</b> in cricket.','One “no” pushed him to build something bigger.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -339,7 +339,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_BASEBALL('26%')}</div><p class="kicker">Up next</p><p class="line">Your star player is hard to manage. Rich teams want to buy him.</p><p class="small">The Player Sale · 1919</p><a class="again" href="frazee.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${D_BASEBALL('26%')}</div><p class="kicker">Up next</p><p class="line">Your star player is hard to manage. Rich teams want to buy him.</p><p class="small">The Babe · 1919</p><a class="again" href="frazee.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Packer’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
