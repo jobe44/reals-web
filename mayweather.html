@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2017',pre:'McGregor keeps calling you out. Some people say it’s a joke. Fans are begging for it.',q:'What do you do?',
+ {when:'2017',pre:'McGregor keeps calling you out. Some people say it’s a joke. Fans are begging for it.',q:'How do you answer McGregor?',
   o:[['mma','Fight him in his sport, MMA, for an even bigger show.',-1,'MMA'],['ignore','Ignore him. He isn’t a real boxer.',0,'Ignored him'],['box','Come out of retirement, but only under boxing rules.',1,'Boxing rules']],
   vs:{mma:'You chose MMA. Mayweather chose boxing rules.',ignore:'You ignored him. Mayweather chose boxing rules.',box:'Same as Mayweather: boxing rules.'},
   E:{mma:'A huge show, but on his turf.',ignore:'Your record stays safe, but you miss a giant payday.',box:'He gets his fight, and you get your turf.'},

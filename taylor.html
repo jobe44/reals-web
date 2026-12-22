@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2018',pre:'Your old label wants you back. The offer: earn back one old album for every new album you make.',q:'What do you do?',
+ {when:'2018',pre:'Your old label wants you back. The offer: earn back one old album for every new album you make.',q:'What matters most in your next deal?',
   o:[['earn','Re-sign, and earn back one old album per new one.',0,'Re-signed'],['cash','Take the biggest cash advance any label offers.',-1,'Took the cash'],['own','Move to a label where you own every new recording.',1,'Owned new music']],
   vs:{earn:'You re-signed. Taylor moved on.',cash:'You took the cash. Taylor moved on.',own:'Same as Taylor: you moved on.'},
   E:{earn:'Your old albums come back, but slowly, one at a time.',cash:'Big money now, but the label owns everything you record.',own:'You start fresh, and everything new is yours.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{rerec:'Same as Taylor: you re-recorded.',sue:'You went to court. Taylor re-recorded.',offer:'You made an offer. Taylor re-recorded.'},
   E:{rerec:'Years of work, but fans can play the versions you own.',sue:'Slow and costly, and your old contract let them sell.',offer:'It could work, but the buyer sets the price.'},
   did:'Taylor said she would record her first six albums all over again.',bb:'rerec', me:'You create a new path when the old one is blocked.'},
- {when:'May 2025',pre:'Your new versions are hits. Then the call comes: the owner of your original recordings is willing to sell.',q:'What do you do?',
+ {when:'May 2025',pre:'Your new versions are hits. Then the call comes: the owner of your original recordings is willing to sell.',q:'What are your originals worth to you?',
   o:[['skip','Skip it, since your new versions already do well.',0,'Skipped it'],['buy','Buy them back at a fair price, and own it all.',1,'Bought them'],['wait','Wait for the price to fall as the originals fade.',-1,'Waited']],
   vs:{skip:'You skipped it. Taylor bought them.',buy:'Same as Taylor: you bought them back.',wait:'You waited. Taylor bought them.'},
   E:{skip:'You save money, but someone else still owns your classics.',buy:'A big cheque, and every song you’ve made is finally yours.',wait:'Maybe cheaper later, but the chance may not come back.'},

@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Dec 2001',pre:'You own shares in ImClone, a drug company run by your friend. Now your broker’s assistant is on the phone. Your friend is selling his.',q:'What do you do?',
+ {when:'Dec 2001',pre:'You own shares in ImClone, a drug company run by your friend. Now your broker’s assistant is on the phone. Your friend is selling his.',q:'What do you tell your broker?',
   o:[['sell','Sell your shares right away.',-1,'Sold'],['ask','Don’t trade on a private tip.',1,'Held off'],['hold','Keep your shares, and wait.',0,'Kept them']],
   vs:{sell:'Same as Martha: you sold.',ask:'You beat Martha: you didn’t trade on the tip.',hold:'You kept them. Martha sold.'},
   E:{sell:'You save money, on a private tip.',ask:'Clean hands, nothing to hide.',hold:'You lose a little when it drops.'},

@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Early 2018',pre:'A small American gin brand wants a famous face. You tried it, and you really like it.',q:'What do you do?',
+ {when:'Early 2018',pre:'A small American gin brand wants a famous face. You tried it, and you really like it.',q:'How far in do you go?',
   o:[['no','Say no. Movie stars and drinks brands rarely mix well.',-1,'Said no'],['fee','Be the paid face of the brand for a big fee.',0,'Took a fee'],['stake','Buy part of the company, and run its ads yourself.',1,'Bought in']],
   vs:{no:'You said no. Reynolds bought in.',fee:'You took a fee. Reynolds bought in.',stake:'Same as Reynolds: you bought in.'},
   E:{no:'No risk, and no upside.',fee:'Easy money, but if the brand takes off, it isn’t yours.',stake:'You risk your money and name, but you share in every win.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{star:'You used your face. Reynolds made funny ads.',quick:'Same as Reynolds: fast and funny.',big:'You hired an agency. Reynolds made his own ads.'},
   E:{star:'People notice, then forget.',quick:'Cheap to make, and people share them for free.',big:'Polished, but slow and costly, and it looks like everyone else.'},
   did:'Reynolds’s own small company made fast, funny ads that people shared online.',bb:'quick', me:'You make ads people want to share.'},
- {when:'August 2020',pre:'Now a giant wants in. Diageo, the company behind Johnnie Walker and Tanqueray, offers to buy Aviation and its sister brands.',q:'What do you do?',
+ {when:'August 2020',pre:'Now a giant wants in. Diageo, the company behind Johnnie Walker and Tanqueray, offers to buy Aviation and its sister brands.',q:'What do you do with your gin?',
   o:[['sell','Sell, but keep a stake and keep making the ads.',1,'Sold, stayed in'],['exit','Sell everything, and walk away with the cash.',0,'Walked away'],['hold','Say no. You can grow it bigger on your own.',-1,'Said no']],
   vs:{sell:'Same as Reynolds: you sold, and stayed in.',exit:'You walked away. Reynolds sold and stayed in.',hold:'You said no. Reynolds sold and stayed in.'},
   E:{sell:'A big payday now, and a share of what the giant builds next.',exit:'A clean win, but you miss the next chapter.',hold:'Brave, but small brands struggle against giants with huge reach.'},

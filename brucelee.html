@@ -132,7 +132,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const F_GUITAR=w=>EG(w,`<path d="M74 22 H86 V104 H74 Z" fill="#C98A5E"/><path d="M70 14 H90 V30 H70 Z" fill="#8A5A3B"/><path d="M80 96 Q52 92 50 116 Q48 130 58 136 Q40 146 44 164 Q50 184 80 184 Q110 184 116 164 Q120 146 102 136 Q112 130 110 116 Q108 92 80 96 Z" fill="#F2B33D"/><circle cx="80" cy="140" r="11" fill="#13302A"/><path d="M66 166 H94" stroke-width="5"/><path d="M77 34 V164 M83 34 V164" stroke-width="1.5"/>`);
 const CALLS=[
- {when:'1971',pre:'Now two Hong Kong film studios want you. The biggest one offers steady work for years. A new, small one offers better pay, but only for two films.',q:'What do you do?',
+ {when:'1971',pre:'Now two Hong Kong film studios want you. The biggest one offers steady work for years. A new, small one offers better pay, but only for two films.',q:'Where do you make your next film?',
   o:[['shaw','Sign a long contract with the biggest studio.',0,'Signed with Shaw'],['gh','Sign with the new studio for just two films.',1,'Went with the newcomer'],['stay','Stay in Hollywood, and keep trying for a lead.',-1,'Stayed in Hollywood']],
   vs:{shaw:'You chose the big studio. Bruce chose Golden Harvest.',gh:'Same as Bruce: you chose Golden Harvest.',stay:'You stayed. Bruce flew to Hong Kong.'},
   E:{shaw:'Steady work, but low pay and little say.',gh:'A smaller studio, but more money and more say.',stay:'Close to your dream, but the lead roles aren’t coming.'},
@@ -142,7 +142,7 @@ const CALLS=[
   vs:{own:'Same as Bruce: you started your own company.',fee:'You took a fee. Bruce started his own company.',back:'You went back. Bruce built his own company.'},
   E:{own:'More work, but you control the film and share its profits.',fee:'Good money, but someone else calls the shots.',back:'Back to small roles, after all that success.'},
   did:'He set up a company, Concord, with Raymond Chow of Golden Harvest. In The Way of the Dragon, he wrote, directed and starred.',bb:'own', me:'You own what you create.'},
- {when:'Late 1972',pre:'You’ve waited years for this. Hollywood finally wants you.',q:'What do you do?',
+ {when:'Late 1972',pre:'You’ve waited years for this. Hollywood finally wants you.',q:'How do you answer Hollywood?',
   o:[['hk','Say no. Keep making your own films in Hong Kong.',0,'Stayed in Hong Kong'],['any','Say yes, and let Hollywood make it their way.',-1,'Let Hollywood run it'],['lead','Say yes, as a team-up with your own company.',1,'Teamed up']],
   vs:{hk:'You stayed. Bruce teamed up with Hollywood.',any:'You let Hollywood run it. Bruce teamed up with them.',lead:'Same as Bruce: you teamed up with Hollywood.'},
   E:{hk:'Safe, but the rest of the world may never see you.',any:'Their way might make you a sidekick again.',lead:'Hollywood’s reach, and you still have a say.'},

@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2009',pre:'You’re United’s superstar. Then Real Madrid offers a world-record £80 million for you.',q:'What do you do?',
+ {when:'2009',pre:'You’re United’s superstar. Then Real Madrid offers a world-record £80 million for you.',q:'Which shirt do you wear next?',
   o:[['stay','Stay at United, where you’re loved.',0,'Stayed'],['go','Move to Real Madrid for a new challenge.',1,'Moved'],['wait','Wait a few years for a bigger offer.',-1,'Waited']],
   vs:{stay:'You stayed. Ronaldo moved to Madrid.',go:'Same as Ronaldo: you moved to Madrid.',wait:'You waited. Ronaldo moved to Madrid.'},
   E:{stay:'Loved, but no new challenge.',go:'A record fee, and a new stage.',wait:'Offers can shrink as you age.'},
   did:'He moved to Real Madrid.',bb:'go', me:'You move while your value is highest.'},
- {when:'2022',pre:'Now you’re 37, and back at United. But the new manager often starts you on the bench.',q:'What do you do?',
+ {when:'2022',pre:'Now you’re 37, and back at United. But the new manager often starts you on the bench.',q:'How do you handle the bench?',
   o:[['talk','Talk to the manager in private.',1,'Talked privately'],['tv','Speak out in a big TV interview.',-1,'TV interview'],['train','Say nothing, and train harder.',0,'Trained harder']],
   vs:{talk:'You beat Ronaldo: you kept it private.',tv:'Same as Ronaldo: you went on TV.',train:'You stayed quiet. Ronaldo went on TV.'},
   E:{talk:'Hard talk, but it stays in the room.',tv:'The world hears it, and so does the club.',train:'Calm, but nothing changes.'},
   did:'He criticised the club in a TV interview.',bb:'tv', me:'You raise problems in private first.'},
- {when:'Dec 2022',pre:'Then an offer arrives, from Saudi club Al Nassr. It’s reported at about €200 million a year.',q:'What do you do?',
+ {when:'Dec 2022',pre:'Then an offer arrives, from Saudi club Al Nassr. It’s reported at about €200 million a year.',q:'What comes next for you?',
   o:[['europe','Wait for a top European club.',0,'Waited'],['saudi','Take the Saudi offer.',1,'Took it'],['retire','Retire from football.',-1,'Retired']],
   vs:{europe:'You waited. Ronaldo took the Saudi offer.',saudi:'Same as Ronaldo: you took the Saudi offer.',retire:'You retired. Ronaldo took the Saudi offer.'},
   E:{europe:'Maybe, but no offer is coming.',saudi:'Record pay, and a new league to lead.',retire:'You stop while you can still play.'},

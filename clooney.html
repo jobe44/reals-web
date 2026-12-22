@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2011',pre:'You and your friend Rande Gerber want a “house” tequila for your homes in Mexico. But nothing tastes quite right.',q:'What do you do?',
+ {when:'2011',pre:'You and your friend Rande Gerber want a “house” tequila for your homes in Mexico. But nothing tastes quite right.',q:'What do you pour at home?',
   o:[['buy','Pick the best brand you can buy.',0,'Bought one'],['make','Make your own, exactly to your taste.',1,'Made their own'],['skip','Forget tequila, and drink something else.',-1,'Skipped it']],
   vs:{buy:'You bought one. Clooney made his own.',make:'Same as Clooney: you made your own.',skip:'You skipped it. Clooney made his own.'},
   E:{buy:'Easy, but nothing special.',make:'Slow and picky, but truly yours.',skip:'No hassle, and no idea.'},
   did:'They spent about two years, and 700 samples, making their own.',bb:'make', me:'You make the thing you can’t find.'},
- {when:'2013',pre:'Friends keep asking for bottles. Then the distillery says your tequila is good enough to sell.',q:'What do you do?',
+ {when:'2013',pre:'Friends keep asking for bottles. Then the distillery says your tequila is good enough to sell.',q:'Who gets to drink it?',
   o:[['private','Keep it just for friends and family.',-1,'Kept it private'],['launch','Start a company, and sell the tequila in shops.',1,'Launched it'],['license','Let a big company sell it for you.',0,'Licensed it']],
   vs:{private:'You kept it private. Clooney launched it.',launch:'Same as Clooney: you launched it.',license:'You licensed it. Clooney launched it.'},
   E:{private:'Fun, but it stays a hobby.',launch:'Real risk, but you keep control.',license:'Easy money, but less control.'},
   did:'They started Casamigos in 2013.',bb:'launch', me:'You turn a hobby into a business.'},
- {when:'2017',pre:'Diageo’s offer is on the table: $700 million now, and up to $300 million more if sales keep growing.',q:'What do you do?',
+ {when:'2017',pre:'Diageo’s offer is on the table: $700 million now, and up to $300 million more if sales keep growing.',q:'What do you tell Diageo?',
   o:[['keep','Say no, and keep it yours.',0,'Kept it'],['cash','Sell, and walk away for good.',-1,'Sold, left'],['sell','Sell, and stay on to help it grow.',1,'Sold, stayed']],
   vs:{keep:'You kept it. Clooney sold and stayed on.',cash:'You walked away. Clooney sold and stayed on.',sell:'Same as Clooney: you sold and stayed on.'},
   E:{keep:'More upside, and more risk.',cash:'You may miss the extra $300 million.',sell:'Cash now, and a shot at the rest.'},

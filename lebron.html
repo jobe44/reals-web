@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'May 2003',pre:'Reebok’s boss slides a $10 million cheque across the table. It’s yours, on one condition: you skip meeting Nike and adidas.',q:'What do you do?',
+ {when:'May 2003',pre:'Reebok’s boss slides a $10 million cheque across the table. It’s yours, on one condition: you skip meeting Nike and adidas.',q:'What do you tell Reebok’s boss?',
   o:[['check','Take the $10 million, and set your family up for life today.',-1,'Took the cheque'],['listen','Hand it back, and risk getting less from the others.',1,'Heard everyone'],['counter','Say you’ll take it if Reebok doubles the cheque.',0,'Asked for more']],
   vs:{check:'You took the cheque. LeBron heard everyone.',listen:'Same as LeBron: you heard everyone first.',counter:'You asked for more. LeBron heard everyone.'},
   E:{check:'Life-changing money, but you never learn what others would pay.',listen:'Scary, but now every brand has to compete for you.',counter:'Maybe more money, but you still never hear the others.'},
   did:'LeBron left the cheque on the table and went to his other meetings.',bb:'listen', me:'You find out your real value before you sign.'},
- {when:'May 2003',pre:'The final offers land. Reebok: reportedly over $100 million. Nike: about $90 million.',q:'What do you do?',
+ {when:'May 2003',pre:'The final offers land. Reebok: reportedly over $100 million. Nike: about $90 million.',q:'Which way do you go?',
   o:[['nike','Take Nike’s offer: less money now, plus bonuses if your shoes sell well.',1,'Picked Nike'],['reebok','Take Reebok’s offer: the most money, and all of it guaranteed.',0,'Picked Reebok'],['wait','Tell Nike to match Reebok, or you’ll sign with Reebok.',-1,'Pushed Nike']],
   vs:{nike:'Same as LeBron: you picked Nike.',reebok:'You picked Reebok. LeBron picked Nike.',wait:'You pushed Nike to match. LeBron took Nike’s offer.'},
   E:{nike:'Less up front, but the biggest stage in basketball, plus sales bonuses.',reebok:'The most cash, from a brand with a smaller name in basketball.',wait:'Nike might match, or walk away and leave you with one choice.'},

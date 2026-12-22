@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1992',pre:'Your label, Warner Bros., offers a deal reported at $100 million. But there’s a catch. The label owns your recordings, and decides when albums come out.',q:'What do you do?',
+ {when:'1992',pre:'Your label, Warner Bros., offers a deal reported at $100 million. But there’s a catch. The label owns your recordings, and decides when albums come out.',q:'Is it worth the catch?',
   o:[['sign','Sign it. It’s huge money.',0,'Signed'],['own','Push to own your recordings, for less.',1,'Pushed to own'],['leave','Walk away from labels completely.',-1,'Walked away']],
   vs:{sign:'Same as Prince: you signed.',own:'You beat Prince: you pushed to own your music.',leave:'You walked away. Prince signed.'},
   E:{sign:'Huge money, but not your music.',own:'Less money, but your music stays yours.',leave:'Free, but no way to reach fans.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{name:'Same as Prince: you changed your name.',lawyers:'You beat Prince: you fixed the deal.',wait:'You waited. Prince changed his name.'},
   E:{name:'Loud and bold, but the deal still stands.',lawyers:'Slow, but it can change the terms.',wait:'Calm, but years of frustration.'},
   did:'He changed his name to a symbol.',bb:'name', me:'You change the contract, not the headline.'},
- {when:'1998',pre:'In 1996, you finally left Warner Bros. You’re free to choose. And the internet is still new.',q:'What do you do?',
+ {when:'1998',pre:'In 1996, you finally left Warner Bros. You’re free to choose. And the internet is still new.',q:'How do you use your freedom?',
   o:[['label','Sign with another big label.',0,'New label'],['pause','Take a long break from music.',-1,'Took a break'],['direct','Sell music straight to fans.',1,'Sold direct']],
   vs:{label:'You signed again. Prince sold straight to fans.',pause:'You paused. Prince sold straight to fans.',direct:'Same as Prince: you sold straight to fans.'},
   E:{label:'Easier, but the same old rules.',pause:'Rest, but fans drift away.',direct:'Harder, but you keep more, and control it.'},

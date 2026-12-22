@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1998',pre:'You ask for Spider-Man. Marvel comes back with a surprise: almost all its heroes, including Iron Man and Thor, for $25 million.',q:'What do you do?',
+ {when:'1998',pre:'You ask for Spider-Man. Marvel comes back with a surprise: almost all its heroes, including Iron Man and Thor, for $25 million.',q:'How much of Marvel do you buy?',
   o:[['all','Take the whole box of heroes for $25\u00a0million.',1,'Took them all'],['pass','Walk away, and wait for Marvel to drop its price.',-1,'Walked away'],['spidey','Buy only Spider-Man, the one hero everyone knows.',0,'Only Spider-Man']],
   vs:{all:'You took them all. Sony bought only Spider-Man.',pass:'You walked away. Sony bought only Spider-Man.',spidey:'Same as Sony: you bought only Spider-Man.'},
   E:{all:'A bit more money, and a whole universe of future films.',pass:'Cheaper today, but a rival studio could grab the hero.',spidey:'Focused and safe, but you leave the rest on the table.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{sell:'You sold the rights. Sony made a sequel.',spin:'You made villain films. Sony made a sequel.',sequel:'Same as Sony: you made a sequel.'},
   E:{sell:'Quick cash, but you hand back your biggest hit.',spin:'More films, but fans came for the hero himself.',sequel:'You build on what fans already love.'},
   did:'Sony made Spider-Man 2 with the same director and star. It came out in 2004.',bb:'sequel', me:'You double down on what’s working.'},
- {when:'2015',pre:'Your latest Spider-Man film fell short of hopes. Then Marvel makes an offer: it will help make the next one, inside its own film universe.',q:'What do you do?',
+ {when:'2015',pre:'Your latest Spider-Man film fell short of hopes. Then Marvel makes an offer: it will help make the next one, inside its own film universe.',q:'What’s next for Spider-Man?',
   o:[['reboot','Start the story again on your own with a new actor.',0,'Rebooted alone'],['share','Team up with Marvel, but keep the rights and the films.',1,'Teamed up'],['pause','Rest Spider-Man for a few years until fans miss him.',-1,'Paused']],
   vs:{reboot:'You rebooted alone. Sony teamed up.',share:'Same as Sony: you teamed up.',pause:'You paused. Sony teamed up.'},
   E:{reboot:'Full control, but fans may be tired of starting again.',share:'You give up some say, and gain Marvel’s huge audience.',pause:'A rest, but wait too long and the rights can go back to Marvel.'},
