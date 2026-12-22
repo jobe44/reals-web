@@ -132,20 +132,20 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const D_PADDLE=w=>EG(w,`<path d="M74 118 L68 182 H92 L86 118 Z" fill="#C98A5E"/><ellipse cx="80" cy="78" rx="44" ry="48" fill="#F2B33D"/><ellipse cx="80" cy="78" rx="30" ry="34" fill="#FFFBF2" stroke-width="3"/><text x="80" y="96" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="900" fill="#1F5C46" stroke="none">$</text><path d="M128 40 l12 -8 M132 62 h14 M24 40 l-12 -8 M28 62 h-14" stroke-width="4"/>`);
 const CALLS=[
- {when:'1920',pre:'Charles Ponzi promises 50% profit in 45 days by trading postal coupons. Your neighbour got paid.',q:'What’s your answer to Ponzi?',
-  o:[['little','Invest a little, to test it.',0,'Small test'],['invest','Invest your savings with Ponzi.',-1,'Invested'],['ask','Ask how it really works first.',1,'Asked first']],
-  vs:{little:'You tested it. The crowd went all in.',ask:'You beat the crowd: you asked first.',invest:'Same as the crowd: you invested.'},
-  E:{little:'Smaller risk, but still risk.',ask:'A simple question can save you.',invest:'Your neighbour got paid. Will you?'},
+ {when:'1920',pre:'Ponzi promises 50% profit in 45 days, from trading postal coupons. You can’t see how. But your neighbour has been paid once, and now wants to put in the family’s savings.',q:'What do you tell your neighbour?',
+  o:[['little','Put in a little, and keep the rest safe.',0,'Said a little'],['invest','Go for it. He’s paid everyone so far.',-1,'Said go for it'],['ask','Wait until he shows how he earns it.',1,'Asked for proof']],
+  vs:{little:'You said a little. The crowd went all in.',ask:'You beat the crowd: you wanted proof first.',invest:'Same as the crowd: you trusted the payouts.'},
+  E:{little:'Less to lose. But even a little can vanish.',ask:'Your neighbour may grumble. But the savings stay safe.',invest:'A payout proves he paid. Not where the money came from.'},
   did:'Tens of thousands of people invested.',bb:'invest', me:'You ask how the money is made.'},
- {when:'July 1920',pre:'Say you have money with Ponzi too. Then a newspaper, the Boston Post, starts asking hard questions about him.',q:'What happens to your money now?',
-  o:[['out','Read it, and take your money out.',1,'Took it out'],['ignore','Ignore it. He’s paid everyone so far.',-1,'Ignored it'],['wait','Wait for the next payout, then decide.',0,'Waited']],
-  vs:{ignore:'Same as the crowd: you kept trusting him.',out:'You beat the crowd: you got out.',wait:'You waited. Many kept trusting him.'},
-  E:{ignore:'He has paid so far. That’s the trap.',out:'You may miss a payout, but you keep your savings.',wait:'One more payout, or nothing.'},
-  did:'Many people kept trusting Ponzi.',bb:'ignore', me:'You listen to warnings.'},
- {when:'Aug 1920',pre:'Say your money is still with Ponzi. Crowds rush to his office, demanding their money back.',q:'How do you deal with the loss?',
-  o:[['rush','Rush the office with the crowd.',-1,'Rushed in'],['claim','File a claim, and keep your papers.',1,'Filed a claim'],['give','Give up, and write it off.',0,'Gave up']],
+ {when:'July 1920',pre:'Say your neighbour paid in. Now a newspaper, the Boston Post, starts asking hard questions about Ponzi. But the next payout is only a week away.',q:'What should your neighbour do now?',
+  o:[['out','Ask for the money back, and miss the payout.',1,'Got out'],['ignore','Stay in, and reinvest when it pays.',-1,'Stayed in'],['wait','Wait one more week, and take the profit.',0,'Waited']],
+  vs:{ignore:'Same as the crowd: you kept trusting him.',out:'You beat the crowd: you said get out.',wait:'You said wait. Many kept trusting him.'},
+  E:{ignore:'He has paid so far. That’s the trap.',out:'You miss the payout. But the savings come home.',wait:'It could mean a payout, or nothing at all.'},
+  did:'Some people asked for their money back, and Ponzi paid them. Many others kept trusting him.',bb:'ignore', me:'You listen to warnings.'},
+ {when:'Aug 1920',pre:'Say your neighbour’s money is still with Ponzi. Now crowds rush to his office, demanding their money back.',q:'How do you help your neighbour?',
+  o:[['rush','Rush to the office together.',-1,'Rushed in'],['claim','File a claim, and keep the papers.',1,'Filed a claim'],['give','Write it off, and move on.',0,'Gave up']],
   vs:{rush:'Same as the crowd: you rushed the office.',claim:'You beat the crowd: you filed a claim.',give:'You gave up. The crowd rushed the office.'},
-  E:{rush:'Loud, but it rarely gets money back.',claim:'Slow, but you have a real chance.',give:'Calm, but you get nothing.'},
+  E:{rush:'Loud, but it rarely gets money back.',claim:'Slow, but it’s a real chance.',give:'Calm, but the money is gone.'},
   did:'Panicked investors crowded his office.',bb:'rush', me:'You stay calm, and keep records.'}];
 const YRS=['Start','1920','July 1920','Aug 1920'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
@@ -285,7 +285,7 @@ const S=[
   {cls:'deep open', lines:['A man promised to <b>double</b> their money in 90 days.']},
   {cls:'deep open', lines:['This is the story of <b>a big promise</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_STAMP('30%'), lines:['50% in 45 Days'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_LETTER('28%'), kicker:'Boston, 1920', lines:['You work in an office in Boston, with some savings put away.','Everyone is talking about <b>Charles Ponzi</b>.'], chips:['🏙️ Boston worker','💵 Some savings'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_LETTER('28%'), kicker:'Boston, 1920', lines:['You work in an office in Boston, and you’re careful with money.','Everyone is talking about <b>Charles Ponzi</b>. Your neighbour can’t wait to pay in.'], chips:['🏙️ Boston worker','🏠 Excited neighbour'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>return</b> is the profit you earn on money you invest.','Higher returns usually mean higher risk.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'Summer 1920', lines:['At its peak, money pours in at about <b>$250,000</b> a day.','Mounted police control the crowds outside.']},
