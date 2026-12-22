@@ -136,12 +136,12 @@ const CALLS=[
   vs:{loan:'You borrowed more. Pérez sold the land.',land:'Same as Pérez: you sold the land.',sell:'You sold players. Pérez sold the land.'},
   E:{loan:'No pain now, but the debt keeps growing.',land:'You lose a famous ground, but the debt is gone.',sell:'Debt shrinks, but so does the team.'},
   did:'He sold it, and the debt was wiped out.',bb:'land', me:'You turn hidden value into cash.'},
- {when:'2001–03',pre:'The debt is gone. You want the club famous all over the world.',q:'How do you build the team?',
-  o:[['academy','Grow your own young players, slowly.',0,'Young players'],['star','Sign one global superstar every summer.',1,'A star a year'],['many','Buy lots of good, cheaper players.',-1,'Lots of players']],
+ {when:'2001–03',pre:'The debt is gone. Now you want Real Madrid famous all over the world.',q:'How do you build the team?',
+  o:[['academy','Grow your own young players, slowly.',0,'Young players'],['many','Buy lots of good, cheaper players.',-1,'Lots of players'],['star','Sign one global superstar every summer.',1,'A star a year']],
   vs:{academy:'You grew your own. Pérez signed a star a year.',star:'Same as Pérez: a star a year.',many:'You bought lots of players. Pérez signed a star a year.'},
   E:{academy:'Cheap and loyal, but slow to grow fame.',star:'Expensive, but every star sells the club worldwide.',many:'A deep squad, but nobody new buys a shirt.'},
   did:'Zidane, Ronaldo, then Beckham.',bb:'star', me:'You buy the stars that grow the brand.'},
- {when:'Summer 2003',pre:'Beckham just arrived. Makélélé, your quiet defensive midfielder, is paid far less than the stars. He asks for a raise.',q:'What do you do?',
+ {when:'Summer 2003',pre:'Beckham has just arrived. Now Makélélé, your quiet defensive midfielder, asks for a raise.',q:'What do you do?',
   o:[['pay','Pay him well. He’s the engine behind the stars.',1,'Paid him'],['sell','Say no, and sell him. Stars win games.',-1,'Sold him'],['half','Offer a small raise, and hope he stays.',0,'Small raise']],
   vs:{pay:'You beat Pérez: you paid him.',sell:'Same as Pérez: you sold him.',half:'You offered a little. Pérez sold him.'},
   E:{pay:'It costs more, but the team stays balanced.',sell:'You save money, but lose the engine.',half:'Cheaper, but he may still walk away.'},
@@ -180,18 +180,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Pérez</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2000, a famous football club was <b>drowning in debt</b>.']},
-  {cls:'deep open', lines:['Soon it was signing the <b>most famous players</b> on Earth.']},
-  {cls:'deep open', lines:['Now <b>you</b> run the club.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Its new boss had <b>a bold plan</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Real Madrid</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:SHIRTRM('30%'), lines:['Superteam'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:BOOTRM('28%'), kicker:'Madrid, 2000', lines:['You’re Florentino Pérez, the new president of Real Madrid.','You won by promising to sign Luís Figo, the star of rivals <b>Barcelona</b>.'], chips:['🏗️ Know‑how','⚽ A famous club','💸 Debts'], chipsLabel:'What you have'},
-  {cls:'cream', fx:'buzz', kicker:'July 2000', lines:['You keep your promise. Figo joins for a record <b>€60 million</b>.','Barcelona fans are furious.']},
+  {cls:'cream', fx:'hum', art:BOOTRM('28%'), kicker:'Madrid, 2000', lines:['You’re Florentino Pérez, the new president of Real Madrid.','You won the club’s election by promising to sign Luís Figo, the star of bitter rivals <b>Barcelona</b>.'], chips:['🏗️ Know‑how','⚽ A famous club','💸 Debts'], chipsLabel:'What you have'},
+  {cls:'cream', fx:'buzz', kicker:'July 2000', lines:['You keep your promise. Figo joins for a record <b>€60 million</b>.','Barcelona fans are furious. But your club is still drowning in debt.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:TOWERRM('28%'), kicker:'Where the ground stood', lines:['The city buys the land. Today, four skyscrapers stand there.','The cash wipes out <b>the debt</b>.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:STARSRM('30%'), kicker:'Money word', lines:['<b>Commercial revenue</b> is money from sponsors and shirt sales, not tickets.','With Beckham, Real becomes a giant advertising draw, especially in Asia.']},
   {cls:'cream', fx:'buzz', art:ENGINERM('28%'), kicker:'The quiet one', lines:['Claude Makélélé rarely scores. He <b>wins the ball</b> back, so the stars can attack.','He’s paid far less than they are.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:CUPRM('28%'), kicker:'2003 to 2006', lines:['Real wins <b>no trophies</b> for three seasons. Pérez resigns in 2006.','Zidane joked that they’d added gold paint to the car, but lost the engine.']},
+  {cls:'deep', fx:'thud', art:CUPRM('28%'), kicker:'2003 to 2006', lines:['Real wins <b>no major trophies</b> for three seasons. Pérez resigns in 2006.','Zidane joked that they’d added gold paint to the car, but lost the engine.']},
   {cls:'green', art:GROWRM('28%'), kicker:'The real story', lines:['Pérez came back in 2009, and the club kept growing.','Today, Forbes ranks Real Madrid the world’s <b>most valuable</b> sports club.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -216,7 +216,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">Stars sell shirts. The engine wins trophies.</p>
     <div class="rule"><span>Your rule</span><b>Pay the quiet people who make the stars shine.</b></div>
-    <div class="vals"><div><span>Trophies, 2000–03</span><b>6</b></div><i>→</i><div><span>Trophies, 2003–06</span><b>0</b></div></div>
+    <div class="vals"><div><span>League & Europe titles, 2000–03</span><b>3</b></div><i>→</i><div><span>League & Europe titles, 2003–06</span><b>0</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
     const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Pérez: a superteam on paper, without its engine.':strong.length===3?'You beat Pérez: the stars, and the engine.':strong.length?CALLS[strong[0][1]].me:'Now you know stars need an engine.';

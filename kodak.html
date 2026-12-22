@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Dec 1975',pre:'A young engineer, Steve Sasson, shows you a digital camera. It weighs 8 pounds, takes black-and-white photos and saves them on a cassette tape.',q:'What do you do?',
+ {when:'Dec 1975',pre:'Young engineer Steve Sasson has built a digital camera. It weighs 8 pounds, takes black-and-white photos, and saves them on a cassette tape.',q:'What do you do?',
   o:[['patent','Patent it, then keep your focus on film.',0,'Patented it'],['build','Start a digital team now, even if it hurts film one day.',1,'Built a team'],['drop','Forget it. It’s a toaster-sized toy.',-1,'Dropped it']],
   vs:{build:'You backed it. Kodak patented it and stuck with film.',patent:'Same as Kodak: you patented it and stuck with film.',drop:'You dropped it. Kodak patented it.'},
   E:{build:'It’s slow and clumsy today. But you start learning years before anyone else.',patent:'Fair. You own the idea, and the patent will earn you money. But you don’t learn to sell it.',drop:'It looks like a toy now. But toys can grow up fast.'},
   did:'Kodak patented the camera in 1978, but didn’t turn it into a product. Film stayed the focus.',bb:'patent', me:'You back new ideas, even ones that threaten your best seller.'},
- {when:'1981',pre:'Sony shows off an electronic camera. Your own study says digital could replace film one day, but you have about 10 years to get ready.',q:'How do you use those 10 years?',
+ {when:'1981',pre:'Sony shows off an electronic camera. Your own study says digital could replace film one day. But you have about 10 years to get ready.',q:'How do you use those 10 years?',
   o:[['wait','Wait until digital is good enough, then jump in.',0,'Waited'],['prop','Use digital to help sell more film and prints.',-1,'Film first'],['ready','Prepare to replace your own film with digital.',1,'Got ready']],
   vs:{ready:'You got ready. Kodak used digital to protect film.',prop:'Same as Kodak: you used digital to protect film.',wait:'You waited. Kodak used digital to protect film.'},
   E:{ready:'It means hurting your own best business. But if anyone replaces your film, it should be you.',prop:'Film profits stay safe for now. But you spend your head start protecting the past.',wait:'Fair. But when it’s “good enough”, rivals may already be ahead.'},
@@ -180,13 +180,13 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1975, Kodak invented the <b>digital camera</b>.']},
   {cls:'deep open', lines:['In 2012, Kodak <b>filed for bankruptcy</b>.']},
-  {cls:'deep open', lines:['This is how a giant <b>missed its own invention</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Kodak</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:FILM('46%'), lines:['The Film King'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:SHARE, kicker:'1975', lines:['You run Kodak, the king of photography.','You sell cheap cameras and make your real money on film, developing and prints. Most of America’s film is yours.']},
+  {cls:'cream', art:SHARE, kicker:'1975', lines:['You run Kodak, the king of photography.','You sell cheap cameras and make your real money on film, developing and prints. Most of America’s film is yours.','Then one of your engineers shows you something new.']},
   {cls:'green', call:0},
-  {cls:'cream', art:TOASTER('52%'), kicker:'1975–1981', lines:['Film keeps paying.','Kodak gets a <b>patent</b> on the digital camera in 1978: the sole right to the invention for years.','By 1981, Kodak’s yearly sales pass $10 billion.']},
+  {cls:'cream', art:TOASTER('52%'), kicker:'1975–1981', lines:['Film keeps paying.','Kodak gets a <b>patent</b> on the digital camera in 1978: the sole right to the invention for years.','By 1981, Kodak’s yearly sales pass $10 billion. Then a rival makes its move.']},
   {cls:'green', call:1},
-  {cls:'cream', art:DIGI('48%'), kicker:'2003–2005', lines:['Digital arrives, fast.','In 2003, digital cameras start outselling film cameras in the US. By 2005, Kodak is America’s No. 1 seller of digital cameras.','But cameras have thin <b>profit margins</b>: little is left from each sale. Film used to earn far more.']},
+  {cls:'cream', art:DIGI('48%'), kicker:'2003–2005', lines:['Digital arrives, fast.','In 2003, digital cameras race past film cameras in US sales. By 2005, Kodak is America’s No. 1 seller of digital cameras.','But cameras have thin <b>profit margins</b>: little is left from each sale. Film used to earn far more.']},
   {cls:'green', call:2},
   {cls:'cream', art:FILM('40%'), kicker:'The real story', lines:['Kodak is still here.','After its 2012 bankruptcy, Kodak returned in 2013 as a smaller company that prints for businesses.','And Steve Sasson? In 2010, President Obama gave him a national medal for inventing the digital camera.']},
   {cls:'amber last', lesson:true},

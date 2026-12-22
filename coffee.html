@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Afternoon Off</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Return</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'February 2008',pre:'Customers say your coffee isn’t what it used to be. It tastes different from shop to shop. You want every barista to hear one message, at the same time.',q:'What do you do?',
+ {when:'February 2008',pre:'Customers say your coffee isn’t what it used to be. It tastes different from shop to shop, and you need to fix it.',q:'What do you do?',
   o:[['close','Close every US shop for an afternoon, and retrain everyone at once.',1,'Closed to train'],['night','Train baristas in small groups after hours, so no sales are lost.',0,'Trained at night'],['price','Cut drink prices, to win customers back while you fix things.',-1,'Cut prices']],
   vs:{close:'Same as Schultz: you closed to train.',night:'You trained at night. Schultz closed to train.',price:'You cut prices. Schultz closed to train.'},
   E:{close:'Costly for a day, but everyone hears it, and the world notices.',night:'No lost sales, but it takes months, and the message gets diluted.',price:'Brings visits, but cheap coffee that tastes the same fixes nothing.'},
   did:'On 26 February, Schultz locked 7,100 US shops for about three and a half hours to retrain baristas.',bb:'close', me:'You put quality first, even when it costs you.'},
- {when:'July 2008',pre:'You opened shops so fast that many sit close to other Starbucks shops. Hundreds are losing money.',q:'What do you do?',
+ {when:'July 2008',pre:'But there’s a bigger problem. You opened shops so fast that many sit close to other Starbucks. Hundreds are losing money.',q:'What do you do?',
   o:[['grow','Keep opening shops fast, so rivals can’t catch up.',-1,'Grew on'],['wait','Keep them all open, and wait for the economy to recover.',0,'Waited'],['shut','Close 600 weak shops, and slow down new openings.',1,'Closed 600']],
   vs:{grow:'You kept growing. Schultz closed 600 shops.',wait:'You waited. Schultz closed 600 shops.',shut:'Same as Schultz: you closed 600 shops.'},
   E:{grow:'Bigger, but each new shop steals from your own.',wait:'Kind, but losses keep piling up as the economy sinks.',shut:'Painful, but it stops the money leaking.'},
   did:'Schultz closed 600 US shops, most of them only a few years old.',bb:'shut', me:'You stop growth that hurts you.'},
- {when:'2009',pre:'McDonald’s is selling lattes and cappuccinos for less. Money is tight, and your customers notice.',q:'What do you do?',
+ {when:'2009',pre:'McDonald’s starts selling lattes and cappuccinos for less. Money is tight, and your customers notice.',q:'What do you do?',
   o:[['match','Cut your prices to match McDonald’s, cup for cup.',-1,'Matched'],['loyal','Keep prices, and reward regulars with free extras on a card.',1,'Rewarded regulars'],['ads','Spend big on TV ads, something Starbucks has rarely done.',0,'Ran TV ads']],
   vs:{match:'You matched prices. Schultz rewarded regulars.',loyal:'Same as Schultz: you rewarded regulars.',ads:'You ran TV ads. Schultz rewarded regulars.'},
   E:{match:'You win a price war, but lose what makes you special.',loyal:'Keeps the brand premium, and gives fans a reason to stay.',ads:'Loud, but it doesn’t give anyone a reason to pay more.'},
@@ -178,14 +178,14 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Schultz</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['The world’s best-known coffee brand was <b>losing its magic</b>.']},
-  {cls:'deep open', lines:['So it <b>locked its doors</b> on its own customers.']},
-  {cls:'deep open', lines:['This is how a coffee giant <b>found its way</b> back.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:COFFB('34%'), lines:['The Afternoon Off'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CUPS('46%'), kicker:'January 2008', lines:['You’re Howard Schultz.','You built Starbucks into a giant, then stepped down as boss in 2000.','Now you’re back as CEO. Fewer people are visiting, and the share price is sliding.']},
+  {cls:'deep open', lines:['Then its old boss <b>came back</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Howard Schultz</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:COFFB('34%'), lines:['The Return'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:CUPS('46%'), kicker:'January 2008', lines:['You’re Howard Schultz.','You built Starbucks into a giant, then stepped down as boss in 2000.','Now you’re back in charge. Fewer people are coming in. The share price is sliding. And customers are complaining.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SHUT('46%'), kicker:'26 February 2008', lines:['Locked doors.','A note on 7,100 doors says the shops are closed to perfect their espresso.','News crews film confused customers. It costs millions in lost sales, but everyone is talking about coffee quality again.']},
+  {cls:'cream', art:SHUT('46%'), kicker:'26 February 2008', lines:['Locked doors.','Signs on 7,100 doors say the shops are closed to perfect the espresso.','News crews film confused customers. It costs millions in lost sales, but everyone is talking about coffee quality again.']},
   {cls:'green', call:1},
-  {cls:'cream', art:MAPPINS('46%'), kicker:'Late 2008', lines:['Too close for comfort.','When a company’s new shop steals customers from its own older shop nearby, it’s called <b>cannibalization</b>.','Starbucks had grown so fast that it was competing with itself.']},
+  {cls:'cream', art:MAPPINS('46%'), kicker:'Late 2008', lines:['Too close for comfort.','When a company’s new shop steals customers from its own older shop nearby, it’s called <b>cannibalization</b>.','Starbucks grew so fast that it ended up competing with itself. And now a giant rival wants your customers.']},
   {cls:'green', call:2},
   {cls:'cream', art:CLIMB('48%'), kicker:'The real story', lines:['Back on top.','Starbucks shares fell by two thirds, to about $7, in 2008.','By 2011, they had hit a new all-time high.']},
   {cls:'amber last', lesson:true},

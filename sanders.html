@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1952',pre:'Your friend Pete Harman runs a busy restaurant in Utah. He loves your chicken and wants to sell it too.',q:'How do you get paid?',
+ {when:'1952',pre:'Your friend Pete Harman runs a busy restaurant in Utah. He loves your chicken, and wants it on his menu.',q:'How do you get paid?',
   o:[['fee','Sell him the recipe once, for one big fee.',0,'One-off fee'],['nickel','Charge a small fee on every chicken he sells.',1,'Per chicken'],['secret','Keep the recipe secret, and cook it only yourself.',-1,'Kept it secret']],
   vs:{fee:'You sold it once. Sanders took a fee per chicken.',nickel:'Same as Sanders: you took a fee per chicken.',secret:'You kept it secret. Sanders took a fee per chicken.'},
   E:{fee:'Quick cash. But if his sales boom, you get nothing more.',nickel:'Small per chicken, but it grows with every sale he makes.',secret:'Safe. But one kitchen can only cook so much chicken.'},
   did:'Sanders and Harman shook hands on a deal: a nickel for every chicken sold.',bb:'nickel', me:'You get paid on every sale, not just once.'},
- {when:'1953',pre:'Business is booming. Someone offers $164,000 for your restaurant, motel and petrol station.',q:'What do you do?',
+ {when:'1953',pre:'Then someone offers $164,000 for your restaurant, motel and petrol station.',q:'What do you do?',
   o:[['keep','Keep it. It’s your life’s work, and it’s booming.',0,'Kept it'],['expand','Keep it, and borrow to make it even bigger.',-1,'Expanded'],['sell','Sell it, and put your time into franchising.',1,'Sold up']],
   vs:{keep:'Same as Sanders: you kept the restaurant.',expand:'You expanded. Sanders just kept the restaurant.',sell:'You sold up. Sanders kept the restaurant.'},
   E:{keep:'It feels safe. But everything you own sits beside one road.',expand:'Bigger, with debt, and still beside the same one road.',sell:'Cash in hand, and your recipe can travel to any town.'},
   did:'In 1953, Sanders turned the offer down. He kept his restaurant.',bb:'keep', me:'You don’t tie everything to one place.'},
- {when:'1964',pre:'You’re 73, with over 600 restaurants selling your chicken. It’s too big to run alone. Investors want to buy.',q:'What do you do?',
+ {when:'1964',pre:'You’re 73 now, and the business is too big to run alone. Investors want to buy it.',q:'What do you do?',
   o:[['share','Sell, but keep a large share of the company.',1,'Kept a share'],['cash','Sell for $2 million and a salary for life.',0,'Took the cash'],['run','Keep it, and keep running it all yourself.',-1,'Kept running']],
   vs:{share:'You kept a share. Sanders took the cash.',cash:'Same as Sanders: you took the cash.',run:'You kept running it. Sanders took the cash.'},
   E:{share:'You step back, but still own a slice of whatever it becomes.',cash:'Safe and generous for the time. But the future growth goes to others.',run:'It’s yours. But at 73, a giant needs more than one boss.'},
@@ -178,16 +178,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Sanders</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['At 65, his restaurant had failed, and he lived on a <b>$105</b> government cheque.']},
+  {cls:'deep open', lines:['At 65, he was living on a <b>$105</b> government cheque.']},
   {cls:'deep open', lines:['He went on to build one of the <b>biggest restaurant chains</b> on Earth.']},
-  {cls:'deep open', lines:['This is how a 65-year-old <b>started over</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Harland Sanders</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:COOKER('46%'), lines:['The Colonel’s Second Act'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CAFE('44%'), kicker:'1952', lines:['You’re Harland Sanders, in your sixties, a famous cook in Corbin, Kentucky.','Your roadside cafe serves fried chicken with a secret blend of 11 herbs and spices, cooked fast in a pressure cooker.','Letting others sell your product under your name, for a fee, is called a <b>franchise</b>.']},
+  {cls:'cream', art:CAFE('44%'), kicker:'1952', lines:['You’re Harland Sanders, in your sixties, a famous cook in Corbin, Kentucky.','Your roadside cafe serves fried chicken with a secret blend of 11 herbs and spices, cooked fast in a pressure cooker.','Soon a friend wants to sell it too. Letting others sell your product under your name, for a fee, is a <b>franchise</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', art:NICKEL('40%'), kicker:'The handshake', lines:['A nickel at a time.','Harman’s restaurant calls it “Kentucky Fried Chicken”, and it sells fast.','Every chicken sold sends a little money back to you.']},
+  {cls:'cream', art:NICKEL('40%'), kicker:'The handshake', lines:['A nickel at a time.','Harman’s restaurant calls it “Kentucky Fried Chicken”, and it sells fast.','Every chicken sold sends a little money back to you. And back home, your cafe is booming.']},
   {cls:'green', call:1},
-  {cls:'deep', art:BYPASS('50%'), kicker:'1955 to 1956', lines:['The road moves.','Your road is moved seven miles away to link with a new highway. Travellers stop coming.','In 1956 you sell at auction, at a loss, for $75,000. After paying your bills, you’re left with a $105 monthly Social Security cheque.']},
-  {cls:'cream', art:CAR('50%'), kicker:'Starting over', lines:['On the road at 65.','You load your car with pressure cookers and spices, and cook for restaurant owners town after town.','If they like it, you shake hands on a fee for every chicken. By 1963, over 600 restaurants sell your chicken.']},
+  {cls:'deep', art:BYPASS('50%'), kicker:'1955 to 1956', lines:['The road moves.','A new highway is built seven miles away. The travellers stop coming.','In 1956, you sell the cafe at auction, at a loss, for $75,000. After paying your bills, you’re left with a $105 monthly Social Security cheque.']},
+  {cls:'cream', art:CAR('50%'), kicker:'Starting over', lines:['On the road at 65.','You pack your car with pressure cookers and spices. Town after town, you cook for restaurant owners.','If they like it, you shake hands on a fee for every chicken. By 1963, over 600 restaurants sell your chicken. Can one man keep up?']},
   {cls:'green', call:2},
   {cls:'cream', art:MAP('46%'), kicker:'The real story', lines:['A face the world knows.','In 1971, the new owners sold the chain for $285 million. Sanders stayed its face, travelling to restaurants until he died in 1980, aged 90.','Today there are over 30,000 restaurants selling his recipe.']},
   {cls:'amber last', lesson:true},
