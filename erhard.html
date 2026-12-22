@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Full Shelves</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Cigarette Money</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'June 1948',pre:'A new money, the Deutsche Mark, arrives on Sunday. Prices are still set by law.',q:'Should shops set their own prices?',
+ {when:'June 1948',pre:'A new money, the Deutsche Mark, arrives on Sunday. But prices are still set by law.',q:'Should shops set their own prices?',
   o:[['lift','Yes, let shops set most prices.',1,'Shops set prices'],['test','Only for a few goods, as a test.',0,'A few goods'],['keep','No, keep prices set by law.',-1,'Kept the law']],
   vs:{lift:'Same as Erhard: you let shops set prices.',test:'You tried a few goods. Erhard let shops set most prices.',keep:'You kept the law. Erhard let shops set most prices.'},
   E:{lift:'Risky, but sellers have a reason to sell.',test:'Careful, but most goods stay hidden.',keep:'Stable on paper, but shelves stay empty.'},
   did:'He ended most price laws the same day.',bb:'lift', me:'You let sellers earn a fair price.'},
- {when:'June 1948',pre:'The American general running your zone calls. His advisers say you’ve made a terrible mistake.',q:'What do you do?',
+ {when:'June 1948',pre:'Say you let shops set prices too. Now the American general running your zone calls. His advisers say you’ve made a terrible mistake.',q:'What do you tell the general?',
   o:[['undo','Undo it to keep him happy.',-1,'Backed down'],['stand','Explain your plan, and keep going.',1,'Kept going'],['pause','Pause it for a few weeks.',0,'Paused it']],
   vs:{undo:'You backed down. Erhard kept going.',stand:'Same as Erhard: you kept going.',pause:'You paused. Erhard kept going.'},
   E:{undo:'Peace now, but the shelves empty again.',stand:'Calm and sure, so the plan survives.',pause:'Sellers hide their goods again.'},
   did:'“So my advisers also tell me,” he replied, and kept going.',bb:'stand', me:'You back your plan under pressure.'},
- {when:'Nov 1948',pre:'Prices have shot up. Unions want prices set by law again.',q:'What do you do?',
+ {when:'Nov 1948',pre:'Now prices have shot up. And unions want prices set by law again.',q:'How do you answer the unions?',
   o:[['back','Set prices by law again, everywhere.',-1,'Laws back'],['mix','Keep shop prices, and add cheap basics.',1,'Plus cheap basics'],['ignore','Ignore the strike, and change nothing.',0,'Changed nothing']],
   vs:{back:'You brought the laws back. Erhard added cheap basics.',mix:'Same as Erhard: shop prices, plus cheap basics.',ignore:'You changed nothing. Erhard added cheap basics.'},
   E:{back:'Calm now, but empty shelves return.',mix:'You keep the plan, and help people cope.',ignore:'Firm, but people feel unheard.'},
@@ -281,12 +281,12 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Erhard</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1948, German shops had <b>almost nothing</b> to sell.']},
-  {cls:'deep open', lines:['One Sunday, a single decision <b>changed that</b>.']},
-  {cls:'deep open', lines:['This is how Ludwig Erhard <b>woke up</b> an economy.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:N_SHOP('30%'), lines:['Full Shelves'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['People traded with <b>cigarettes</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Ludwig Erhard</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:N_SHOP('30%'), lines:['Cigarette Money'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Frankfurt, 1948', lines:['You’re Ludwig Erhard, running western Germany’s economy.','After the war, the US and Britain are in charge. Money is almost worthless, so people trade <b>cigarettes</b>.'], chips:['🏚️ After the war','🚬 Cigarette money'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Price controls</b> are laws that set the most a seller can charge.','Say shoes must sell for less than they cost to make. Shoemakers stop selling, or trade them in secret.']},
   {cls:'green', call:0},
+  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Price controls</b> are laws that set the most a seller can charge.','Say shoes must sell for less than they cost to make. Shoemakers stop selling, or trade them in secret.']},
   {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'The next days', lines:['Goods appear in shop windows <b>almost overnight</b>.','Sellers had been holding them back, waiting for fair prices.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_FIRE('28%'), kicker:'Nov 1948', lines:['Prices rise fast, and people are angry.','About <b>8 million</b> workers join a one-day strike.']},

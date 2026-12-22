@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1979',pre:'China is poor and closed. You want to try markets and foreign money, but many leaders are against it.',q:'How do you start?',
+ {when:'1979',pre:'China is poor and closed. You want to try markets and foreign money. But many leaders are against it.',q:'How do you start?',
   o:[['all','Change the whole country at once.',0,'All at once'],['zone','Test it first in a few small areas.',1,'Small test'],['none','Keep things as they are, for now.',-1,'Kept it']],
   vs:{all:'You changed everything. Deng tested it small.',zone:'Same as Deng: you tested it small.',none:'You waited. Deng tested it small.'},
   E:{all:'Bold, but one mistake hits everyone.',zone:'Low risk, and you learn fast.',none:'Safe, but nothing improves.'},
   did:'He picked a few small zones to test new rules.',bb:'zone', me:'You test big ideas small first.'},
- {when:'1984',pre:'Critics say the zones cost China money and bring bad influences. They want them shut.',q:'What do you do?',
+ {when:'1984',pre:'Say you opened small zones too. Critics say the zones cost China money and bring bad influences. They want them shut.',q:'How do you answer the critics?',
   o:[['shut','Close the zones to calm the critics.',-1,'Shut them'],['freeze','Keep them, but open no new ones.',0,'Froze them'],['visit','Go see it yourself, then back it.',1,'Saw, then backed']],
   vs:{shut:'You shut them. Deng went and backed them.',freeze:'You froze them. Deng went and backed them.',visit:'Same as Deng: you saw it, then backed it.'},
   E:{shut:'Peace now, but the test ends.',freeze:'Safe, but growth stalls.',visit:'You judge by results, not by noise.'},
   did:'He visited Shenzhen and publicly backed the zones.',bb:'visit', me:'You judge by results.'},
- {when:'1992',pre:'You’ve stepped back from top jobs. Many leaders want to slow the changes down.',q:'What do you do?',
+ {when:'1992',pre:'Now you’ve stepped back from top jobs. And many leaders want to slow the changes down.',q:'What do you do about the slowdown?',
   o:[['tour','Tour the south, and push to speed up.',1,'Toured south'],['quiet','Stay quiet, and let others decide.',0,'Stayed quiet'],['slow','Agree to slow down for a while.',-1,'Slowed down']],
   vs:{quiet:'You stayed quiet. Deng toured the south.',slow:'You slowed down. Deng toured the south.',tour:'Same as Deng: you toured the south.'},
   E:{quiet:'Calm, but the reforms may fade.',slow:'Safer for now, but growth cools.',tour:'Your voice restarts the momentum.'},
@@ -280,19 +280,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Deng</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1980, it was a quiet town by the <b>border</b>.']},
-  {cls:'deep open', lines:['Today, about <b>18 million</b> people live there.']},
-  {cls:'deep open', lines:['This is how one town became China’s <b>test lab</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1979, China was poor and <b>closed</b>.']},
+  {cls:'deep open', lines:['Its leader wanted to try <b>something new</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Deng Xiaoping</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:N_BOAT('30%'), lines:['The Fishing Village'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_COMPASS('28%'), kicker:'Beijing, 1979', lines:['You’re Deng Xiaoping, China’s leader.','Most Chinese are poor, and the country is <b>closed</b> to the world.'], chips:['🇨🇳 Huge country','🔒 Closed economy'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'Money word', lines:['<b>Foreign investment</b> is money that companies from other countries put into yours.','They build factories, hire people and share know-how.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:N_CRANE('30%'), kicker:'The 1980s', lines:['Factories rise fast in Shenzhen, right next to <b>Hong Kong</b>.','Workers arrive from all over China.']},
+  {cls:'deep', fx:'thud', art:N_CRANE('30%'), kicker:'The 1980s', lines:['Factories rise fast in Shenzhen, once a quiet town next to <b>Hong Kong</b>.','Workers arrive from all over China.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'1984', lines:['You write that Shenzhen proves the zones are the <b>right policy</b>.','More coastal cities open up.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'1984', lines:['Deng writes that Shenzhen proves the zones are the <b>right policy</b>.','More coastal cities open up.']},
   {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'1989 to 1991', lines:['After turmoil in 1989, many leaders turn <b>cautious</b>.','The debate over markets starts again.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Today', lines:['Shenzhen is a giant tech city, home to firms like <b>Tencent</b> and Huawei.','Its economy is bigger than many countries’.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Today', lines:['Shenzhen is a giant tech city, home to firms like <b>Tencent</b> and Huawei.','About 18 million people live there, and its economy is bigger than many countries’.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['The zone idea was borrowed from a free zone at <b>Shannon</b>, in Ireland.','One small test became a model for a whole country.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_TEALEAF('26%')}</div><p class="kicker">Up next</p><p class="line">You’re short of dollars. Fertiliser costs a fortune.</p><p class="small">The Overnight Farm · 2021</p><a class="again" href="srilanka.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_TEALEAF('26%')}</div><p class="kicker">Up next</p><p class="line">You’re short of dollars. Fertiliser costs a fortune.</p><p class="small">The Tea Island · 2021</p><a class="again" href="srilanka.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Deng’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

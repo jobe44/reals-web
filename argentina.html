@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Frozen Banks</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Peso</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{print:'You printed more. Argentina tied the peso to the dollar.',peg:'Same as Argentina: you tied the peso to the dollar.',slow:'You went slowly. Argentina tied the peso to the dollar.'},
   E:{print:'Prices rise even faster.',peg:'Prices calm down almost at once.',slow:'Sensible, but too slow for a crisis.'},
   did:'Argentina fixed one peso to one US dollar.',bb:'peg', me:'You stop a crisis fast.'},
- {when:'1999',pre:'Brazil’s money gets much cheaper. Your exports now cost too much, and a long recession begins.',q:'What do you do about the one-peso-one-dollar rule?',
+ {when:'1999',pre:'Say you fixed the peso to the dollar too. Now Brazil’s money gets much cheaper. Your exports cost too much. And a long recession begins.',q:'What do you do about the one-peso-one-dollar rule?',
   o:[['exit','Plan a careful way out of the rule.',1,'Planned exit'],['tight','Keep the rule, and cut spending hard.',0,'Cut spending'],['keep','Keep the rule, and borrow more dollars.',-1,'Borrowed more']],
   vs:{tight:'You cut spending. Argentina borrowed more dollars.',exit:'You beat Argentina: you planned an exit.',keep:'Same as Argentina: you borrowed to keep the rule.'},
   E:{tight:'Painful, and the rule still hurts exports.',exit:'A bumpy change, but on your own terms.',keep:'Time bought, but debts in dollars pile up.'},
   did:'Argentina kept the rule and borrowed billions more.',bb:'keep', me:'You change a plan before it breaks.'},
- {when:'Dec 2001',pre:'Banks are running out of cash as people rush to withdraw.',q:'What do you do?',
+ {when:'Dec 2001',pre:'Now people rush to withdraw their money. And the banks are running out of cash.',q:'What happens to people’s savings?',
   o:[['promise','Promise on TV that savings are safe.',-1,'Promised'],['freeze','Limit cash withdrawals to $250 a week.',0,'Froze cash'],['float','Let the peso fall, and protect small savers.',1,'Let it fall']],
   vs:{float:'You beat Argentina: you let the peso fall.',promise:'You made a promise. Argentina froze cash.',freeze:'Same as Argentina: you froze cash.'},
   E:{float:'A hard drop, but no frozen accounts.',promise:'Words alone won’t stop a run.',freeze:'It saves the banks, but makes people furious.'},
@@ -280,17 +280,17 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Argentina</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Overnight, people couldn’t take out <b>their own money</b>.']},
-  {cls:'deep open', lines:['The president was gone within <b>three weeks</b>.']},
-  {cls:'deep open', lines:['This is how Argentina’s <b>miracle fix</b> fell apart.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:N_VAULT('30%'), lines:['The Frozen Banks'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 1991, Argentina’s prices were <b>out of control</b>.']},
+  {cls:'deep open', lines:['Money lost value <b>every week</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the peso</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:N_VAULT('30%'), lines:['The Peso'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_FLAG('28%'), kicker:'Buenos Aires, 1991', lines:['You help run Argentina’s economy.','Prices have been rising so fast that money loses value <b>every week</b>.'], chips:['💸 Wild inflation','😟 No trust'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'Money word', lines:['A <b>bank run</b> is when many people rush to take their money out at once.','Banks lend most deposits out, so they can run out of cash.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'The 1990s', lines:['Inflation <b>disappears</b>. Money pours in.','People and companies borrow in dollars.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'1999 to 2001', lines:['The recession drags on for <b>years</b>.','Argentina’s debts in dollars keep growing.']},
   {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'Nov 2001', lines:['People fear the peso will break, and rush to the banks.','Peso savings in banks have dropped by more than <b>a third</b> this year.']},
+  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'Money word', lines:['A <b>bank run</b> is when many people rush to take their money out at once.','Banks lend most deposits out, so they can run out of cash.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'Late Dec 2001', lines:['Angry crowds fill the streets. The president <b>resigns</b>.','Argentina stops paying its debts, the biggest default in history at the time.']},
   {cls:'green', art:E_ANCHOR('30%'), kicker:'The real story', lines:['Tying the peso to the dollar stopped a crisis.','Keeping it too long, on <b>borrowed dollars</b>, made the fall far worse.']},

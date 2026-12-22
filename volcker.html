@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Inflation Slayer</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The New Fed Chief</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Oct 1979',pre:'Small rises in interest rates haven’t worked. Prices are still climbing fast.',q:'What do you do?',
+ {when:'Oct 1979',pre:'Interest rates are already up. But prices are still climbing fast.',q:'What happens to interest rates?',
   o:[['small','Keep raising rates a little at a time.',0,'Small rises'],['shock','Raise rates as high as it takes, now.',1,'Big jump'],['wait','Wait, and hope prices calm down.',-1,'Waited']],
   vs:{small:'You took small steps. Volcker raised rates sharply.',shock:'Same as Volcker: you raised rates sharply.',wait:'You waited. Volcker raised rates sharply.'},
   E:{small:'Gentle, but it hasn’t worked so far.',shock:'Painful, but it shows you mean it.',wait:'Prices keep rising, and fears grow.'},
   did:'He called a surprise Saturday meeting and let rates shoot up.',bb:'shock', me:'You act boldly when small steps fail.'},
- {when:'1981',pre:'High rates have caused a deep recession. Farmers drive tractors to the Fed in protest.',q:'What do you do?',
+ {when:'1981',pre:'Say you raised rates hard too. High rates have caused a deep recession. Now farmers drive tractors to the Fed in protest.',q:'How do you answer the farmers?',
   o:[['cut','Cut rates to ease the pain.',-1,'Cut rates'],['ease','Cut rates a little, and explain why.',0,'Small cut'],['hold','Keep rates high until prices calm.',1,'Kept them high']],
   vs:{cut:'You cut rates. Volcker kept them high.',ease:'You made a small cut. Volcker kept rates high.',hold:'Same as Volcker: you kept rates high.'},
   E:{cut:'Relief now, but prices start climbing again.',ease:'Softer, but people doubt you’ll finish.',hold:'Hard, but people learn you won’t quit.'},
   did:'He kept rates high, despite the anger.',bb:'hold', me:'You finish what you started.'},
- {when:'Mid 1982',pre:'Price rises are down to about 7% a year, but more people are losing jobs.',q:'What now?',
+ {when:'Mid 1982',pre:'Price rises are down to about 7% a year. But more people are losing jobs.',q:'Where do rates go next?',
   o:[['ease','Start lowering rates, slowly.',1,'Lowered slowly'],['more','Keep rates high until prices stop rising.',0,'Stayed high'],['slash','Slash rates fast to restart growth.',-1,'Slashed rates']],
   vs:{ease:'Same as Volcker: you lowered rates slowly.',more:'You stayed high. Volcker lowered rates slowly.',slash:'You slashed rates. Volcker lowered them slowly.'},
   E:{ease:'Jobs come back, and prices stay calm.',more:'More job losses than you need.',slash:'Growth now, but prices could jump again.'},
@@ -280,10 +280,10 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Volcker</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Prices in America were rising about <b>13% a year</b>.']},
-  {cls:'deep open', lines:['One man made the <b>most hated</b> call in the country.']},
-  {cls:'deep open', lines:['This is how Paul Volcker <b>broke inflation</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:N_THERMO('30%'), lines:['The Inflation Slayer'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 1979, American prices were rising about <b>13% a year</b>.']},
+  {cls:'deep open', lines:['And everyone expected <b>more rises</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Paul Volcker</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:N_THERMO('30%'), lines:['The New Fed Chief'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Washington, 1979', lines:['You’re Paul Volcker, the new head of the <b>Fed</b>, America’s central bank.','The Fed decides how costly it is to borrow money. Prices keep rising, and everyone expects more.'], chips:['🏦 New Fed chair','📈 High inflation'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['<b>Inflation</b> is when prices keep rising, so each dollar buys less.','When borrowing costs more, people spend less, and prices calm down.']},
   {cls:'green', call:0},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_VAULT('26%')}</div><p class="kicker">Up next</p><p class="line">Money loses value every week. Nobody trusts the peso.</p><p class="small">The Frozen Banks · 2001</p><a class="again" href="argentina.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_VAULT('26%')}</div><p class="kicker">Up next</p><p class="line">Money loses value every week. Nobody trusts the peso.</p><p class="small">The Peso · 2001</p><a class="again" href="argentina.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Volcker’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
@@ -473,7 +473,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Prices keep rising, and everyone expects more. Small fixes haven\u2019t worked."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Prices keep rising, and everyone expects more."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
