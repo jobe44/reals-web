@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1984',pre:'A Chicago station offers you its struggling morning talk show. It airs at the same time as Phil Donahue, the biggest talk-show host in America.',q:'How do you try to beat him?',
+ {when:'1984',pre:'The show you’re taking over is struggling. And every morning, you’re up against Phil Donahue, the biggest talk-show host in America.',q:'How do you try to beat him?',
   o:[['match','Match him with the same serious, hard-hitting topics. Viewers already love that.',-1,'Matched him'],['friend','Talk to guests like a friend, and share stories from your own life.',1,'Was personal'],['stars','Book big celebrities every day, because stars bring viewers.',0,'Booked stars']],
   vs:{match:'You matched Donahue. Oprah got personal.',friend:'Same as Oprah: you got personal.',stars:'You booked stars. Oprah got personal.'},
   E:{match:'Viewers already have the original, so why switch?',friend:'Nobody else can offer this, not even Donahue.',stars:'It brings viewers, but any rival can book stars too.'},
   did:'Oprah talked to guests like a friend and shared her own life on air. Her show soon beat Donahue in Chicago.',bb:'friend', me:'You win with the one thing no rival can copy.'},
- {when:'1986',pre:'You’re now the star of Chicago morning TV. Offers are coming in.',q:'Where do you go next?',
+ {when:'1986',pre:'You’re the star of Chicago morning TV, and the offers are coming in. One is from King World, a company that sells shows to TV stations.',q:'Where do you go next?',
   o:[['network','Move to a network show in New York or Los Angeles, with bigger budgets and stars.',-1,'Network'],['stay','Stay on the Chicago station a few more years, and grow your audience first.',0,'Stayed local'],['national','Let King World sell the show to stations nationwide, and keep making it in Chicago.',1,'Went national']],
   vs:{network:'You moved away. Oprah went national.',stay:'You stayed local. Oprah went national.',national:'Same as Oprah: you went national.'},
   E:{network:'Bigger budgets, but you start over on someone else’s show.',stay:'Safe, but the moment may pass.',national:'All of America, and the show that works.'},
   did:'Oprah went national in September 1986, still from Chicago, and set up her own company, Harpo: Oprah spelled backwards.',bb:'national', me:'You take the bigger stage without giving up what works.'},
- {when:'1988',pre:'Your show is the most-watched talk show in America. But ABC’s Chicago station still owns it. Your deal is up for renewal.',q:'What do you ask for?',
+ {when:'1988',pre:'Your show is the most-watched talk show in America. But ABC’s Chicago station still owns it. Now your deal is up for renewal, and it’s your turn to ask.',q:'What do you ask for?',
   o:[['own','Take the show over: your company pays the staff and studio, and keeps what’s left.',1,'Took it over'],['share','A big raise plus a share of the profits, with no costs and no risk.',0,'Profit share'],['lock','A long, rich contract that locks in top pay for five years.',-1,'Long deal']],
   vs:{own:'Same as Oprah: you took the show over.',share:'You took a profit share. Oprah took the show over.',lock:'You locked in pay. Oprah took the show over.'},
   E:{own:'More cost and risk, but every decision and every success is now yours.',share:'Good money, but a share isn’t control. Someone else still decides.',lock:'Safe pay, but you’re tied down just as your value keeps rising.'},
@@ -175,16 +175,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Oprah</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['A struggling morning show needed a <b>new host</b>.']},
-  {cls:'deep open', lines:['She became one of the <b>richest women</b> in America.']},
+  {cls:'deep open', lines:['The host who said yes became one of America’s <b>richest women</b>.']},
   {cls:'deep open', lines:['This is how a local host <b>became a giant</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:COUCH('42%'), lines:['The Morning Slot'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:SKYCHI('46%'), kicker:'January 1984', lines:['You’re Oprah Winfrey.','You’re 29, and you’ve just moved to Chicago to host a half-hour morning show called AM Chicago.','Your rival in the same time slot is Phil Donahue, the king of daytime talk.']},
+  {cls:'cream', art:SKYCHI('46%'), kicker:'January 1984', lines:['You’re Oprah Winfrey.','You’re 29, new in Chicago, and about to host a half-hour morning show called AM Chicago.','There’s one problem. Phil Donahue, the king of daytime talk, is on at the same time.']},
   {cls:'green', call:0},
-  {cls:'cream', art:MICB('34%'), kicker:'1985', lines:['A rising star.','Chicago loves the new host. Her show grows to a full hour and takes her name.','She also lands her first film role, in The Color Purple. It will earn her an Oscar nomination.']},
+  {cls:'cream', art:MICB('34%'), kicker:'1985', lines:['A rising star.','Chicago loves its new host. Your show grows to a full hour and takes your name.','Then you land your first film role, in The Color Purple. It will earn you an Oscar nomination.']},
   {cls:'green', call:1},
-  {cls:'cream', art:TVS('48%'), kicker:'8 September 1986', lines:['Coast to coast.','Selling a show to many TV stations at once, instead of one network, is called <b>syndication</b>.','Within months, it’s the number one talk show in America, reaching about 10 million people a day.']},
+  {cls:'cream', art:TVS('48%'), kicker:'8 September 1986', lines:['Coast to coast.','Selling a show to many TV stations at once, instead of one network, is called <b>syndication</b>.','Within months, yours is the number one talk show in America. About 10 million people watch it every day.']},
   {cls:'green', call:2},
-  {cls:'cream', art:KEYS('44%'), kicker:'The real story', lines:['Owner, not just host.','Oprah also bought her own studio in Chicago, becoming only the third woman in American entertainment to own one.','Her show ran for 25 seasons, until 2011, and helped make her a billionaire.']},
+  {cls:'cream', art:KEYS('44%'), kicker:'The real story', lines:['Owner, not just host.','Oprah bought her own studio in Chicago, too. She was only the third woman in American entertainment to own one.','Her show ran for 25 seasons, until 2011, and helped make her a billionaire.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

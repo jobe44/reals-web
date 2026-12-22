@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1987',pre:'Your youth center in Houston needs money to stay open, and your savings are gone.',q:'How do you raise the money?',
+ {when:'1987',pre:'Your youth center in Houston needs money to stay open. Your savings are gone. Something has to change.',q:'How do you raise the money?',
   o:[['fight','Go back to boxing. You’re older and heavier, but people know your name.',1,'Came back'],['speak','Go on a paid speaking tour about your life and your faith.',0,'Speaking tour'],['close','Close the youth center. You simply can’t keep paying for it.',-1,'Closed it']],
   vs:{fight:'Same as Foreman: you came back.',speak:'You went on tour. Foreman came back to boxing.',close:'You closed it. Foreman came back to boxing.'},
   E:{fight:'People laugh at first, but you put your best-known asset back to work.',speak:'Steady and safe, but much smaller crowds and much less money.',close:'No more costs, but you give up on something you built.'},
   did:'Foreman returned to the ring at 38 to raise money for his youth center.',bb:'fight', me:'You put your best-known asset back to work.'},
- {when:'1994',pre:'A small company has a grill that drains fat as it cooks. Hardly anyone noticed it at a trade show.',q:'What deal do you take?',
+ {when:'1994',pre:'The grill drains fat as it cooks. But at a trade show, hardly anyone noticed it. The company wants your name on it.',q:'What deal do you take?',
   o:[['fee','A flat fee, paid now, whatever happens to the grill.',0,'Flat fee'],['no','Say no. A heavyweight champion doesn’t sell grills.',-1,'Said no'],['share','Nothing up front, but nearly half of the profits.',1,'Profit share']],
   vs:{fee:'You took a fee. Foreman took a share of the profits.',no:'You said no. Foreman took a share of the profits.',share:'Same as Foreman: a share of the profits.'},
   E:{fee:'Safe money, but if the grill takes off, the company keeps the rest.',no:'Your pride stays intact, and so does your bank balance.',share:'Nothing if it flops, but you’re the face, so you can help it win.'},
   did:'Foreman took nothing up front, for a share of the profits of about 40 to 45%.',bb:'share', me:'You take a share when you can drive the sales.'},
- {when:'1999',pre:'Grills are flying off the shelves. Now the company offers to buy the use of your name, forever.',q:'What do you do?',
+ {when:'1999',pre:'Grills are flying off the shelves. Then the company makes a big offer: it wants to buy the use of your name, forever.',q:'What do you do?',
   o:[['keep','Keep your monthly profit share. It’s still paying millions.',0,'Kept royalties'],['cash','Sell your name for the offer, paid mostly in cash.',1,'Took the cash'],['stock','Take it all in the company’s shares, betting it keeps growing.',-1,'All in shares']],
   vs:{keep:'You kept the monthly cheques. Foreman sold.',cash:'Same as Foreman: you locked in the win.',stock:'You took all shares. Foreman took mostly cash.'},
   E:{keep:'Great while it lasts, but kitchen gadgets can go out of fashion.',cash:'You may leave some money on the table, but it’s safely yours.',stock:'If the company stumbles, your fortune stumbles with it.'},
@@ -176,16 +176,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Foreman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['At 45, a grandfather knocked out a champion <b>19 years younger</b>.']},
-  {cls:'deep open', lines:['His biggest win came later, in the <b>kitchen</b>.']},
-  {cls:'deep open', lines:['This is how a punchline became <b>a fortune</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A boxing champion <b>lost his fortune</b>.']},
+  {cls:'deep open', lines:['Years later, his name was <b>worth millions</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>George Foreman</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:GRILLT('40%'), lines:['Knockout in the Kitchen'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:GLOVET('28%'), kicker:'Houston, 1987', lines:['You’re George Foreman, 38.','You were once heavyweight champion of the world. You quit ten years ago to become a preacher, and the boxing <b>millions are gone</b>.'], chips:['🥊 A famous name','😄 A big smile','⛪ A youth center'], chipsLabel:'What you have'},
+  {cls:'cream', fx:'hum', art:GLOVET('28%'), kicker:'Houston, 1987', lines:['You’re George Foreman, 38.','You were once heavyweight champion of the world. Then you quit to become a preacher. Ten years on, the boxing <b>millions are gone</b>.'], chips:['🥊 A famous name','😄 A big smile','⛪ A youth center'], chipsLabel:'What you have'},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:BELTT('42%'), kicker:'5 November 1994', lines:['At <b>45</b>, you knock out the champion.','You’re the oldest heavyweight champion ever, and America loves the smiling grandfather who loves burgers.']},
-  {cls:'deep', fx:'thud', art:PHONET('28%'), kicker:'The same year', lines:['A small company needs a famous face for its grill.','It called a famous wrestler first. He never called back. Now it calls <b>you</b>.']},
+  {cls:'cream', fx:'buzz', art:BELTT('42%'), kicker:'5 November 1994', lines:['At <b>45</b>, you knock out a champion 19 years younger.','You’re the oldest heavyweight champion ever. And America loves the smiling grandfather who loves burgers.']},
+  {cls:'deep', fx:'thud', art:PHONET('28%'), kicker:'The same year', lines:['A small company needs a famous face for its grill.','A famous wrestler has said he got the call first, and missed it. Now the company calls <b>you</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:`<div class="vs">${BAR5('100%')}<span>→</span>${BAR200('100%')}</div>`, kicker:'1996 to 1998', lines:['Grill sales go from <b>$5 million</b> to <b>$200 million</b> a year.','A share of the profits gives you the <b>upside</b>: what you gain if things go well. At its peak, Foreman’s share paid about <b>$4.5 million</b> a month.']},
+  {cls:'cream', fx:'buzz', art:`<div class="vs">${BAR5('100%')}<span>→</span>${BAR200('100%')}</div>`, kicker:'1996 to 1998', lines:['Grill sales explode, from <b>$5 million</b> to <b>$200 million</b> a year.','A share of the profits gives you the <b>upside</b>: what you gain if things go well. At its peak, your share pays about <b>$4.5 million</b> a month.']},
   {cls:'green', call:2},
   {cls:'green', art:BAGT('28%'), kicker:'The real story', lines:['Foreman sold his name for <b>$137.5 million</b>.','He made far more from the grill than from boxing. Over the years, about <b>100 million</b> grills have been sold.']},
   {cls:'amber last', lesson:true},
@@ -211,7 +211,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">Bet on yourself, then lock in the win.</p>
     <div class="rule"><span>Your rule</span><b>Take a share, not a fee. Then know when to cash in.</b></div>
-    <p class="body ctx">The wrestler missed the call. The boxer took the upside.</p>
+    <p class="body ctx">He took nothing up front, and the upside was his.</p>
     <div class="vals"><div><span>Paid up front, 1994</span><b>$0</b></div><i>→</i><div><span>Buyout, 1999</span><b>$137.5M</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);

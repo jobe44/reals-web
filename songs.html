@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Early 1980s',pre:'Your friend Paul McCartney tells you the real money in music isn’t only in records. It’s in owning the songs themselves.',q:'What do you do with your money?',
+ {when:'Early 1980s',pre:'Paul says the real money in music isn’t only in records. It’s in owning the songs themselves.',q:'What do you do with your money?',
   o:[['land','Buy a big property empire, since land tends to rise.',0,'Bought land'],['spend','Enjoy it: you’re young, and the hits will keep coming.',-1,'Spent it'],['songs','Buy the rights to songs, which earn every time they’re played.',1,'Bought songs']],
   vs:{land:'You bought land. Jackson bought songs.',spend:'You spent it. Jackson bought songs.',songs:'Same as Jackson: you bought songs.'},
   E:{land:'Solid, but it’s not where your know-how lies.',spend:'Fun, but hits don’t last forever.',songs:'You buy something that earns without you on stage.'},
   did:'Jackson took the advice. With his lawyer, John Branca, he started buying rights to songs he loved.',bb:'songs', me:'You buy things that earn without you.'},
- {when:'1985',pre:'A company called ATV is for sale. It owns about 4,000 songs, including 251 by the Beatles. The price is huge for its time, and McCartney is interested too.',q:'What do you do?',
+ {when:'1985',pre:'A company called ATV is for sale. It owns about 4,000 songs, including 251 by the Beatles, Paul’s old band. The price is huge for its time. And Paul is interested too.',q:'What do you do?',
   o:[['low','Offer a low price, and hope the seller gets desperate.',-1,'Offered low'],['bid','Pay the high price, since great songs can earn for decades.',1,'Paid up'],['step','Step aside: Paul is your friend, and they’re his songs.',0,'Stepped aside']],
   vs:{low:'You offered low. Jackson paid up.',bid:'Same as Jackson: you paid up.',step:'You stepped aside. Jackson paid up.'},
   E:{low:'Cheap if it works, but rivals can easily outbid you.',bid:'It may cost you a friendship, but the songs can earn for decades.',step:'Loyal, but someone else will buy them anyway.'},
   did:'Jackson paid about $47.5 million for ATV, outbidding McCartney. The two were never close again.',bb:'bid', me:'You pay up for something that lasts.'},
- {when:'1995',pre:'Sony wants to join its own song catalogue with yours. It offers about $95 million for half of ATV.',q:'What do you do?',
+ {when:'1995',pre:'The giant is Sony. It wants to join its own song catalogue with yours. It offers about $95 million for half of ATV.',q:'What do you do?',
   o:[['merge','Join forces: take the cash, and keep half of a much bigger company.',1,'Joined Sony'],['keep','Keep all of ATV yourself, and stay independent.',0,'Kept it all'],['sellall','Sell the whole catalogue now, and walk away with the cash.',-1,'Sold it all']],
   vs:{merge:'Same as Jackson: you joined Sony.',keep:'You kept it all. Jackson joined Sony.',sellall:'You sold it all. Jackson joined Sony.'},
   E:{merge:'Cash now, and half of something that keeps growing.',keep:'Full control, but a smaller company is worth less.',sellall:'A big cheque, but you give up decades of growth.'},
@@ -175,16 +175,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Jackson</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['A friend gave a pop star some <b>advice about money</b>.']},
-  {cls:'deep open', lines:['It made a fortune, and <b>ended their friendship</b>.']},
-  {cls:'deep open', lines:['This is how a famous catalogue <b>found a new owner</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['That advice turned into <b>$750 million</b>.']},
+  {cls:'deep open', lines:['This is the story of Michael Jackson’s <b>other career</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:VINYLB('34%'), lines:['The Songs He Bought'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:STAGE('46%'), kicker:'Early 1980s', lines:['You’re Michael Jackson.','You’re the biggest pop star on Earth, and your records are making you very rich.','Your friend and duet partner, Paul McCartney, has some advice.']},
+  {cls:'cream', art:STAGE('46%'), kicker:'Early 1980s', lines:['You’re Michael Jackson.','You’re the biggest pop star on Earth, and your records are making you very rich.','Then your friend and duet partner, Paul McCartney, gives you some advice.']},
   {cls:'green', call:0},
-  {cls:'cream', art:NOTES('46%'), kicker:'How songs pay', lines:['Paid every time.','Whoever owns a song’s rights gets paid when it’s played, sold, streamed or used in a film or ad. Those payments are called <b>royalties</b>.','A great song can keep paying royalties for decades.']},
+  {cls:'cream', art:NOTES('46%'), kicker:'How songs pay', lines:['Paid every time.','Whoever owns a song’s rights gets paid when it’s played, sold, streamed or used in a film or ad. Those payments are called <b>royalties</b>.','A great song can keep paying royalties for decades. And some of the most famous songs on Earth are about to go on sale.']},
   {cls:'green', call:1},
-  {cls:'cream', art:CRATE('46%'), kicker:'August 1985', lines:['The Beatles’ songs.','Jackson now controls most of the Beatles’ songs, plus thousands more.','McCartney, who first gave him the idea, had hoped to buy them himself.']},
+  {cls:'cream', art:CRATE('46%'), kicker:'August 1985', lines:['They’re yours.','You now control most of the Beatles’ songs, plus thousands more.','Paul, who first gave you the idea, had hoped to buy them himself. Ten years later, a giant wants in.']},
   {cls:'green', call:2},
-  {cls:'cream', art:BIGCHEQ('48%'), kicker:'The real story', lines:['$750 million.','In 2016, Sony paid Jackson’s estate $750 million for his half of Sony/ATV.','He had paid about $47.5 million for ATV in 1985.']},
+  {cls:'cream', art:BIGCHEQ('48%'), kicker:'The real story', lines:['$750 million.','In 2016, Sony paid Jackson’s estate $750 million for his half of Sony/ATV.','Back in 1985, he had paid about $47.5 million for all of ATV.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
