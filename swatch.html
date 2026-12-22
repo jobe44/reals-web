@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Plastic Watch</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Quartz Shock</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,18 +131,18 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1982',pre:'Switzerland’s two biggest watch companies are nearly bankrupt. Together they own famous brands like Omega, Longines and Tissot. A Japanese company offers 400 million francs to buy Omega.',q:'What do you advise?',
+ {when:'1982',pre:'Switzerland’s two biggest watch companies are nearly bankrupt. Between them, they own famous brands like Omega. Now a Japanese company offers 400 million francs for Omega.',q:'What do you advise?',
   o:[['sell','Sell Omega to the Japanese buyer, and use the cash to pay debts.',0,'Sold Omega'],['merge','Merge the two companies into one, and keep all the famous brands.',1,'Merged'],['down','Make Omega cheaper, so it can fight Japanese watches on price.',-1,'Cheapened']],
   vs:{merge:'Same as Hayek: you merged them.',sell:'You sold Omega. Hayek merged the companies.',down:'You cheapened Omega. Hayek merged the companies.'},
   E:{merge:'Hard work, but one stronger company instead of two weak ones.',sell:'Quick cash, but a famous Swiss brand leaves forever.',down:'More sales maybe, but a luxury name loses its magic.'},
   did:'Hayek advised against selling Omega. In 1983, the two companies merged into one.',bb:'merge', me:'You keep what can’t be rebuilt.'},
- {when:'1983',pre:'Japan now owns the cheap end of the market. If you give it up, its factories will keep growing, and climb up to your expensive brands next.',q:'What new watch do you make?',
+ {when:'1983',pre:'Japan now owns the cheap end of the market. The Swiss still lead at the top. The banks want a plan.',q:'What new watch do you make?',
   o:[['cheap','A cheap Swiss watch, built by machines from far fewer parts.',1,'Cheap & Swiss'],['gold','A thinner, pricier gold watch, where Swiss skill still wins.',0,'Went upmarket'],['asia','Cheap watches made in Asia, with Swiss names printed on them.',-1,'Labels']],
   vs:{cheap:'Same as Hayek: you went cheap and Swiss.',gold:'You went upmarket. Hayek went cheap and Swiss.',asia:'You used Swiss labels. Hayek went cheap and Swiss.'},
   E:{cheap:'Very hard to build, but it fights Japan where it’s strongest.',gold:'Profitable, but you leave Japan free to keep climbing.',asia:'Cheap to start, but it sells out what “Swiss” means.'},
   did:'Hayek backed a plastic Swiss watch with just 51 parts, made by machines.',bb:'cheap', me:'You fight back where the rival is strongest.'},
  {when:'Launch, 1983',pre:'Swatch is cheap, light and comes in bright colours. Now you need people to want it.',q:'How do you sell it?',
-  o:[['sensible','As a reliable, sensible watch you can keep for years.',0,'Sensible'],['fashion','As fashion, with new designs every season to collect.',1,'Fashion'],['shops','Cheap in supermarkets, next to the batteries and torches.',-1,'Shops']],
+  o:[['sensible','As a reliable, sensible watch you can keep for years.',0,'Sensible'],['shops','Cheap in supermarkets, next to the batteries and torches.',-1,'Shops'],['fashion','As fashion, with new designs every season to collect.',1,'Fashion']],
   vs:{sensible:'You sold it as sensible. Hayek sold it as fashion.',fashion:'Same as Hayek: you sold it as fashion.',shops:'You sold it in supermarkets. Hayek sold it as fashion.'},
   E:{sensible:'True, but people only need one sensible watch.',fashion:'People buy a second, third and fourth watch.',shops:'Easy to find, but nobody feels anything about it.'},
   did:'Swatch launched new collections every six months. People started owning more than one.',bb:'fashion', me:'You turn a cheap product into a must-have.'}];
@@ -179,13 +179,13 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['Switzerland had <b>nearly lost</b> its watch industry to Japan.']},
   {cls:'deep open', lines:['A consultant who had <b>never run</b> a watch company brought it back.']},
-  {cls:'deep open', lines:['This is how a cheap watch <b>saved an industry</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:WATCHB('30%'), lines:['The Plastic Watch'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:MOUNT('48%'), kicker:'Early 1980s', lines:['You’re Nicolas Hayek.','You run a consulting firm in Zurich. Swiss banks have poured money into the country’s watchmakers, and want your advice.','They’re thinking about <b>liquidation</b>: closing companies and selling everything to repay their debts.']},
+  {cls:'deep open', lines:['This is the story of <b>Nicolas Hayek</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:WATCHB('30%'), lines:['The Quartz Shock'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:MOUNT('48%'), kicker:'Early 1980s', lines:['You’re Nicolas Hayek.','You run a consulting firm in Zurich. Swiss banks have poured money into the country’s watchmakers. Now they want your advice.','They’re thinking about <b>liquidation</b>: shutting the companies and selling everything to repay debts.']},
   {cls:'green', call:0},
-  {cls:'cream', art:QUARTZ('40%'), kicker:'1969 to 1983', lines:['The quartz shock.','Japan’s quartz watches run on a battery and a tiny crystal. They’re more accurate than Swiss gears, and cheaper.','Between 1970 and 1983, Swiss watchmakers fell from 1,600 to 600.']},
+  {cls:'cream', art:QUARTZ('40%'), kicker:'1969 to 1983', lines:['The quartz shock.','Japan’s quartz watches run on a battery and a tiny crystal. More accurate than Swiss gears. And cheaper.','Between 1970 and 1983, the number of Swiss watchmakers crashed from 1,600 to 600.']},
   {cls:'green', call:1},
-  {cls:'cream', kicker:'Its name', lines:['<span style="font-size:2.2em;line-height:1.1;display:inline-block">Swatch.</span>','The new plastic watch goes on sale in Switzerland on 1 March 1983.']},
+  {cls:'cream', kicker:'Its name', lines:['Swatch.','The new plastic watch goes on sale in Switzerland on 1 March 1983.']},
   {cls:'cream', art:PARTS('54%'), kicker:'1983', lines:['51 parts.','A normal quartz watch had about 91 parts. A Swatch has 51, sealed in plastic.','The first 12 models cost under 50 Swiss francs.']},
   {cls:'green', call:2},
   {cls:'cream', art:STACKW('50%'), kicker:'The real story', lines:['100 million.','By 1992, 100 million Swatches had been sold.','In 1998 the merged company took a new name: the Swatch Group. Today it’s the world’s biggest maker of finished watches.']},

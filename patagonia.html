@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Anti‑Ad</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Black Friday</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'November 2011',pre:'Black Friday, America’s biggest shopping day, is coming. You want to tell people to buy less.',q:'How do you say it?',
+ {when:'November 2011',pre:'Black Friday is coming: America’s biggest shopping day. Shops everywhere are shouting “Buy more.” You want people to buy less.',q:'How do you say it?',
   o:[['blog','Write a thoughtful post on your own website.',0,'A blog post'],['ad','Buy a full page in the biggest newspaper, on Black Friday itself.',1,'Full‑page ad'],['close','Close all your stores that day, as a protest.',-1,'Closed stores']],
   vs:{blog:'You wrote a post. Patagonia bought a full page.',ad:'Same as Patagonia: you bought a full page.',close:'You closed the stores. Patagonia bought a full page.'},
   E:{blog:'Honest, but mostly your fans will see it.',ad:'Costly, but millions see it on the very day it matters.',close:'Bold, but you shut out your loyal customers.'},
   did:'Patagonia ran a full‑page ad in The New York Times on Black Friday.',bb:'ad', me:'You say it loudly, at the moment it matters.'},
- {when:'Late 2011',pre:'Some people say the ad is just a clever trick to sell more jackets.',q:'How do you prove you mean it?',
+ {when:'Late 2011',pre:'But not everyone believes you. Critics call the ad a clever trick to sell more jackets.',q:'How do you prove you mean it?',
   o:[['more','Run more ads like it, while people are talking.',0,'More ads'],['cheap','Launch a cheaper line, so more people can afford your gear.',-1,'Cheaper line'],['repair','Help people repair, reuse and resell their old Patagonia gear.',1,'Repair & reuse']],
   vs:{more:'You ran more ads. Patagonia helped people repair and reuse.',cheap:'You went cheaper. Patagonia helped people repair and reuse.',repair:'Same as Patagonia: repair and reuse.'},
   E:{more:'More buzz, but words alone can look like a trick.',cheap:'More sales, but it clashes with “buy less”.',repair:'It may cost you some sales, but it proves you mean it.'},
   did:'Patagonia’s Common Threads plan helped people repair, reuse, resell and recycle its gear.',bb:'repair', me:'You back your words with actions.'},
- {when:'Black Friday 2016',pre:'Five years later, Black Friday comes round again. You already give 1% of your sales to the planet.',q:'What do you do this year?',
+ {when:'Black Friday 2016',pre:'Five years later, Black Friday is back. You already give 1% of your sales to the planet.',q:'What do you do this year?',
   o:[['give','Give every dollar of the day’s sales to environmental groups.',1,'Gave it all'],['sale','Finally join in with big discounts. Everyone else does.',-1,'Discounts'],['usual','Give the usual 1%, and keep things calm.',0,'The usual 1%']],
   vs:{give:'Same as Patagonia: you gave it all.',sale:'You ran discounts. Patagonia gave it all.',usual:'You gave the usual 1%. Patagonia gave it all.'},
   E:{give:'You give up a day’s takings, but customers see you mean it.',sale:'Easy sales, but it undoes years of trust.',usual:'Steady, but no one notices.'},
@@ -181,16 +181,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Patagonia</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2011, a clothing company asked shoppers to <b>buy less</b>.']},
-  {cls:'deep open', lines:['Its sales <b>went up</b>.']},
-  {cls:'deep open', lines:['This time, you run <b>the brand</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:COATB('30%'), lines:['The Anti‑Ad'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:MOUNTP('28%'), kicker:'California, 2011', lines:['You run Patagonia, a company that makes outdoor clothing.','Its founder, a rock climber, wants gear that lasts, and a <b>healthier planet</b>.'], chips:['🧥 Tough gear','🏔️ Outdoor fans','🌍 A mission'], chipsLabel:'What you have'},
-  {cls:'cream', fx:'buzz', art:WATERP('24%'), kicker:'The problem', lines:['Making every jacket uses water and energy, and <b>creates waste</b>.','You want people to buy only what they really need.']},
+  {cls:'deep open', lines:['Then its sales <b>went up</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Patagonia</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:COATB('30%'), lines:['Black Friday'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', fx:'hum', art:MOUNTP('28%'), kicker:'California, 2011', lines:['You run Patagonia. You make tough clothes for climbers, hikers and surfers.','Its founder is a rock climber. He wants gear that lasts, and a <b>healthier planet</b>.'], chips:['🧥 Tough gear','🏔️ Outdoor fans','🌍 A mission'], chipsLabel:'What you have'},
+  {cls:'cream', fx:'buzz', art:WATERP('24%'), kicker:'The problem', lines:['Every jacket you make uses water and energy, and <b>creates waste</b>.','So you want people to buy only what they really need. But how do you tell them?']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:TRUSTP('30%'), kicker:'The big idea', lines:['<b>Brand equity</b> is the extra value of a name people trust.','Trust takes years to build, and one fake move to lose.']},
-  {cls:'cream', fx:'buzz', art:PAPERP('26%'), kicker:'25 November 2011', lines:['A full page in The New York Times. Your best‑selling fleece, under four words: “<b>Don’t buy this jacket.</b>”','Below, it lists what making the jacket costs the planet.']},
+  {cls:'cream', fx:'buzz', art:PAPERP('26%'), kicker:'25 November 2011', lines:['Black Friday. A full page in The New York Times. Your best‑selling fleece, under four words: “<b>Don’t buy this jacket.</b>”','Below, it lists what that one jacket costs the planet. People start talking.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:NEEDLEP('24%'), kicker:'The week after', lines:['About <b>13,000</b> people sign Patagonia’s pledge to buy less and fix more.','In the two months before the ad, about 8,000 had signed.']},
+  {cls:'cream', fx:'buzz', art:NEEDLEP('24%'), kicker:'The week after', lines:['About <b>13,000</b> people sign your pledge to buy less and fix more.','In the two months before the ad, only about 8,000 had.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:GIFTP('30%'), kicker:'Black Friday 2016', lines:['Patagonia expects about $2 million in sales, and promises to give it all away.','Shoppers rush in. Sales hit a record <b>$10 million</b>, all donated.']},
   {cls:'green', art:EARTHP('28%'), kicker:'The real story', lines:['A year after the ad, Patagonia’s sales were up about <b>30%</b>.','In 2022, its founder gave the whole company away, so its profits now fight climate change.']},
