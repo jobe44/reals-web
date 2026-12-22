@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Dec 2001',pre:'You own shares in ImClone, a drug company run by your friend. Your broker’s assistant tells you he’s selling his.',q:'What do you do?',
+ {when:'Dec 2001',pre:'You own shares in ImClone, a drug company run by your friend. Now your broker’s assistant is on the phone. Your friend is selling his.',q:'What do you do?',
   o:[['sell','Sell your shares right away.',-1,'Sold'],['ask','Don’t trade on a private tip.',1,'Held off'],['hold','Keep your shares, and wait.',0,'Kept them']],
   vs:{sell:'Same as Martha: you sold.',ask:'You beat Martha: you didn’t trade on the tip.',hold:'You kept them. Martha sold.'},
   E:{sell:'You save money, on a private tip.',ask:'Clean hands, nothing to hide.',hold:'You lose a little when it drops.'},
   did:'She sold almost 4,000 shares that day.',bb:'sell', me:'You never trade on a private tip.'},
- {when:'2002',pre:'Bad news sends the stock down the next day. Investigators ask why you sold.',q:'What do you tell them?',
+ {when:'2002',pre:'The timing looks suspicious. Investigators want to know what happened that day.',q:'What do you tell them?',
   o:[['truth','The whole truth, even if it hurts.',1,'Full truth'],['order','You had a plan to sell if it fell.',-1,'A sell plan'],['quiet','Nothing, until your lawyers arrive.',0,'Said nothing']],
   vs:{truth:'You beat Martha: you told the truth.',order:'Same as Martha: you said you had a plan.',quiet:'You stayed quiet. Martha gave a story.'},
   E:{truth:'Painful now, but it ends there.',order:'If they don’t believe it, it gets worse.',quiet:'Allowed, but it buys time, not trust.'},
   did:'She said she had a standing order to sell.',bb:'order', me:'You tell the truth early.'},
- {when:'2005',pre:'You’ve served five months in prison. Your brand has taken a big hit.',q:'What do you do now?',
+ {when:'2005',pre:'You’re free again. But after five months in prison, your brand has taken a big hit.',q:'What do you do now?',
   o:[['hide','Stay out of sight for a few years.',0,'Laid low'],['back','Get back to work, with new TV shows.',1,'Came back'],['sell','Sell your company, and walk away.',-1,'Sold up']],
   vs:{hide:'You laid low. Martha came straight back.',back:'Same as Martha: you came straight back.',sell:'You sold. Martha came straight back.'},
   E:{hide:'Quiet, but people move on.',back:'You face it, and rebuild in public.',sell:'You lose the brand you built.'},
@@ -281,16 +281,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Martha</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['She taught America how to make a <b>perfect home</b>.']},
-  {cls:'deep open', lines:['Then one phone call put it all <b>at risk</b>.']},
-  {cls:'deep open', lines:['This is how a <b>$51,000 saving</b> cost far more.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Then, one day in December 2001, <b>the phone rang</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Martha Stewart</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_TEAPOT('30%'), lines:['The Quick Trade'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_BOOK('28%'), kicker:'New York, 2001', lines:['You’re Martha Stewart. You teach America how to cook, decorate and host.','Your company sells magazines, TV shows and home goods. Its shares trade on the <b>stock market</b>.'], chips:['🍰 Huge brand','📈 Public company'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Money word', lines:['<b>Insider trading</b> means buying or selling shares using important news the public doesn’t know yet.','It’s against the law.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 28, 2001', lines:['Regulators reject ImClone’s new cancer drug.','The stock <b>drops sharply</b>. Selling early saved you about $51,000.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Money word', lines:['<b>Insider trading</b> means buying or selling shares using important news the public doesn’t know yet.','It’s against the law.']},
+  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 28, 2001', lines:['The next day, the news breaks. Regulators reject ImClone’s new cancer drug.','The stock <b>drops sharply</b>. By selling early, Martha saved about $46,000.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'March 2004', lines:['You aren’t convicted of insider trading.','A jury finds you guilty of <b>lying</b> about the sale.']},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'2004 to 2005', lines:['You serve <b>five months</b> in a federal prison in West Virginia.','You were worth far more than the $51,000 you saved.']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'March 2004', lines:['Martha isn’t convicted of insider trading.','But a jury finds her guilty of <b>lying</b> about the sale.']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'2004 to 2005', lines:['She serves <b>five months</b> in a federal prison in West Virginia.','Her fortune was worth far more than the $46,000 she saved.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'2005', lines:['You launch a new daytime show and your own version of <b>The Apprentice</b>.','Fans welcome you back.']},
   {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Years later, you’re a pop culture icon again, with fans who weren’t born in 2001.','The <b>cover-up</b> hurt you more than the trade.']},
@@ -317,7 +317,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">The cover-up costs more than the mistake.</p>
     <div class="rule"><span>Your rule</span><b>Never trade on a private tip. If you slip, tell the truth fast.</b></div>
-    <div class="vals"><div><span>2001</span><b>Saved $51,000</b></div><i>→</i><div><span>2004</span><b>Five months in prison</b></div></div>
+    <div class="vals"><div><span>2001</span><b>Saved ~$46,000</b></div><i>→</i><div><span>2004</span><b>Five months in prison</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
     const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Martha: a quick trade, then a long road back.':strong.length===3?'You beat Martha: a clean trade and straight answers.':strong.length?CALLS[strong[0][1]].me:'Now you know: the cover-up costs more.';

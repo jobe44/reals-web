@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2012',pre:'Since your Oscar, the scripts you get are mostly small, forgettable roles for women.',q:'What do you do?',
+ {when:'2012',pre:'You have an Oscar. But the scripts you get are mostly small, forgettable roles for women.',q:'What do you do?',
   o:[['wait','Wait for better scripts to come.',0,'Waited'],['take','Take any roles, to stay busy.',-1,'Took anything'],['buy','Buy great books, and make them yourself.',1,'Bought books']],
   vs:{wait:'You waited. Reese bought the books.',take:'You took anything. Reese bought the books.',buy:'Same as Reese: you bought the books.'},
   E:{wait:'Safe, but the scripts don’t change.',take:'Busy, but your name fades.',buy:'Costly, but you control the stories.'},
   did:'She started buying the rights to great books.',bb:'buy', me:'You create the chance you’re waiting for.'},
- {when:'2017',pre:'Your shows are hits. Millions follow you online, and you read all the time.',q:'What do you do next?',
+ {when:'2017',pre:'Your films and shows are hits. Millions follow you online. And you still read all the time.',q:'What do you do next?',
   o:[['club','Start a monthly book club for fans.',1,'Book club'],['ads','Sell ad posts to brands.',0,'Ad posts'],['quiet','Keep your reading private.',-1,'Kept quiet']],
   vs:{club:'Same as Reese: you started a book club.',ads:'You sold ads. Reese started a book club.',quiet:'You kept quiet. Reese started a book club.'},
   E:{club:'Fans tell you which stories they love.',ads:'Easy money, but no new stories.',quiet:'You miss a crowd that trusts you.'},
   did:'She launched Reese’s Book Club.',bb:'club', me:'You let your fans point the way.'},
- {when:'2021',pre:'Investors offer to buy most of your company, Hello Sunshine, valuing it at about $900 million.',q:'What do you do?',
+ {when:'2021',pre:'Now investors want in. They offer to buy most of Hello Sunshine, valuing it at about $900 million.',q:'What do you do?',
   o:[['keep','Keep 100%, and grow it yourself.',0,'Kept it'],['sell','Sell most of it, and keep running it.',1,'Sold, stayed'],['out','Sell it all, and step away.',-1,'Stepped away']],
   vs:{keep:'You kept it. Reese sold, and stayed.',sell:'Same as Reese: you sold, and stayed.',out:'You stepped away. Reese sold, and stayed.'},
   E:{keep:'All yours, and all your risk.',sell:'A fortune now, and still in charge.',out:'Cash out, and lose your voice in it.'},
@@ -280,17 +280,17 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Reese</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['She won an Oscar, then the good roles <b>dried up</b>.']},
-  {cls:'deep open', lines:['Nine years later, her company sold for <b>$900 million</b>.']},
+  {cls:'deep open', lines:['She won an Oscar. Then the good roles <b>dried up</b>.']},
+  {cls:'deep open', lines:['By 2021, she led a company valued at about <b>$900 million</b>.']},
   {cls:'deep open', lines:['This is how Reese Witherspoon <b>turned the page</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_BOOKSUN('30%'), lines:['Turning the Page'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_STAR('28%'), kicker:'Hollywood, 2012', lines:['You’re Reese Witherspoon. You won an Oscar in 2006.','But the scripts you’re sent now feel <b>small</b>.'], chips:['🏆 Oscar winner','📚 Big reader'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Money word', lines:['<b>Rights</b> are the legal permission to turn someone’s book into a film or show.','Whoever owns them decides what gets made.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_CLAPPER('30%'), kicker:'2014', lines:['Two books you bought become hit films: <b>Gone Girl</b> and Wild.','Studios start calling you.']},
+  {cls:'deep', fx:'thud', art:F_CLAPPER('30%'), kicker:'2014', lines:['Two years later, two books you bought become hit films: <b>Gone Girl</b> and Wild.','Studios start calling you.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'2017', lines:['<b>Big Little Lies</b>, from a book you bought, wins eight Emmys.','Your book club picks start turning into shows too.']},
-  {cls:'cream', fx:'buzz', art:E_SUN('28%'), kicker:'Hello Sunshine', lines:['You put it all under one company: <b>Hello Sunshine</b>.','It makes films, shows and podcasts about women’s stories.']},
+  {cls:'cream', fx:'buzz', art:E_SUN('28%'), kicker:'Hello Sunshine', lines:['By now, it’s all under one company: <b>Hello Sunshine</b>.','It makes films, shows and podcasts about women’s stories.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'August 2021', lines:['The deal values Hello Sunshine at about <b>$900 million</b>.','You stay on to lead it.']},
   {cls:'green', art:E_BOOK('30%'), kicker:'The real story', lines:['You didn’t wait for Hollywood to call.','You found the stories <b>first</b>, so Hollywood came to you.']},

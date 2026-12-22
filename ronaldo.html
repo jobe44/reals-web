@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2009',pre:'You’re Manchester United’s superstar. Real Madrid offers a world-record £80 million for you.',q:'What do you do?',
+ {when:'2009',pre:'You’re United’s superstar. Then Real Madrid offers a world-record £80 million for you.',q:'What do you do?',
   o:[['stay','Stay at United, where you’re loved.',0,'Stayed'],['go','Move to Real Madrid for a new challenge.',1,'Moved'],['wait','Wait a few years for a bigger offer.',-1,'Waited']],
   vs:{stay:'You stayed. Ronaldo moved to Madrid.',go:'Same as Ronaldo: you moved to Madrid.',wait:'You waited. Ronaldo moved to Madrid.'},
   E:{stay:'Loved, but no new challenge.',go:'A record fee, and a new stage.',wait:'Offers can shrink as you age.'},
   did:'He moved to Real Madrid.',bb:'go', me:'You move while your value is highest.'},
- {when:'2022',pre:'You’re 37 and back at United, but the new manager often starts you on the bench.',q:'What do you do?',
+ {when:'2022',pre:'Now you’re 37, and back at United. But the new manager often starts you on the bench.',q:'What do you do?',
   o:[['talk','Talk to the manager in private.',1,'Talked privately'],['tv','Speak out in a big TV interview.',-1,'TV interview'],['train','Say nothing, and train harder.',0,'Trained harder']],
   vs:{talk:'You beat Ronaldo: you kept it private.',tv:'Same as Ronaldo: you went on TV.',train:'You stayed quiet. Ronaldo went on TV.'},
   E:{talk:'Hard talk, but it stays in the room.',tv:'The world hears it, and so does the club.',train:'Calm, but nothing changes.'},
   did:'He criticised the club in a TV interview.',bb:'tv', me:'You raise problems in private first.'},
- {when:'Dec 2022',pre:'United ends your contract, with no payout. Saudi club Al Nassr offers about €200 million a year (reported).',q:'What do you do?',
+ {when:'Dec 2022',pre:'Then an offer arrives, from Saudi club Al Nassr. It’s reported at about €200 million a year.',q:'What do you do?',
   o:[['europe','Wait for a top European club.',0,'Waited'],['saudi','Take the Saudi offer.',1,'Took it'],['retire','Retire from football.',-1,'Retired']],
   vs:{europe:'You waited. Ronaldo took the Saudi offer.',saudi:'Same as Ronaldo: you took the Saudi offer.',retire:'You retired. Ronaldo took the Saudi offer.'},
   E:{europe:'Maybe, but no offer is coming.',saudi:'Record pay, and a new league to lead.',retire:'You stop while you can still play.'},
   did:'He joined Al Nassr.',bb:'saudi', me:'You find the stage that wants you most.'}];
-const YRS=['Start','2009','2022','Dec 2022'];
+const YRS=['Start','2009','2022','Dec ’22'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -280,19 +280,19 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Ronaldo</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He became the world’s <b>most expensive</b> player.']},
-  {cls:'deep open', lines:['At 37, he earned more than <b>ever before</b>.']},
+  {cls:'deep open', lines:['In 2009, the world’s best player got a <b>record offer</b>.']},
+  {cls:'deep open', lines:['Thirteen years later, he was <b>on the bench</b>.']},
   {cls:'deep open', lines:['This is how Cristiano Ronaldo played <b>the transfer game</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_GOAL('30%'), lines:['The Transfer Game'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'Manchester, 2009', lines:['You’re Cristiano Ronaldo, 24. You’ve just won the <b>Ballon d’Or</b>, the award for the world’s best player.','Your club has just won the league again.'], chips:['⚽ World’s best','💷 Record offer'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_CROWN('28%'), kicker:'Manchester, 2009', lines:['You’re Cristiano Ronaldo, 24. You’ve just won the <b>Ballon d’Or</b>, the award for the world’s best player.','Your club, Manchester United, has just won the league again.'], chips:['⚽ World’s best','💷 Record offer'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>transfer fee</b> is what one club pays another to sign a player still under contract.','The bigger the fee, the more the world watches.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Madrid, 2009', lines:['About 80,000 fans fill the stadium just to see you <b>unveiled</b>.','You become the club’s all-time top scorer.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Madrid, 2009', lines:['About 80,000 fans fill the stadium just to see you <b>unveiled</b>.','Over the years, you become the club’s all-time top scorer.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'Nov 2022', lines:['In a long interview, you say you feel <b>betrayed</b> by the club.','Days later, you and United agree to end your contract.']},
-  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'No payout', lines:['You leave with <b>no payout</b>, and over six months left on your deal.','You start looking for a new club.']},
+  {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'Nov 2022', lines:['In a long TV interview, Ronaldo says he feels <b>betrayed</b> by the club.','Days later, he and United agree to end his contract.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'No payout', lines:['You leave with <b>no payout</b>, and over six months left on your deal.','You’re 37, and you need a new club.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'Riyadh, 2023', lines:['Your Al Nassr deal is reported at around <b>€200 million</b> a year.','Soon, other big stars follow you to Saudi Arabia.']},
+  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'Riyadh, 2023', lines:['Your Al Nassr deal is reported at around <b>€200 million</b> a year, sponsorships included.','Soon, other big stars follow you to Saudi Arabia.']},
   {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['In your late 30s, you become the world’s <b>highest-paid athlete</b>.','Even a messy exit became a new chapter.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
