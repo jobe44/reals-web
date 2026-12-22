@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Weekend Bank Raid</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Island Banks</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{some:'You bought a few. Cyprus’s banks bought lots.',load:'Same as Cyprus: your banks bought lots.',spread:'You beat Cyprus: you spread the risk.'},
   E:{some:'Some extra interest, with a limit.',load:'Big interest, if Greece pays.',spread:'Less interest, but no single big risk.'},
   did:'Cyprus’s two biggest banks loaded up on Greek bonds.',bb:'load', me:'You spread your risks.'},
- {when:'March 2013',pre:'Europe will lend €10 billion. But Cyprus must find billions more itself, fast.',q:'Where does the money come from?',
+ {when:'March 2013',pre:'Say your banks bought lots too. Now Europe will lend €10 billion. But Cyprus must find billions more itself, fast.',q:'Where does the money come from?',
   o:[['all','A tax on every account, big or small.',-1,'Taxed everyone'],['big','A tax only on deposits over €100,000.',1,'Big ones only'],['russia','An emergency loan from Russia.',0,'Asked Russia']],
   vs:{all:'Same as Cyprus: you taxed every account.',big:'You beat Cyprus: you protected small savers.',russia:'You asked Russia. Cyprus taxed every account.'},
   E:{all:'Spreads the pain, but breaks a promise.',big:'Hard on the rich, but small savers stay safe.',russia:'Slow, and it may not come.'},
   did:'Cyprus agreed to tax all deposits, including small ones.',bb:'all', me:'You keep promises to small savers.'},
- {when:'2013',pre:'Banks reopen with limits on cash and transfers. Trust is shaken.',q:'What’s your plan?',
+ {when:'2013',pre:'Now the banks reopen, with limits on cash and transfers. But trust is shaken.',q:'What happens to the limits?',
   o:[['fix','Fix the banks, then lift limits step by step.',1,'Fixed, then lifted'],['forever','Keep the limits for years, to be safe.',-1,'Kept limits'],['fast','Lift all limits on day one.',0,'Lifted at once']],
   vs:{forever:'You kept the limits. Cyprus lifted them step by step.',fix:'Same as Cyprus: you fixed, then lifted.',fast:'You lifted them at once. Cyprus went step by step.'},
   E:{forever:'Safe, but money and business stay away.',fix:'Slow, but trust comes back.',fast:'Freedom now, but another run could start.'},
@@ -280,15 +280,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Cyprus</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['One Saturday, a country announced a tax on <b>every bank account</b>.']},
-  {cls:'deep open', lines:['Then it shut its banks for <b>10 days</b>.']},
-  {cls:'deep open', lines:['This is how Cyprus <b>shook the trust</b> of savers.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:N_PIGGY('30%'), lines:['The Weekend Bank Raid'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 2010, one small island had <b>big banks</b>.']},
+  {cls:'deep open', lines:['They held <b>far more money</b> than the island made in a year.']},
+  {cls:'deep open', lines:['This is the story of <b>Cyprus’s banks</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:N_PIGGY('30%'), lines:['The Island Banks'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_SUN('28%'), kicker:'Nicosia, 2010', lines:['You oversee Cyprus’s banks.','Your small island’s banks hold far more money than its <b>whole economy</b> makes in a year.'], chips:['🏝️ Small island','🏦 Big banks'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Money word', lines:['<b>Deposits</b> are the money people keep in a bank.','In Europe, deposits up to <b>€100,000</b> are meant to be protected.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_BROKE('30%'), kicker:'2012', lines:['Greece can’t pay back all it owes. Your banks lose more than <b>€4 billion</b>.','That’s over a fifth of the island’s whole economy.']},
+  {cls:'deep', fx:'thud', art:D_BROKE('30%'), kicker:'2012', lines:['Greece can’t pay back all it owes. Cyprus’s banks lose more than <b>€4 billion</b>.','That’s over a fifth of the island’s whole economy.']},
   {cls:'green', call:1},
+  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Money word', lines:['<b>Deposits</b> are the money people keep in a bank.','In Europe, deposits up to <b>€100,000</b> are meant to be protected.']},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'March 2013', lines:['Parliament votes the tax down. <b>Not one</b> lawmaker votes yes.','People rush to cash machines.']},
   {cls:'cream', fx:'buzz', art:N_BANK('28%'), kicker:'About 10 days', lines:['Banks stay <b>shut</b> while a new deal is made.','Laiki, the second-biggest bank, closes for good. Big savers take heavy losses.']},
   {cls:'green', call:2},

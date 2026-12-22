@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Tequila Crisis</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Nervous Money</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{rate:'You beat Mexico: you kept debts in pesos.',dollar:'Same as Mexico: you tied debts to the dollar.',wait:'You waited. Mexico tied debts to the dollar.'},
   E:{rate:'Costly, but a falling peso won’t sink you.',dollar:'Cheap now, but a falling peso doubles it.',wait:'Investors start to pull out.'},
   did:'Mexico sold billions in bonds tied to the dollar.',bb:'dollar', me:'You avoid debts you can’t control.'},
- {when:'Dec 1994',pre:'You keep the peso at a set price against the dollar. But your dollar savings are running out.',q:'How do you handle it?',
+ {when:'Dec 1994',pre:'Say you promised dollar value too. You keep the peso at a set price against the dollar. But your dollar savings are running out.',q:'How do you handle it?',
   o:[['small','Lower it about 15%, and hope it holds.',-1,'Small cut'],['defend','Spend your last dollars defending it.',0,'Defended it'],['plan','Let the market set it, with a rescue plan.',1,'Market, with a plan']],
   vs:{small:'Same as Mexico: you made a small cut.',defend:'You defended it. Mexico made a small cut.',plan:'You beat Mexico: you let the market decide, with a plan.'},
   E:{small:'Too small to believe, so panic grows.',defend:'Buys days, then you’re out of dollars.',plan:'A hard drop, but people see a plan.'},
   did:'Mexico cut the peso by about 15%, without a clear plan.',bb:'small', me:'You bring a plan with bad news.'},
- {when:'1995',pre:'The rescue loans come with tough conditions.',q:'What do you do?',
+ {when:'1995',pre:'Now the rescue loans arrive. But they come with tough conditions.',q:'How do you handle the loans?',
   o:[['slow','Use the loans, and repay slowly.',0,'Repaid slowly'],['fast','Reform fast, and repay early.',1,'Repaid early'],['refuse','Refuse the terms, and go it alone.',-1,'Refused']],
   vs:{slow:'You repaid slowly. Mexico repaid early.',fast:'Same as Mexico: you repaid early.',refuse:'You refused. Mexico took it and repaid early.'},
   E:{slow:'Easier, but trust returns slowly.',fast:'Tough years, but trust returns fast.',refuse:'Proud, but the panic could deepen.'},
@@ -227,6 +227,7 @@ const N_SHOP=w=>EG(w,`<path d="M24 80 H136 V186 H24 Z" fill="#FFFBF2"/><path d="
 const N_PIGGY=w=>EG(w,`<circle cx="78" cy="48" r="13" fill="#F2B33D"/><path d="M64 90 L58 70 L80 86" fill="#F3A48F"/><ellipse cx="78" cy="124" rx="54" ry="40" fill="#F3A48F"/><path d="M62 88 H94" stroke-width="5"/><path d="M126 112 Q146 112 146 126 Q146 140 126 138" fill="#F3A48F"/><circle cx="114" cy="112" r="3.5" fill="currentColor"/><path d="M50 160 V180 M106 160 V180" stroke-width="9"/><path d="M24 120 Q10 114 16 100" />`);
 const N_VOLCANO=w=>EG(w,`<path d="M10 186 L60 84 H100 L150 186 Z" fill="#7FD49B"/><path d="M60 84 Q80 96 100 84"/><path d="M52 66 Q46 46 68 46 Q72 28 92 34 Q110 26 114 46 Q134 48 124 66 Z" fill="#FFFBF2"/><path d="M38 160 L54 130 L64 150 M104 150 L116 126 L128 156" stroke-width="3"/>`);
 const N_TICKET=w=>EG(w,`<path d="M20 66 H140 V94 Q126 98 126 110 Q126 122 140 126 V154 H20 V126 Q34 122 34 110 Q34 98 20 94 Z" fill="#F2B33D"/><path d="M58 72 V148" stroke-dasharray="6 7" stroke-width="3"/><path d="M98 88 L104 101 L118 103 L108 113 L110 127 L98 120 L86 127 L88 113 L78 103 L92 101 Z" fill="#FFFBF2" stroke-width="3"/>`);
+const N_PESOCOIN=w=>EG(w,`<circle cx="80" cy="104" r="58" fill="#F2B33D"/><circle cx="80" cy="104" r="44" stroke-width="3"/><path d="M98 90 C94 76 62 76 62 91 C62 107 98 101 98 118 C98 133 66 133 62 118 M80 70 V138" stroke-width="5"/>`);
 const N_CRACKCOIN=w=>EG(w,`<circle cx="76" cy="104" r="58" fill="#F2B33D"/><circle cx="76" cy="104" r="44" stroke-width="3"/><path d="M78 46 L68 82 L88 102 L70 130 L80 162" stroke-width="5"/><path d="M128 150 L140 160 L130 172 L118 162 Z" fill="#F2B33D"/><path d="M134 132 L142 124 M146 144 L156 140" stroke-width="3"/>`);
 const N_CHIP=w=>EG(w,`<path d="M54 58 V42 M72 58 V42 M90 58 V42 M108 58 V42 M54 142 V158 M72 142 V158 M90 142 V158 M108 142 V158 M40 74 H24 M40 92 H24 M40 110 H24 M40 128 H24 M120 74 H136 M120 92 H136 M120 110 H136 M120 128 H136" stroke-width="5"/><rect x="40" y="58" width="80" height="84" rx="8" fill="#7FD49B"/><rect x="58" y="78" width="44" height="44" rx="4" fill="#F2B33D"/><circle cx="52" cy="70" r="3.5" fill="currentColor"/>`);
 const N_BANK=w=>EG(w,`<path d="M16 70 L80 30 L144 70 Z" fill="#E7EEF0"/><path d="M24 70 H136 V82 H24 Z" fill="#FFFBF2"/><rect x="34" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="62" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="88" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="114" y="82" width="14" height="78" fill="#FFFBF2"/><path d="M22 160 H138 V174 H22 Z" fill="#E7EEF0"/><path d="M14 174 H146 V186 H14 Z" fill="#E7EEF0"/><circle cx="80" cy="54" r="7" fill="#F2B33D"/>`);
@@ -280,16 +281,16 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mexico</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A new president had been in office for <b>under three weeks</b>.']},
-  {cls:'deep open', lines:['Then the peso lost about <b>half its value</b>.']},
-  {cls:'deep open', lines:['This is how Mexico’s money <b>shook the world</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:N_CRACKCOIN('30%'), lines:['The Tequila Crisis'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['For years, <b>foreign money</b> poured into Mexico.']},
+  {cls:'deep open', lines:['Then, in 1994, investors <b>got nervous</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Mexico’s money</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:N_PESOCOIN('30%'), lines:['Nervous Money'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_SCROLL('28%'), kicker:'Mexico City, 1994', lines:['You advise Mexico’s finance minister.','Foreign money has poured in for years. Now investors are <b>nervous</b>.'], chips:['🌎 Investor favourite','⚠️ Shaky year'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>devaluation</b> is when a country lowers the value of its money against others.','Imports cost more, and debts in dollars get heavier.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'1994', lines:['Dollar-linked debt jumps from about $1 billion to almost <b>$18 billion</b>.','Meanwhile, your dollar savings keep shrinking.']},
+  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'1994', lines:['Dollar-linked debt jumps from about $1 billion to almost <b>$18 billion</b>.','Meanwhile, Mexico’s dollar savings keep shrinking.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>devaluation</b> is when a country lowers the value of its money against others.','Imports cost more, and debts in dollars get heavier.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 22, 1994', lines:['Two days later, you have to stop fixing its price. Now the <b>market decides</b> what it’s worth.','It loses about half its value.']},
+  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 22, 1994', lines:['Two days later, Mexico has to stop fixing the peso’s price. Now the <b>market decides</b> what it’s worth.','It loses about half its value.']},
   {cls:'cream', fx:'buzz', art:E_GLOBE('28%'), kicker:'Jan 1995', lines:['Investors flee other countries too. Papers call it the <b>Tequila Crisis</b>.','The US leads a rescue package of about $50 billion.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Jan 1997', lines:['Mexico repays the US loans <b>three years early</b>, with interest.','Investors slowly return.']},

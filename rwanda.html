@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'May 2017',pre:'Visitors pay $750 to spend one hour with the gorillas. Nearby Uganda charges $600.',q:'What price do you set?',
+ {when:'May 2017',pre:'Visitors pay $750 to spend one hour with the gorillas. But nearby Uganda charges $600.',q:'What price do you set?',
   o:[['cut','Cut it to $600 to match Uganda.',-1,'Cut to $600'],['keep','Keep it at $750 for now.',0,'Kept $750'],['double','Double it to $1,500 per visitor.',1,'Doubled it']],
   vs:{cut:'You cut the price. Rwanda doubled it.',keep:'You kept it. Rwanda doubled it.',double:'Same as Rwanda: you doubled it.'},
   E:{cut:'More visitors, more crowding, less each.',keep:'Steady, but you leave value on the table.',double:'Fewer visitors, but each pays far more.'},
   did:'Rwanda doubled the permit to $1,500.',bb:'double', me:'You price rare things like they’re rare.'},
- {when:'2017',pre:'Villages next to the gorilla park see rich visitors pass by, but get little from it.',q:'What do you do with the extra money?',
+ {when:'2017',pre:'Say you doubled the price too. Villages next to the gorilla park see rich visitors pass by. But they get little from it.',q:'What do you do with the extra money?',
   o:[['state','Keep it all for the national budget.',-1,'Kept it all'],['share','Give local communities a bigger share.',1,'Shared more'],['hotels','Spend it on roads and hotels first.',0,'Built hotels']],
   vs:{state:'You kept it. Rwanda shared more.',share:'Same as Rwanda: you shared more.',hotels:'You built hotels. Rwanda shared more.'},
   E:{state:'More cash for the state, less local support.',share:'Locals gain, so they protect the gorillas.',hotels:'Useful, but locals still feel left out.'},
   did:'Rwanda doubled the local share from 5% to 10%.',bb:'share', me:'You share the rewards.'},
- {when:'2018',pre:'You want the world to think of Rwanda when it plans a trip.',q:'How do you get noticed?',
+ {when:'2018',pre:'Now you want the world to think of Rwanda when it plans a trip.',q:'How do you get noticed?',
   o:[['shirt','Sponsor a top football club’s shirts.',1,'Football shirts'],['tv','Run TV ads on global news channels.',0,'TV ads'],['cut','Cut permit prices to pull in crowds.',-1,'Cut prices']],
   vs:{shirt:'Same as Rwanda: you went on a football shirt.',tv:'You ran TV ads. Rwanda went on a football shirt.',cut:'You cut prices. Rwanda went on a football shirt.'},
   E:{shirt:'Costly, but seen by millions every week.',tv:'Wide reach, but easy to ignore.',cut:'More crowds, and it undoes your first call.'},
@@ -227,6 +227,7 @@ const N_SHOP=w=>EG(w,`<path d="M24 80 H136 V186 H24 Z" fill="#FFFBF2"/><path d="
 const N_PIGGY=w=>EG(w,`<circle cx="78" cy="48" r="13" fill="#F2B33D"/><path d="M64 90 L58 70 L80 86" fill="#F3A48F"/><ellipse cx="78" cy="124" rx="54" ry="40" fill="#F3A48F"/><path d="M62 88 H94" stroke-width="5"/><path d="M126 112 Q146 112 146 126 Q146 140 126 138" fill="#F3A48F"/><circle cx="114" cy="112" r="3.5" fill="currentColor"/><path d="M50 160 V180 M106 160 V180" stroke-width="9"/><path d="M24 120 Q10 114 16 100" />`);
 const N_VOLCANO=w=>EG(w,`<path d="M10 186 L60 84 H100 L150 186 Z" fill="#7FD49B"/><path d="M60 84 Q80 96 100 84"/><path d="M52 66 Q46 46 68 46 Q72 28 92 34 Q110 26 114 46 Q134 48 124 66 Z" fill="#FFFBF2"/><path d="M38 160 L54 130 L64 150 M104 150 L116 126 L128 156" stroke-width="3"/>`);
 const N_TICKET=w=>EG(w,`<path d="M20 66 H140 V94 Q126 98 126 110 Q126 122 140 126 V154 H20 V126 Q34 122 34 110 Q34 98 20 94 Z" fill="#F2B33D"/><path d="M58 72 V148" stroke-dasharray="6 7" stroke-width="3"/><path d="M98 88 L104 101 L118 103 L108 113 L110 127 L98 120 L86 127 L88 113 L78 103 L92 101 Z" fill="#FFFBF2" stroke-width="3"/>`);
+const N_PESOCOIN=w=>EG(w,`<circle cx="80" cy="104" r="58" fill="#F2B33D"/><circle cx="80" cy="104" r="44" stroke-width="3"/><path d="M98 90 C94 76 62 76 62 91 C62 107 98 101 98 118 C98 133 66 133 62 118 M80 70 V138" stroke-width="5"/>`);
 const N_CRACKCOIN=w=>EG(w,`<circle cx="76" cy="104" r="58" fill="#F2B33D"/><circle cx="76" cy="104" r="44" stroke-width="3"/><path d="M78 46 L68 82 L88 102 L70 130 L80 162" stroke-width="5"/><path d="M128 150 L140 160 L130 172 L118 162 Z" fill="#F2B33D"/><path d="M134 132 L142 124 M146 144 L156 140" stroke-width="3"/>`);
 const N_CHIP=w=>EG(w,`<path d="M54 58 V42 M72 58 V42 M90 58 V42 M108 58 V42 M54 142 V158 M72 142 V158 M90 142 V158 M108 142 V158 M40 74 H24 M40 92 H24 M40 110 H24 M40 128 H24 M120 74 H136 M120 92 H136 M120 110 H136 M120 128 H136" stroke-width="5"/><rect x="40" y="58" width="80" height="84" rx="8" fill="#7FD49B"/><rect x="58" y="78" width="44" height="44" rx="4" fill="#F2B33D"/><circle cx="52" cy="70" r="3.5" fill="currentColor"/>`);
 const N_BANK=w=>EG(w,`<path d="M16 70 L80 30 L144 70 Z" fill="#E7EEF0"/><path d="M24 70 H136 V82 H24 Z" fill="#FFFBF2"/><rect x="34" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="62" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="88" y="82" width="14" height="78" fill="#FFFBF2"/><rect x="114" y="82" width="14" height="78" fill="#FFFBF2"/><path d="M22 160 H138 V174 H22 Z" fill="#E7EEF0"/><path d="M14 174 H146 V186 H14 Z" fill="#E7EEF0"/><circle cx="80" cy="54" r="7" fill="#F2B33D"/>`);
@@ -281,12 +282,12 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Rwanda</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['Only three countries in the world have <b>mountain gorillas</b>.']},
-  {cls:'deep open', lines:['One of them made a <b>bold bet</b> on its forests.']},
-  {cls:'deep open', lines:['This is how Rwanda put a price on <b>one hour</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In one of them, an hour with them cost <b>$750</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Rwanda’s gorillas</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:N_VOLCANO('30%'), lines:['The Gorilla Permit'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_MOUNTAIN('28%'), kicker:'Kigali, 2017', lines:['You run tourism for Rwanda.','Its volcano forests are home to rare <b>mountain gorillas</b>.'], chips:['🦍 Rare gorillas','🌋 Volcano park'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['<b>Revenue</b> is all the money that comes in from sales.','It’s the price times the number of buyers.']},
   {cls:'green', call:0},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['<b>Revenue</b> is all the money that comes in from sales.','It’s the price times the number of buyers.']},
   {cls:'deep', fx:'thud', art:N_TICKET('30%'), kicker:'May 2017', lines:['The new price starts <b>immediately</b>.','Tour firms warn that visitors will go elsewhere.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'A year later', lines:['Fewer people visit the gorillas.','But permit income still grows, from about $15 million to <b>$19 million</b>.']},
@@ -304,7 +305,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_CRACKCOIN('26%')}</div><p class="kicker">Up next</p><p class="line">The money was running out. The president had been in office 19 days.</p><p class="small">The Tequila Crisis · 1994</p><a class="again" href="mexico.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${N_PESOCOIN('26%')}</div><p class="kicker">Up next</p><p class="line">The money was running out. The president had been in office 19 days.</p><p class="small">Nervous Money · 1994</p><a class="again" href="mexico.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Rwanda’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

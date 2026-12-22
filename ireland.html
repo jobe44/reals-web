@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1989',pre:'Intel is choosing a site for its first big European factory. Scotland and the Netherlands want it too.',q:'How do you win it?',
+ {when:'1989',pre:'Intel is choosing a site for its first big European factory. But Scotland and the Netherlands want it too.',q:'How do you win it?',
   o:[['cash','Offer the biggest grants you can.',0,'Big grants'],['wait','Wait for Intel to come to you.',-1,'Waited'],['people','Pitch your skilled young workers.',1,'Pitched people']],
   vs:{cash:'You led with cash. Ireland led with its people.',wait:'You waited. Ireland pitched its people.',people:'Same as Ireland: you pitched your people.'},
   E:{cash:'Helps, but rivals can match money.',wait:'Rivals get there first.',people:'Hard to copy, and it lasts.'},
   did:'Intel said the workforce and government support won it over.',bb:'people', me:'You sell what rivals can’t copy.'},
- {when:'1990',pre:'Intel needs technicians with very specific skills. Ireland doesn’t have enough yet.',q:'What do you do?',
+ {when:'1990',pre:'Now Intel needs technicians with very specific skills. But Ireland doesn’t have enough yet.',q:'Where do the workers come from?',
   o:[['hire','Let Intel bring workers from abroad.',0,'Imported staff'],['train','Reshape college courses to train them.',1,'Trained them'],['hope','Hope local firms train people.',-1,'Hoped']],
   vs:{hire:'You imported staff. Ireland trained its own.',train:'Same as Ireland: you trained your own.',hope:'You hoped. Ireland trained its own.'},
   E:{hire:'Quick, but locals miss out.',train:'Slower, but the skills stay in Ireland.',hope:'Nobody owns the problem.'},
   did:'Colleges reshaped courses to match Intel’s needs.',bb:'train', me:'You build the skills you need.'},
- {when:'1990s',pre:'Intel’s site is running well. Other tech companies are watching.',q:'What do you do next?',
+ {when:'1990s',pre:'Now Intel’s site is running well. And other tech companies are watching.',q:'What comes after Intel?',
   o:[['show','Bring visiting firms to tour the site.',1,'Showed it off'],['rest','Relax. One big win is enough.',-1,'Relaxed'],['tax','Cut taxes even lower to lure more.',0,'Cut taxes']],
   vs:{rest:'You relaxed. Ireland showed it off.',show:'Same as Ireland: you showed it off.',tax:'You cut taxes. Ireland showed off its win.'},
   E:{rest:'The win slowly fades.',show:'Proof beats any sales pitch.',tax:'Costly, and rivals can do it too.'},
@@ -280,14 +280,14 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Ireland</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Ireland didn’t make <b>computer chips</b> at all.']},
-  {cls:'deep open', lines:['Then one American giant <b>chose it</b> over everyone.']},
-  {cls:'deep open', lines:['This is how a <b>small country</b> landed Intel.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1989, young people were <b>leaving Ireland</b> to find work.']},
+  {cls:'deep open', lines:['And a tech giant was choosing <b>a European site</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Ireland’s pitch</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:N_CHIP('30%'), lines:['The Chip Factory'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_BOOK('28%'), kicker:'Dublin, 1989', lines:['You run IDA Ireland, the agency that brings in foreign companies.','Many young people leave Ireland to find <b>work abroad</b>.'], chips:['🎓 Young workforce','✈️ Jobs abroad'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_BOOK('28%'), kicker:'Dublin, 1989', lines:['You run IDA Ireland, the agency that brings in foreign companies.','Many young people leave Ireland to find <b>work abroad</b>.'], chips:['🏭 No chip factories','✈️ Jobs abroad'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Corporate tax</b> is the share of profit a company pays the state.','Ireland charges manufacturers just 10%, one of Europe’s lowest.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Oct 1989', lines:['Intel picks <b>Leixlip</b>, a former stud farm near Dublin.','The deal includes about £87 million in grants.']},
+  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Oct 1989', lines:['Intel picks <b>Leixlip</b>, a former horse farm near Dublin.','The deal includes about £87 million in grants.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:N_GRAD('28%'), kicker:'The 1990s', lines:['Tech colleges teach exactly what Intel needs.','Intel hires their <b>graduates</b> every year.']},
   {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'1993', lines:['The first chips roll out of the Irish factory.','Intel keeps <b>expanding</b> the site.']},
