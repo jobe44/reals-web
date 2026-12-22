@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2000s',pre:'Your T-shirts and hoodies sell out within days. Fans queue outside before you open.',q:'What do you do?',
+ {when:'2000s',pre:'Your T-shirts and hoodies sell out within days. Fans queue outside before you even open.',q:'What do you do?',
   o:[['small','Keep making small batches, even though you could sell more.',1,'Kept it small'],['more','Make much more of what sells out, so every fan gets one.',-1,'Made more'],['price','Keep making the same amount, but raise your prices a lot.',0,'Raised prices']],
   vs:{small:'Same as Jebbia: you kept it small.',more:'You made more. Jebbia kept it small.',price:'You raised prices. Jebbia kept it small.'},
   E:{small:'You leave sales on the table, but every drop feels special.',more:'More sales now, but once everyone has one, nobody needs one.',price:'More money per item, but fans may feel squeezed.'},
   did:'Jebbia kept making small amounts, and released new items almost every week.',bb:'small', me:'You keep demand bigger than supply.'},
- {when:'2017',pre:'Your brand is red-hot. A big investment firm wants a share.',q:'What do you do?',
+ {when:'2017',pre:'Your brand is red-hot. Then a big investment firm calls. It wants a share.',q:'What do you do?',
   o:[['keep','Say no, and keep 100% of a small, independent brand.',0,'Kept it all'],['half','Sell half for $500 million, and keep running the brand.',1,'Sold half'],['all','Sell the whole company now, while the hype is at its peak.',-1,'Sold it all']],
   vs:{keep:'You kept it all. Jebbia sold half.',half:'Same as Jebbia: you sold half.',all:'You sold it all. Jebbia sold half.'},
   E:{keep:'Total freedom, but all your wealth stays tied up in one brand.',half:'Half a billion in the bank, and you still steer the ship.',all:'A big payday, but you miss whatever comes next.'},
@@ -180,19 +180,19 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Jebbia</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['A small skate shop became <b>a billion-dollar brand</b>.']},
-  {cls:'deep open', lines:['Its secret was something most shops would <b>never dare</b> to do.']},
-  {cls:'deep open', lines:['This is the story of <b>The Weekly Drop</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Every week, its fans <b>lined up</b> outside.']},
+  {cls:'deep open', lines:['This is the story of <b>James Jebbia</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:SKATEW('44%'), lines:['The Weekly Drop'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:SHOPF('46%'), kicker:'1994', lines:['You’re James Jebbia.','You open a small skate shop on Lafayette Street, in New York.','You sell skateboards, T-shirts and hoodies with a bold red logo.']},
+  {cls:'cream', art:SHOPF('46%'), kicker:'1994', lines:['You’re James Jebbia.','You open a small skate shop on Lafayette Street, in New York.','Skateboards, T-shirts, hoodies with a bold red logo. Soon, you have a problem most shops would love.']},
   {cls:'green', call:0},
-  {cls:'cream', art:BOXTAG('42%'), kicker:'Money words', lines:['Less is more.','<b>Scarcity</b> means there’s less of something than people want. When things are scarce, people often value them more.','Your sold-out items start reselling online for far above the shop price.']},
-  {cls:'cream', art:QUEUE('50%'), kicker:'2017', lines:['The big collab.','You team up with Louis Vuitton, one of the world’s top luxury brands. Pop-up shops around the world draw huge crowds.']},
+  {cls:'cream', art:BOXTAG('42%'), kicker:'Money words', lines:['Less is more.','<b>Scarcity</b> means there’s less of something than people want. When things are scarce, people often value them more.','Your shop is called Supreme. Its sold-out pieces now resell online for far above the shop price.']},
+  {cls:'cream', art:QUEUE('50%'), kicker:'2017', lines:['The big collab.','Years later, you team up with Louis Vuitton, one of the world’s top luxury brands. Pop-up shops around the world draw huge crowds.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SPLIT('44%'), kicker:'2017 to 2020', lines:['A billion-dollar brand.','The deal values your brand at about $1 billion. Fans still queue for the weekly drop.']},
+  {cls:'cream', art:SPLIT('44%'), kicker:'2017 to 2020', lines:['A billion-dollar brand.','The deal values your brand at about $1 billion. Fans still queue for every weekly drop. Then a giant comes knocking.']},
   {cls:'green', call:2},
-  {cls:'deep open', lines:['That small skate shop on <b>Lafayette Street</b>?'], small:'Tap to see its name'},
-  {cls:'green', title:true, art:BOXTAG('34%'), lines:['It’s called Supreme.'], small:'Founded 1994 · New York'},
-  {cls:'cream', art:RACKS('50%'), kicker:'The real story', lines:['The magic of less.','After the sale, the new owner pushed for more shops and more products. In 2024 it sold Supreme for $1.5 billion, less than it paid.','Jebbia still runs the brand he started as one small shop.']},
+  {cls:'deep', art:SHOPF('40%'), kicker:'2020', lines:['From one shop on Lafayette Street to a <b>$2.1 billion</b> brand.','And you still run it.']},
+  {cls:'cream', art:RACKS('50%'), kicker:'The new owner', lines:['Bigger, faster.','The new owner wants growth: more shops, and more products.','But can a brand built on less keep its magic with more?']},
+  {cls:'cream', art:SKATE('44%'), kicker:'The real story', lines:['The magic of less.','In 2024, the new owner sold Supreme for $1.5 billion, less than it paid.','Jebbia still runs the brand he started as one small shop.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

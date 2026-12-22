@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2004',pre:'You’re now the boss. The company sells over 14,000 different pieces, and many sets lose money.',q:'What do you do first?',
+ {when:'2004',pre:'2004. You’re now the boss. Cash is running low, and many sets lose money.',q:'What do you do first?',
   o:[['price','Cut prices to clear the stock already in shops.',0,'Cheaper'],['core','Cut the range hard, back to the core bricks.',1,'Basics'],['theme','Launch one big new theme to win kids back.',-1,'New theme']],
   vs:{price:'You cut prices. Knudstorp went back to basics.',core:'Same as Knudstorp: you went back to basics.',theme:'You launched a theme. Knudstorp went back to basics.'},
   E:{price:'Brings cash in fast, but the costly range stays the same.',core:'Fewer pieces means lower costs, and more focus on what sells.',theme:'Could be a hit. But it adds more pieces, and costs.'},
   did:'Knudstorp cut back hard, refocusing the company on its core bricks and sets that made money.',bb:'core', me:'You cut back to what you do best.'},
- {when:'2005',pre:'Families love your four Legoland parks. But parks need huge investment, and you’re still in debt.',q:'What do you do?',
+ {when:'2005',pre:'2005. Families love your four Legoland parks. But parks swallow huge sums, and you’re still in debt.',q:'What do you do?',
   o:[['close','Close the weakest park, and keep the other three.',0,'Closed one'],['borrow','Keep all four parks, and borrow more to grow them.',-1,'Borrowed'],['sell','Sell 70% to an investor, and keep 30% for yourself.',1,'Sold 70%']],
   vs:{close:'You closed one. Knudstorp sold 70%.',borrow:'You borrowed more. Knudstorp sold 70%.',sell:'Same as Knudstorp: you sold 70%.'},
   E:{close:'Saves some money, but the parks still need your cash.',borrow:'You keep the parks, but your debt grows in a crisis.',sell:'Cash comes in and debt goes down. You still share the upside.'},
   did:'In 2005, Lego sold 70% of the parks to the investment firm Blackstone, keeping a 30% stake.',bb:'sell', me:'You raise cash without giving everything up.'},
- {when:'2006',pre:'To cut costs further, a giant contract factory offers to make many of your bricks for you.',q:'What do you do?',
+ {when:'2006',pre:'2006. Then a giant factory company makes an offer: it will make many of your bricks for you.',q:'What do you do?',
   o:[['own','Keep making them yourself, and fix your own factories.',1,'In-house'],['out','Hand over a big part of your brick making to them.',0,'Outsourced'],['raise','Raise your prices to cover the cost of making bricks.',-1,'Prices up']],
   vs:{own:'You kept it in-house. Knudstorp outsourced.',out:'Same as Knudstorp: you outsourced.',raise:'You raised prices. Knudstorp outsourced.'},
   E:{own:'Slower savings, but the brick’s quality stays in your hands.',out:'Cheaper on paper. But you lose control of your most precious part.',raise:'More money per box, but fewer families can afford one.'},
@@ -176,18 +176,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Knudstorp</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The world’s favourite toy company was running <b>out of cash</b>.']},
-  {cls:'deep open', lines:['It survived by <b>doing less</b>, not more.']},
-  {cls:'deep open', lines:['This is how a toy maker <b>rebuilt itself</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2003, the world’s favourite toy company was <b>losing a fortune</b>.']},
+  {cls:'deep open', lines:['Then a young manager got <b>the top job</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Lego’s comeback</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BLOCKS('50%'), lines:['The Brick Comeback'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:ONE('40%'), kicker:'2003', lines:['You’re Jørgen Vig Knudstorp, 34, a former consultant working at Lego.','The family company has spread into theme parks, video games and clothing.','This year, sales fall by about a quarter. Lego makes the biggest loss in its history.']},
-  {cls:'cream', art:PILE('52%'), kicker:'The real problem', lines:['Too many pieces.','Since 1997, the number of different pieces has more than doubled, to over 14,000.','Most of the new ones were used just once. Every piece needs its own costly mould.']},
+  {cls:'cream', art:ONE('40%'), kicker:'2003', lines:['You’re Jørgen Vig Knudstorp, 34, a former consultant working at Lego.','The family company has raced into theme parks, video games and clothing.','Then it crashes. Sales fall by about a quarter, and Lego makes the biggest loss in its history.']},
+  {cls:'cream', art:PILE('52%'), kicker:'The real problem', lines:['Something is eating the profits.','Since 1997, the number of different pieces has more than doubled, to over 14,000.','Most of the new ones are used just once. And every piece needs its own costly mould.']},
   {cls:'green', call:0},
-  {cls:'deep', art:ONE('44%'), kicker:'Back to the brick', lines:['Your core business.','A <b>core business</b> is the thing a company does best, and earns most from.','For Lego, that’s the brick. Everything else has to earn its place.']},
+  {cls:'deep', art:ONE('44%'), kicker:'Back to the brick', lines:['Your core business.','A <b>core business</b> is the thing a company does best, and earns most from.','For Lego, that’s the brick. But the company still owns a lot more than bricks.']},
   {cls:'green', call:1},
-  {cls:'cream', art:PARK('52%'), kicker:'2005', lines:['Profit again.','Just two years after its record loss, Lego is making money again.','Now you need to keep costs falling.']},
+  {cls:'cream', art:PARK('52%'), kicker:'2005', lines:['Profit again.','Just two years after its record loss, Lego is making money again.','But the comeback is young, and costs still need to fall.']},
   {cls:'green', call:2},
-  {cls:'cream', art:BLOCKS('44%'), kicker:'The real story', lines:['Bigger than ever.','The factory deal was ended in 2008, and Lego took its brick making back.','In 2025, Lego made a record profit of DKK 16.7 billion, about $2.6 billion.']},
+  {cls:'cream', art:BLOCKS('44%'), kicker:'The real story', lines:['Bigger than ever.','In 2008, the factory deal ended, and Lego took its brick making back.','In 2025, Lego made a record profit of DKK 16.7 billion, about $2.6 billion.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'June 2019',pre:'The backlash keeps growing. You’ve already made about 2 million pieces with the name on them.',q:'What do you do?',
+ {when:'June 2019',pre:'The backlash keeps growing. And about 2 million pieces already carry the name.',q:'What do you do?',
   o:[['keep','Keep the name, explain you meant no offence, and move on.',-1,'Kept it'],['later','Launch on time as planned, and change the name later if needed.',0,'Launched as is'],['change','Change the name now, even with 2 million pieces already made.',1,'Changed it']],
   vs:{keep:'You kept the name. Kim changed it.',later:'You launched as planned. Kim changed the name first.',change:'Same as Kim: you changed it.'},
   E:{keep:'Cheapest today, but the anger follows your brand for years.',later:'You hit your date, but launch under a cloud.',change:'Costly and awkward, but you start clean.'},
   did:'Kim said she understood the criticism, dropped the name, and found a way to reuse the pieces already made.',bb:'change', me:'You fix a mistake fast, even when it costs you.'},
- {when:'August 2019',pre:'You need a new name, and the launch date is close.',q:'How do you choose it?',
+ {when:'August 2019',pre:'You need a new name, and launch day is only weeks away.',q:'How do you choose it?',
   o:[['fans','Ask your fans for ideas, and pick something short and simple.',1,'Asked fans'],['self','Use your own name, like many celebrity brands do.',0,'Own name'],['agency','Hire a top agency, and take months to get it perfect.',-1,'Used agency']],
   vs:{fans:'Same as Kim: you asked your fans.',self:'You used your own name. Kim asked her fans.',agency:'You hired an agency. Kim asked her fans.'},
   E:{fans:'Fast, and the people who complained now feel heard.',self:'Simple, but the brand is tied to you forever.',agency:'Polished, but the buzz fades while you wait.'},
   did:'Kim thanked fans for sharing name ideas, and announced SKIMS, launching on 10 September.',bb:'fans', me:'You let your customers help you fix it.'},
- {when:'2023',pre:'Skims sells mostly online and keeps growing. Big investors want in.',q:'What do you do?',
+ {when:'2023',pre:'Four years on, SKIMS sells mostly online, and it’s still growing. Big investors want in.',q:'What do you do?',
   o:[['sell','Sell the whole company now, at a huge price.',0,'Sold it'],['raise','Take investors’ money, and build your own shops.',1,'Raised cash'],['license','License the name to big stores, and stay online-only.',-1,'Licensed it']],
   vs:{sell:'You sold it. Kim raised money.',raise:'Same as Kim: you raised money.',license:'You licensed it. Kim raised money.'},
   E:{sell:'A fortune today, but no share of what comes next.',raise:'You own a little less, but the brand keeps growing.',license:'Easy money, but you lose control of how it looks.'},
@@ -179,16 +179,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kim</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A new brand faced <b>an angry backlash</b> before it even launched.']},
+  {cls:'deep open', lines:['In 2019, a new brand hit <b>an angry backlash</b> before it even launched.']},
   {cls:'deep open', lines:['What happened next made it <b>worth billions</b>.']},
-  {cls:'deep open', lines:['This is how a new brand <b>listened</b>, and won.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Kim Kardashian’s</b> big launch.'], small:'Tap to begin'},
   {cls:'green', title:true, art:HANGERW('44%'), lines:['The Name Change'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:PHONEX('30%'), kicker:'2019', lines:['You’re Kim Kardashian.','One of the most-followed people in the world.','You’re launching shapewear: underwear that smooths and shapes.']},
-  {cls:'cream', art:STORM('44%'), kicker:'June 2019', lines:['The backlash.','You reveal the name: Kimono. Critics say it disrespects a traditional Japanese garment.','Even the mayor of Kyoto writes to ask you to drop it.']},
+  {cls:'cream', art:PHONEX('30%'), kicker:'2019', lines:['You’re Kim Kardashian.','One of the most-followed people in the world.','Now you’re launching shapewear: underwear that smooths and shapes. Everyone is watching.']},
+  {cls:'cream', art:STORM('44%'), kicker:'June 2019', lines:['Then the backlash hits.','You reveal the name: Kimono. Critics say it disrespects a traditional Japanese garment.','Even the mayor of Kyoto writes, asking you to think again.']},
   {cls:'green', call:0},
   {cls:'cream', art:LABEL('44%'), kicker:'Money words', lines:['Owning a name.','A <b>trademark</b> is a name or logo the law protects, so only you can use it for your products.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SOLD('44%'), kicker:'10 September 2019', lines:['Launch day.','SKIMS reportedly sells about $2 million of stock within minutes, and sells out.']},
+  {cls:'cream', art:SOLD('44%'), kicker:'10 September 2019', lines:['Launch day.','Your new brand, SKIMS, reportedly sells about $2 million of stock in minutes. It sells out.']},
   {cls:'green', call:2},
   {cls:'cream', art:STOREF('48%'), kicker:'The real story', lines:['Worth billions.','In 2025, Skims raised money at a $5 billion value, and expected over $1 billion in sales that year.','It teamed up with Nike, and keeps opening its own stores.']},
   {cls:'amber last', lesson:true},
