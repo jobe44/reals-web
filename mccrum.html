@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Missing Billions</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — One Tip</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -283,7 +283,7 @@ const S=[
   {cls:'deep open', lines:['A German star company said its cash was <b>in the bank</b>.']},
   {cls:'deep open', lines:['One reporter thought the numbers looked <b>strange</b>.']},
   {cls:'deep open', lines:['This is the story of <b>one tip</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:M_NEWS('30%'), lines:['The Missing Billions'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:M_NEWS('30%'), lines:['One Tip'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_PEN('28%'), kicker:'London, 2015', lines:['You’re Dan McCrum, a reporter at the Financial Times.','A tip leads you to <b>Wirecard</b>, a fast-growing German payments company.'], chips:['📰 Reporter','🔍 Big tip'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['A <b>short seller</b> bets that a company’s shares will fall.','Companies often blame them when bad news comes out.']},
   {cls:'green', call:0},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_TOKEN('26%')}</div><p class="kicker">Up next</p><p class="line">Your trading firm needs money. Your customers’ money is sitting right there.</p><p class="small">The Vanishing Exchange · 2022</p><a class="again" href="ftx.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_TOKEN('26%')}</div><p class="kicker">Up next</p><p class="line">Your trading firm needs money. Your customers’ money is sitting right there.</p><p class="small">The Next Warren Buffett · 2022</p><a class="again" href="ftx.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">McCrum’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

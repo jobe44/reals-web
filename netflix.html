@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The $50 Million No</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — 9,000 Stores</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -182,7 +182,7 @@ const S=[
   {cls:'deep open', lines:['In 2000, a tiny startup offered to sell itself for <b>$50 million</b>.']},
   {cls:'deep open', lines:['The buyer was a king, with <b>9,000 stores</b>.']},
   {cls:'deep open', lines:['This is the story of <b>one meeting</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:DISC('46%'), lines:['The $50 Million No'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:DISC('46%'), lines:['9,000 Stores'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:STORE('52%'), kicker:'2000', lines:['You run Blockbuster, the king of movie rentals.','Your <b>business model</b>, the way you make money, is simple: rent movies from thousands of stores, and charge a fee when they come back late.','Then there’s a small website called Netflix. It mails DVDs instead. It has about 300,000 members, and it’s losing money.']},
   {cls:'green', call:0},
   {cls:'cream', art:MEMBERS(2), kicker:'2000–2004', lines:['Netflix keeps growing.','No stores. No late fees. Just one price every month. That’s a <b>subscription</b>.','By 2003, Netflix passes 1 million members.']},
@@ -200,7 +200,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${MILL('46%')}</div><p class="kicker">Up next</p><p class="line">The shares cost $7.50. The cash inside is worth more.</p><p class="small">The Revenge Buy · 1964</p><a class="again" href="buffett.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${MILL('46%')}</div><p class="kicker">Up next</p><p class="line">The shares cost $7.50. The cash inside is worth more.</p><p class="small">One-Eighth of a Dollar · 1964</p><a class="again" href="buffett.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Blockbuster’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

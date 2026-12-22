@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Nickel Squeeze</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Big Shot</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -238,6 +238,7 @@ const M_HDD=w=>EG(w,`<rect x="36" y="34" width="88" height="128" rx="8" fill="#9
 const M_MONITOR=w=>EG(w,`<path d="M64 128 L56 160 H104 L96 128" fill="#E7EEF0"/><rect x="20" y="34" width="120" height="96" rx="10" fill="#FFFBF2"/><rect x="32" y="46" width="96" height="70" rx="4" fill="#1F5C46"/><path d="M40 60 L60 70 L78 62 L96 94 L120 104" stroke="#F3A48F" stroke-width="5"/>`);
 const M_SHAKER=w=>EG(w,`<rect x="72" y="26" width="16" height="18" rx="3" fill="#F2B33D"/><rect x="50" y="42" width="60" height="20" rx="4" fill="#F3A48F"/><path d="M54 62 H106 L100 172 H60 Z" fill="#7FD49B"/><path d="M58 104 H102 M60 132 H100" stroke-width="3"/>`);
 const M_ROCKET=w=>EG(w,`<path d="M66 122 Q80 176 94 122 Z" fill="#F2B33D"/><path d="M56 102 L34 138 L58 128 Z M104 102 L126 138 L102 128 Z" fill="#F3A48F"/><path d="M80 22 Q110 54 104 124 H56 Q50 54 80 22 Z" fill="#FFFBF2"/><circle cx="80" cy="74" r="13" fill="#7FB8C9"/>`);
+const M_NIBAR=w=>EG(w,`<path d="M26 156 L38 126 H122 L134 156 Z" fill="#E7EEF0"/><path d="M42 126 L54 96 H106 L118 126 Z" fill="#9AA8AA"/><text x="80" y="149" font-size="20" font-weight="900" text-anchor="middle" fill="#13302A" stroke="none" font-family="Fraunces, Georgia, serif">Ni</text>`);
 const M_NICKEL=w=>EG(w,`<path d="M26 186 L38 156 H122 L134 186 Z" fill="#E7EEF0"/><path d="M42 156 L54 126 H106 L118 156 Z" fill="#9AA8AA"/><text x="80" y="179" font-size="20" font-weight="900" text-anchor="middle" fill="#13302A" stroke="none" font-family="Fraunces, Georgia, serif">Ni</text><path d="M80 112 V36 M58 58 L80 34 L102 58" stroke="#F3A48F" stroke-width="7"/>`);
 const M_NEWS=w=>EG(w,`<rect x="26" y="38" width="108" height="134" rx="6" fill="#FFFBF2"/><rect x="38" y="52" width="84" height="16" fill="#F3A48F"/><path d="M38 84 H78 M38 98 H78 M38 112 H78 M38 126 H78 M38 142 H122 M38 156 H122" stroke-width="3"/><rect x="88" y="82" width="34" height="48" fill="#7FB8C9"/>`);
 const M_TOKEN=w=>EG(w,`<circle cx="80" cy="104" r="58" fill="#7FB8C9"/><path d="M80 64 L114 84 V124 L80 144 L46 124 V84 Z" fill="#FFFBF2"/><path d="M80 64 V104 L114 84 M80 104 L46 84 M80 104 V144" stroke-width="3"/>`);
@@ -283,7 +284,7 @@ const S=[
   {cls:'deep open', lines:['One company made more <b>nickel</b> than anyone.']},
   {cls:'deep open', lines:['Its boss was known as <b>“Big Shot”</b>.']},
   {cls:'deep open', lines:['This is the story of <b>a wild morning</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:M_NICKEL('30%'), lines:['The Nickel Squeeze'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:M_NIBAR('30%'), lines:['Big Shot'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:N_BANK('28%'), kicker:'China, 2021', lines:['You’re Xiang Guangda, boss of Tsingshan, the world’s biggest nickel producer.','People call you <b>“Big Shot”</b>.'], chips:['🏭 Nickel giant','🎯 Big bets'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>margin call</b> is when your broker demands more cash to keep a bet open.','Can’t pay? Your bet gets closed, often at the worst price.']},
   {cls:'green', call:0},
@@ -304,7 +305,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NEWS('26%')}</div><p class="kicker">Up next</p><p class="line">A star German company’s numbers look strange. Its shares are soaring.</p><p class="small">The Missing Billions · 2019</p><a class="again" href="mccrum.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NEWS('26%')}</div><p class="kicker">Up next</p><p class="line">A star German company’s numbers look strange. Its shares are soaring.</p><p class="small">One Tip · 2019</p><a class="again" href="mccrum.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Big Shot’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

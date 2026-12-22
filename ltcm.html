@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Too Smart to Fail</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Nobel Fund</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -147,6 +147,7 @@ const CALLS=[
   E:{sell:'Selling into a panic hurts, but a smaller fund can survive the wait.',ask:'New money could buy time, but scared investors rarely rush in.',double:'If prices slip a little more, everything is gone, and your lenders lose too.'},
   did:'On 2 September, LTCM told investors of its losses and asked for new money. It held on, hoping prices would recover.',bb:'ask', me:'You shrink before the storm decides for you.'}];
 const YRS=['Start','Late ’97','Spring ’98','Sept ’98'];
+const GRADCAP=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M62 74 V108 Q110 134 158 108 V74" fill="#F2B33D" stroke="#13302A" stroke-width="4" stroke-linejoin="round"/><path d="M110 24 L198 62 L110 100 L22 62 Z" fill="#FFFBF2" stroke="#13302A" stroke-width="4" stroke-linejoin="round"/><path d="M110 62 L176 78 V112" fill="none" stroke="#F3A48F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="118" r="8" fill="#F3A48F" stroke="#13302A" stroke-width="3"/></svg>`;
 const FALL=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><rect x="20" y="16" width="180" height="118" rx="12" fill="#FFFBF2" stroke="#13302A" stroke-width="3"/><path d="M36 44 L80 52 L112 46 L140 74 L164 110 L184 120" stroke="#F3A48F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 30 L84 22 L108 30 L84 38 Z" fill="#13302A"/><path d="M76 34 V44 Q84 48 92 44 V34" fill="#13302A"/></svg>`;
 const LEVER=w=>`<svg viewBox="0 0 220 160" width="${w}" aria-hidden="true"><path d="M70 112 L50 146 H90 Z" fill="#F2B33D" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M14 124 L206 92" stroke="#13302A" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="106" r="13" fill="#F2B33D" stroke="#13302A" stroke-width="3"/><text x="30" y="112" font-size="16" font-weight="900" text-anchor="middle" fill="#13302A" font-family="DM Sans, sans-serif">$</text>${[0,1,2,3,4,5].map(k=>`<rect x="${158+(k%2)*4}" y="${78-k*12}" width="40" height="11" rx="3" fill="#F7F2E8" stroke="#13302A" stroke-width="2.5"/>`).join('')}<path d="M14 146 H206" stroke="#13302A" stroke-width="3" opacity=".35"/></svg>`;
 /* Returns after fees: Federal Reserve History, "Near Failure of LTCM" (20% 1994, 43% 1995, 41% 1996, 17% 1997). */
@@ -185,9 +186,9 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1997, two partners in one fund won the <b>Nobel Prize</b> in economics.']},
   {cls:'deep open', lines:['Their fund had borrowed over <b>$124 billion</b>.']},
-  {cls:'deep open', lines:['This is how genius <b>wasn’t enough</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:FALL('48%'), lines:['Too Smart to Fail'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:FALL('34%'), kicker:'1994', lines:['You’re John Meriwether, a star trader.','You start a <b>hedge fund</b>: a private fund for big investors that can make bold bets. You call it Long-Term Capital Management, or LTCM.','Your partners include two famous finance professors, Myron Scholes and Robert Merton. Investors rush in with over $1 billion.']},
+  {cls:'deep open', lines:['This is the story of <b>one brilliant fund</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:GRADCAP('48%'), lines:['The Nobel Fund'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:GRADCAP('34%'), kicker:'1994', lines:['You’re John Meriwether, a star trader.','You start a <b>hedge fund</b>: a private fund for big investors that can make bold bets. You call it Long-Term Capital Management, or LTCM.','Your partners include two famous finance professors, Myron Scholes and Robert Merton. Investors rush in with over $1 billion.']},
   {cls:'cream', art:LEVER('46%'), kicker:'Your plan', lines:['Tiny gaps, giant bets.','A bond is a loan you can buy and sell. You find similar bonds whose prices are slightly out of line, and bet the gap will close. Each bet earns very little.','So you borrow to make every bet bigger. That’s <b>leverage</b>: it makes wins bigger, and losses too.']},
   {cls:'deep', art:RET, kicker:'1994 to 1997', lines:['It works.','Investors earn 43% in 1995 and 41% in 1996, after fees.','In October 1997, Scholes and Merton win the Nobel Prize. What could go wrong?']},
   {cls:'green', call:0},

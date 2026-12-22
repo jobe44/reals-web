@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Black Monday</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Two Charts</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -235,6 +235,7 @@ const N_CRANE=w=>EG(w,`<path d="M44 186 V40 M58 186 V40" stroke-width="5"/><path
 const N_GRAD=w=>EG(w,`<path d="M44 96 V132 Q80 152 116 132 V96" fill="#7FB8C9"/><path d="M12 84 L80 54 L148 84 L80 114 Z" fill="#7FB8C9"/><path d="M80 84 L136 96 V134" stroke-width="3"/><circle cx="136" cy="140" r="7" fill="#F2B33D"/><circle cx="80" cy="84" r="4" fill="currentColor"/>`);
 const M_CARDS=w=>EG(w,`<g transform="rotate(-12 72 110)"><rect x="34" y="44" width="66" height="98" rx="8" fill="#FFFBF2"/><path d="M67 70 Q50 92 60 100 Q66 104 67 96 Q68 104 74 100 Q84 92 67 70 Z" fill="currentColor"/><path d="M67 96 L60 112 H74 Z" fill="currentColor"/></g><g transform="rotate(12 92 110)"><rect x="60" y="50" width="66" height="98" rx="8" fill="#FFFBF2"/><path d="M93 122 Q72 106 80 94 Q88 86 93 96 Q98 86 106 94 Q114 106 93 122 Z" fill="#F3A48F"/></g>`);
 const M_HDD=w=>EG(w,`<rect x="36" y="34" width="88" height="128" rx="8" fill="#9AA8AA"/><circle cx="80" cy="88" r="34" fill="#E7EEF0"/><circle cx="80" cy="88" r="8" fill="#F2B33D"/><path d="M110 140 L86 96" stroke-width="5"/><circle cx="110" cy="142" r="7" fill="#F3A48F"/><circle cx="46" cy="44" r="3" fill="currentColor"/><circle cx="114" cy="44" r="3" fill="currentColor"/><circle cx="46" cy="152" r="3" fill="currentColor"/>`);
+const M_TWOCHARTS=w=>EG(w,`<rect x="16" y="26" width="128" height="62" rx="8" fill="#FFFBF2"/><path d="M28 76 L52 66 L70 70 L98 50 L130 38" stroke="#F3A48F" stroke-width="5"/><rect x="16" y="104" width="128" height="62" rx="8" fill="#FFFBF2"/><path d="M28 154 L52 144 L70 148 L98 128 L130 116" stroke="#1F5C46" stroke-width="5"/>`);
 const M_MONITOR=w=>EG(w,`<path d="M64 128 L56 160 H104 L96 128" fill="#E7EEF0"/><rect x="20" y="34" width="120" height="96" rx="10" fill="#FFFBF2"/><rect x="32" y="46" width="96" height="70" rx="4" fill="#1F5C46"/><path d="M40 60 L60 70 L78 62 L96 94 L120 104" stroke="#F3A48F" stroke-width="5"/>`);
 const M_SHAKER=w=>EG(w,`<rect x="72" y="26" width="16" height="18" rx="3" fill="#F2B33D"/><rect x="50" y="42" width="60" height="20" rx="4" fill="#F3A48F"/><path d="M54 62 H106 L100 172 H60 Z" fill="#7FD49B"/><path d="M58 104 H102 M60 132 H100" stroke-width="3"/>`);
 const M_ROCKET=w=>EG(w,`<path d="M66 122 Q80 176 94 122 Z" fill="#F2B33D"/><path d="M56 102 L34 138 L58 128 Z M104 102 L126 138 L102 128 Z" fill="#F3A48F"/><path d="M80 22 Q110 54 104 124 H56 Q50 54 80 22 Z" fill="#FFFBF2"/><circle cx="80" cy="74" r="13" fill="#7FB8C9"/>`);
@@ -283,7 +284,7 @@ const S=[
   {cls:'deep open', lines:['Everyone thought stocks would <b>keep rising</b>.']},
   {cls:'deep open', lines:['But one old chart looked <b>strangely familiar</b>.']},
   {cls:'deep open', lines:['This is the story of <b>two charts</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:M_MONITOR('30%'), lines:['Black Monday'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:M_TWOCHARTS('30%'), lines:['Two Charts'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_PHONE('28%'), kicker:'New York, 1987', lines:['You’re Paul Tudor Jones, a 32-year-old trader.','Stocks have more than <b>tripled</b> in five years, and everyone is buying.'], chips:['📈 Hot market','🎥 Film crew'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Shorting</b> is a bet that a price will fall.','You win if it drops, and lose if it rises.']},
   {cls:'green', call:0},
