@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2007',pre:'You want more people to know your family, and your shops.',q:'What do you do?',
+ {when:'2007',pre:'You want the family business to grow. But first, people have to know who you are.',q:'What do you do?',
   o:[['ads','Spend on ads for the shops.',0,'Bought ads'],['private','Keep the family private, and grow the shops slowly.',-1,'Stayed private'],['show','Pitch a reality show about your whole family.',1,'Pitched a show']],
   vs:{ads:'You bought ads. Kris pitched a show.',private:'You stayed private. Kris pitched a show.',show:'Same as Kris: you pitched a show.'},
   E:{ads:'Safe, but ads are easy to skip.',private:'Calm, but almost nobody hears of you.',show:'Your life goes on camera, but millions get to know you.'},
   did:'She met TV host Ryan Seacrest. He filmed a family barbecue and took it to the E! channel. Keeping Up with the Kardashians started in October 2007.',bb:'show', me:'You turn what you have into your stage.'},
- {when:'2015',pre:'Kylie wants to sell her own lip kits to all those fans.',q:'How should she launch?',
+ {when:'2015',pre:'The lip kits are ready to sell. Now they need a launch plan.',q:'How should she launch?',
   o:[['license','Let a big makeup brand make them, with her name on.',0,'Licensed her name'],['own','Start her own brand, and sell only on her own website.',1,'Sold online herself'],['stores','Launch in big stores across the country.',-1,'Went to stores']],
   vs:{license:'You licensed her name. Kylie started her own brand.',own:'Same as Kylie and Kris: her own brand, online only.',stores:'You went to stores. Kylie sold only online.'},
   E:{license:'Easy, but the brand earns most of the money.',own:'More work, but she owns it, and her fans can buy straight away.',stores:'Big reach, but stores take a big cut, and it takes time.'},
   did:'Kylie started her own brand, and sold only on her own website. The first lip kits sold out within minutes.',bb:'own', me:'You own what your fans buy.'},
- {when:'2019',pre:'A beauty giant, Coty, offers $600 million for 51% of Kylie Cosmetics.',q:'What should Kylie do?',
+ {when:'2019',pre:'Coty puts a number on the table: $600 million, for 51% of Kylie Cosmetics.',q:'What should Kylie do?',
   o:[['half','Sell the 51%, and keep Kylie in charge of the products.',1,'Sold 51%'],['all','Sell all of it, and cash out completely.',-1,'Sold it all'],['none','Say no, and keep all of it.',0,'Kept it all']],
   vs:{half:'Same as Kylie and Kris: you sold 51%.',all:'You sold it all. Kylie kept a share, and her role.',none:'You kept it all. Kylie sold 51%.'},
   E:{half:'Huge money now, and you still own a big share.',all:'The most cash today, but nothing left for tomorrow.',none:'Full control, but all the risk stays with you.'},
@@ -347,20 +347,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kris Jenner</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2007, a mom of six had a <b>big idea</b>.']},
-  {cls:'deep open', lines:['Twelve years later, one daughter’s company was worth <b>$1.2 billion</b>.']},
+  {cls:'deep open', lines:['In 2007, a mom of six had <b>big plans</b>.']},
+  {cls:'deep open', lines:['Her daughters ran a small <b>clothing shop</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Kris Jenner</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:K_TVCAM('30%'), lines:['The Momager'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:K_SHELF('28%'), kicker:'Los Angeles, 2007', lines:['You’re Kris Jenner, mom of <b>six kids</b>. Your daughters run a small clothing shop, Dash.','You manage the family’s careers and business.'], chips:['👨‍👩‍👧‍👦 Six kids','🛍️ A family shop'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'2007', lines:['<b>Reality TV</b> is everywhere. Real families, filmed every day.','And your family is never boring.']},
+  {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'2007', lines:['<b>Reality TV</b> is everywhere. Real families, filmed every day.','It can make people famous. But it leaves them nowhere to hide.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:K_TVCAM('30%'), kicker:'Keeping Up', lines:['The show is a hit. Your family becomes <b>famous</b> around the world.','Fans don’t just watch. They want what your family uses.']},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'2015', lines:['Your youngest, <b>Kylie</b>, has millions of followers. Fans copy her lip look everywhere.','You later said you told her to be ready in case they didn’t sell.']},
+  {cls:'deep', fx:'thud', art:K_TVCAM('30%'), kicker:'Keeping Up', lines:['The show is a hit. The family becomes <b>famous</b> around the world.','Fans don’t just watch. They want what the family uses.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'2015', lines:['Your youngest, <b>Kylie</b>, has millions of followers. Fans copy her lip look everywhere.','She wants to sell lip kits. You tell her to be ready in case they don’t sell.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:D_PIE('30%'), kicker:'Money word', lines:['A <b>majority stake</b> means owning more than half of a company.','Whoever owns it gets the final say.']},
-  {cls:'cream', fx:'buzz', art:E_COINS('28%'), kicker:'2019', lines:['Kylie Cosmetics sells about <b>$177 million</b> of makeup in a year.','Then a beauty giant, Coty, calls.']},
+  {cls:'cream', fx:'buzz', art:E_COINS('28%'), kicker:'2019', lines:['Kylie Cosmetics sells about <b>$177 million</b> of makeup in a year.','Then Coty, a beauty giant, calls.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The deal values Kylie Cosmetics at about <b>$1.2 billion</b>.','It started with one idea in 2007: put the family on TV.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The deal values Kylie Cosmetics at about <b>$1.2 billion</b>.','It all started in 2007, with one idea: put the family on TV.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -540,7 +540,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Your family is famous, and you need a plan."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "A mom of six wants the world to know her family."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';

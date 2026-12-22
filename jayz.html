@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1995',pre:'The big labels keep saying no.',q:'What do you do?',
+ {when:'1995',pre:'You have the songs, and two friends who believe in you. What you don’t have is a deal.',q:'What do you do?',
   o:[['wait','Keep sending your songs to the big labels.',-1,'Kept waiting'],['small','Sign with any small label that says yes.',0,'Signed small'],['own','Start your own label with your friends.',1,'Started his own']],
   vs:{wait:'You kept waiting. Jay-Z started his own label.',small:'You signed small. Jay-Z started his own label.',own:'Same as Jay-Z: you started your own label.'},
   E:{wait:'Maybe they change their minds. Maybe not.',small:'You get started, but they own your work.',own:'Hard work and risky, but you own it all.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{half:'Same as Jay-Z: you sold half.',all:'You sold it all. Jay-Z kept half.',none:'You stayed small. Jay-Z sold half.'},
   E:{half:'You get their reach, and keep a big share.',all:'More money today, but no share of tomorrow.',none:'Full control, but your albums reach fewer shops.'},
   did:'Roc-A-Fella and Def Jam became 50/50 partners. Def Jam reportedly paid $1.5 million.',bb:'half', me:'You get the reach, but keep your share.'},
- {when:'2004',pre:'Def Jam asks you to become its president, the boss of the whole label.',q:'What do you do?',
+ {when:'2004',pre:'Def Jam wants you to become its president, the boss of the whole label.',q:'What do you do?',
   o:[['salary','Take the job, and the big salary.',0,'Took the salary'],['masters','Take the job, but only if your masters come back to you.',1,'Asked for his masters'],['no','Turn it down, and focus on your music.',-1,'Turned it down']],
   vs:{salary:'You took the salary. Jay-Z asked for his masters.',masters:'Same as Jay-Z: you asked for your masters.',no:'You said no. Jay-Z took it, and asked for his masters.'},
   E:{salary:'Great money, but your songs stay theirs.',masters:'Harder to agree, but your songs come home.',no:'More time for music, but you miss a seat at the top.'},
@@ -352,20 +352,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Jay-Z</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1995, <b>no big label</b> would sign him.']},
-  {cls:'deep open', lines:['In 2019, he became hip-hop’s <b>first billionaire</b>.']},
+  {cls:'deep open', lines:['In 1995, a New York rapper wanted a <b>record deal</b>.']},
+  {cls:'deep open', lines:['Every big label said <b>no</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Jay-Z</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_TRUNK('30%'), lines:['No Deal'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_MIC('28%'), kicker:'New York, 1995', lines:['You’re Jay-Z, a rapper with <b>big dreams</b>.','Your friends Damon Dash and Kareem Burke believe in you.'], chips:['🎤 A rapper','🤝 Two friends'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'No, no, no', lines:['Record labels turn your music into albums, and get them into shops. Every big label says <b>no</b>.','Your friends are tired of waiting. So are you.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'No, no, no', lines:['Record labels turn your music into albums, and get them into <b>shops</b>.','You try all the big ones. Every answer is the same.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_TRUNK('30%'), kicker:'1996', lines:['Your first album, <b>Reasonable Doubt</b>, comes out.','It becomes a hit in New York. Now the big labels are calling.']},
+  {cls:'deep', fx:'thud', art:F_TRUNK('30%'), kicker:'1996', lines:['Jay-Z’s first album, <b>Reasonable Doubt</b>, comes out.','It becomes a hit in New York. Now the big labels are calling.']},
   {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'1997', lines:['To reach <b>every shop</b> in America, you need a big partner.','One of the biggest labels, Def Jam, wants in.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:D_CONTRACT('30%'), kicker:'Money word', lines:['<b>Masters</b> are the original recordings of songs.','Whoever owns them earns money every time the songs are sold or played.']},
   {cls:'cream', fx:'buzz', art:F_MANSION('28%'), kicker:'2004', lines:['You’re one of the biggest stars in music. But a label owns your <b>masters</b>.','Then Def Jam makes you an offer.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In 2014, his masters came back to him. In 2019, Forbes named him <b>hip-hop’s first billionaire</b>.','It started with a label no one else would give him.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In 2014, Jay-Z’s masters come back to him. In 2019, Forbes names him <b>hip-hop’s first billionaire</b>.','It all started with a deal no one would give him.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

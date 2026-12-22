@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Oct 2006',pre:'Jibbitz now sells about $2 million of charms a month. And its owners are open to selling.',q:'What do you do about the charms?',
+ {when:'Oct 2006',pre:'October 2006. Jibbitz now sells about $2 million of charms a month. And its owners are open to selling.',q:'What do you do about the charms?',
   o:[['ignore','Ignore them. Charms are a toy, not your business.',0,'Ignored them'],['block','Get your lawyers to stop them using your shoes.',-1,'Blocked them'],['buy','Buy the charm company, and keep its founders on.',1,'Bought it']],
   vs:{ignore:'You ignored them. Crocs bought them.',block:'You fought them. Crocs bought them.',buy:'Same as Crocs: you bought it.'},
   E:{ignore:'Someone else keeps the profits from your holes.',block:'You turn your biggest fans into enemies.',buy:'Every pair of shoes now sells charms too.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{clog:'You beat Crocs: you grew carefully.',wide:'Same as Crocs: you went wide.',pause:'You held off. Crocs went wide.'},
   E:{clog:'You grow without betting on every new idea.',wide:'Too many styles and stores, if the craze cools.',pause:'Safe, but you leave real demand on the table.'},
   did:'Crocs added lots of new styles and stores.',bb:'wide', me:'You grow your core before you go wide.'},
- {when:'2017',pre:'The clog is back at the heart of Crocs. But many people still call it the world’s ugliest shoe.',q:'How do you sell it?',
+ {when:'2017',pre:'2017. The clog is back at the heart of Crocs. But many people still call it the world’s ugliest shoe.',q:'How do you sell it?',
   o:[['hide','Redesign it to look like a normal shoe.',-1,'Hid it'],['own','Own the look: bold colours, charms and fun partners.',1,'Owned it'],['cheap','Cut the price, and sell it as a cheap comfy shoe.',0,'Cut price']],
   vs:{hide:'You hid it. Crocs owned it.',own:'Same as Crocs: you owned the look.',cheap:'You cut the price. Crocs owned the look.'},
   E:{hide:'You lose the one thing people remember.',own:'Fans feel proud to wear something different.',cheap:'It sells, but the brand feels cheaper.'},
