@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Summer 1984',pre:'Shoe brands want the new rookie. You love Adidas. Nike is better known for running shoes than basketball.',q:'What do you do?',
+ {when:'Summer 1984',pre:'Every shoe brand wants the new rookie. Your heart says Adidas. And Nike? It’s known for running shoes, not basketball.',q:'What do you do?',
   o:[['adidas','Sign with Adidas. You already love their shoes.',0,'Your favourite'],['listen','Hear every offer first, even Nike’s, then decide.',1,'Heard them all'],['cash','Take whichever deal pays the most cash right now.',-1,'Most cash now']],
   vs:{adidas:'You picked your favourite. Jordan heard every offer.',listen:'Same as Jordan: you heard every offer.',cash:'You took the most cash. Jordan heard every offer.'},
   E:{adidas:'Loyalty feels right. But you never learn what else was possible.',listen:'An hour of listening costs nothing, and can change everything.',cash:'Big now. But the best deals often pay more later than today.'},
   did:'Jordan wanted Adidas and didn’t even want Nike’s meeting. His mother persuaded him to hear Nike out.',bb:'listen', me:'You hear every offer before you decide.'},
- {when:'October 1984',pre:'Nike offers a five-year deal and your own signature shoe. You get to shape how you’re paid.',q:'Which deal do you take?',
+ {when:'October 1984',pre:'Five years. Your own shoe. Now you get to shape how you’re paid.',q:'Which deal do you take?',
   o:[['bigger','A bigger guaranteed fee, with no strings attached.',0,'Bigger fee'],['short','A shorter deal, so you can renegotiate sooner.',-1,'Shorter deal'],['royalty','A good fee plus a share of every pair sold.',1,'Fee + share']],
   vs:{bigger:'You took a bigger fee. Jordan took a share of sales.',short:'You took a shorter deal. Jordan took a share of sales.',royalty:'Same as Jordan: you took a share of sales.'},
   E:{bigger:'Safe money. But if the shoe is a hit, you don’t share in it.',short:'Flexible. But you lose your share if the shoe takes off.',royalty:'If the shoe sells, you earn on every pair, for years.'},
   did:'Jordan’s deal paid $500,000 a year for five years, plus royalties on every pair sold.',bb:'royalty', me:'You ask for a share of the upside.'},
- {when:'Late 1990s',pre:'Your shoes are now a giant business. You could take them elsewhere, or build something new.',q:'What do you do?',
+ {when:'Late 1990s',pre:'Your shoes are a giant business now, and everyone knows it. You could take them elsewhere, or build something new.',q:'What do you do?',
   o:[['brand','Stay, and ask Nike to make your line its own brand.',1,'Own brand'],['leave','Leave Nike and start your own shoe company.',0,'Went solo'],['sell','Sell your future royalties for one huge payment now.',-1,'Cashed out']],
   vs:{brand:'Same as Jordan: you got your own brand.',leave:'You went solo. Jordan got his own brand inside Nike.',sell:'You cashed out. Jordan kept his royalties.'},
   E:{brand:'You keep Nike’s reach, and your share grows with your brand.',leave:'Full control, but you start from scratch without Nike’s machine.',sell:'One big cheque, but you give away every future year of growth.'},
@@ -175,18 +175,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Jordan</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1984, a rookie signed <b>a shoe deal</b>.']},
+  {cls:'deep open', lines:['In 1984, every shoe brand wanted <b>one rookie</b>.']},
   {cls:'deep open', lines:['Nike hoped to sell $3 million of his shoes in four years. It sold <b>$126 million</b> in the first.']},
   {cls:'deep open', lines:['This is how a rookie <b>changed Nike</b> forever.'], small:'Tap to begin'},
   {cls:'green', title:true, art:SNEAKER('56%'), lines:['The Shoe Deal'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:HOOP('38%'), kicker:'1984', lines:['You’re Michael Jordan, 21, just picked third by the Chicago Bulls.','Being paid to use and promote a brand is called an <b>endorsement</b>.','Every shoe brand wants yours.']},
+  {cls:'cream', art:HOOP('38%'), kicker:'1984', lines:['You’re Michael Jordan, 21. The Chicago Bulls just picked you third.','Being paid to wear and promote a brand is called an <b>endorsement</b>.','Now the offers are coming in.']},
   {cls:'green', call:0},
-  {cls:'cream', art:CONTRACT('34%'), kicker:'The pitch', lines:['A deal like no other.','Nike offers the richest sneaker deal in the NBA, and something no rookie has had: his own signature shoe.','It will be called Air Jordan.']},
+  {cls:'cream', art:CONTRACT('34%'), kicker:'The pitch', lines:['Nike goes all in.','It offers the richest sneaker deal in the NBA, and something no rookie has ever had: your own signature shoe.','Its name: Air Jordan. Now, how do you get paid?']},
   {cls:'green', call:1},
-  {cls:'deep', art:SALES, kicker:'April 1985', lines:['A hit.','Air Jordan goes on sale for $65.','A <b>royalty</b> is a small share of every sale, paid for as long as the product sells. Now yours start rolling in.']},
-  {cls:'cream', art:COINS('46%'), kicker:'The 1990s', lines:['Bigger every year.','Your shoes keep selling, year after year.','Every new pair adds to your royalties.']},
+  {cls:'deep', art:SALES, kicker:'April 1985', lines:['A monster hit.','Air Jordan hits the shelves at $65 a pair.','A <b>royalty</b> is a small share of every sale, paid for as long as the product sells. Now yours start rolling in.']},
+  {cls:'cream', art:COINS('46%'), kicker:'The 1990s', lines:['Bigger every year.','New Air Jordans keep coming, and every pair adds to your royalties.','By the late 1990s, your shoe is a giant. That gives you power.']},
   {cls:'green', call:2},
-  {cls:'cream', art:SNEAKER('46%'), kicker:'The real story', lines:['The deal that keeps paying.','By 2020, Forbes estimated Nike had paid Jordan $1.3 billion.','Jordan Brand now brings in billions of dollars a year.']},
+  {cls:'cream', art:SNEAKER('46%'), kicker:'The real story', lines:['The deal that never stops paying.','By 2020, Forbes estimated Nike had paid Jordan $1.3 billion.','Jordan Brand now brings in billions of dollars a year.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

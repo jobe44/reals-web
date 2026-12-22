@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2018',pre:'Your old label offers a new deal: you can earn back one old album for each new album you make.',q:'What do you do?',
+ {when:'2018',pre:'Your old label wants you back. The offer: earn back one old album for every new album you make.',q:'What do you do?',
   o:[['earn','Re-sign, and earn back one old album per new one.',0,'Re-signed'],['cash','Take the biggest cash advance any label offers.',-1,'Took the cash'],['own','Move to a label where you own every new recording.',1,'Owned new music']],
   vs:{earn:'You re-signed. Taylor moved on.',cash:'You took the cash. Taylor moved on.',own:'Same as Taylor: you moved on.'},
   E:{earn:'Your old albums come back, but slowly, one at a time.',cash:'Big money now, but the label owns everything you record.',own:'You start fresh, and everything new is yours.'},
   did:'Taylor turned the offer down and signed with Republic Records, owning her new recordings.',bb:'own', me:'You make sure you own what you create.'},
- {when:'2019',pre:'Your old label is sold for about $300 million. The recordings of your first six albums go with it.',q:'How do you respond?',
+ {when:'2019',pre:'The deal is done, for about $300 million. The recordings of your first six albums now belong to someone else.',q:'How do you respond?',
   o:[['rerec','Record your old albums again, so fans can choose yours.',1,'Re-recorded'],['sue','Take the new owners to court over the sale.',-1,'Went to court'],['offer','Offer to buy your old recordings from the buyer.',0,'Made an offer']],
   vs:{rerec:'Same as Taylor: you re-recorded.',sue:'You went to court. Taylor re-recorded.',offer:'You made an offer. Taylor re-recorded.'},
   E:{rerec:'Years of work, but fans can play the versions you own.',sue:'Slow and costly, and your old contract let them sell.',offer:'It could work, but the buyer sets the price.'},
   did:'Taylor said she would record her first six albums all over again.',bb:'rerec', me:'You create a new path when the old one is blocked.'},
- {when:'May 2025',pre:'Your new versions are hits. Now the owner of your original recordings is willing to sell.',q:'What do you do?',
+ {when:'May 2025',pre:'Your new versions are hits. Then the call comes: the owner of your original recordings is willing to sell.',q:'What do you do?',
   o:[['skip','Skip it, since your new versions already do well.',0,'Skipped it'],['buy','Buy them back at a fair price, and own it all.',1,'Bought them'],['wait','Wait for the price to fall as the originals fade.',-1,'Waited']],
   vs:{skip:'You skipped it. Taylor bought them.',buy:'Same as Taylor: you bought them back.',wait:'You waited. Taylor bought them.'},
   E:{skip:'You save money, but someone else still owns your classics.',buy:'A big cheque, and every song you’ve made is finally yours.',wait:'Maybe cheaper later, but the chance may not come back.'},
@@ -180,13 +180,13 @@ const S=[
   {cls:'deep open', lines:['So she recorded them <b>all over again</b>.']},
   {cls:'deep open', lines:['This is how a singer <b>took back</b> her music.'], small:'Tap to begin'},
   {cls:'green', title:true, art:VINYLW('40%'), lines:['Own Your Voice'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:MIC('34%'), kicker:'2018', lines:['You’re Taylor Swift.','Your first six albums came out on Big Machine Records, a label in Nashville.','Now your contract is ending.']},
-  {cls:'cream', art:PAPER('30%'), kicker:'Money words', lines:['Who owns the song?','<b>Masters</b> are the original recordings of songs. Whoever owns them earns money each time they’re played or used.','Under your old deal, the label owns yours.']},
+  {cls:'cream', art:MIC('34%'), kicker:'2018', lines:['You’re Taylor Swift.','Your first six albums came out on Big Machine Records, a label in Nashville.','Now your contract is ending. What you sign next decides a lot.']},
+  {cls:'cream', art:PAPER('30%'), kicker:'Money words', lines:['Who owns the song?','<b>Masters</b> are the original recordings of songs. Whoever owns them earns money each time they’re played or used.','Under your old deal, the label owns every one of yours.']},
   {cls:'green', call:0},
-  {cls:'cream', art:TAG('46%'), kicker:'June 2019', lines:['Sold.','Big Machine is bought by Scooter Braun’s company. Your first six albums are part of the deal.','You learn about it when the rest of the world does.']},
+  {cls:'cream', art:TAG('46%'), kicker:'June 2019', lines:['Sold.','Big Machine is bought by the company of music manager Scooter Braun. Your first six albums go with it.','You find out when the rest of the world does.']},
   {cls:'green', call:1},
-  {cls:'cream', kicker:'November 2020', lines:['Sold again.','Your old recordings are sold to an investment firm, Shamrock Capital. Meanwhile, you’re finally free to re-record them.']},
-  {cls:'cream', art:NO1('30%'), kicker:'2021', lines:['Straight to No. 1.','Fearless (Taylor’s Version) tops the US album chart. It’s the first re-recorded album ever to do it.','Fans choose your new versions.']},
+  {cls:'cream', kicker:'November 2020', lines:['Sold again.','Your old recordings change hands once more, to an investment firm, Shamrock Capital.','But now you’re finally free to re-record them.']},
+  {cls:'cream', art:NO1('30%'), kicker:'2021', lines:['Straight to No. 1.','Fearless (Taylor’s Version) tops the US album chart. It’s the first re-recorded album ever to do it.','Fans pick your new versions over the old ones.']},
   {cls:'green', call:2},
   {cls:'cream', art:KEY('46%'), kicker:'The real story', lines:['All yours.','In May 2025, Taylor bought back the recordings of her first six albums.','For the first time, she owns every song she’s ever recorded.']},
   {cls:'amber last', lesson:true},
@@ -199,7 +199,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${PEAK('40%')}</div><p class="kicker">Up next</p><p class="line">A stock market hit a record high. It took 34 years to get back there.</p><p class="small">The 34-Year Wait · 1989</p><a class="again" href="japan.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${PEAK('40%')}</div><p class="kicker">Up next</p><p class="line">A stock market hit a record high. It took <b>34 years</b> to get back there.</p><p class="small">The 34-Year Wait · 1989</p><a class="again" href="japan.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Taylor’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

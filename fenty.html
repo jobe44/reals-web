@@ -128,17 +128,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2016',pre:'You want your own makeup line. Big companies are lining up to work with you.',q:'How do you set it up?',
+ {when:'2016',pre:'Your own makeup line. Big companies are lining up to work with you. The first choice: how do you set it up?',q:'How do you set it up?',
   o:[['license','License your name to a big brand, and collect royalties.',0,'Licensed it'],['partner','Build your own brand with a beauty giant, and own half.',1,'Owned half'],['solo','Build it alone, so you keep 100% of the brand.',-1,'Went solo']],
   vs:{license:'You licensed it. Rihanna owned half.',partner:'Same as Rihanna: you owned half.',solo:'You went solo. Rihanna owned half.'},
   E:{license:'Easy money, but the brand is never really yours.',partner:'You share profits, but get factories, stores and real ownership.',solo:'All yours, but you start with no factories and no shelf space.'},
   did:'Rihanna set up Fenty Beauty as a 50-50 venture with LVMH, the luxury giant.',bb:'partner', me:'You own the brand, not just the name on it.'},
- {when:'2017',pre:'You’re choosing the first foundation range. Most brands sell a narrow set of shades.',q:'What do you launch?',
+ {when:'2017',pre:'Time to pick your first foundation range. Most brands sell a narrow set of shades.',q:'What do you launch?',
   o:[['narrow','Launch the best-selling shades first, and expand once it works.',0,'Best-sellers'],['luxury','Launch a few luxury products with a huge celebrity campaign.',-1,'Went luxury'],['wide','Launch a huge range at once, even shades that sell in small numbers.',1,'Huge range']],
   vs:{narrow:'You launched best-sellers. Rihanna launched a huge range.',luxury:'You went luxury. Rihanna launched a huge range.',wide:'Same as Rihanna: you launched a huge range.'},
   E:{narrow:'Sensible, but you look like every other brand.',luxury:'Glamorous, but fans buy the star, not the product.',wide:'Costly to make, but nobody leaves the shelf empty-handed.'},
   did:'Fenty Beauty launched with 40 foundation shades, including deep shades many brands skipped.',bb:'wide', me:'You serve the customers others skip.'},
- {when:'September 2017',pre:'Your products are ready, and stores are waiting.',q:'Where do you launch?',
+ {when:'September 2017',pre:'Launch day is close. Now pick where Fenty Beauty first goes on sale.',q:'Where do you launch?',
   o:[['global','Launch in 1,600 stores across 17 countries on one day.',1,'Went global'],['home','Launch in America first, and grow country by country.',0,'Home first'],['online','Sell only on your own website, to keep costs low.',-1,'Online only']],
   vs:{global:'Same as Rihanna: you went global.',home:'You started at home. Rihanna went global.',online:'You went online only. Rihanna went global.'},
   E:{global:'Risky and costly, but the whole world talks about it at once.',home:'Safer, but the buzz fades before most fans can buy.',online:'Cheap, but people want to try shades in person.'},
@@ -175,16 +175,16 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Rihanna</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A singer noticed <b>something missing</b> on every makeup shelf.']},
-  {cls:'deep open', lines:['Filling that gap made her <b>a billionaire</b>.']},
+  {cls:'deep open', lines:['A pop star wanted <b>her own makeup</b> brand.']},
+  {cls:'deep open', lines:['Forbes later named her <b>a billionaire</b>.']},
   {cls:'deep open', lines:['This is how a singer <b>beat the giants</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:SHELFW('40%'), lines:['The Empty Shelf'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:MIC2('30%'), kicker:'2016', lines:['You’re Rihanna.','One of the biggest pop stars on the planet.','Now you want to start your own makeup brand.']},
-  {cls:'cream', art:TAG2('44%'), kicker:'Money words', lines:['Your name, their product.','<b>Licensing</b> lets a company put your name on its products. It pays you a cut of each sale, called a <b>royalty</b>.']},
+  {cls:'cream', art:MIC2('30%'), kicker:'2016', lines:['You’re Rihanna.','One of the biggest pop stars on the planet.','Now you want your own makeup brand. And the beauty giants want you.']},
+  {cls:'cream', art:TAG2('44%'), kicker:'Money words', lines:['Your name, their product.','<b>Licensing</b> lets a company put your name on its products. It pays you a cut of each sale, called a <b>royalty</b>.','It’s the easy way in. But it’s not the only way.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SHELF('44%'), kicker:'The gap', lines:['The same old shelf.','For years, many big brands sold foundation in a fairly narrow range of shades.']},
+  {cls:'cream', art:SHELF('44%'), kicker:'The gap', lines:['The same old shelf.','Walk into a store. For years, many big brands have sold foundation in a fairly narrow range of shades.','Your first launch is next.']},
   {cls:'green', call:1},
-  {cls:'cream', art:GLOBE('34%'), kicker:'September 2017', lines:['Ready to launch.','Your partner LVMH also owns Sephora, a beauty chain with stores in many countries.']},
+  {cls:'cream', art:GLOBE('34%'), kicker:'September 2017', lines:['Ready to launch.','Your partner LVMH also owns Sephora, a beauty chain with stores in many countries.','Your products are ready. The stores are waiting.']},
   {cls:'green', call:2},
   {cls:'cream', art:SHADES('44%'), kicker:'The real story', lines:['The Fenty effect.','Fenty Beauty reportedly made $100 million in its first 40 days. Rival brands rushed to add more shades.','In 2021, Forbes named Rihanna a billionaire, mostly thanks to her half of Fenty Beauty.']},
   {cls:'amber last', lesson:true},
