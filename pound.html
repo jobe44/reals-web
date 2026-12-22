@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Summer 1992',pre:'Britain is in a recession, with 10% unemployment. Yet to keep the pound at its fixed level, it must keep interest rates high, hurting its own economy.',q:'What do you do?',
+ {when:'Summer 1992',pre:'Britain is in a recession: its economy is shrinking. Unemployment is 10%. Yet to hold the pound at its fixed price, it must keep interest rates high, and that hurts its own economy.',q:'Where do you stand on the pound?',
   o:[['short','Start betting the pound will fall, and build the bet slowly.',1,'Bet on a fall'],['stay','Stay out: betting against a government is too risky.',0,'Stayed out'],['long','Bet the pound will rise, since Britain has promised to defend it.',-1,'Bet on a rise']],
   vs:{short:'Same as Soros: you bet on a fall.',stay:'You stayed out. Soros bet on a fall.',long:'You bet on a rise. Soros bet on a fall.'},
   E:{short:'A big call, but the promise looks too costly to keep.',stay:'Safe, but you miss a clear crack in the system.',long:'You trust the promise, when the pain says it can’t last.'},
   did:'Soros’s fund, run day to day by Stanley Druckenmiller, built a bet against the pound through the summer.',bb:'short', me:'You spot a promise that can’t last.'},
- {when:'15 Sep 1992',pre:'Germany’s central bank boss hints that the pound is too high. If you’re wrong, the pound is unlikely to rise much, so you lose little. If you’re right, it could fall a lot.',q:'What do you do?',
+ {when:'15 Sep 1992',pre:'Say you’re betting against the pound. Then Germany’s central bank boss hints that it’s too high. If you’re wrong, it’s unlikely to rise much, so you lose little. If you’re right, it could fall a lot.',q:'How big should your bet be?',
   o:[['cut','Shrink the bet: the Bank of England has billions to defend the pound.',-1,'Shrank it'],['wait','Wait until Britain gives up, then decide what to do.',0,'Waited'],['big','Make the bet much bigger, up to about $10 billion.',1,'Went big']],
   vs:{cut:'You shrank the bet. Soros went big.',wait:'You waited. Soros went big.',big:'Same as Soros: you went big.'},
   E:{cut:'Cautious, but you shrink a bet with little downside.',wait:'No risk, but by then the chance has gone.',big:'Huge, but losing costs little and winning pays a lot.'},
   did:'Soros told Druckenmiller to go much bigger. Their bet against the pound grew to about $10 billion.',bb:'big', me:'You size up when the odds are on your side.'},
- {when:'Days later',pre:'Britain has quit the system and let the pound fall. Your bet is now worth a fortune on paper.',q:'What do you do?',
+ {when:'Days later',pre:'Britain has quit the system, and let the pound fall. On paper, your bet is now worth a fortune.',q:'How do you handle a winning bet?',
   o:[['forever','Keep the whole bet open, hoping the pound keeps falling.',-1,'Held on'],['lock','Lock in the profit, and close the bet over the next days.',1,'Locked it in'],['half','Close half, and keep half in case it falls further.',0,'Closed half']],
   vs:{forever:'You held on. Soros locked in the profit.',lock:'Same as Soros: you locked it in.',half:'You closed half. Soros locked it in.'},
   E:{forever:'Greedy: once Britain cuts rates, the pound may bounce back.',lock:'The reason for the bet is over, so you take the win.',half:'Balanced, but the reason for the bet has already played out.'},
@@ -167,7 +167,7 @@ function road(n,opts){ opts=opts||{}; const W=290,X=k=>30+k*80,Y=v=>(opts.big?78
       g+=opts.big?`<g class="xpt" data-xpt="${id}:${k-1}" role="button" tabindex="0" aria-label="${lab}, ${CALLS[k-1].when}: ${CALLS[k-1].o.find(o=>o[0]===p[k-1])[3]}"><circle cx="${X(k)}" cy="${Y(v)+dy}" r="15" fill="transparent"/><circle cx="${X(k)}" cy="${Y(v)+dy}" r="${on?8:6}" fill="${col}" stroke="${on?'#F7F2E8':'#13302A'}" stroke-width="${on?3:2}"/></g>`:`<circle cx="${X(k)}" cy="${Y(v)+dy}" r="${id==='you'?5:3.5}" fill="${col}"/>`; }); });
   const ax=YRS.map((t,k)=>`<line x1="${X(k)}" x2="${X(k)}" y1="8" y2="${H-26}" stroke="#2A4D43" opacity="${k?1:0}"/><text x="${X(k)}" y="${H-12}" font-size="11" font-weight="800" fill="#C4D4CC" text-anchor="middle" opacity="${k<=n?1:.35}">${t}</text>${opts.big&&!opts.nolab&&k?`<text x="${k===3?X(k)+12:X(k)}" y="${H}" font-size="9" font-weight="700" fill="#F2B33D" text-anchor="${k===3?'end':'middle'}">${CALLS[k-1].o.find(o=>o[0]===me[k-1])[3]}</text>`:''}`).join('');
   return `<svg viewBox="0 0 ${W} ${H+4}" width="100%" role="img" aria-label="Your calls compared with Soros’s"><text x="4" y="12" font-size="9" font-weight="800" fill="#7FD49B">▲ Stronger</text><text x="4" y="${H-28}" font-size="9" font-weight="800" fill="#F3A48F">▼ Weaker</text><line x1="20" x2="282" y1="${Y(0)}" y2="${Y(0)}" stroke="#2A4D43" stroke-dasharray="3 4"/>${ax}<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#C4D4CC"/>${g}</svg>`; }
-function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*seg;
+function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createElement('canvas').getContext('2d'); c.font="800 12px 'DM Sans',system-ui,sans-serif"; return c.measureText('Soros').width; })(), seg=Math.min(n===1?150:n===2?90:62,(258-lw)/n), X=k=>18+k*seg;
   const me=roadPts(P,n), bb=roadPts(REAL,n), d=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
   const yrs=YRS.slice(0,n+1), same=me[n]===bb[n];
   const tip=(v,t,col,dy)=>`<text x="${X(n)+10}" y="${Y(v)+4+dy}" font-size="12" font-weight="800" fill="${col}">${t}</text>`;
@@ -175,18 +175,18 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    <path d="${d(bb)}" stroke="#F3A48F" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="${d(me)}" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="${X(n)}" cy="${Y(bb[n])}" r="4" fill="#F3A48F"/><circle cx="${X(n)}" cy="${Y(me[n])}" r="6" fill="#F2B33D"/>
    ${same?tip(me[n],'Same pick','#F2B33D',Math.min(Math.max(0,14-Y(me[n])),70-Y(me[n]))):(()=>{ const up=me[n]>bb[n], c=v=>Math.min(70,Math.max(14,v)); let ya=c(Y(me[n])+(up?-5:5)), yb=c(Y(bb[n])+(up?5:-5)); if(Math.abs(ya-yb)<13){ if(up){ ya=Math.min(ya,yb-13); if(ya<14){ ya=14; yb=27; } } else { yb=Math.min(yb,ya-13); if(yb<14){ yb=14; ya=27; } } } return tip(me[n],'You','#F2B33D',ya-Y(me[n]))+tip(bb[n],'Soros','#F3A48F',yb-Y(bb[n])); })()}
-   ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
+   ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Soros</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['A government promised to protect its money, <b>whatever it took</b>.']},
   {cls:'deep open', lines:['One investor <b>didn’t believe it</b>.']},
-  {cls:'deep open', lines:['This is how one investor <b>beat a government</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of a bet against <b>a whole country</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:POUNDB('32%'), lines:['The Bet Against Britain'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:PEG('46%'), kicker:'1992', lines:['You’re George Soros.','You run a giant investment fund in New York.','Since 1990, Britain has tied the pound to Germany’s money, at about 2.95 marks per pound. That’s called a <b>peg</b>: a promise to keep your currency near a fixed price.']},
+  {cls:'cream', art:PEG('46%'), kicker:'1992', lines:['You’re George Soros.','You run a giant investment fund in New York.','Since 1990, Britain has tied the pound to Germany’s money, the mark, at about 2.95 marks per pound. That’s called a <b>peg</b>: a promise to keep your currency near a fixed price.']},
   {cls:'green', call:0},
-  {cls:'cream', art:SQUEEZE('44%'), kicker:'September 1992', lines:['Squeezed.','Germany keeps its interest rates high. To stop money leaving for Germany, Britain must too.','But high rates make the recession worse. The peg is hurting the country it protects.']},
+  {cls:'cream', art:SQUEEZE('44%'), kicker:'September 1992', lines:['Squeezed.','Germany keeps its interest rates high. To stop money leaving for Germany, Britain must do the same.','But high rates make the recession worse. The peg is hurting the very country it protects.']},
   {cls:'green', call:1},
-  {cls:'cream', art:RATES('46%'), kicker:'16 September 1992', lines:['Black Wednesday.','Britain raises interest rates from 10% to 12% in one morning, then announces 15%. The pound still sinks.','At 7pm, the government gives up and pulls the pound out of the system.']},
+  {cls:'cream', art:RATES('46%'), kicker:'16 September 1992', lines:['Black Wednesday.','Britain raises interest rates from 10% to 12% in one morning. Then it announces 15%. The pound still sinks.','At 7pm, the government gives up and pulls the pound out of the system.']},
   {cls:'green', call:2},
   {cls:'cream', art:FALLP('46%'), kicker:'The real story', lines:['The man who broke the Bank.','Soros made about $1 billion, and the press named him “the man who broke the Bank of England”.','Free of the peg, Britain could cut its interest rates, and its economy began to recover.']},
   {cls:'amber last', lesson:true},

@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2005',pre:'You’re sure many of these loans will go bad when their cheap rates jump.',q:'What do you do?',
+ {when:'2005',pre:'You’re sure of it: when those cheap rates jump, many of these loans will go bad.',q:'How do you act on what you’ve read?',
   o:[['cash','Sell your stocks and sit in cash until the storm passes.',0,'Went to cash'],['join','Ride the housing boom while it lasts, and get out in time.',-1,'Rode the boom'],['cds','Buy cheap insurance that pays out if those mortgage bonds fail.',1,'Bought insurance']],
   vs:{cash:'You went to cash. Burry bet on the bonds failing.',join:'You rode the boom. Burry bet on the bonds failing.',cds:'Same as Burry: you bought the insurance.'},
   E:{cash:'Safe, but you earn nothing from what you’ve spotted.',join:'Everyone thinks they’ll get out in time. Few do.',cds:'A small yearly cost, and a huge payout if you’re right.'},
   did:'Burry bought his first insurance on mortgage bonds on 19 May 2005.',bb:'cds', me:'You turn your research into a bet with a small cost and a big payout.'},
- {when:'January 2007',pre:'Your fund is down while the market is up. Investors are furious, and want their money back.',q:'What do you do with your bet?',
+ {when:'January 2007',pre:'Say you bought that insurance too. Your fund is down while the market is up. Your investors are furious, and want their money back.',q:'What do you do with your bet?',
   o:[['hold','Keep it, and lock it away so it can’t be sold off early.',1,'Held it'],['half','Sell half of it, to calm your investors down.',0,'Sold half'],['sell','Sell it all. Maybe the market knows something you don’t.',-1,'Sold it all']],
   vs:{hold:'Same as Burry: you held the bet.',half:'You sold half. Burry held the whole bet.',sell:'You sold it all. Burry held the bet.'},
   E:{hold:'Your investors are angry, but your research hasn’t changed.',half:'Fewer angry calls, and half the payout.',sell:'You give up just before the story turns.'},
   did:'Burry kept the bet and locked it in a separate pot investors couldn’t withdraw from. Many were furious.',bb:'hold', me:'You hold your nerve when you’re right, but early.'},
- {when:'Summer 2007',pre:'Mortgage bonds start to crack. Suddenly, everyone wants the insurance you own.',q:'What now?',
+ {when:'Summer 2007',pre:'Mortgage bonds start to crack. Suddenly, everyone wants the insurance you own.',q:'What happens to your insurance now?',
   o:[['keep','Hold everything. The crisis will get much worse.',0,'Held on'],['sellnow','Start selling your insurance while buyers are desperate.',1,'Cashed in'],['more','Borrow money and buy even more bets against the banks.',-1,'Bet more']],
   vs:{keep:'You held on. Burry started cashing in.',sellnow:'Same as Burry: you cashed in.',more:'You bet more. Burry started cashing in.'},
   E:{keep:'More upside, but the banks that owe you might not be able to pay.',sellnow:'You turn a paper win into real money.',more:'If you’re early by a few months, the loans sink you.'},
@@ -168,7 +168,7 @@ function road(n,opts){ opts=opts||{}; const W=290,X=k=>30+k*80,Y=v=>(opts.big?78
       g+=opts.big?`<g class="xpt" data-xpt="${id}:${k-1}" role="button" tabindex="0" aria-label="${lab}, ${CALLS[k-1].when}: ${CALLS[k-1].o.find(o=>o[0]===p[k-1])[3]}"><circle cx="${X(k)}" cy="${Y(v)+dy}" r="15" fill="transparent"/><circle cx="${X(k)}" cy="${Y(v)+dy}" r="${on?8:6}" fill="${col}" stroke="${on?'#F7F2E8':'#13302A'}" stroke-width="${on?3:2}"/></g>`:`<circle cx="${X(k)}" cy="${Y(v)+dy}" r="${id==='you'?5:3.5}" fill="${col}"/>`; }); });
   const ax=YRS.map((t,k)=>`<line x1="${X(k)}" x2="${X(k)}" y1="8" y2="${H-26}" stroke="#2A4D43" opacity="${k?1:0}"/><text x="${X(k)}" y="${H-12}" font-size="11" font-weight="800" fill="#C4D4CC" text-anchor="middle" opacity="${k<=n?1:.35}">${t}</text>${opts.big&&!opts.nolab&&k?`<text x="${k===3?X(k)+12:X(k)}" y="${H}" font-size="9" font-weight="700" fill="#F2B33D" text-anchor="${k===3?'end':'middle'}">${CALLS[k-1].o.find(o=>o[0]===me[k-1])[3]}</text>`:''}`).join('');
   return `<svg viewBox="0 0 ${W} ${H+4}" width="100%" role="img" aria-label="Your calls compared with Burry’s"><text x="4" y="12" font-size="9" font-weight="800" fill="#7FD49B">▲ Stronger</text><text x="4" y="${H-28}" font-size="9" font-weight="800" fill="#F3A48F">▼ Weaker</text><line x1="20" x2="282" y1="${Y(0)}" y2="${Y(0)}" stroke="#2A4D43" stroke-dasharray="3 4"/>${ax}<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#C4D4CC"/>${g}</svg>`; }
-function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*seg;
+function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createElement('canvas').getContext('2d'); c.font="800 12px 'DM Sans',system-ui,sans-serif"; return c.measureText('Burry').width; })(), seg=Math.min(n===1?150:n===2?90:62,(258-lw)/n), X=k=>18+k*seg;
   const me=roadPts(P,n), bb=roadPts(REAL,n), d=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
   const yrs=YRS.slice(0,n+1), same=me[n]===bb[n];
   const tip=(v,t,col,dy)=>`<text x="${X(n)+10}" y="${Y(v)+4+dy}" font-size="12" font-weight="800" fill="${col}">${t}</text>`;
@@ -176,20 +176,20 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    <path d="${d(bb)}" stroke="#F3A48F" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="${d(me)}" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="${X(n)}" cy="${Y(bb[n])}" r="4" fill="#F3A48F"/><circle cx="${X(n)}" cy="${Y(me[n])}" r="6" fill="#F2B33D"/>
    ${same?tip(me[n],'Same pick','#F2B33D',Math.min(Math.max(0,14-Y(me[n])),70-Y(me[n]))):(()=>{ const up=me[n]>bb[n], c=v=>Math.min(70,Math.max(14,v)); let ya=c(Y(me[n])+(up?-5:5)), yb=c(Y(bb[n])+(up?5:-5)); if(Math.abs(ya-yb)<13){ if(up){ ya=Math.min(ya,yb-13); if(ya<14){ ya=14; yb=27; } } else { yb=Math.min(yb,ya-13); if(yb<14){ yb=14; ya=27; } } } return tip(me[n],'You','#F2B33D',ya-Y(me[n]))+tip(bb[n],'Burry','#F3A48F',yb-Y(bb[n])); })()}
-   ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
+   ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Burry</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2005, everyone said house prices <b>only go up</b>.']},
-  {cls:'deep open', lines:['One investor with a <b>glass eye</b> saw what they missed.']},
-  {cls:'deep open', lines:['For a while, it made him look like <b>a fool</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['One investor with a <b>glass eye</b> read the small print.']},
+  {cls:'deep open', lines:['What he did next made him look like <b>a fool</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:HOUSEB('38%'), lines:['The Glass Eye'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:PAPERST('30%'), kicker:'California, 2005', lines:['You’re Michael Burry.','You trained as a doctor, then started your own fund. Since 2000, it’s up <b>242%</b>.'], chips:['🩺 A doctor’s training','📈 Top returns','📚 You read everything'], chipsLabel:'What you have'},
-  {cls:'deep', fx:'thud', kicker:'The fine print', lines:['Every mortgage bond comes with a <b>130‑page</b> document. Almost nobody reads it.','You do. Many loans start with a cheap “teaser” rate that <b>jumps</b> a couple of years later.']},
+  {cls:'deep', fx:'thud', kicker:'The fine print', lines:['A mortgage bond is a bundle of home loans. Each one comes with a <b>130‑page</b> document. Almost nobody reads it.','You do. Many loans start with a cheap “teaser” rate that <b>jumps</b> a couple of years later.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:UMBRELLAT('30%'), kicker:'19 May 2005', lines:['That insurance is a <b>credit default swap</b>.','You pay a small fee every year. If the bonds fail, you get paid big. Banks happily sell it to you.']},
-  {cls:'cream', fx:'thud', art:`<div class="vs">${BARNEG('100%')}<span>vs</span>${BARPOS('100%')}</div>`, kicker:'2006', lines:['Houses keep going up. Your fees keep going out.','Your fund ends the year down <b>18%</b>, while the market is up.']},
+  {cls:'cream', fx:'buzz', art:UMBRELLAT('30%'), kicker:'19 May 2005', lines:['Burry’s insurance is called a <b>credit default swap</b>.','He pays a small fee every year. If the bonds fail, he gets paid big. Banks happily sell it to him.']},
+  {cls:'cream', fx:'thud', art:`<div class="vs">${BARNEG('100%')}<span>vs</span>${BARPOS('100%')}</div>`, kicker:'2006', lines:['House prices keep going up. Burry’s fees keep going out.','His fund ends the year down <b>18%</b>, while the market is up.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'buzz', art:SIRENT('28%'), kicker:'June 2007', lines:['Two big mortgage funds <b>collapse</b>.','The loans are going bad, just as you read they would.']},
+  {cls:'deep', fx:'buzz', art:SIRENT('28%'), kicker:'June 2007', lines:['Two big mortgage funds <b>collapse</b>.','The loans are going bad, just as Burry expected.']},
   {cls:'green', call:2},
   {cls:'green', art:MONEYT('36%'), kicker:'The real story', lines:['From 2000 to mid‑2008, Burry’s fund returned <b>489%</b>.','Investors who stayed made about <b>$700 million</b>. Burry made about $100 million, and the film <i>The Big Short</i> made him famous.']},
   {cls:'amber last', lesson:true},
