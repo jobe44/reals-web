@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1994',pre:'Snapple’s owners want $1.7 billion. Your team wants to grow it just like Gatorade.',q:'What do you do?',
+ {when:'1994',pre:'Snapple’s owners want $1.7 billion. Your team wants to grow it just like Gatorade.',q:'How do you answer Snapple’s owners?',
   o:[['pay','Pay the $1.7 billion, before a rival does.',-1,'Paid in full'],['walk','Walk away. Iced tea isn’t your world.',0,'Walked away'],['less','Offer much less, and be ready to walk away.',1,'Offered less']],
   vs:{pay:'Same as Quaker: you paid $1.7 billion.',walk:'You walked away. Quaker paid $1.7 billion.',less:'You beat Quaker: you held out for a better price.'},
   E:{pay:'You get the hot brand, but at a sky-high price.',walk:'No risk, but no new brand either.',less:'You might lose the deal, but you won’t overpay.'},
   did:'Quaker paid $1.7 billion for Snapple.',bb:'pay', me:'You never fall in love with a deal.'},
- {when:'Early 1995',pre:'Snapple’s 300 distributors love their corner shops. You want Snapple in supermarkets, like Gatorade.',q:'What do you do?',
+ {when:'Early 1995',pre:'Say you bought Snapple too. Its 300 distributors love their corner shops. But you want Snapple in supermarkets, like Gatorade.',q:'What happens to the distributors?',
   o:[['keep','Keep the distributors as they are, and learn what works.',1,'Kept them'],['swap','Ask them to hand you the supermarkets, in return for selling Gatorade.',0,'Offered a swap'],['replace','Move Snapple onto Gatorade’s supermarket trucks.',-1,'Replaced them']],
   vs:{keep:'You beat Quaker: you learned before you changed.',swap:'Same as Quaker: you offered a swap.',replace:'You pushed them out. Quaker offered a swap.'},
   E:{keep:'Slower, but you keep the people who built the brand.',swap:'A fair trade on paper, but they may say no.',replace:'Fast, but you lose the shops that made Snapple.'},
   did:'Quaker offered the swap. After long talks, the distributors wouldn’t agree.',bb:'swap', me:'You learn why it works before you change it.'},
- {when:'1995',pre:'Fans love Wendy and her homemade ads. Your ad team wants a fresh, polished look.',q:'What do you do?',
+ {when:'1995',pre:'Fans love Wendy and her homemade ads. But your ad team wants a fresh, polished look.',q:'What happens to Wendy?',
   o:[['slick','Drop Wendy, and make big, polished TV ads.',-1,'Dropped Wendy'],['wendy','Keep Wendy and the fun, homemade style.',1,'Kept Wendy'],['mix','Keep Wendy, but add some big, polished ads.',0,'Mixed both']],
   vs:{slick:'Same as Quaker: you dropped Wendy.',wendy:'You beat Quaker: you kept what fans loved.',mix:'You mixed both. Quaker dropped Wendy.'},
   E:{slick:'Looks impressive, but it isn’t the Snapple fans know.',wendy:'Less flashy, but it feels like Snapple.',mix:'A middle path, but the message gets blurry.'},
@@ -353,7 +353,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Quaker</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1994, Snapple was the <b>hottest drink</b> in America.']},
-  {cls:'deep open', lines:['Three years later, its new owner sold it at <b>a huge loss</b>.']},
+  {cls:'deep open', lines:['And its owners were <b>ready to sell</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Snapple</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:D_TEA('30%'), lines:['The Iced Tea Deal'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_BOTTLE2('28%'), kicker:'Chicago, 1994', lines:['You run <b>Quaker Oats</b>. Years ago, you bought a sports drink, Gatorade.','You grew it into a giant, sold in every supermarket.'], chips:['🥣 A food giant','🥤 Gatorade’s owner'], chipsLabel:'Your situation'},
@@ -363,7 +363,7 @@ const S=[
   {cls:'deep', fx:'thud', art:M_CART('30%'), kicker:'The problem', lines:['Gatorade sells in supermarkets. Snapple sells in <b>corner shops</b>.','Two drinks. Two different worlds.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'Meet Wendy', lines:['Wendy works in Snapple’s office, answering <b>fan letters</b>.','She became the star of Snapple’s ads, reading those letters on TV.']},
-  {cls:'cream', fx:'buzz', art:F_CHART('28%'), kicker:'Mid 1995', lines:['Snapple’s sales are <b>slipping</b>.','You need fans excited again. Fast.']},
+  {cls:'cream', fx:'buzz', art:F_CHART('28%'), kicker:'Mid 1995', lines:['Snapple’s sales are <b>slipping</b>.','Quaker needs fans excited again. Fast.']},
   {cls:'green', call:2},
   {cls:'green', art:E_COINS('30%'), kicker:'The real story', lines:['In 1997, Quaker sold Snapple for <b>$300 million</b>.','The new owner brought Wendy straight back.']},
   {cls:'amber last', lesson:true},

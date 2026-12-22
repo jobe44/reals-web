@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2011',pre:'Gaming is now the most popular thing on your site, and it’s growing the fastest.',q:'What do you do?',
+ {when:'2011',pre:'Gaming is now the most popular thing on your site, and it’s growing the fastest.',q:'What happens to gaming?',
   o:[['spot','Give gaming a bigger spot on the site you have.',0,'Gave it a bigger spot'],['new','Give gaming its own new site, built just for gamers.',1,'Gave it its own site'],['general','Keep the site the same. Gaming could be a fad.',-1,'Kept it the same']],
   vs:{spot:'You gave it more room. Emmett gave it its own site.',new:'Same as Emmett: you built a site just for gamers.',general:'You waited. Emmett built a site just for gamers.'},
   E:{spot:'Easy, but gamers still share it with everything else.',new:'Extra work, but gamers get a home made for them.',general:'No risk now, but a rival could build it instead.'},
   did:'In June 2011, they launched a new site just for gaming: Twitch.',bb:'new', me:'You go all in on what people love most.'},
- {when:'2014',pre:'Twitch is now far bigger than Justin.tv. Your team is split between the two sites.',q:'What do you do?',
+ {when:'2014',pre:'Say you launched Twitch too. Now it’s far bigger than Justin.tv. And your team is split between the two sites.',q:'What happens to Justin.tv?',
   o:[['close','Close Justin.tv, and put everyone on Twitch.',1,'Closed Justin.tv'],['both','Keep both sites running.',0,'Kept both'],['sellit','Sell Justin.tv to another company.',-1,'Sold Justin.tv']],
   vs:{close:'Same as Emmett: you closed Justin.tv.',both:'You kept both. Emmett closed Justin.tv.',sellit:'You sold it. Emmett closed it.'},
   E:{close:'Hard to let go, but the whole team pushes one winner.',both:'No goodbyes, but your team is split in two.',sellit:'Some cash, but the deal takes time and focus.'},
   did:'In 2014, they shut down Justin.tv, the site where it all began.',bb:'close', me:'You focus on your winner.'},
- {when:'2014',pre:'Big companies want to buy Twitch. Streaming video to millions costs a lot.',q:'What do you do?',
+ {when:'2014',pre:'Big companies want to buy Twitch. And streaming video to millions costs a lot.',q:'How do you answer the buyers?',
   o:[['top','Sell to the biggest bidder. The more money, the better for the team.',-1,'Sold to the top bid'],['stay','Don’t sell. Raise more money, and stay on your own.',0,'Stayed on your own'],['terms','Sell, but only to a buyer who lets Twitch be Twitch.',1,'Sold on your terms']],
   vs:{top:'You took the top bid. Emmett chose a buyer that let Twitch be Twitch.',stay:'You stayed solo. Emmett sold, on his terms.',terms:'Same as Emmett: you sold on your terms.'},
   E:{top:'The most money, but they could change everything.',stay:'Free, but you need more and more money to keep up.',terms:'Big money, and Twitch stays Twitch.'},
@@ -343,8 +343,8 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Emmett Shear</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 2007, a young man put a camera on his cap and <b>streamed his whole life</b>.']},
-  {cls:'deep open', lines:['His friends turned the idea into something <b>much bigger</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>Twitch</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Then he and his friends let <b>anyone</b> do the same.']},
+  {cls:'deep open', lines:['This is the story of <b>four friends</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:F_LIVE('30%'), lines:['The Camera Cap'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_TV('28%'), kicker:'San Francisco, 2007', lines:['You’re Emmett Shear. Your friend Justin Kan wears a <b>camera on his cap</b>, and streams his life online, all day.','You and two more friends build the site with him.'], chips:['🎥 A live website','👥 Four friends'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:F_LIVE('30%'), kicker:'Justin.tv', lines:['Soon, anyone can stream anything on your site, <b>Justin.tv</b>.','Cooking, music, chat. And people playing video games.']},

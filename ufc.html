@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The $2 Million League</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — A League Nobody Wanted</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2000',pre:'The UFC still has a famous name and loyal fans. Your old school friend Lorenzo Fertitta runs casinos with his brother, Frank.',q:'What do you do?',
+ {when:'2000',pre:'The UFC still has a famous name and loyal fans. Your old school friend Lorenzo Fertitta runs casinos with his brother, Frank.',q:'Where do you place your bet?',
   o:[['buy','Convince your friends to buy the UFC, and run it for them.',1,'Bought the UFC'],['manage','Keep managing fighters. It’s safer.',0,'Kept managing'],['league','Start your own fight league from scratch.',-1,'Started a new league']],
   vs:{buy:'Same as Dana: you got your friends to buy it.',manage:'You played it safe. Dana called his friends.',league:'You started from zero. Dana bought a famous name.'},
   E:{buy:'A famous name and loyal fans, for a small price.',manage:'Steady work, but you miss the big chance.',league:'No name, no fans, and you start from nothing.'},
   did:'He called Lorenzo. In January 2001, the brothers bought the UFC for $2 million and made Dana its president.',bb:'buy', me:'You buy a big name when it’s cheap.'},
- {when:'2004',pre:'Young people love reality TV. But most people still don’t know who your fighters are.',q:'What do you do?',
+ {when:'2004',pre:'Say you got the UFC too. Young people love reality TV. But most people still don’t know who your fighters are.',q:'What do you tell the brothers?',
   o:[['sell','Tell the brothers to sell, and stop the losses.',-1,'Sold up'],['cut','Tell them to cut back to fewer, cheaper fight nights.',0,'Cut back'],['show','Pitch them a reality TV show about young fighters.',1,'Pitched a TV show']],
   vs:{sell:'You sold up. Dana and the brothers kept going.',cut:'You cut back. Dana bet on a TV show.',show:'Same as Dana: you bet on a reality show.'},
   E:{sell:'The losses stop, but so does your shot.',cut:'Smaller losses, but nothing really changes.',show:'Fans get to know the fighters as real people.'},
   did:'They bet on a new idea: The Ultimate Fighter, a reality show about young fighters.',bb:'show', me:'You find a new way to reach fans.'},
- {when:'2004',pre:'No TV channel will pay to make the show. And your losses are already huge.',q:'What do you do?',
+ {when:'2004',pre:'Say you pitched the show too. But no TV channel will pay to make it. And your losses are already huge.',q:'What happens to the show now?',
   o:[['cheap','Make a much cheaper version of the show.',0,'Went cheap'],['pay','Convince the brothers to pay about $10 million to make it.',1,'Paid for it'],['drop','Drop the show, and save your money.',-1,'Dropped it']],
   vs:{cheap:'You went cheap. Dana’s team paid for the full show.',pay:'Same as Dana: the brothers paid to get on TV.',drop:'You dropped it. Dana’s team paid for it.'},
   E:{cheap:'Less risk, but a cheap show may not win a channel, or fans.',pay:'A huge bet, but a channel will air a show that costs it nothing.',drop:'You save money, and lose your best idea.'},
@@ -336,18 +336,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Dana White</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2001, a fight league almost nobody wanted sold for <b>$2 million</b>.']},
-  {cls:'deep open', lines:['Fifteen years later, it sold for <b>about $4 billion</b>.']},
+  {cls:'deep open', lines:['In 2000, a fight league was <b>nearly broke</b>.']},
+  {cls:'deep open', lines:['Most TV channels <b>wouldn’t show it</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Dana White</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_OCTAGON('30%'), lines:['The $2 Million League'], small:'A Reals story · 90 seconds'},
+  {cls:'green', title:true, art:D_OCTAGON('30%'), lines:['A League Nobody Wanted'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_BELT('28%'), kicker:'Las Vegas, 2000', lines:['You’re Dana White, 31. You teach boxing classes, and you manage two <b>rising fighters</b>.','Their sport is mixed martial arts: fighters punch, kick and wrestle.'], chips:['🥊 Two fighters','📞 Rich school friends'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:F_TV('30%'), kicker:'The UFC', lines:['The <b>UFC</b> is your sport’s biggest league. But it’s nearly broke.','Most TV channels won’t show it, and its owner wants out.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Zuffa', lines:['The brothers call their company <b>Zuffa</b>. It’s Italian for “brawl”.','You start putting on bigger, better fight nights.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Zuffa', lines:['The brothers call their company <b>Zuffa</b>. It’s Italian for “brawl”.','Dana starts putting on bigger, better fight nights.']},
   {cls:'deep', fx:'thud', art:N_CRACKCOIN('30%'), kicker:'Money word', lines:['To <b>break even</b> is to earn exactly what you spend.','No profit, and no loss.']},
   {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'2004', lines:['Three years in, the UFC still <b>loses money</b>. The losses run into tens of millions.','The brothers start to think about selling.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_MANSION('30%'), kicker:'The show', lines:['Sixteen fighters live together in <b>one house</b>.','The winner gets a contract to fight in the UFC.']},
+  {cls:'deep', fx:'thud', art:F_MANSION('30%'), kicker:'The show', lines:['The idea: sixteen fighters live together in <b>one house</b>.','The winner would get a contract to fight in the UFC.']},
   {cls:'green', call:2},
   {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In April 2005, <b>2.6 million people</b> watch the show’s final fight live.','Spike signs on for more. In 2016, the UFC sells for about $4 billion, and Dana stays on to run it.']},
   {cls:'amber last', lesson:true},
