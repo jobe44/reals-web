@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1997',pre:'One Beanie you bought for $5 is now selling for hundreds online.',q:'What do you do?',
+ {when:'1997',pre:'You bought one Beanie for $5. Now it’s selling for hundreds online.',q:'What happens to your $5 toy?',
   o:[['buy','Buy dozens more. They’re clearly an investment.',-1,'Bought more'],['sell','Sell the rare one now, while buyers pay hundreds.',1,'Sold high'],['keep','Keep it. It’s a toy, and your kids love it.',0,'Kept it']],
   vs:{buy:'Same as the crowd: you bought more.',sell:'You beat the crowd: you sold high.',keep:'You kept it. The crowd bought more.'},
   E:{buy:'You’re betting prices only go up.',sell:'You take real money now.',keep:'Fine, as long as it stays a toy.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{guide:'Same as the crowd: you trusted the guide.',shop:'You used the shop price. The crowd trusted guides.',real:'You beat the crowd: you checked real sales.'},
   E:{guide:'A guess about the future isn’t a price.',shop:'Careful, but you miss what buyers pay now.',real:'Real prices show what you can get.'},
   did:'Many trusted the guides.',bb:'guide', me:'You trust real prices, not guesses.'},
- {when:'Sept 1999',pre:'The maker says all Beanies will retire on December 31.',q:'What do you do?',
+ {when:'Sept 1999',pre:'Then comes big news. The maker says all Beanies will retire on December 31.',q:'What’s your plan before December 31?',
   o:[['sellrush','Sell into the rush, while people panic‑buy.',1,'Sold'],['rushbuy','Rush to buy the last ones before they go.',-1,'Rushed'],['wait','Hold on to what you have, and wait.',0,'Held']],
   vs:{sellrush:'You beat the crowd: you sold into the rush.',rushbuy:'Same as the crowd: you rushed to buy.',wait:'You held on. The crowd rushed to buy.'},
   E:{sellrush:'Panic buyers pay you well.',rushbuy:'You pay top prices at the very end.',wait:'Safe today, but prices may fall.'},
@@ -182,13 +182,13 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In the 1990s, grown‑ups fought over <b>$5 toys</b>.']},
   {cls:'deep open', lines:['Some families saved them to pay for <b>college</b>.']},
-  {cls:'deep open', lines:['Now <b>you</b> join the craze.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>a toy fever</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BEANB('30%'), lines:['Stuffed'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:RETTAG('28%'), kicker:'America, 1996', lines:['You’re a parent. Your kids love Beanie Babies, $5 stuffed toys.','Only gift shops sell them, and the maker <b>retires</b> some for good.'], chips:['🧸 A few Beanies','🏷️ Heart tags','🛍️ Gift shops'], chipsLabel:'What you have'},
+  {cls:'cream', fx:'hum', art:RETTAG('28%'), kicker:'America, 1996', lines:['You’re a parent. Your kids love Beanie Babies, $5 stuffed toys.','Only gift shops sell them. And the maker <b>retires</b> some: no more are made, ever.'], chips:['🧸 A few Beanies','🏷️ Heart tags','🛍️ Gift shops'], chipsLabel:'What you have'},
   {cls:'deep', fx:'buzz', art:MEALB('30%'), kicker:'April 1997', lines:['A burger chain gives away mini Beanies with kids’ meals.','About 100 million go in roughly <b>10 days</b>.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:AUCTB('30%'), kicker:'Money word', lines:['A <b>resale market</b> is where people sell things they own to other buyers.','On eBay, $5 Beanies now sell for much more.']},
-  {cls:'cream', fx:'hum', art:GUIDEB('28%'), kicker:'1998', lines:['Magazines print Beanie price guides. Some even guess <b>future values</b>.','Families buy Beanies to pay for college one day.']},
+  {cls:'cream', fx:'hum', art:GUIDEB('28%'), kicker:'1998', lines:['Magazines print Beanie price guides. Some even guess <b>future values</b>.','And families buy Beanies to pay for college one day.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:PEAKB('28%'), kicker:'The peak', lines:['At one point, Beanies make up about a tenth of all eBay sales.','The maker sells over <b>$1.4 billion</b> worth in 1998.']},
   {cls:'green', call:2},

@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Tue 23 Mar',pre:'ViacomCBS, one of Hwang’s biggest bets, plans to sell new shares. Its price drops 9% in a day.',q:'What do you do?',
+ {when:'Tue 23 Mar',pre:'ViacomCBS, one of Hwang’s biggest bets, plans to sell new shares. Its price drops 9% in a day.',q:'How do you handle your star client?',
   o:[['trust','Trust him. He’s a great client, and it’s one bad day.',-1,'Trusted him'],['watch','Keep a close eye on it, and decide tomorrow.',0,'Watched'],['call','Ask Archegos for more cash to cover the risk.',1,'Asked for cash']],
   vs:{trust:'You trusted him. Goldman asked for cash.',watch:'You waited. Goldman asked for cash.',call:'Same as Goldman: you asked for cash.'},
   E:{trust:'A good record doesn’t protect you from today’s risk.',watch:'Sensible, but a day can be a long time in a crash.',call:'You protect your bank before the risk grows.'},
   did:'Goldman, like other banks, asked for more cash.',bb:'call', me:'You act on risk early, even with a star client.'},
- {when:'Thu 25 Mar',pre:'Archegos can’t pay. The banks meet, and some suggest everyone holds off and sells slowly together.',q:'What do you do?',
+ {when:'Thu 25 Mar',pre:'Archegos can’t pay. The banks meet. Some suggest that everyone holds off, and sells slowly together.',q:'How long do you wait?',
   o:[['sell','Start selling his shares now, before prices fall further.',1,'Started selling'],['agree','Agree to hold off, and sell slowly with the others.',0,'Held off'],['more','Give him a few more days to find the money.',-1,'Gave him time']],
   vs:{sell:'Same as Goldman: you started selling.',agree:'You held off. Goldman wanted to sell.',more:'You gave him time. Goldman wanted to sell.'},
   E:{sell:'You get out while prices are still high.',agree:'Fair to the others, if everyone really waits.',more:'Kind, but every day the hole gets deeper.'},
   did:'Goldman pushed to start selling.',bb:'sell', me:'You move first when a risk breaks.'},
- {when:'Fri 26 Mar',pre:'You hold billions of dollars of his shares, and other banks are starting to sell too.',q:'How do you sell?',
+ {when:'Fri 26 Mar',pre:'You hold billions of dollars of his shares. And other banks are starting to sell too.',q:'How do you sell?',
   o:[['half','Sell half now, and keep half in case prices bounce.',0,'Sold half'],['block','Sell it all in big blocks, even at a lower price.',1,'Sold it all fast'],['slow','Sell bit by bit over weeks, for better prices.',-1,'Sold slowly']],
   vs:{half:'You sold half. Goldman sold it all fast.',block:'Same as Goldman: you sold it all fast.',slow:'You sold slowly. Goldman sold it all fast.'},
   E:{half:'Half your risk is still exposed to the crash.',block:'A lower price now beats a much lower price later.',slow:'Others sell first, and prices keep falling on you.'},
@@ -180,9 +180,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Goldman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In March 2021, one investor’s fortune of about <b>$20 billion</b> vanished.']},
-  {cls:'deep open', lines:['It took about <b>two days</b>.']},
-  {cls:'deep open', lines:['And the banks raced to get their <b>money back</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['One investor had turned $200 million into more than <b>$20 billion</b>.']},
+  {cls:'deep open', lines:['But no bank could see <b>how much he was betting</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>four days in March</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:DOMINO('30%'), lines:['Hidden Bets'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:BANKD('28%'), kicker:'New York, 2021', lines:['You manage risk at a big Wall Street bank. One of your biggest clients is Bill Hwang’s fund, <b>Archegos</b>.','Since 2013, he has turned about $200 million into more than $20 billion.'], chips:['🏦 Big bank','⭐ Star client'], chipsLabel:'What you have'},
   {cls:'deep', fx:'thud', art:CURTAIN('30%'), kicker:'Hidden bets', lines:['Hwang doesn’t buy most of his shares himself. Banks hold them for him, and he takes the gains or losses.','These deals are called <b>swaps</b>. No single bank can see how big his total bets are.']},

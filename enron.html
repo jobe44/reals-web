@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Oct 2000',pre:'Enron’s shares are near $90. Everyone calls it a star.',q:'What do you do?',
+ {when:'Oct 2000',pre:'Enron’s shares are near $90. Everyone calls it a star.',q:'What’s your first step with Enron?',
   o:[['buy','Buy some shares. Everyone says it’s a winner.',-1,'Bought shares'],['dig','Read its reports, and check how it really earns.',1,'Read reports'],['skip','Ignore it. It’s too complicated to bother with.',0,'Ignored it']],
   vs:{buy:'You bought in. Chanos read the reports.',dig:'Same as Chanos: you read the reports.',skip:'You ignored it. Chanos read the reports.'},
   E:{buy:'You trust the headlines, not the numbers.',dig:'You check the business, not the hype.',skip:'Safe, but you miss what’s hiding in plain sight.'},
   did:'He read Enron’s reports closely.',bb:'dig', me:'You check how a company really earns.'},
- {when:'Nov 2000',pre:'Enron says profits are booming. Your reading says it barely earns enough to cover its costs.',q:'What do you do?',
+ {when:'Nov 2000',pre:'Enron says profits are booming. But its own reports say it barely earns enough to cover its costs.',q:'How sure are you about Enron?',
   o:[['short','Bet against it, with a careful part of your fund.',1,'Bet against it'],['allin','Bet your whole fund against it, right now.',-1,'Bet it all'],['wait','Wait for more proof before doing anything.',0,'Waited']],
   vs:{short:'Same as Chanos: you bet against it.',allin:'You bet it all. Chanos bet carefully.',wait:'You waited. Chanos bet against it.'},
   E:{short:'You act on your research, but can survive being early.',allin:'If the price rises first, you could be wiped out.',wait:'Safe, but you let a strong idea slip.'},
   did:'He began betting against Enron.',bb:'short', me:'You act on research, but size it to survive.'},
- {when:'Aug 2001',pre:'Your bet against Enron is already paying off.',q:'What do you do now?',
+ {when:'Aug 2001',pre:'Say you bet against Enron too. Its shares are falling, so your bet is already paying off.',q:'What’s next for your Enron bet?',
   o:[['cash','Take your profit, and close the bet.',0,'Took profit'],['double','Borrow money to make your bet much bigger.',-1,'Borrowed more'],['hold','Keep the bet, and keep reading the reports.',1,'Kept the bet']],
   vs:{cash:'You cashed out. Chanos kept his bet.',double:'You borrowed more. Chanos kept his bet.',hold:'Same as Chanos: you kept the bet.'},
   E:{cash:'A good win, but you leave before the truth is out.',double:'Debt makes any surprise much more painful.',hold:'Your reasons haven’t changed, so you stay.'},
@@ -182,7 +182,7 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 2000, Enron was Wall Street’s <b>star</b>.']},
   {cls:'deep open', lines:['Experts praised it. <b>Few could explain</b> how it made money.']},
-  {cls:'deep open', lines:['One investor decided to <b>read the numbers</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>a simple question</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:CRACKT('30%'), lines:['Too Clever'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:READER('28%'), kicker:'New York, 2000', lines:['You’re Jim Chanos, an investor who hunts for companies that look better than they are.','Everyone loves <b>Enron</b>, an energy trader worth about $70 billion.'], chips:['⚡ Energy trader','🏆 “Most innovative”'], chipsLabel:'What you hear'},
   {cls:'deep', fx:'thud', art:FUTURE('30%'), kicker:'Money word', lines:['Enron uses <b>mark‑to‑market</b> accounting on its long deals.','It counts years of future profit today, based on its own guesses.']},
@@ -193,7 +193,7 @@ const S=[
   {cls:'deep', fx:'thud', art:QMARK('30%'), kicker:'2001', lines:['In March, Fortune magazine asks: is Enron <b>overpriced</b>?','In August, its new boss quits after just six months. The shares keep sliding.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:DROP26('30%'), kicker:'December 2001', lines:['Enron reveals big losses and hidden debts. On 2 December, it goes <b>bankrupt</b>.','Shares that once hit $90 end at 26 cents.']},
-  {cls:'green', art:MEDAL('30%'), kicker:'The real story', lines:['Barron’s later called your Enron bet the market call <b>of the decade</b>.','You had no inside information. You simply read the public reports, carefully.']},
+  {cls:'green', art:MEDAL('30%'), kicker:'The real story', lines:['Barron’s later called Chanos’s Enron bet the market call <b>of the decade</b>.','He had no inside information. He simply read the public reports, carefully.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -373,7 +373,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Everyone calls it Wall Street\u2019s star company. The numbers don\u2019t add up."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Everyone calls it Wall Street\u2019s star company. Few can explain how it makes money."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
