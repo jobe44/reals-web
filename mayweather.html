@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2017',pre:'The UFC’s biggest star keeps calling you out. Fans are begging for it.',q:'What do you do?',
+ {when:'2017',pre:'McGregor keeps calling you out. Some people say it’s a joke. Fans are begging for it.',q:'What do you do?',
   o:[['mma','Fight him in his sport, MMA, for an even bigger show.',-1,'MMA'],['ignore','Ignore him. He isn’t a real boxer.',0,'Ignored him'],['box','Come out of retirement, but only under boxing rules.',1,'Boxing rules']],
   vs:{mma:'You chose MMA. Mayweather chose boxing rules.',ignore:'You ignored him. Mayweather chose boxing rules.',box:'Same as Mayweather: boxing rules.'},
   E:{mma:'A huge show, but on his turf.',ignore:'Your record stays safe, but you miss a giant payday.',box:'He gets his fight, and you get your turf.'},
   did:'He agreed, in a boxing ring.',bb:'box', me:'You pick the arena where you’re strongest.'},
- {when:'Summer 2017',pre:'Millions want to watch. Now you set your pay.',q:'How do you get paid?',
+ {when:'Summer 2017',pre:'Millions want to watch. There’s a lot of money on the table.',q:'How do you get paid?',
   o:[['share','A big guarantee, plus a share of every pay‑per‑view sold.',1,'Share'],['flat','One huge flat fee. Simple, and no risk.',0,'Flat fee'],['even','Split everything 50/50 with him, to get it done fast.',-1,'50/50']],
   vs:{share:'Same as Mayweather: guarantee plus a share.',flat:'You took a flat fee. Mayweather took a share too.',even:'You split it evenly. Mayweather took the bigger share.'},
   E:{share:'Safe money now, and more if it’s a hit.',flat:'Safe, but you miss the upside if it’s huge.',even:'Quick, but you’re the bigger draw.'},
@@ -180,19 +180,19 @@ function roadMini(n){ const Y=v=>46-v*11, seg=n===1?150:n===2?90:62, X=k=>18+k*s
    ${yrs.map((t,k)=>`<text x="${X(k)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mayweather</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2017, a boxing legend took a fight many called <b>a joke</b>.']},
-  {cls:'deep open', lines:['It became one of the <b>richest fights</b> in history.']},
-  {cls:'deep open', lines:['Now <b>you</b> are the legend.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2017, a boxing legend was <b>retired</b>, and unbeaten.']},
+  {cls:'deep open', lines:['Then a star from <b>another sport</b> called him out.']},
+  {cls:'deep open', lines:['This is the story of <b>Floyd Mayweather</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:GLOVEX('30%'), lines:['Crossover'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:BELTM('30%'), kicker:'Las Vegas, 2017', lines:['You’re Floyd Mayweather, 40, nicknamed “Money”.','You retired with a perfect record: <b>49</b> fights, 49 wins.'], chips:['🥊 Perfect record','🛡️ Great defence','💵 A huge fanbase'], chipsLabel:'What you have'},
-  {cls:'cream', fx:'buzz', art:MICM('26%'), kicker:'The challenger', lines:['Conor McGregor is the UFC’s biggest star, a mixed martial arts fighter.','He has <b>never boxed</b> as a pro.']},
+  {cls:'cream', fx:'buzz', art:MICM('26%'), kicker:'The challenger', lines:['Conor McGregor is the biggest star of the UFC, the top league in mixed martial arts, or MMA.','He has <b>never boxed</b> as a pro. And he wants to fight you.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:PPVM('30%'), kicker:'Money word', lines:['<b>Pay‑per‑view</b> means fans pay to watch a big event at home.','The more people buy, the more the fighters can earn.']},
-  {cls:'cream', fx:'buzz', art:TOURM('28%'), kicker:'July 2017', lines:['A press tour across <b>four cities</b>. Huge crowds, nonstop trash talk.','Everyone is talking about the fight.']},
+  {cls:'cream', fx:'buzz', art:TOURM('28%'), kicker:'July 2017', lines:['The fight is on. You tour <b>four cities</b> together, with huge crowds and nonstop trash talk.','Soon, everyone is talking about it.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:RINGM('30%'), kicker:'Fight night', lines:['A packed arena in Las Vegas. Most of the crowd is <b>cheering for McGregor</b>.','The bell rings.']},
+  {cls:'deep', fx:'thud', art:RINGM('30%'), kicker:'Fight night', lines:['A roaring arena in Las Vegas. Most of the crowd is <b>cheering for McGregor</b>.','The bell rings.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:BELL50('30%'), kicker:'Round 10', lines:['McGregor is exhausted. The referee stops the fight.','You’re <b>50–0</b>, one win past Rocky Marciano’s famous 49–0.']},
+  {cls:'deep', fx:'thud', art:BELL50('30%'), kicker:'Round 10', lines:['McGregor is exhausted, and your punches keep landing. The referee stops the fight.','You’re <b>50–0</b>, one win past Rocky Marciano’s famous 49–0.']},
   {cls:'green', art:CASHM('28%'), kicker:'The real story', lines:['4.3 million US homes bought the fight, and it made over <b>$600 million</b>.','Mayweather reportedly earned about $280 million. McGregor, about $130 million.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},

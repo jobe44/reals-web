@@ -136,17 +136,17 @@ const CALLS=[
   vs:{crew:'Same as Hammer: you hired 200.',gift:'You gave gifts. Hammer hired 200.',team:'You beat Hammer: you kept the team small.'},
   E:{crew:'Generous, but it costs a fortune every single month.',gift:'Kind, and the cost ends. But it’s a lot of money at once.',team:'Less exciting, but your monthly costs stay under control.'},
   did:'Hammer’s payroll grew to about 200 people.',bb:'crew', me:'You keep monthly costs small.'},
- {when:'1991',pre:'You dream of a home that shows the world how far you’ve come.',q:'What do you do?',
+ {when:'1991',pre:'You want a home that shows the world how far you’ve come.',q:'What do you do?',
   o:[['budget','Buy a nice home within a set budget, and invest the rest.',1,'On budget'],['mansion','Build a giant mansion with pools, a studio and gold gates.',-1,'Dream mansion'],['rent','Rent a great place for now, until you know the money will last.',0,'Rented']],
   vs:{budget:'You beat Hammer: you stayed on budget.',mansion:'Same as Hammer: you built the dream mansion.',rent:'You rented. Hammer built a mansion.'},
   E:{budget:'Less flashy, but your money keeps working for you.',mansion:'A dream, but it costs millions to build and to keep running.',rent:'Flexible, but you don’t build any value.'},
   did:'Hammer built a 40,000‑square‑foot mansion in the hills.',bb:'mansion', me:'You spend on a budget, and invest the rest.'},
- {when:'Mid‑1990s',pre:'Your new albums are selling far less. But the payroll and the mansion still cost a fortune.',q:'What now?',
+ {when:'Mid‑1990s',pre:'They don’t. Your new albums are selling far less. But the payroll and the mansion still cost a fortune.',q:'What now?',
   o:[['borrow','Borrow to keep everyone paid, until the next big hit.',-1,'Borrowed'],['cut','Cut the payroll and sell the mansion now, while it’s worth a lot.',1,'Cut back'],['album','Pour everything into one big comeback album.',0,'Comeback bet']],
   vs:{borrow:'Same as Hammer: you borrowed to keep going.',cut:'You beat Hammer: you cut back early.',album:'You bet on a comeback. Hammer borrowed to keep going.'},
   E:{borrow:'Everyone stays happy for now, but the debts keep growing.',cut:'Painful, but you stop the bleeding.',album:'Possible, but hits are hard to plan.'},
   did:'Hammer kept the big payroll and the mansion, and his debts piled up.',bb:'borrow', me:'You cut back early, before debts pile up.'}];
-const YRS=['Start','1990','1991','Mid ’90s'];
+const YRS=['Start','1990','1991','’90s'];
 const MIKEB=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M8 206 H152" stroke="#13302A" stroke-width="4"/><rect x="56" y="24" width="48" height="76" rx="24" fill="#C4D4CC" stroke="#13302A" stroke-width="6"/><path d="M56 56 H104 M56 72 H104" stroke="#13302A" stroke-width="3" opacity=".5"/><path d="M42 80 Q42 122 80 122 Q118 122 118 80" stroke="#13302A" stroke-width="6" fill="none"/><path d="M80 122 V180 M56 184 H104" stroke="#13302A" stroke-width="7" stroke-linecap="round"/><path d="M20 40 l10 8 M140 40 l-10 8 M24 80 h12 M136 80 h-12" stroke="#F2B33D" stroke-width="5" stroke-linecap="round"/><path d="M110 150 l6 -10 l6 10 Z M30 150 l6 -10 l6 10 Z" fill="#F2B33D"/></svg>`;
 const RECORDH=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M8 212 H152" stroke="#13302A" stroke-width="4"/><circle cx="80" cy="110" r="64" fill="#13302A"/><circle cx="80" cy="110" r="48" fill="none" stroke="#2E4A42" stroke-width="3"/><circle cx="80" cy="110" r="34" fill="none" stroke="#2E4A42" stroke-width="3"/><circle cx="80" cy="110" r="20" fill="#F2B33D"/><circle cx="80" cy="110" r="5" fill="#13302A"/><path d="M128 40 l12 -12 M140 64 h14" stroke="#F3A48F" stroke-width="5" stroke-linecap="round"/></svg>`;
 const BATH=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M8 206 H152" stroke="#13302A" stroke-width="4"/><path d="M40 196 L110 40" stroke="#13302A" stroke-width="16" stroke-linecap="round"/><path d="M40 196 L110 40" stroke="#C98B5B" stroke-width="9" stroke-linecap="round"/><circle cx="122" cy="168" r="18" fill="#F7F2E8" stroke="#13302A" stroke-width="5"/><path d="M110 156 Q122 168 110 180 M134 156 Q122 168 134 180" stroke="#F3A48F" stroke-width="3" fill="none"/></svg>`;
@@ -183,17 +183,17 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1990, a rapper from Oakland sold more than <b>10 million</b> copies of one album.']},
   {cls:'deep open', lines:['Six years later, he was <b>bankrupt</b>.']},
-  {cls:'deep open', lines:['This time, the fortune <b>is yours</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>MC Hammer</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:MIKEB('32%'), lines:['Easy Come'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:RECORDH('26%'), kicker:'Oakland, 1990', lines:['You’re MC Hammer, one of the biggest stars in music.','Your dance moves and baggy pants are <b>everywhere</b>.'], chips:['🎤 A huge album','🕺 Famous moves','💰 Money pouring in'], chipsLabel:'What you have'},
-  {cls:'cream', fx:'buzz', art:BATH('26%'), kicker:'Where it started', lines:['As a kid, you danced for crowds outside the Oakland A’s baseball stadium.','The team’s owner spotted you, and hired you as a <b>batboy</b>.']},
+  {cls:'cream', fx:'buzz', art:BATH('26%'), kicker:'Where it started', lines:['As a kid, you danced for crowds outside the Oakland A’s baseball stadium. The team’s owner spotted you, and gave you a job.','Now <b>you’re the one</b> people ask for a job.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:BURNH('30%'), kicker:'The big idea', lines:['Your <b>burn rate</b> is how fast you spend money each month.','If more goes out than comes in, the clock is ticking.']},
-  {cls:'cream', fx:'buzz', art:BILLH('24%'), kicker:'The bill', lines:['The payroll alone reportedly costs about <b>$500,000</b> a month.','Some months, it’s closer to $1 million.']},
+  {cls:'cream', fx:'buzz', art:BILLH('24%'), kicker:'The bill', lines:['The payroll alone reportedly costs about <b>$500,000</b> a month.','Some months, it’s closer to $1 million. And you haven’t bought your dream home yet.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:GATEH('28%'), kicker:'The mansion', lines:['Two pools, a recording studio, and <b>gold‑plated</b> gates.','It sits in the hills above the neighbourhood where you grew up.']},
+  {cls:'cream', fx:'buzz', art:GATEH('28%'), kicker:'The mansion', lines:['Two pools, a recording studio, and <b>gold‑plated</b> gates.','It sits in the hills of Fremont, California. Now the hits have to keep coming.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:`<div class="vs">${ASSETH('100%')}<span>vs</span>${DEBTH('100%')}</div>`, kicker:'April 1996', lines:['Hammer files for <b>bankruptcy</b>.','He owes $13.7 million, but owns only $9.6 million.']},
+  {cls:'deep', fx:'thud', art:`<div class="vs">${ASSETH('100%')}<span>vs</span>${DEBTH('100%')}</div>`, kicker:'April 1996', lines:['The money runs out. Hammer files for <b>bankruptcy</b>.','He owes $13.7 million, but owns only $9.6 million.']},
   {cls:'green', art:RISEH('28%'), kicker:'The real story', lines:['Hammer <b>bounced back</b>. He became a minister, a speaker and a tech adviser.','He has said he doesn’t regret giving so many people work.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
