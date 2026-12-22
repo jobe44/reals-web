@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'November 1999',pre:'Your own big website flopped and closed this year. Now AOL, the biggest internet company, wants to merge with you.',q:'What do you do?',
+ {when:'November 1999',pre:'Your own big website flopped and closed this year. Now AOL, the biggest internet company, wants to merge: to join your two companies into one.',q:'How do you answer AOL?',
   o:[['merge','Say yes. Joining AOL makes you an internet company overnight.',-1,'Merged'],['partner','Don’t merge, but sign a deal to put your shows and news on AOL.',1,'Partnered'],['build','Say no, and build online yourself with your own fast cable internet.',0,'Built alone']],
   vs:{merge:'Same as Time Warner: you agreed to merge.',partner:'You beat Time Warner: you partnered instead.',build:'You built alone. Time Warner agreed to merge.'},
   E:{merge:'Exciting, but you bet the whole company on one idea.',partner:'You get AOL’s audience without betting your whole company.',build:'You keep control, but your last web project flopped.'},
   did:'Levin agreed to the merger over a private dinner with AOL’s boss, Steve Case.',bb:'merge', me:'You got the benefit without betting the company.'},
- {when:'January 2000',pre:'AOL will pay in its own shares. Your owners get nearly double what Time Warner is worth on the stock market today.',q:'How do you get paid?',
+ {when:'January 2000',pre:'Say you merged too. AOL will pay in its own shares. Your owners get nearly double what Time Warner is worth on the stock market today.',q:'How do you get paid?',
   o:[['accept','Take the offer as it is. Nearly double your value is a great price.',-1,'Took the shares'],['more','Ask for even more AOL shares, so your side owns a bigger slice.',0,'More shares'],['cash','Ask for part of the price in cash, not just in AOL shares.',1,'Part cash']],
   vs:{accept:'Same as Time Warner: you took AOL shares.',more:'You asked for more shares. Time Warner took the offer.',cash:'You beat Time Warner: you asked for cash.'},
   E:{accept:'A great price, if AOL’s shares are really worth what they say.',more:'A bigger slice, but still paid in the same shares.',cash:'Cash is real money, whatever happens to AOL’s price.'},
@@ -180,9 +180,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Time Warner</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2000, the <b>biggest merger</b> in history was signed.']},
-  {cls:'deep open', lines:['Two years later, it booked a loss of <b>$99 billion</b>.']},
-  {cls:'deep open', lines:['This time, you get to <b>do better</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1999, one company owned CNN, HBO and <b>Warner Bros.</b>']},
+  {cls:'deep open', lines:['But its big new website had <b>just flopped</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>one dinner</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:MODEMB('38%'), lines:['The Dial‑Up Deal'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:TOWERT('28%'), kicker:'New York, 1999', lines:['You’re Jerry Levin, boss of Time Warner.','You own CNN, HBO, Warner Bros., <i>Time</i> magazine and a huge cable network.'], chips:['🎬 Movies','📺 TV & news','🔌 Cable'], chipsLabel:'What you have'},
   {cls:'cream', fx:'buzz', art:`<div class="vs">${BARAOL('100%')}<span>vs</span>${BARTW('100%')}</div>`, kicker:'Stock-market value, January 2000', lines:['AOL is far smaller than you in sales.','But it’s worth <b>twice as much</b> on the stock market.']},
@@ -190,7 +190,7 @@ const S=[
   {cls:'deep', fx:'thud', art:WINEB('40%'), kicker:'November 1999', lines:['Over dinner and a bottle of wine, the <b>deal is done</b>.','Only the terms are left.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:BUBBLET('30%'), kicker:'10 January 2000', lines:['The merger is announced: <b>$350 billion</b> together.','But AOL’s price is a <b>bubble</b>: far above what the business really earns.']},
-  {cls:'deep', fx:'thud', art:CRACKT('28%'), kicker:'2000 to 2002', lines:['Only <b>3%</b> of Americans have fast internet, and AOL sells slow dial-up.','Ads dry up. In 2002, the company writes off <b>$99 billion</b>.']},
+  {cls:'deep', fx:'thud', art:CRACKT('28%'), kicker:'2000 to 2002', lines:['Only <b>3%</b> of Americans have fast internet, and AOL sells slow dial-up.','Ads dry up. In 2002, the company writes off <b>$99 billion</b>: value it admits is gone.']},
   {cls:'green', call:2},
   {cls:'green', art:SPLITT('30%'), kicker:'The real story', lines:['AOL was finally split off in <b>2009</b>.','AOL’s stock value fell from about $226 billion to about $20 billion. Every business school now teaches this deal.']},
   {cls:'amber last', lesson:true},

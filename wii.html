@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Weaker Console</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Third Place</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{power:'You chased power. Iwata chased new players.',handheld:'You went handheld only. Iwata chased new players.',new:'Same as Iwata: you chased new players.'},
   E:{power:'Impressive, but you fight two richer rivals on their turf.',handheld:'Safe, but you hand the living room to your rivals.',new:'Risky, but nobody else is chasing those players.'},
   did:'Iwata built a less powerful console, with a remote you wave instead of a pad full of buttons.',bb:'new', me:'You go where the giants aren’t.'},
- {when:'2006',pre:'Your rivals plan to sell their consoles for less than they cost to make, and earn the money back on games.',q:'How do you price yours?',
+ {when:'2006',pre:'Say you built the new console too. Your rivals plan to sell theirs for less than they cost to make, and earn the money back on games.',q:'How do you price yours?',
   o:[['profit','Low, but still making a profit on every console from day one.',1,'Profit each'],['loss','Below cost like your rivals, to sell as many as possible.',0,'Below cost'],['high','High, because it’s new and nobody else has one.',-1,'Priced high']],
   vs:{profit:'Same as Iwata: you made a profit on each.',loss:'You sold below cost. Iwata made a profit on each.',high:'You priced it high. Iwata made a profit on each.'},
   E:{profit:'Cheap for buyers, and every sale makes you money.',loss:'Fast sales, but each one costs you until games pay it back.',high:'Good margins, but the new players you want won’t pay.'},
   did:'The console launched at $249, and Nintendo made a profit on every one sold.',bb:'profit', me:'You make money from the first sale.'},
- {when:'November 2006',pre:'Many of the people you want have never held a game controller. Some think games aren’t for them.',q:'What goes in the box?',
+ {when:'November 2006',pre:'Say you want new players too. Many of them have never held a game controller. Some think games aren’t for them.',q:'What goes in the box?',
   o:[['none','No game: buyers choose and pay for their own.',0,'No game'],['sports','A simple sports game anyone can play by swinging the remote.',1,'Sports game'],['epic','A big, complex adventure to impress serious fans.',-1,'Big adventure']],
   vs:{none:'You packed no game. Iwata packed a sports game.',sports:'Same as Iwata: you packed a sports game.',epic:'You packed a big adventure. Iwata packed a sports game.'},
   E:{none:'Fair, but new players don’t know what to buy.',sports:'Anyone can play in seconds: grandparents included.',epic:'Fans love it, but newcomers find it too hard.'},
@@ -178,15 +178,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Iwata</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Its rivals raced to build the <b>most powerful</b> games console.']},
-  {cls:'deep open', lines:['One company went the other way, and sold <b>over 100 million</b>.']},
-  {cls:'deep open', lines:['This is how one company <b>played a different game</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:PADB('34%'), lines:['The Weaker Console'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['Two giants raced to build the <b>most powerful</b> games console.']},
+  {cls:'deep open', lines:['Their rival had <b>come third</b> last time.']},
+  {cls:'deep open', lines:['This is the story of <b>third place</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:PADB('34%'), lines:['Third Place'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:RACE('46%'), kicker:'2004', lines:['You’re Satoru Iwata.','You run Nintendo, the Japanese games company. Your last home console, the GameCube, sold far less than Sony’s.','Microsoft has joined the fight too, with billions to spend.']},
   {cls:'green', call:0},
-  {cls:'cream', art:WAND('40%'), kicker:'2005', lines:['Wave, don’t press.','You show off a remote you point and swing, like a tennis racket or a bowling ball.','Serious gamers are puzzled. But people who never played games want to try it.']},
+  {cls:'cream', art:WAND('40%'), kicker:'2005', lines:['Wave, don’t press.','Nintendo shows off a remote you point and swing, like a tennis racket or a bowling ball.','Serious gamers are puzzled. But people who never played games want to try it.']},
   {cls:'green', call:1},
-  {cls:'cream', art:TAGS('48%'), kicker:'November 2006', lines:['$249.','Your console, called the Wii, goes on sale at $249. Microsoft’s sells for $399, and Sony’s for $499 to $599.','Both sell theirs as a <b>loss leader</b>: a product sold below cost, to make money on what customers buy next.']},
+  {cls:'cream', art:TAGS('48%'), kicker:'November 2006', lines:['$249.','Nintendo’s console, called the Wii, goes on sale at $249. Microsoft’s sells for $399, and Sony’s for $499 to $599.','Both sell theirs as a <b>loss leader</b>: a product sold below cost, to make money on what customers buy next.']},
   {cls:'green', call:2},
   {cls:'cream', art:CROWDG('48%'), kicker:'The real story', lines:['101 million.','The Wii outsold both rivals, and sold over 101 million consoles.','Wii Sports, the free game in the box, sold about 83 million copies.']},
   {cls:'amber last', lesson:true},
