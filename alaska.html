@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Ice Box Deal</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Frozen Land</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,22 +131,23 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'March 1867',pre:'Russia’s envoy, Eduard de Stoeckl, hints that Russia might sell Alaska. It’s huge, far away and mostly frozen.',q:'What do you do?',
+ {when:'March 1867',pre:'Russia’s envoy, Eduard de Stoeckl, hints that Russia might sell Alaska. It’s huge, far away and mostly frozen.',q:'How do you answer Russia?',
   o:[['buy','Make an offer. Land like this rarely comes up for sale.',1,'Made an offer'],['wait','Wait a few years. The price might drop.',0,'Waited'],['pass','Pass. It’s just ice and snow.',-1,'Passed']],
   vs:{buy:'Same as America: you made an offer.',wait:'You waited. America made an offer.',pass:'You passed. America made an offer.'},
   E:{buy:'Huge, rare land with a coast on the Pacific. You can work out the price later.',wait:'Maybe cheaper, but Russia could sell to someone else, like Britain.',pass:'Ice today. But nobody knows yet what’s under it.'},
   did:'Seward jumped at it. Secret talks with Stoeckl began around 11 March 1867.',bb:'buy', me:'You grab rare chances when they appear.'},
- {when:'March 1867',pre:'You opened at $5 million. Stoeckl is holding out for more. You don’t know his lowest price.',q:'What do you do?',
+ {when:'March 1867',pre:'Say you made an offer too. You opened at $5 million. Stoeckl is holding out for more. And you don’t know his lowest price.',q:'What do you tell Stoeckl?',
   o:[['walk','Walk away. Any price is too much for ice.',-1,'Walked off'],['firm','Hold close to $5 million. Russia wants to sell too.',1,'Held firm'],['close','Raise your offer to $7.2 million and close fast.',0,'Paid up']],
   vs:{firm:'You held firm. America raised to $7.2 million.',close:'Same as America: you paid $7.2 million.',walk:'You walked away. America paid $7.2 million.'},
   E:{firm:'Russia needs this sale. Patience could save you millions.',close:'You pay $2.2 million more than Russia’s lowest price. But the deal is locked in.',walk:'You save money today and lose a whole territory.'},
   did:'Seward raised his offer step by step. They settled at $7.2 million, well above Russia’s secret minimum of $5 million.',bb:'close', me:'You know what the other side really needs.'},
- {when:'1976',pre:'Oil money is pouring into Alaska. As a voter, you get a say in what happens to it.',q:'What do you do with the oil money?',
+ {when:'1976',pre:'Now oil money is pouring into Alaska. And as a voter, you get a say in what happens to it.',q:'What do you do with the oil money?',
   o:[['build','Spend it all now on roads, schools and services.',0,'Spent on now'],['cut','Cut taxes and hand it all out right away.',-1,'Gave it out'],['save','Save part of it in a fund that invests for the future.',1,'Saved a share']],
   vs:{save:'Same as America: Alaskans saved a share.',build:'You spent it all now. Alaskans saved a share.',cut:'You handed it out. Alaskans saved a share.'},
   E:{save:'Oil runs out one day. A fund keeps paying long after.',build:'Useful today. But when the oil fades, so does the money.',cut:'Fun for a while. Then the oil runs out and nothing is left.'},
   did:'In 1976, Alaskans voted to save at least a quarter of their oil and mineral money in a new Permanent Fund.',bb:'save', me:'You turn a windfall into money that lasts.'}];
 const YRS=['Start','Offer','Price','1976'];
+const ICEPLAIN=w=>`<svg viewBox="0 0 220 160" width="${w}" aria-hidden="true"><path d="M40 120 L70 40 L130 30 L180 60 L170 124 L100 136 Z" fill="#D9EEF0" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M70 40 L96 84 L130 30 M96 84 L100 136 M96 84 L180 60" stroke="#13302A" stroke-width="2" opacity=".35" fill="none"/></svg>`;
 const ICE=w=>`<svg viewBox="0 0 220 160" width="${w}" aria-hidden="true"><path d="M40 120 L70 40 L130 30 L180 60 L170 124 L100 136 Z" fill="#D9EEF0" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M70 40 L96 84 L130 30 M96 84 L100 136 M96 84 L180 60" stroke="#13302A" stroke-width="2" opacity=".35" fill="none"/><rect x="128" y="96" width="70" height="34" rx="6" fill="#F2B33D" stroke="#13302A" stroke-width="3" transform="rotate(-8 163 113)"/><text x="163" y="119" font-size="16" font-weight="900" text-anchor="middle" fill="#13302A" font-family="Fraunces, Georgia, serif" transform="rotate(-8 163 113)">2¢/acre</text></svg>`;
 const MOUNT=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M10 130 L70 40 L110 96 L140 60 L210 130 Z" fill="#C4D4CC" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><path d="M58 58 L70 40 L84 60 L76 56 L70 64 L64 56 Z M132 72 L140 60 L150 74 L144 70 L140 76 Z" fill="#F7F2E8"/><path d="M10 130 H210" stroke="#13302A" stroke-width="3"/><circle cx="178" cy="34" r="16" fill="#F2B33D" stroke="#13302A" stroke-width="3"/></svg>`;
 const SCALE=w=>`<svg viewBox="0 0 220 160" width="${w}" aria-hidden="true"><path d="M110 24 V138 M70 138 H150" stroke="#13302A" stroke-width="5" stroke-linecap="round"/><path d="M40 50 L180 38" stroke="#13302A" stroke-width="5" stroke-linecap="round"/><path d="M40 50 L22 92 H58 Z M180 38 L162 80 H198 Z" fill="none" stroke="#13302A" stroke-width="2.5"/><path d="M20 92 Q40 106 60 92 Z" fill="#F2B33D" stroke="#13302A" stroke-width="2.5"/><path d="M160 80 Q180 94 200 80 Z" fill="#D9EEF0" stroke="#13302A" stroke-width="2.5"/><text x="40" y="82" font-size="14" font-weight="900" text-anchor="middle" fill="#13302A" font-family="DM Sans, sans-serif">$</text></svg>`;
@@ -179,15 +180,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>America</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1867, America bought a giant piece of land for about <b>two cents an acre</b>.']},
-  {cls:'deep open', lines:['Critics called it “Seward’s Icebox.” Today, its oil money <b>pays every resident</b> a yearly cheque.']},
-  {cls:'deep open', lines:['This is how a frozen joke became <b>a gold mine</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:ICE('48%'), lines:['The Ice Box Deal'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:MOUNT('44%'), kicker:'March 1867', lines:['You’re William Seward, America’s Secretary of State.','Russia owns Alaska, a vast land next to Canada. It’s far from Russia, hard to defend, and its fur company is struggling.','Russia also worries that Britain might take it one day.']},
+  {cls:'deep open', lines:['In 1867, Russia wanted to sell <b>a frozen land</b>.']},
+  {cls:'deep open', lines:['It was huge, far away and <b>mostly ice</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Alaska</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:ICEPLAIN('48%'), lines:['The Frozen Land'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:MOUNT('44%'), kicker:'March 1867', lines:['You’re William Seward, America’s Secretary of State.','Russia owns Alaska, a vast land next to Canada. It’s far from Russia, hard to defend, and its fur company is struggling.','And Russia worries that Britain might take it one day.']},
   {cls:'green', call:0},
   {cls:'cream', art:SCALE('44%'), kicker:'The bargaining', lines:['Two sides, one price.','In a <b>negotiation</b>, each side has a lowest price it will accept. Guessing the other side’s is half the game.','Seward starts at $5 million, “or perhaps $5.5 million, but no more.”']},
   {cls:'green', call:1},
-  {cls:'deep', art:CANDLE('36%'), kicker:'30 March 1867, 4 a.m.', lines:['Signed by candlelight.','Stoeckl arrives at Seward’s house during a card game. Seward won’t wait until morning, and they work through the night.','For $7.2 million, America gets 586,000 square miles, more than twice the size of Texas.']},
+  {cls:'deep', art:CANDLE('36%'), kicker:'30 March 1867, 4 a.m.', lines:['Signed by candlelight.','Stoeckl arrives at Seward’s house during a card game. Seward won’t wait until morning. They work through the night.','For $7.2 million, America gets 586,000 square miles, more than twice the size of Texas.']},
   {cls:'cream', art:PAPER('44%'), kicker:'1867 to 1868', lines:['Icebox or bargain?','Some newspapers mock it as “Seward’s Icebox” and “Walrussia.” But most papers support the deal.','The Senate approves it 37 to 2. The House finally pays in July 1868.']},
   {cls:'cream', art:OIL('42%'), kicker:'Fast-forward', lines:['Treasure under the ice.','Alaska becomes a state in 1959. In 1969, a huge oil find is made on state land on its coast.','It’s now 1976, and you’re an Alaskan voter.']},
   {cls:'green', call:2},
@@ -372,7 +373,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Russia wants to sell a frozen land. Most people think it\u2019s worthless."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Russia wants to sell a frozen land. It\u2019s huge, and far away."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';

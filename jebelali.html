@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Late 1960s',pre:'Ships anchor off Dubai and unload into small boats. A survey says your new port needs just 4 berths.',q:'How big do you build?',
+ {when:'Late 1960s',pre:'Ships anchor off Dubai and unload into small boats. A survey says your new port needs just 4 berths, the places where ships dock.',q:'How big do you build?',
   o:[['four','Build 4 berths, as the experts advise. Grow later.',0,'Built 4'],['fifteen','Build 15 berths, betting trade will grow fast.',1,'Built 15'],['barges','Keep using small boats, and save the money.',-1,'Kept boats']],
   vs:{four:'You built 4. Sheikh Rashid built 15.',fifteen:'Same as Sheikh Rashid: you built 15.',barges:'You kept the boats. Sheikh Rashid built 15.'},
   E:{four:'Cheaper and safe. But if trade booms, you’re full on day one.',fifteen:'Costly, but a busy port attracts even more trade.',barges:'No cost now. But big ships will choose other ports.'},
   did:'Sheikh Rashid ignored the advice and ordered 15 berths. Port Rashid opened in 1972.',bb:'fifteen', me:'You build for the trade that’s coming.'},
- {when:'1974',pre:'Port Rashid is overflowing. Over 200 ships wait offshore, some for months.',q:'What do you do?',
+ {when:'1974',pre:'Say you built 15 berths too. Now Port Rashid is overflowing. Over 200 ships wait offshore. Some wait for months.',q:'How do you clear the queue?',
   o:[['fees','Raise port fees, so fewer ships come.',-1,'Raised fees'],['wait','Wait for the boom to cool before spending more.',0,'Waited'],['expand','Add berths fast, even on the breakwaters.',1,'Added berths']],
   vs:{fees:'You raised fees. Sheikh Rashid added berths.',wait:'You waited. Sheikh Rashid added berths.',expand:'Same as Sheikh Rashid: you added berths.'},
   E:{fees:'Earns more per ship, but traders go to rival ports.',wait:'Careful. But merchants won’t wait months forever.',expand:'Every waiting ship is trade you could lose. You make room.'},
   did:'Sheikh Rashid turned the breakwaters into berths and ordered Port Rashid expanded to over 30 berths.',bb:'expand', me:'You make room when customers are queuing.'},
- {when:'1976',pre:'You plan a giant new harbour 35 km from the city. Merchants warn it will empty Port Rashid.',q:'What do you do?',
+ {when:'1976',pre:'You plan a giant new harbour 35 km from the city. But merchants warn it will empty Port Rashid.',q:'What happens to the new harbour?',
   o:[['small','Build a smaller port first, and grow it if needed.',0,'Smaller first'],['drop','Drop it. Port Rashid’s new berths will be enough.',-1,'Dropped it'],['build','Build it big, the largest harbour in the region.',1,'Built it big']],
   vs:{small:'You started small. Sheikh Rashid built it big.',drop:'You dropped it. Sheikh Rashid built it big.',build:'Same as Sheikh Rashid: you built it big.'},
   E:{small:'Less risk. But you may end up building twice.',drop:'Saves billions, until the new berths fill up too.',build:'Huge cost and risk. But room to grow for decades.'},
@@ -177,15 +177,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Sheikh Rashid</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A ruler built a giant harbour in the <b>empty desert</b>.']},
-  {cls:'deep open', lines:['People said it was too big, and <b>too far away</b>.']},
-  {cls:'deep open', lines:['This is how a ruler bet on <b>the future</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In the 1960s, Dubai was <b>a small town</b> on a creek.']},
+  {cls:'deep open', lines:['Big ships <b>couldn’t get in</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Sheikh Rashid</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:PORT('54%'), lines:['Jebel Ali'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:DHOW('44%'), kicker:'The 1960s', lines:['You’re Sheikh Rashid bin Saeed Al Maktoum, Ruler of Dubai.','Dubai is a small trading town on a creek. Big ships can’t come in, so cargo is unloaded at sea.','You want Dubai to become a trading hub for the whole region.']},
   {cls:'green', call:0},
-  {cls:'cream', art:QUEUE('54%'), kicker:'1974', lines:['Too much success.','Trade is booming. Your 15 berths, once called too many, are full.','<b>Capacity</b> means how much something can handle. Dubai has run out of it.']},
+  {cls:'cream', art:QUEUE('54%'), kicker:'1974', lines:['Too much success.','Trade is booming. Dubai’s 15 berths, once called too many, are full.','<b>Capacity</b> means how much something can handle. Dubai has run out of it.']},
   {cls:'green', call:1},
-  {cls:'cream', art:MAP('54%'), kicker:'The next step', lines:['Thinking bigger.','Even the expanded port may fill up. You look at Jebel Ali, a tiny village down the coast.','Critics say it’s too far from the city, and will steal ships from Port Rashid.']},
+  {cls:'cream', art:MAP('54%'), kicker:'The next step', lines:['A village down the coast.','Even the expanded port may fill up. Sheikh Rashid looks at Jebel Ali, a tiny village down the coast.','Critics say it’s too far from the city, and will steal ships from Port Rashid.']},
   {cls:'green', call:2},
   {cls:'cream', art:ZONE('54%'), kicker:'The real story', lines:['A harbour, then a city.','Jebel Ali opened in 1979, the world’s largest man-made harbour. In 1985, a <b>free zone</b> opened beside it: an area where foreign companies get easier rules and low taxes.','It started with 19 companies. Today it hosts over 11,000. In 2025, the port handled about 15.5 million standard containers.']},
   {cls:'amber last', lesson:true},
@@ -368,7 +368,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "The experts say four berths. You\u2019re thinking much bigger."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Your town needs a port. The experts say four berths is enough."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';

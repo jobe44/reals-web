@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'October 2019',pre:'Bankers report back: foreign investors value Aramco at $1.1 to $1.7 trillion, not the $2 trillion you hoped for.',q:'What do you do?',
+ {when:'October 2019',pre:'The bankers report back. Foreign investors value Aramco at $1.1 to $1.7 trillion, not the $2 trillion you hoped for.',q:'What value do you aim for?',
   o:[['wait','Hold out for $2 trillion, and delay until buyers agree.',-1,'Held out'],['price','Aim for about $1.7 trillion, and sell a smaller slice.',1,'Priced to sell'],['low','Go to $1.1 trillion, so every foreign fund signs up.',0,'Priced low']],
   vs:{wait:'You held out. Aramco priced to sell.',price:'Same as Aramco: you priced to sell.',low:'You priced low. Aramco aimed higher.'},
   E:{wait:'Your number stays big. But the deal could slip for years.',price:'Below your dream, but real buyers will pay it.',low:'Plenty of demand. But you may be selling too cheaply.'},
   did:'Aramco set a value of $1.6 to $1.7 trillion, and cut the sale from 5% to 1.5%.',bb:'price', me:'You price for the buyers you have.'},
- {when:'November 2019',pre:'Saudi and Gulf investors are eager. Big foreign funds are still holding back.',q:'Where do you focus?',
+ {when:'November 2019',pre:'Saudi and Gulf investors are eager. But big foreign funds are still holding back.',q:'Where do you focus?',
   o:[['local','Focus on Saudi and Gulf investors, where demand is strong.',1,'Went local'],['global','Keep marketing in London and New York to win them over.',0,'Stayed global'],['delay','Postpone the IPO until foreign funds come round.',-1,'Postponed']],
   vs:{local:'Same as Aramco: you went local.',global:'You stayed global. Aramco went local.',delay:'You postponed. Aramco went local.'},
   E:{local:'You sell where the demand is. The deal gets done.',global:'Foreign money is prestigious. But they’ve said no once already.',delay:'No rush, but the plan has already slipped for years.'},
   did:'Aramco cancelled its London roadshow, skipped the US, Canada and Japan, and listed only on the Saudi exchange.',bb:'local', me:'You sell where the demand is.'},
- {when:'December 2019',pre:'Your price range is 30 to 32 riyals a share. Buyers want more than four times the shares on offer.',q:'Where do you set the price?',
+ {when:'December 2019',pre:'Your price range is 30 to 32 riyals a share. And buyers want more than four times the shares on offer.',q:'Where do you set the price?',
   o:[['bottom','At the bottom, 30 riyals, so shares jump on day one.',0,'Priced low'],['above','Above the range, since demand is so strong.',-1,'Went above'],['top','At the top of the range, 32 riyals.',1,'Top of range']],
   vs:{bottom:'You priced low. Aramco priced at the top.',above:'You went above the range. Aramco priced at the top.',top:'Same as Aramco: you priced at the top.'},
   E:{bottom:'A happy first day for buyers, but you raise less.',above:'More money, but you break the range you promised.',top:'Strong demand backs it, and you keep your word.'},
@@ -177,9 +177,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Aramco</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The world’s most profitable company sold <b>a tiny slice</b> of itself.']},
-  {cls:'deep open', lines:['It became the <b>biggest stock sale</b> in history.']},
-  {cls:'deep open', lines:['This is how a kingdom sold <b>a piece</b> of its treasure.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A kingdom wanted to sell a piece of <b>its treasure</b>.']},
+  {cls:'deep open', lines:['The dream price: <b>$2 trillion</b> for the whole company.']},
+  {cls:'deep open', lines:['This is the story of <b>Saudi Aramco</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:OILTOWER('40%'), lines:['Sell the Crown Jewel'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:TICKER('50%'), kicker:'2016', lines:['You’re on the team taking Saudi Aramco public.','The plan: sell 5% of the national oil company, at a value of $2 trillion.','An <b>IPO</b>, or initial public offering, is when a company first sells its shares to the public.']},
   {cls:'green', call:0},
