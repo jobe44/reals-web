@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Dec 2012',pre:'You’ve bet $1 billion that Herbalife’s shares will fall.',q:'Do you tell the world?',
+ {when:'Dec 2012',pre:'You’ve bet $1 billion that Herbalife’s shares will fall.',q:'Who do you tell?',
   o:[['public','Announce it in a giant public talk.',-1,'Went public'],['quiet','Say nothing, and wait for it to fall.',0,'Stayed quiet'],['regulators','Give your evidence to regulators quietly.',1,'Told regulators']],
   vs:{public:'Same as Ackman: you went public.',quiet:'You stayed quiet. Ackman went public.',regulators:'You beat Ackman: you went to regulators.'},
   E:{public:'Big headlines, and big enemies.',quiet:'Calm, but slow.',regulators:'The right people see it, without a fight.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{facts:'You beat Ackman: you stayed calm.',fight:'Same as Ackman: you fought on air.',off:'You stayed off. Ackman fought on air.'},
   E:{facts:'Less drama, more trust.',fight:'Great TV, but now it’s personal.',off:'Safe, but Icahn gets the last word.'},
   did:'He and Icahn traded insults live on air.',bb:'fight', me:'You keep your cool.'},
- {when:'Later',pre:'The shares keep climbing, year after year. Your bet keeps losing.',q:'What do you do?',
+ {when:'Later',pre:'The shares keep climbing, year after year. Your bet keeps losing.',q:'What happens to your losing bet?',
   o:[['half','Shrink the bet, but keep some.',0,'Shrank it'],['cut','Cut the loss, and move on.',1,'Cut the loss'],['hold','Hold on. You’ll be proven right.',-1,'Held on']],
   vs:{half:'You shrank it. Ackman held on.',cut:'You beat Ackman: you cut the loss.',hold:'Same as Ackman: you held on.'},
   E:{half:'Less pain, but still stuck.',cut:'It hurts, but it stops the bleeding.',hold:'Pride says wait. Your fund pays for it.'},
@@ -281,18 +281,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Ackman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['He bet <b>$1 billion</b> that a company would fail.']},
-  {cls:'deep open', lines:['Then a rival fought him on <b>live TV</b>.']},
-  {cls:'deep open', lines:['This is how Bill Ackman <b>lost the war</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['He was sure he was <b>right</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>two rich rivals</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_SHAKER('30%'), lines:['The Shouting Match'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_SCROLL('28%'), kicker:'New York, 2012', lines:['You’re Bill Ackman, a famous billionaire investor.','You think a big shake and vitamin seller, <b>Herbalife</b>, is a pyramid scheme.'], chips:['💼 Star investor','🥤 Big target'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['A <b>pyramid scheme</b> pays people mostly for recruiting others, not for selling products.','It collapses when recruiting slows.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 2012', lines:['When news of your bet breaks, the shares drop <b>10%</b> in seconds.','Trading is briefly stopped.']},
+  {cls:'deep', fx:'thud', art:D_FALL('30%'), kicker:'Dec 2012', lines:['When news of Ackman’s bet breaks, the shares drop <b>10%</b> in seconds.','Trading is briefly stopped.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:F_TV('28%'), kicker:'A month later', lines:['Icahn buys a big stake in Herbalife.','Now the shares have a powerful <b>defender</b>.']},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The years after', lines:['The shares <b>rise</b>, not fall.','Every month, your bet costs more.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The years after', lines:['The shares <b>rise</b>, not fall.','Every month, Ackman’s bet costs more.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'Feb 2018', lines:['You finally <b>give up</b> the bet.','The shares are around $92, about double where you started.']},
+  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'Feb 2018', lines:['Ackman finally <b>gives up</b> the bet.','The shares are around $92, about double where he started.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Herbalife always denied being a pyramid scheme.','Going loud turned the fight into one about <b>pride</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_ROCKET('26%')}</div><p class="kicker">Up next</p><p class="line">Overnight, he became a billionaire on paper.</p><p class="small">Paper Billionaire · 1999</p><a class="again" href="cuban.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_ROCKET('26%')}</div><p class="kicker">Up next</p><p class="line">Yahoo offers $5.7 billion for your company. In shares, not cash.</p><p class="small">Paper Billionaire · 1999</p><a class="again" href="cuban.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Ackman’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

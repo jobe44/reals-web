@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1987',pre:'Your team lays this year’s chart over the chart before the 1929 crash. They look almost the same.',q:'What do you do?',
+ {when:'1987',pre:'Your team lays this year’s chart over the chart before the 1929 crash. They look almost the same.',q:'How much do you trust the charts?',
   o:[['watch','Note it, but keep your normal bets.',0,'Kept normal'],['prepare','Get ready to bet on a fall.',1,'Got ready'],['buy','Buy more. The boom is strong.',-1,'Bought more']],
   vs:{watch:'You noted it. Tudor Jones got ready for a fall.',prepare:'Same as Tudor Jones: you got ready.',buy:'You bought more. Tudor Jones got ready for a fall.'},
   E:{watch:'Sensible, but you’re not ready.',prepare:'If it comes, you’re in position.',buy:'Great, until it isn’t.'},
   did:'He got ready to bet on a fall.',bb:'prepare', me:'You prepare before the storm.'},
- {when:'Oct 1987',pre:'The market drops 10% in a week. Many say it’s a chance to buy cheap.',q:'What do you do?',
+ {when:'Oct 1987',pre:'The market drops 10% in a week. Many say it’s a chance to buy cheap.',q:'How do you play the drop?',
   o:[['dip','Buy now, while prices are lower.',-1,'Bought the dip'],['cash','Sell everything, and wait in cash.',0,'Went to cash'],['short','Bet big on a further fall.',1,'Bet on a fall']],
   vs:{dip:'You bought. Tudor Jones bet on a fall.',cash:'You went to cash. Tudor Jones bet on a fall.',short:'Same as Tudor Jones: you bet on a fall.'},
   E:{dip:'Brave, but you could catch a falling knife.',cash:'Safe, but you miss the move.',short:'Bold, and backed by your homework.'},
   did:'He bet big that prices would keep falling.',bb:'short', me:'You act on your homework.'},
- {when:'Late 1987',pre:'You’re famous for calling the crash. Everyone wants your next big prediction.',q:'What do you do?',
+ {when:'Late 1987',pre:'Say you called the crash too. Now you’re famous, and everyone wants your next big prediction.',q:'What comes after your big win?',
   o:[['defend','Lock in gains, and focus on not losing.',1,'Played defence'],['double','Bet even bigger on another crash.',-1,'Doubled down'],['tv','Go on TV with big predictions.',0,'Went on TV']],
   vs:{defend:'Same as Tudor Jones: you played defence.',double:'You doubled down. Tudor Jones played defence.',tv:'You went on TV. Tudor Jones played defence.'},
   E:{defend:'Quiet, but you keep what you won.',double:'One wrong call could undo it all.',tv:'Fame now, pressure later.'},
@@ -281,18 +281,18 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Tudor Jones</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['Everyone thought stocks would <b>keep rising</b>.']},
-  {cls:'deep open', lines:['Then, in one day, they fell <b>22.6%</b>.']},
-  {cls:'deep open', lines:['This is how one trader <b>saw it coming</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['But one old chart looked <b>strangely familiar</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>two charts</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_MONITOR('30%'), lines:['Black Monday'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:F_PHONE('28%'), kicker:'New York, 1987', lines:['You’re Paul Tudor Jones, a 32-year-old trader.','Stocks have more than <b>tripled</b> in five years, and everyone is buying.'], chips:['📈 Hot market','🎥 Film crew'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['<b>Shorting</b> is a bet that a price will fall.','You win if it drops, and lose if it rises.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'1987', lines:['A TV crew films you for a <b>documentary</b>.','You point at the chart: a crash could be coming.']},
+  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'1987', lines:['A TV crew films Tudor Jones for a <b>documentary</b>.','He points at the chart: a crash could be coming.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_FIRE('28%'), kicker:'Oct 19, 1987', lines:['The market falls <b>22.6%</b> in one day, its worst day ever.','Traders panic. Your bet pays off.']},
-  {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'That year', lines:['Your fund makes about <b>126%</b> after fees.','You earn an estimated $100 million.']},
+  {cls:'cream', fx:'buzz', art:E_FIRE('28%'), kicker:'Oct 19, 1987', lines:['The market falls <b>22.6%</b> in one day, its worst day ever.','Traders panic. Tudor Jones’s bet pays off.']},
+  {cls:'deep', fx:'thud', art:F_CHART('30%'), kicker:'That year', lines:['Tudor Jones’s fund makes about <b>126%</b> after fees.','He earns an estimated $100 million.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Later', lines:['Your firm grows into a <b>giant</b>.','You also start a big charity, the Robin Hood Foundation.']},
+  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Later', lines:['Tudor Jones’s firm grows into a <b>giant</b>.','He also starts a big charity, the Robin Hood Foundation.']},
   {cls:'green', art:E_COMPASS('30%'), kicker:'The real story', lines:['He didn’t know the exact day. He knew the <b>risk</b> was huge.','And he was ready when it came.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_SHAKER('26%')}</div><p class="kicker">Up next</p><p class="line">He bet $1 billion that a company would fail.</p><p class="small">The Shouting Match · 2012</p><a class="again" href="ackman.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_SHAKER('26%')}</div><p class="kicker">Up next</p><p class="line">You’ve bet $1 billion that one company’s shares will fall.</p><p class="small">The Shouting Match · 2012</p><a class="again" href="ackman.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Tudor Jones’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

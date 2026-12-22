@@ -136,12 +136,12 @@ const CALLS=[
   vs:{one:'Same as Howells: you kept one drive.',paper:'You wrote it down. Howells kept one drive.',copies:'You beat Howells: you made copies.'},
   E:{one:'Simple, but one mistake loses it all.',paper:'Better, but paper can get lost too.',copies:'A little effort, and nothing is lost.'},
   did:'He kept the key on one hard drive, in a drawer.',bb:'one', me:'You keep a backup.'},
- {when:'Aug 2013',pre:'You’re clearing out the house. You have two old hard drives, and one looks empty.',q:'What do you do?',
+ {when:'Aug 2013',pre:'You’re clearing out the house. You have two old hard drives, and one looks empty.',q:'What happens to the old drives?',
   o:[['check','Plug both in, and check first.',1,'Checked first'],['keep','Keep both, just in case.',0,'Kept both'],['bin','Bin the one you think is empty.',-1,'Binned it']],
   vs:{keep:'You kept both. Howells binned one.',bin:'Same as Howells: you binned it.',check:'You beat Howells: you checked first.'},
   E:{keep:'Messy, but safe.',bin:'Quick, but you might bin the wrong one.',check:'Two minutes, and you know for sure.'},
   did:'He put the drive in a bin bag, and it was thrown away.',bb:'bin', me:'You check before you throw.'},
- {when:'2013 to 2024',pre:'The council won’t let you dig. The site is protected by strict rules.',q:'What do you do?',
+ {when:'2013 to 2024',pre:'Say your drive is in the dump too. But the council won’t let you dig. Strict rules protect the site.',q:'How far do you go to get it back?',
   o:[['fight','Fight for years, then sue for £495 million.',-1,'Sued'],['move','Accept the loss, and move on.',1,'Moved on'],['offer','Offer the council a share to dig.',0,'Offered a share']],
   vs:{move:'You beat Howells: you moved on.',fight:'Same as Howells: you sued.',offer:'You offered a share. Howells also sued.'},
   E:{move:'Painful, but your life goes on.',fight:'Years of hope, and lawyers to pay.',offer:'Fair, but they can still say no.'},
@@ -280,19 +280,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Howells</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['His fortune is buried in a <b>rubbish dump</b>.']},
-  {cls:'deep open', lines:['By 2025, it was worth about <b>£600 million</b>.']},
-  {cls:'deep open', lines:['This is how one clear-out <b>cost a fortune</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2009, one man mined a <b>new digital money</b> on his laptop.']},
+  {cls:'deep open', lines:['It was worth <b>almost nothing</b>. Then the price began to climb.']},
+  {cls:'deep open', lines:['This is the story of <b>one old hard drive</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_HDD('30%'), lines:['The Hard Drive'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Newport, Wales, 2009', lines:['You’re James Howells, a computer engineer.','You use your laptop to mine a new digital money called <b>bitcoin</b>.'], chips:['💻 Tech fan','🪙 Early bitcoin'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Newport, Wales, 2009', lines:['You’re James Howells, a computer engineer.','You use your laptop to mine, or create, a new digital money called <b>bitcoin</b>.'], chips:['💻 Tech fan','🪙 Early bitcoin'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['A <b>private key</b> is like the password to your bitcoin.','Lose it, and no one on Earth can get your coins back.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'2010 to 2013', lines:['You stop mining. The old drive sits in a <b>drawer</b>.','Bitcoin’s price starts to climb.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'2010 to 2013', lines:['Howells stops mining. His old drive sits in a <b>drawer</b>.','Bitcoin’s price starts to climb.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:D_BROKE('28%'), kicker:'Months later', lines:['Your bitcoins are suddenly worth about <b>£9 million</b>.','You check the drawer. The drive is gone.']},
+  {cls:'cream', fx:'buzz', art:D_BROKE('28%'), kicker:'Months later', lines:['Howells’s bitcoins are suddenly worth about <b>£9 million</b>.','He checks the drawer. The drive is gone.']},
   {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'The dump', lines:['The drive went to the <b>Docksway landfill</b> in Newport.','It’s under tonnes of rubbish.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'Jan 2025', lines:['A judge throws out the case.','He says it felt like a <b>kick in the teeth</b>.']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'Jan 2025', lines:['A judge throws out Howells’s case.','Howells says it felt like a <b>kick in the teeth</b>.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['The coins still exist, but no one can reach them.','One <b>backup copy</b> would have saved everything.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_MONITOR('26%')}</div><p class="kicker">Up next</p><p class="line">Everyone thought stocks would keep rising.</p><p class="small">Black Monday · 1987</p><a class="again" href="tudor.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_MONITOR('26%')}</div><p class="kicker">Up next</p><p class="line">Stocks have tripled in five years. This year’s chart looks just like 1929.</p><p class="small">Black Monday · 1987</p><a class="again" href="tudor.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Howells’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

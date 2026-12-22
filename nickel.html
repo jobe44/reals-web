@@ -136,12 +136,12 @@ const CALLS=[
   vs:{small:'You beat Big Shot: you kept it small.',huge:'Same as Big Shot: you bet huge.',none:'You stayed out. Big Shot bet huge.'},
   E:{small:'Protection, without the danger.',huge:'Huge profits if right, huge losses if not.',none:'No danger, but no protection either.'},
   did:'He built a giant bet that nickel prices would fall.',bb:'huge', me:'You keep safety bets small.'},
- {when:'Mar 7, 2022',pre:'Nickel jumps from $30,000 to over $50,000 a tonne in a day. Your brokers want more cash.',q:'What do you do?',
+ {when:'Mar 7, 2022',pre:'Say you made a huge bet too. Nickel jumps from $30,000 to over $50,000 a tonne in a day. Your brokers want more cash.',q:'How do you answer your brokers?',
   o:[['borrow','Borrow more to pay the brokers.',0,'Borrowed more'],['cut','Cut part of the bet, and take the loss.',1,'Cut it'],['hold','Hold firm, and hope prices drop back.',-1,'Held firm']],
   vs:{borrow:'You borrowed. Big Shot held firm.',cut:'You beat Big Shot: you cut it.',hold:'Same as Big Shot: you held firm.'},
   E:{borrow:'Buys time, but adds debt.',cut:'Painful, but you stay in control.',hold:'If prices jump again, you can’t pay.'},
   did:'He held firm, but struggled to pay his brokers.',bb:'hold', me:'You cut a bet before it cuts you.'},
- {when:'Mar 2022',pre:'Trading is frozen. Bankers want their money, now.',q:'What do you do?',
+ {when:'Mar 2022',pre:'Say you still owe the banks too. Trading is frozen. And the bankers want their money, now.',q:'What do you tell the bankers?',
   o:[['fight','Refuse to pay until prices fall.',-1,'Refused'],['sell','Sell parts of your company to pay.',0,'Sold assets'],['deal','Agree a deal with the banks to buy time.',1,'Made a deal']],
   vs:{fight:'You refused. Big Shot made a deal.',deal:'Same as Big Shot: you made a deal.',sell:'You sold assets. Big Shot made a deal.'},
   E:{fight:'The banks could seize everything.',deal:'Time to breathe, and to pay back.',sell:'You pay, but lose part of your empire.'},
@@ -280,9 +280,9 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Big Shot</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In one morning, a metal’s price <b>more than doubled</b>.']},
-  {cls:'deep open', lines:['One man’s bet was suddenly <b>$8 billion</b> underwater.']},
-  {cls:'deep open', lines:['This is how “Big Shot” <b>broke a market</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['One company made more <b>nickel</b> than anyone.']},
+  {cls:'deep open', lines:['Its boss was known as <b>“Big Shot”</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a wild morning</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_NICKEL('30%'), lines:['The Nickel Squeeze'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:N_BANK('28%'), kicker:'China, 2021', lines:['You’re Xiang Guangda, boss of Tsingshan, the world’s biggest nickel producer.','People call you <b>“Big Shot”</b>.'], chips:['🏭 Nickel giant','🎯 Big bets'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Money word', lines:['A <b>margin call</b> is when your broker demands more cash to keep a bet open.','Can’t pay? Your bet gets closed, often at the worst price.']},
@@ -290,7 +290,7 @@ const S=[
   {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'Feb 2022', lines:['Russia, a big nickel supplier, invades <b>Ukraine</b>.','Buyers fear a shortage, and prices climb.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_FIRE('28%'), kicker:'March 8, 2022', lines:['Nickel rockets past <b>$100,000</b> a tonne.','London’s metal exchange stops trading and cancels the morning’s deals.']},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'That night', lines:['Bankers crowd into your headquarters, <b>demanding answers</b>.','Some stay until the next morning.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'That night', lines:['Bankers crowd into Big Shot’s headquarters, <b>demanding answers</b>.','Some stay until the next morning.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'July 2022', lines:['Prices fall back. The banks are <b>repaid</b>.','Big Shot walks away still a billionaire.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['He survived mostly because the exchange <b>cancelled trades</b> and froze the market.','Most traders would never get that rescue.']},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NEWS('26%')}</div><p class="kicker">Up next</p><p class="line">A German star company said its cash was in the bank.</p><p class="small">The Missing Billions · 2019</p><a class="again" href="mccrum.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NEWS('26%')}</div><p class="kicker">Up next</p><p class="line">A star German company’s numbers look strange. Its shares are soaring.</p><p class="small">The Missing Billions · 2019</p><a class="again" href="mccrum.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Big Shot’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

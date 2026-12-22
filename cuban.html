@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1999',pre:'Yahoo offers $5.7 billion for your company, paid in Yahoo shares, not cash.',q:'What do you do?',
+ {when:'1999',pre:'Yahoo offers $5.7 billion for your company, paid in Yahoo shares, not cash.',q:'What’s your answer to Yahoo?',
   o:[['keep','Keep your company, and grow it.',-1,'Kept it'],['sell','Sell to Yahoo for the shares.',1,'Sold to Yahoo'],['cash','Hold out for cash only.',0,'Wanted cash']],
   vs:{keep:'You kept it. Cuban sold to Yahoo.',sell:'Same as Cuban: you sold to Yahoo.',cash:'You held out. Cuban took the shares.'},
   E:{keep:'It’s yours, but the boom won’t last.',sell:'A record price, at the top of the boom.',cash:'Safer, but Yahoo may walk away.'},
   did:'He sold his company to Yahoo for shares.',bb:'sell', me:'You sell when the price is wild.'},
- {when:'1999',pre:'Yahoo’s shares keep soaring. Friends say they’ll go even higher.',q:'How do you protect your fortune?',
+ {when:'1999',pre:'Say you own Yahoo shares too. They keep soaring, and friends say they’ll go even higher.',q:'How do you protect your fortune?',
   o:[['ride','Hold the shares, and ride the boom.',-1,'Rode it'],['few','Sell a few, and keep the rest.',0,'Sold a few'],['hedge','Buy protection in case they fall.',1,'Hedged it']],
   vs:{ride:'You rode it. Cuban bought protection.',few:'You sold a few. Cuban protected the lot.',hedge:'Same as Cuban: you bought protection.'},
   E:{ride:'Great while it lasts.',few:'Some safety, but most is exposed.',hedge:'You give up some upside, but sleep at night.'},
   did:'He set up a hedge that protected his Yahoo shares from a fall.',bb:'hedge', me:'You protect your fortune.'},
- {when:'Jan 2000',pre:'You love basketball. A struggling NBA team, the Dallas Mavericks, is for sale.',q:'What do you do?',
+ {when:'Jan 2000',pre:'You love basketball. A struggling NBA team, the Dallas Mavericks, is for sale.',q:'Where does your money go next?',
   o:[['team','Buy the team, and run it yourself.',1,'Bought the team'],['more','Put it into more internet shares.',-1,'More internet'],['bank','Keep it all in the bank.',0,'Kept it safe']],
   vs:{team:'Same as Cuban: you bought the team.',more:'You bought more internet shares. Cuban bought the team.',bank:'You saved it. Cuban bought the team.'},
   E:{team:'A big bet, on something you love and know.',more:'More of the same risk.',bank:'Safe, but no fun, and no growth.'},
@@ -280,19 +280,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Cuban</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Overnight, he became a <b>billionaire</b> on paper.']},
-  {cls:'deep open', lines:['Within two years, the shares fell over <b>90%</b>.']},
-  {cls:'deep open', lines:['This is how Mark Cuban <b>kept his fortune</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1999, anything on the <b>internet</b> was hot.']},
+  {cls:'deep open', lines:['One deal could make you a billionaire, <b>on paper</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>shares, not cash</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:M_ROCKET('30%'), lines:['Paper Billionaire'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_STAR('28%'), kicker:'Dallas, 1999', lines:['You’re Mark Cuban, co-founder of Broadcast.com.','Your site streams radio and sports online, and in 1999 anything on the <b>internet</b> is hot.'], chips:['🌐 Internet star','📻 Live streaming'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Money word', lines:['A <b>hedge</b> is a deal that protects you if a price falls.','It costs something, like insurance.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'1999', lines:['You now own about <b>$1.4 billion</b> in Yahoo shares.','Almost all your money is in one stock.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'1999', lines:['Cuban now owns about <b>$1.4 billion</b> in Yahoo shares.','Almost all his money is in one stock.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'Oct 1999', lines:['You buy a <b>$40 million</b> jet, online.','It’s a world record for the biggest online purchase.']},
+  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'Oct 1999', lines:['Cuban buys a <b>$40 million</b> jet, online.','It’s a world record for the biggest online purchase.']},
   {cls:'green', call:2},
   {cls:'cream', fx:'buzz', art:D_FALL('28%'), kicker:'2000 to 2001', lines:['The internet bubble <b>bursts</b>.','Yahoo’s shares fall more than 90%.']},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'Protected', lines:['“The whole market cratered and I was protected,” you later say.','Your fortune is <b>safe</b>.']},
+  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'Protected', lines:['“The whole market cratered and I was protected,” Cuban later says.','His fortune is <b>safe</b>.']},
   {cls:'green', art:F_CHART('30%'), kicker:'The real story', lines:['The Mavericks cost <b>$285 million</b> in 2000.','In 2024, he sold his stake in a deal reported at $3.5 billion.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
@@ -304,7 +304,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NICKEL('26%')}</div><p class="kicker">Up next</p><p class="line">In one morning, a metal’s price more than doubled.</p><p class="small">The Nickel Squeeze · 2022</p><a class="again" href="nickel.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${M_NICKEL('26%')}</div><p class="kicker">Up next</p><p class="line">You make more nickel than anyone. You expect prices to fall.</p><p class="small">The Nickel Squeeze · 2022</p><a class="again" href="nickel.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Cuban’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
