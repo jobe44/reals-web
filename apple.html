@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Help From a Rival</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — 90 Days Left</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Aug 1997',pre:'Microsoft offers to invest $150 million and keep making Office for the Mac for five years. In return, you drop your old lawsuit and make its web browser the Mac’s default.',q:'Your fans dislike Microsoft. What do you do?',
+ {when:'Aug 1997',pre:'Microsoft offers to invest $150 million, and to keep making Office for the Mac for five years. In return, you drop your old lawsuit and make its web browser the Mac’s default. But your fans dislike Microsoft.',q:'How do you answer your old rival?',
   o:[['other','Say no, and look for a friendlier partner.',0,'Looked elsewhere'],['fight','Refuse, and keep fighting Microsoft in court.',-1,'Kept fighting'],['deal','Take the deal. Apple needs the help.',1,'Took the deal']],
   vs:{deal:'Same as Apple: you took the deal.',fight:'You kept fighting. Apple made peace.',other:'You looked elsewhere. Apple took Microsoft’s deal.'},
   E:{deal:'It stings your pride. But Office on the Mac keeps customers, and peace ends a costly fight.',fight:'Proud, but expensive. A court fight won’t keep customers while you run out of cash.',other:'Fair, but time is short, and no one else can promise Office for the Mac.'},
   did:'Apple took the deal. When Jobs announced it at the Macworld show, many fans in the crowd booed.',bb:'deal', me:'You put winning ahead of pride.'},
- {when:'Fall 1997',pre:'Apple sells about a dozen versions of the Mac. Even your managers can’t explain which one a friend should buy.',q:'What do you do?',
+ {when:'Fall 1997',pre:'Apple sells about a dozen versions of the Mac. Even your managers can’t explain which one a friend should buy.',q:'What happens to all those Macs?',
   o:[['cut','Cut to four great computers, and end the rest.',1,'Cut to four'],['keep','Keep them all. More choice means more sales.',-1,'Kept them all'],['trim','Drop a few of the weakest models.',0,'Trimmed a few']],
   vs:{cut:'Same as Apple: you cut to four.',keep:'You kept them all. Apple cut to four.',trim:'You trimmed a few. Apple cut to four.'},
   E:{cut:'Painful: projects end and jobs are lost. But all your energy goes into a few great products.',keep:'More models mean more costs, and customers still can’t tell them apart.',trim:'A start. But most of the confusion, and the costs, stay.'},
   did:'Jobs cut about 70% of Apple’s products, leaving four computers: a desktop and a laptop, each for home users and for pros.',bb:'cut', me:'You focus on a few things done really well.'},
- {when:'1998',pre:'Your first new computer is ready to design. Most computers are plain beige boxes.',q:'What should it look like?',
+ {when:'1998',pre:'Your first new computer is ready to design. All around you, most computers are plain beige boxes.',q:'What should it look like?',
   o:[['faster','A faster version of your old Macs.',0,'Made it faster'],['bold','A colorful, see-through all-in-one, with no floppy drive.',1,'Went bold'],['beige','A cheap beige box, like everyone else’s.',-1,'Played safe']],
   vs:{bold:'Same as Apple: you went bold.',beige:'You played it safe. Apple went bold.',faster:'You made it faster. Apple went bold.'},
   E:{bold:'Risky: critics hate losing the floppy drive. But you give people a reason to look at Apple again.',beige:'Cheaper. But why buy your beige box instead of anyone else’s?',faster:'Fine. But faster isn’t a story people line up for.'},
@@ -154,7 +154,7 @@ const LOSS=`<svg viewBox="0 0 300 176" width="84%" aria-hidden="true"><text x="8
 const SCREEN=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><rect x="20" y="14" width="180" height="100" rx="8" fill="#13302A"/><rect x="30" y="24" width="160" height="80" rx="4" fill="#1F5C46"/><circle cx="110" cy="56" r="18" fill="#F7F2E8" opacity=".85"/><rect x="86" y="76" width="48" height="22" rx="10" fill="#F7F2E8" opacity=".85"/>${[[40,130],[70,128],[100,132],[130,128],[160,130],[186,132]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#F3A48F" stroke="#13302A" stroke-width="2"/>`).join('')}</svg>`;
 const GRID4=w=>`<svg viewBox="0 0 220 160" width="${w}" aria-hidden="true">${[[30,14,'HOME','DESK'],[116,14,'HOME','LAPTOP'],[30,86,'PRO','DESK'],[116,86,'PRO','LAPTOP']].map(([x,y,a,b])=>`<rect x="${x}" y="${y}" width="74" height="60" rx="10" fill="${a==='HOME'?'#F2B33D':'#7FD49B'}" stroke="#13302A" stroke-width="3"/><text x="${x+37}" y="${y+28}" font-size="11" font-weight="900" text-anchor="middle" fill="#13302A" font-family="DM Sans, sans-serif">${a}</text><text x="${x+37}" y="${y+44}" font-size="10" font-weight="800" text-anchor="middle" fill="#13302A" opacity=".7" font-family="DM Sans, sans-serif">${b}</text>`).join('')}</svg>`;
 const IMAC=w=>`<svg viewBox="0 0 200 200" width="${w}" aria-hidden="true"><path d="M30 30 Q30 14 46 14 H154 Q170 14 170 30 V130 Q170 150 150 156 L100 170 L50 156 Q30 150 30 130 Z" fill="#7FD49B" stroke="#13302A" stroke-width="3" opacity=".95"/><rect x="50" y="34" width="100" height="78" rx="6" fill="#13302A"/><rect x="58" y="42" width="84" height="62" rx="3" fill="#F7F2E8"/><circle cx="100" cy="140" r="5" fill="#13302A"/><path d="M70 172 L60 190 H140 L130 172" fill="#7FD49B" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></svg>`;
-const STAMP=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><rect x="40" y="30" width="140" height="90" rx="12" fill="none" stroke="#F3A48F" stroke-width="8" transform="rotate(-8 110 75)"/><text x="110" y="92" font-size="48" font-weight="900" text-anchor="middle" fill="#F3A48F" font-family="Fraunces, Georgia, serif" transform="rotate(-8 110 75)">NO</text></svg>`;
+const ENVELOPES=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M20 138 H200" stroke="#13302A" stroke-width="3" opacity=".4"/><g transform="translate(66 66) rotate(-14)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#F3A48F" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(154 66) rotate(14)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#7FD49B" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(110 92) rotate(0)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#F2B33D" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
 const RV=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2];
 const BEST=CALLS.map(c=>c.o.reduce((a,b)=>b[2]>a[2]?b:a)[0]), REAL=CALLS.map(c=>c.bb);
 function roadPts(p,n){ let v=0; const out=[0]; for(let k=0;k<n;k++){ v+=RV(k,p[k]); out.push(v); } return out; }
@@ -180,14 +180,14 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Apple</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1997, Apple was about <b>90 days</b> from running out of cash.']},
-  {cls:'deep open', lines:['Help came from <b>its biggest rival</b>: Microsoft.']},
-  {cls:'deep open', lines:['This is how Apple <b>came back</b> from the edge.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:DEAL('46%'), lines:['Help From a Rival'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['Only <b>one offer</b> was on the table.']},
+  {cls:'deep open', lines:['This is the story of <b>an old rival</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:DEAL('46%'), lines:['90 Days Left'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:LOSS, kicker:'Summer 1997', lines:['You’re Steve Jobs, back at Apple, the company you co-founded.','Apple is losing about $1 billion this year. It’s close to <b>insolvent</b>: unable to pay its bills. And Microsoft rules the computer world.']},
   {cls:'green', call:0},
   {cls:'cream', art:SCREEN('56%'), kicker:'August 1997', lines:['The crowd boos.','Bill Gates appears on a giant screen behind Jobs. Microsoft now owns <b>non-voting shares</b> in Apple: a piece of the company, but no say in how it’s run.','Jobs tells the fans that Apple doesn’t need Microsoft to lose for Apple to win.']},
   {cls:'green', call:1},
-  {cls:'cream', art:GRID4('48%'), kicker:'Late 1997', lines:['Less, but better.','About 3,000 people lose their jobs in Jobs’s first year back. It hurts, but costs come down.','Big changes like these, to cut costs and fix a company, are called <b>restructuring</b>.']},
+  {cls:'cream', art:GRID4('48%'), kicker:'Late 1997', lines:['Less. But better.','About 3,000 people lose their jobs in Jobs’s first year back. It hurts, but costs come down.','Big changes like these, to cut costs and fix a company, are called <b>restructuring</b>.']},
   {cls:'green', call:2},
   {cls:'cream', art:IMAC('30%'), kicker:'The real story', lines:['From 90 days to $1 trillion.','A year after its $1 billion loss, Apple made a $309 million profit.','In 2018, Apple became the first US company worth $1 trillion.']},
   {cls:'amber last', lesson:true},
@@ -200,7 +200,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${STAMP('44%')}</div><p class="kicker">Up next</p><p class="line">Two students want $1 million for a way to search the web.</p><p class="small">Too Proud to Sell · 2008</p><a class="again" href="yahoo.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${ENVELOPES('44%')}</div><p class="kicker">Up next</p><p class="line">Two students want $1 million for a way to search the web.</p><p class="small">Three Offers · 2008</p><a class="again" href="yahoo.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Apple’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

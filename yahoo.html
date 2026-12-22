@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Too Proud to Sell</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Three Offers</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,26 +131,26 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1998',pre:'Two Stanford students offer to sell you their new search technology for $1 million. It ranks web pages automatically.',q:'What do you do?',
+ {when:'1998',pre:'Two Stanford students offer to sell you their new search technology for $1 million. It ranks web pages automatically.',q:'What’s your answer to the students?',
   o:[['buy','Buy it. $1 million is small for you.',1,'Bought it'],['pass','Pass. You want people to stay on Yahoo, not leave through search.',-1,'Passed'],['license','Rent it for a few years instead of buying.',0,'Rented it']],
   vs:{buy:'You bought it. Yahoo passed.',pass:'Same as Yahoo: you passed.',license:'You rented it. Yahoo passed.'},
   E:{buy:'Cheap for a company your size, and you own the best way to search the web.',pass:'It fits your plan today. But you let the future of search walk out the door.',license:'You get the tech, but not the company. Its makers can grow without you.'},
   did:'Yahoo turned it down. The students were Larry Page and Sergey Brin, and their project became Google.',bb:'pass', me:'You buy small ideas before they get big.'},
- {when:'2005',pre:'A young Chinese online shopping company called Alibaba wants an investor. For $1 billion plus your China business, you can own 40% of it. That’s about a fifth of all the cash and investments Yahoo has.',q:'What do you do?',
+ {when:'2005',pre:'A young Chinese online shopping company called Alibaba wants an investor. For $1 billion plus your China business, you can own 40% of it. That’s about a fifth of all the cash and investments Yahoo has.',q:'How big do you go on Alibaba?',
   o:[['skip','Skip it. China is too far and too risky.',-1,'Skipped it'],['invest','Make the deal and own 40%.',1,'Invested big'],['small','Invest a small amount, to be safe.',0,'Small stake']],
   vs:{invest:'Same as Yahoo: you made the big bet.',small:'You bet small. Yahoo bet big.',skip:'You skipped it. Yahoo made the big bet.'},
   E:{invest:'Risky and far from home. But you own a big piece of a fast-growing market.',small:'Safer. But if it works, you’ll wish you owned more.',skip:'You avoid the risk, and the reward too.'},
   did:'Yahoo paid $1 billion and handed over Yahoo China for 40% of Alibaba. It became one of the best bets in tech history.',bb:'invest', me:'You make bold bets where growth is coming.'},
- {when:'Feb 2008',pre:'Microsoft offers $31 a share, $44.6 billion in total. That’s a 62% premium over your share price the day before.',q:'What do you do?',
+ {when:'Feb 2008',pre:'Microsoft offers $31 a share, $44.6 billion in total. That’s a 62% premium over your share price the day before.',q:'What’s your answer to Microsoft?',
   o:[['reject','Reject it. It undervalues Yahoo.',-1,'Rejected it'],['wait','Wait and see if a better buyer shows up.',0,'Waited'],['accept','Accept, or push for a little more and sell.',1,'Sold']],
   vs:{accept:'You sold. Yahoo said no.',reject:'Same as Yahoo: you said no.',wait:'You waited. Yahoo said no.'},
   E:{accept:'It hurts to sell below your old highs. But your shareholders get a big, sure payday.',reject:'Proud. But you’re betting you can beat Google on your own.',wait:'Fair, but a better buyer may never come, and Microsoft may walk away.'},
   did:'Yahoo’s board said no, saying the offer “substantially undervalues” the company.',bb:'reject', me:'You judge offers by the future, not the past.'}];
 const YRS=['Start','1998','2005','2008'];
-const STAMP=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><rect x="40" y="30" width="140" height="90" rx="12" fill="none" stroke="#F3A48F" stroke-width="8" transform="rotate(-8 110 75)"/><text x="110" y="92" font-size="48" font-weight="900" text-anchor="middle" fill="#F3A48F" font-family="Fraunces, Georgia, serif" transform="rotate(-8 110 75)">NO</text></svg>`;
+const ENVELOPES=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M20 138 H200" stroke="#13302A" stroke-width="3" opacity=".4"/><g transform="translate(66 66) rotate(-14)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#F3A48F" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(154 66) rotate(14)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#7FD49B" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(110 92) rotate(0)"><rect x="-44" y="-29" width="88" height="58" rx="6" fill="#F2B33D" stroke="#13302A" stroke-width="3"/><path d="M-42 -25 L0 8 L42 -25" fill="none" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
 const BROWSER=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><rect x="20" y="16" width="180" height="118" rx="10" fill="#FFFBF2" stroke="#13302A" stroke-width="3"/><rect x="20" y="16" width="180" height="24" rx="10" fill="#13302A"/>${[34,48,62].map(x=>`<circle cx="${x}" cy="28" r="4" fill="${x===34?'#F3A48F':x===48?'#F2B33D':'#7FD49B'}"/>`).join('')}<rect x="36" y="52" width="148" height="16" rx="8" fill="#F7F2E8" stroke="#13302A" stroke-width="2"/>${[0,1,2,3].map(k=>`<rect x="36" y="${80+k*12}" width="${120-k*18}" height="6" rx="3" fill="#1F5C46" opacity=".5"/>`).join('')}</svg>`;
-/* Yahoo's value (sources: Axios for ~$125B peak; Microsoft press release for $44.6B; TechCrunch for $4.48B). */
-const VALUE=`<svg viewBox="0 0 300 176" width="84%" aria-hidden="true"><text x="8" y="14" font-size="11" font-weight="800" fill="#13302A" opacity=".7" letter-spacing="1.5">WHAT YAHOO WAS WORTH</text>${[['PEAK, 2000',125,'$125B'],['OFFER, 2008',44.6,'$44.6B'],['SOLD, 2017',4.48,'$4.48B']].map(([l,v,t],k)=>{ const h=Math.max(5,Math.round(v/125*110)), x=34+k*88, hi=k===1;
+/* Yahoo's value (sources: Axios for ~$125B peak; Microsoft press release for $44.6B). */
+const VALUE=`<svg viewBox="0 0 300 176" width="84%" aria-hidden="true"><text x="8" y="14" font-size="11" font-weight="800" fill="#13302A" opacity=".7" letter-spacing="1.5">WHAT YAHOO WAS WORTH</text>${[['PEAK, 2000',125,'$125B'],['OFFER, 2008',44.6,'$44.6B']].map(([l,v,t],k)=>{ const h=Math.max(5,Math.round(v/125*110)), x=78+k*88, hi=k===1;
   return `<rect x="${x}" y="${150-h}" width="62" height="${h}" rx="7" fill="${hi?'#F2B33D':'#1F5C46'}" stroke="${hi?'#13302A':'none'}" stroke-width="2.5" opacity="${hi?1:.5}"/><text x="${x+31}" y="${143-h}" font-size="14" font-weight="900" fill="#13302A" text-anchor="middle" font-family="Fraunces, Georgia, serif">${t}</text><text x="${x+31}" y="168" font-size="9.5" font-weight="800" fill="#13302A" opacity=".65" text-anchor="middle">${l}</text>`; }).join('')}<line x1="14" x2="290" y1="150" y2="150" stroke="#13302A" stroke-width="2" opacity=".3"/></svg>`;
 const CRASH=`<svg viewBox="0 0 300 176" width="84%" aria-hidden="true"><text x="8" y="14" font-size="11" font-weight="800" fill="#F7F2E8" opacity=".7" letter-spacing="1.5">YAHOO SHARE PRICE</text>${[['JAN 2000',118.75,'$118.75'],['SEPT 2001',8.11,'$8.11']].map(([l,v,t],k)=>{ const h=Math.max(6,Math.round(v/118.75*110)), x=60+k*110, hi=k===1;
   return `<rect x="${x}" y="${150-h}" width="76" height="${h}" rx="8" fill="${hi?'#F2B33D':'#C4D4CC'}" stroke="${hi?'#13302A':'none'}" stroke-width="2.5" opacity="${hi?1:.45}"/><text x="${x+38}" y="${143-h}" font-size="15" font-weight="900" fill="#F7F2E8" text-anchor="middle" font-family="Fraunces, Georgia, serif">${t}</text><text x="${x+38}" y="168" font-size="10" font-weight="800" fill="#F7F2E8" opacity=".65" text-anchor="middle">${l}</text>`; }).join('')}<line x1="20" x2="290" y1="150" y2="150" stroke="#F7F2E8" stroke-width="2" opacity=".3"/></svg>`;
@@ -179,15 +179,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Yahoo</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2008, Microsoft offered <b>$44.6 billion</b> for Yahoo.']},
-  {cls:'deep open', lines:['Yahoo said no. Nine years later, it sold for <b>$4.48 billion</b>.']},
-  {cls:'deep open', lines:['This is how Yahoo <b>missed its moment</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:STAMP('48%'), lines:['Too Proud to Sell'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:BROWSER('52%'), kicker:'1998', lines:['You run Yahoo, one of the most popular websites in the world.','People come to you to find things online. The longer they stay on Yahoo, the more ads you can sell.']},
+  {cls:'deep open', lines:['In 1998, Yahoo was the internet’s <b>front page</b>.']},
+  {cls:'deep open', lines:['Over ten years, <b>three offers</b> landed on its desk.']},
+  {cls:'deep open', lines:['This is the story of <b>three answers</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:ENVELOPES('48%'), lines:['Three Offers'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:BROWSER('52%'), kicker:'1998', lines:['You run Yahoo, one of the most popular websites in the world.','People come to you to find things online. And the longer they stay on Yahoo, the more ads you can sell.']},
   {cls:'green', call:0},
-  {cls:'deep', art:CRASH, kicker:'2000–2001', lines:['Up, then down.','In January 2000, Yahoo’s <b>market value</b>, all its shares added together, tops $125 billion. Then the dot-com bubble bursts.']},
+  {cls:'deep', art:CRASH, kicker:'2000–2001', lines:['Up. Then down.','In January 2000, Yahoo’s <b>market value</b>, all its shares added together, tops $125 billion. Then the dot-com bubble, the craze for internet shares, bursts.']},
   {cls:'green', call:1},
-  {cls:'cream', art:VALUE, kicker:'Late 2007', lines:['Google pulls ahead.','Google now leads in web search, and Yahoo’s share price falls more than 40% in three months.','When a buyer offers more than today’s price, the extra is called a <b>premium</b>.']},
+  {cls:'cream', art:VALUE, kicker:'Late 2007', lines:['Google pulls ahead.','Google now leads in web search. And Yahoo’s share price falls more than 40% in three months.','When a buyer offers more than today’s price, the extra is called a <b>premium</b>.']},
   {cls:'green', call:2},
   {cls:'cream', art:BROWSER('44%'), kicker:'The real story', lines:['The big bet paid off.','In 2012, Yahoo sold half its Alibaba <b>stake</b>, its share of the company, for $7.6 billion. That’s about 15 times what that half cost.','And Yahoo lives on: Yahoo Mail and Yahoo Finance are still around, now owned by an investment firm.']},
   {cls:'amber last', lesson:true},

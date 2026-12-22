@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — McDonald’s Handshake</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Milkshake Man</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1954',pre:'Kroc wants to sell McDonald’s franchises across America. Owners would pay 1.9% of their sales: 1.4% to Kroc, 0.5% to you.',q:'What do you do?',
+ {when:'1954',pre:'Kroc wants to sell McDonald’s franchises across America. Owners would pay 1.9% of their sales: 1.4% to Kroc, 0.5% to you.',q:'What do you tell Ray Kroc?',
   o:[['sign','Sign. Kroc does the selling, you get 0.5%.',0,'Signed'],['grow','Sign, but ask for a bigger cut as it grows.',1,'Asked for more'],['no','Say no. Keep McDonald’s small and simple.',-1,'Said no']],
   vs:{sign:'Same as the brothers: you signed.',grow:'You asked for more. The brothers signed.',no:'You said no. The brothers signed.'},
   E:{sign:'Fair. Kroc does the hard work, and you earn on every sale.',grow:'You bring the system and the name. A bigger cut is fair.',no:'Safe and simple, but your idea stays tiny.'},
   did:'The brothers signed. Kroc became their franchise agent, and they got 0.5% of sales.',bb:'sign', me:'You know what your idea is worth.'},
- {when:'1961',pre:'Kroc is tired of asking you for permission. He asks what it will take to buy everything, even the name.',q:'What do you do?',
+ {when:'1961',pre:'Say you signed too. Kroc is tired of asking you for permission. He asks what it will take to buy everything. Even the name.',q:'What’s your name worth to you?',
   o:[['refuse','Refuse to sell, and keep blocking his changes.',-1,'Refused'],['price','Ask for $2.7 million: $1 million each after tax.',0,'Named a price'],['cut','Sell, but keep a small cut of all future sales.',1,'Kept a cut']],
   vs:{refuse:'You refused. The brothers named a price.',price:'Same as the brothers: you named a price.',cut:'You kept a cut. The brothers named a price.'},
   E:{refuse:'You keep your name, but the fight never ends.',price:'A big sum in 1961. But it’s one payment, and that’s it.',cut:'If McDonald’s keeps growing, so does your income.'},
   did:'The brothers asked for $2.7 million, so each would keep $1 million after tax. Kroc agreed.',bb:'price', me:'You keep a share of what you started.'},
- {when:'1961',pre:'A 0.5% royalty on future sales comes up. It isn’t in the written contract. You’re offered a handshake instead.',q:'What do you do?',
+ {when:'1961',pre:'Say you’re selling too. A 0.5% royalty on future sales comes up. But it isn’t in the written contract. You’re offered a handshake instead.',q:'How do you close the deal?',
   o:[['write','Put it in the contract, or no deal.',1,'Got it in writing'],['cash','Drop it, and ask for more cash now.',0,'Took more cash'],['trust','Trust the handshake, and sign.',-1,'Trusted it']],
   vs:{write:'You got it in writing. The brothers shook hands.',cash:'You took more cash. The brothers shook hands.',trust:'Same as the brothers: you trusted the handshake.'},
   E:{write:'Awkward for a minute. Protected for life.',cash:'At least it’s money you can actually collect.',trust:'Friendly. But a handshake is hard to prove later.'},
@@ -179,15 +179,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>The brothers</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['Two brothers built a famous <b>burger stand</b>.']},
-  {cls:'deep open', lines:['Their name went around the world. <b>A handshake decided</b> what they got.']},
-  {cls:'deep open', lines:['This is how a name <b>slipped away</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:BURGER('46%'), lines:['McDonald’s Handshake'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['Then a <b>milkshake salesman</b> came to visit.']},
+  {cls:'deep open', lines:['This is the story of <b>a famous name</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:BURGER('46%'), lines:['The Milkshake Man'], small:'A Reals story · 90 seconds'},
   {cls:'cream', art:STAND('54%'), kicker:'1954', lines:['You’re Dick McDonald.','With your brother Mac, you run a burger stand in San Bernardino, California.','Your system makes burgers fast and cheap. You’ve already sold a few <b>franchises</b>: deals that let others open a store with your name and system, for a fee.']},
-  {cls:'cream', art:MIXER('40%'), kicker:'A visitor', lines:['The milkshake man.','Ray Kroc sells milkshake mixers. You bought eight of them, so he comes to see why.','He loves what he sees, and wants to take McDonald’s across America.']},
+  {cls:'cream', art:MIXER('40%'), kicker:'A visitor', lines:['An unusual order.','Ray Kroc sells milkshake mixers. You bought eight of them, so he comes to see why.','He loves what he sees. Now he wants to take McDonald’s across America.']},
   {cls:'green', call:0},
-  {cls:'cream', art:PINS('54%'), kicker:'1955 to 1960', lines:['Growing fast.','Kroc opens his first McDonald’s near Chicago in 1955, and sells many more.','But he needs your OK to change things, and you often say no. He wants full control.']},
+  {cls:'cream', art:PINS('54%'), kicker:'1955 to 1960', lines:['Growing fast.','Kroc opens his first McDonald’s near Chicago in 1955, and sells many more.','But he needs the brothers’ OK to change things, and they often say no. He wants full control.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SHAKE('54%'), kicker:'1961', lines:['The deal.','Kroc doesn’t have $2.7 million. A partner, Harry Sonneborn, helps him raise it.','One detail is left: a <b>royalty</b>, a small share of every future sale, paid to you.']},
+  {cls:'cream', art:SHAKE('54%'), kicker:'1961', lines:['The deal.','Kroc doesn’t have $2.7 million. A partner, Harry Sonneborn, helps him raise it.','One detail is left: a <b>royalty</b>, a small share of every future sale, paid to the brothers.']},
   {cls:'green', call:2},
   {cls:'cream', art:BIGM('54%'), kicker:'The real story', lines:['The Big M.','The brothers kept their first stand, but not the name, so they called it The Big M. Kroc opened a McDonald’s nearby, and The Big M closed six years later.','Their family says the royalty was never paid. One estimate put it at $15 million a year by 1977. Dick later said he had no regrets.']},
   {cls:'amber last', lesson:true},
