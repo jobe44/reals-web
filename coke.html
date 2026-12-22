@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'April 1985',pre:'Your scientists create a sweeter recipe. In taste tests with nearly 200,000 people, it beats both your old Coke and Pepsi.',q:'What do you do?',
+ {when:'April 1985',pre:'Your scientists create a sweeter recipe. Nearly 200,000 people taste it. It beats your old Coke. It beats Pepsi too.',q:'What happens to the old recipe?',
   o:[['ask','First ask fans how they’d feel if the original disappeared.',1,'Asked fans'],['both','Launch it as a new drink, and keep the original too.',0,'Added it'],['replace','Replace the original. The tests say it’s better.',-1,'Replaced it']],
   vs:{replace:'Same as Coca-Cola: you replaced the original.',ask:'You asked about feelings, not just taste. Coca-Cola replaced the original.',both:'You kept the original. Coca-Cola replaced it.'},
   E:{replace:'The new taste wins the test. But you’re taking away something people love, not just a flavor.',ask:'Taste tests ask which sip is nicer. You also ask what the drink means to people.',both:'Safer: fans keep their Coke. But two Cokes can split your own sales.'},
   did:'On April 23, 1985, Coca-Cola announced its first recipe change in 99 years. The new taste replaced the old one.',bb:'replace', me:'You ask how customers feel, not just what they taste.'},
- {when:'June 1985',pre:'Fans are furious. Your hotline gets 1,500 calls a day, up from 400. One fan hoards 900 bottles of the old Coke.',q:'What do you do?',
+ {when:'June 1985',pre:'Say you replaced the old Coke too. Fans are furious. Your hotline gets 1,500 calls a day, up from 400. One fan hoards 900 bottles of the old Coke.',q:'How do you answer the angry fans?',
   o:[['hold','Hold firm. People will get used to it.',-1,'Held firm'],['wait','Wait a few months and watch sales.',0,'Waited'],['back','Admit it, and bring back the original fast.',1,'Brought back']],
   vs:{back:'Same as Coca-Cola: you brought it back fast.',hold:'You held firm. Coca-Cola backed down fast.',wait:'You waited. Coca-Cola moved fast.'},
   E:{back:'It’s embarrassing. But fixing a mistake fast stops the damage and wins fans back.',hold:'Being stubborn costs you the fans who love you most.',wait:'Fair, but every week of anger hurts the brand a little more.'},
   did:'On July 11, 1985, just 79 days after the change, the original came back as Coca-Cola Classic.',bb:'back', me:'You fix a mistake fast, even when it’s embarrassing.'},
- {when:'Late 1985',pre:'Now you have two Cokes on the shelf: Classic and the new one.',q:'What do you do with the new one?',
+ {when:'Late 1985',pre:'Say you now have two Cokes on the shelf too: Classic and the new one.',q:'What do you do with the new one?',
   o:[['drop','Drop the new one right away.',0,'Dropped it'],['choose','Keep both, and let customers choose.',1,'Kept both'],['push','Push the new one harder with big ads.',-1,'Pushed it']],
   vs:{choose:'Same as Coca-Cola: you let customers choose.',push:'You pushed the new one. Coca-Cola let customers choose.',drop:'You dropped it. Coca-Cola let customers choose.'},
   E:{choose:'Customers vote with their money. You learn what they really want, without a fight.',push:'You’re arguing with your own fans. That rarely ends well.',drop:'Clean, but you throw away a drink some people do like.'},
@@ -176,15 +176,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Coca-Cola</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1985, Coca-Cola changed its <b>99-year-old recipe</b>.']},
-  {cls:'deep open', lines:['Nearly 200,000 people liked the new taste better. <b>Fans revolted anyway.</b>']},
-  {cls:'deep open', lines:['This is how a better drink <b>lost</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1985, Coca-Cola’s recipe was <b>99 years old</b>.']},
+  {cls:'deep open', lines:['Then nearly <b>200,000 people</b> tasted a new one.']},
+  {cls:'deep open', lines:['This is the story of <b>one small sip</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BOTTLE('26%'), lines:['New Coke'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:CUPS('52%'), kicker:'Early 1985', lines:['You run Coca-Cola.','For 15 years in a row, your lead over Pepsi has been slipping. Your <b>market share</b>, your slice of all cola sales, keeps shrinking.','And in Pepsi’s famous blind taste tests, more people pick Pepsi.']},
+  {cls:'cream', art:CUPS('52%'), kicker:'Early 1985', lines:['You run Coca-Cola.','For 15 years in a row, your lead over Pepsi has been slipping. Your <b>market share</b>, your slice of all cola sales, keeps shrinking.','And in Pepsi’s famous blind taste tests, where nobody sees the label, more people pick Pepsi.']},
   {cls:'green', call:0},
-  {cls:'cream', art:PHONEBELL('46%'), kicker:'Spring 1985', lines:['Pepsi celebrates.','Pepsi gives its staff a day off and runs newspaper ads saying “the other guy just blinked.”','Then the angry calls start coming in.']},
+  {cls:'cream', art:PHONEBELL('46%'), kicker:'Spring 1985', lines:['Pepsi celebrates.','Pepsi gives its staff a day off and runs newspaper ads saying “the other guy just blinked.”','Then Coca-Cola’s phones start ringing. The callers are angry.']},
   {cls:'green', call:1},
-  {cls:'cream', art:TWO('34%'), kicker:'July 1985', lines:['The real thing is back.','Two days after the news, your hotline gets 31,600 calls. Fans are thrilled.','That’s <b>brand loyalty</b>: sticking with a product because it means something to you.']},
+  {cls:'cream', art:TWO('34%'), kicker:'July 1985', lines:['The real thing is back.','Two days after the news, Coca-Cola’s hotline gets 31,600 calls. Fans are thrilled.','That’s <b>brand loyalty</b>: sticking with a product because it means something to you.']},
   {cls:'green', call:2},
   {cls:'cream', art:BOTTLE('22%'), kicker:'The real story', lines:['The mistake made Coke stronger.','Coca-Cola Classic quickly became the top cola again. The new recipe, later renamed Coke II, faded away.','Coca-Cola’s boss later called it an example of “taking intelligent risks.”']},
   {cls:'amber last', lesson:true},

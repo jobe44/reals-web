@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Dec 1962',pre:'Berkshire’s shares sell for $7.50. Its working capital is worth $10.25 a share.',q:'What do you do?',
+ {when:'Dec 1962',pre:'Berkshire’s shares sell for $7.50. Its working capital is worth $10.25 a share.',q:'How big do you bet on Berkshire?',
   o:[['buy','Buy some shares, and sell when the price catches up.',1,'Bought'],['big','Buy as much as you can, and take over.',-1,'Took control'],['skip','Skip it. Textiles are a dying business.',0,'Skipped']],
   vs:{buy:'Same as Buffett: you bought it cheap.',big:'You went for control. Buffett just bought a slice.',skip:'You skipped it. Buffett bought cheap shares.'},
   E:{buy:'You pay less than the company’s quick cash is worth. Buffett compared it to a cigar butt with one free puff left.',big:'You tie your money to a business that shrinks every year.',skip:'Safe. But you miss a cheap deal with a clear way to profit.'},
   did:'Buffett’s fund bought its first Berkshire shares in December 1962, at $7.50 each.',bb:'buy', me:'You spot a bargain and keep the bet small.'},
- {when:'May 1964',pre:'Berkshire’s boss, Seabury Stanton, asks your price. You say $11.50, and he agrees. Then the official letter arrives: $11.375, one-eighth of a dollar less.',q:'How do you react?',
+ {when:'May 1964',pre:'Say you own shares too. Berkshire’s boss, Seabury Stanton, asks your price. You say $11.50. He agrees. Then the official letter arrives: $11.375, one-eighth of a dollar less.',q:'How do you react?',
   o:[['revenge','Refuse, buy more, and take over the company.',-1,'Revenge'],['sell','Sell anyway. You still make about 50% on your first shares.',1,'Sold'],['wait','Hold your shares and wait for a better offer.',0,'Waited']],
   vs:{sell:'You took the profit. Buffett took it personally.',wait:'You stayed calm. Buffett went for revenge.',revenge:'Same as Buffett: you went for revenge.'},
   E:{sell:'One-eighth of a dollar is tiny. You lock in a great profit and move on.',wait:'Calm. But your money stays stuck in a shrinking business.',revenge:'It feels good. But now your money is tied to a failing mill, because you were angry.'},
@@ -178,15 +178,15 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Buffett</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1964, Warren Buffett got angry over <b>one-eighth</b> of a dollar.']},
-  {cls:'deep open', lines:['He later guessed that moment cost <b>about $200 billion</b>.']},
-  {cls:'deep open', lines:['This is how a grudge became <b>the costliest</b> mistake.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 1962, Warren Buffett spotted <b>a bargain</b>.']},
+  {cls:'deep open', lines:['Then came a price that was off by <b>one-eighth</b> of a dollar.']},
+  {cls:'deep open', lines:['This is the story of <b>one letter</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:MILL('46%'), lines:['The Revenge Buy'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:GAP, kicker:'December 1962', lines:['You’re Warren Buffett, 32, running a small investment fund.','You spot Berkshire Hathaway, a struggling textile maker. Its <b>working capital</b>, the cash and short-term assets left after short-term bills, is worth more per share than the share price.']},
+  {cls:'cream', art:GAP, kicker:'December 1962', lines:['You’re Warren Buffett, 32, running a small investment fund.','You spot Berkshire Hathaway, a struggling textile maker. And something odd. Its <b>working capital</b>, the cash and short-term assets left after short-term bills, is worth more per share than the share price.']},
   {cls:'green', call:0},
-  {cls:'cream', art:BUYBACK('62%'), kicker:'1962–1964', lines:['Your plan is working.','Berkshire keeps closing mills and using some of the cash to buy back its own shares. That’s a <b>buyback</b>.','Now it plans a <b>tender offer</b>: a set price to buy shares back from owners like you.']},
+  {cls:'cream', art:BUYBACK('62%'), kicker:'1962–1964', lines:['Buffett’s plan is working.','Berkshire keeps closing mills and using some of the cash to buy back its own shares. That’s a <b>buyback</b>.','Now it plans a <b>tender offer</b>: a set price to buy shares back from owners like him.']},
   {cls:'green', call:1},
-  {cls:'deep', art:MILL('46%'), kicker:'1965', lines:['The real Buffett takes over.','Taking <b>control</b> means owning enough shares to run the company. Now Berkshire’s problems are his problems: a failing mill.']},
+  {cls:'deep', art:MILL('46%'), kicker:'1965', lines:['Buffett takes over.','Taking <b>control</b> means owning enough shares to run the company. Now Berkshire’s problems are his. And the mill is failing.']},
   {cls:'green', call:2},
   {cls:'cream', art:COINS('46%'), kicker:'The real story', lines:['The mistake became a giant.','Buffett kept the mills going for about 20 years. Meanwhile, he used Berkshire to buy great businesses.','He ran it for 60 years. By the time he stepped down at the end of 2025, Berkshire was worth over $1 trillion.']},
   {cls:'amber last', lesson:true},

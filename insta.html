@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'April 2012',pre:'Instagram has about 30 million users, 13 employees and no revenue. Its price to sell to you: about $1 billion.',q:'What do you do?',
+ {when:'April 2012',pre:'Instagram has about 30 million users, 13 employees, and no money coming in. The price: about $1 billion.',q:'What’s Instagram worth to you?',
   o:[['build','Build your own photo app instead.',-1,'Built your own'],['wait','Wait a year and see if it keeps growing.',0,'Waited'],['buy','Buy it now for $1 billion.',1,'Bought it']],
   vs:{buy:'Same as Facebook: you bought it.',build:'You built your own. Facebook bought Instagram.',wait:'You waited. Facebook moved fast and bought it.'},
   E:{buy:'A huge price for an app with no revenue. But you get millions of phone users, and a fast-growing rival stops being a rival.',build:'You save money. But copying a hit is hard, and users already love Instagram.',wait:'Fair, but risky. Others want Instagram too, and every month the price could rise.'},
   did:'Facebook agreed to buy Instagram for about $1 billion in cash and shares. It was its biggest deal by far.',bb:'buy', me:'You see what a fast-growing rival could become.'},
- {when:'Later in 2012',pre:'You own Instagram now. You can keep it as its own app, or fold it into Facebook.',q:'What do you do with it?',
+ {when:'Later in 2012',pre:'Say you own Instagram too. You can keep it as its own app, or fold it into Facebook.',q:'What happens to the app now?',
   o:[['link','Keep the app, but make users log in with Facebook.',0,'Forced logins'],['free','Let Instagram run as its own app, with its own team.',1,'Kept it separate'],['merge','Merge it into the Facebook app.',-1,'Merged it']],
   vs:{free:'Same as Facebook: you let Instagram be Instagram.',merge:'You merged it. Facebook kept Instagram separate.',link:'You tied it to Facebook. Facebook kept Instagram separate.'},
   E:{free:'Users came for Instagram, not Facebook. Keeping what they love keeps them coming back.',merge:'You save work, but you risk losing the very users you paid $1 billion for.',link:'A middle way. But some users may leave rather than link their accounts.'},
   did:'Facebook promised to build and grow Instagram as its own app, and kept it separate.',bb:'free', me:'You protect what users love.'},
- {when:'2013',pre:'Instagram still makes no money, and you paid a fortune for it.',q:'How do you start earning?',
+ {when:'2013',pre:'You paid a fortune for Instagram. And it still makes no money.',q:'How do you start earning?',
   o:[['careful','Add a few labelled ads from big brands, slowly.',1,'Careful ads'],['flood','Fill the feed with ads to earn your money back fast.',-1,'Flood of ads'],['fee','Charge every user a monthly fee.',0,'Monthly fee']],
   vs:{careful:'Same as Facebook: you started ads carefully.',flood:'You went heavy on ads. Facebook started carefully.',fee:'You charged users. Facebook chose careful ads.'},
   E:{careful:'Some users grumble, but most stay. You start earning without breaking what people love.',flood:'Fast money. But annoyed users may leave, and users are what you paid for.',fee:'Some will pay. But many may switch to free apps.'},
@@ -181,17 +181,17 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Facebook</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2012, Facebook paid $1 billion for an app with <b>13 employees</b>.']},
-  {cls:'deep open', lines:['The app had never made a <b>single dollar</b>.']},
-  {cls:'deep open', lines:['This is how a tiny app <b>changed hands</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['In 2012, one photo app had just <b>13 employees</b>.']},
+  {cls:'deep open', lines:['It had never made a <b>single dollar</b>.']},
+  {cls:'deep open', lines:['This is the story of a very <b>big price tag</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:CAMERA('46%'), lines:['The $1 Billion Photo App'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:PHONE('24%'), kicker:'Spring 2012', lines:['You run Facebook.','People are moving from computers to phones. And a photo app called Instagram is exploding.','Its new Android app gets more than 1 million downloads in 12 hours.','Facebook itself is worth about $104 billion.']},
+  {cls:'cream', art:PHONE('24%'), kicker:'Spring 2012', lines:['You run Facebook.','People are moving from computers to phones. And a photo app called Instagram is exploding.','Its new Android app gets more than 1 million downloads. In 12 hours.','Facebook itself is worth about $104 billion.']},
   {cls:'green', call:0},
-  {cls:'cream', art:TAG, kicker:'April 2012', lines:['Twice the price in a week.','Days before your deal, investors put Instagram’s <b>valuation</b>, what a company is judged to be worth, at $500 million.','Your offer doubles it. Critics call it a huge price for an app with no profits.']},
+  {cls:'cream', art:TAG, kicker:'April 2012', lines:['Twice the price in a week.','Days before Facebook’s deal, investors put Instagram’s <b>valuation</b>, what a company is judged to be worth, at $500 million.','Facebook’s offer doubles it. Critics call it a huge price for an app with no profits.']},
   {cls:'green', call:1},
   {cls:'cream', art:ZERO('52%'), kicker:'2012–2013', lines:['Instagram keeps growing.','But it still has no <b>revenue</b>: no money coming in from customers or advertisers.','Turning users into money is called <b>monetizing</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', art:USERS, kicker:'The real story', lines:['Later, Fortune called it one of the smartest deals in tech.','Facebook’s own shares fell after its IPO, so the final price was about $715 million.','Instagram grew past 2 billion users. In 2019, it reportedly made about $20 billion from ads.']},
+  {cls:'cream', art:USERS, kicker:'The real story', lines:['Later, Fortune called it one of the smartest deals in tech.','Facebook’s own shares fell after its IPO, its first sale of shares to the public. So the final price was about $715 million.','Instagram grew past 2 billion users. In 2019, it reportedly made about $20 billion from ads.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
