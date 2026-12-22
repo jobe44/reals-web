@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Price War</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Road to China</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{alone:'Same as Uber: you tried to outspend them.',partner:'You beat Uber: you joined a local.',skip:'You stayed out. Uber went in to outspend them.'},
   E:{alone:'Locals know the market, and have rich backers.',partner:'You get local know‑how, instead of a war.',skip:'Safe, but you miss a huge market.'},
   did:'Uber went in to outspend the locals.',bb:'alone', me:'You team up where locals are strong.'},
- {when:'Feb 2016',pre:'You’re losing about $1 billion a year in China, and you’re still far behind.',q:'What do you do?',
+ {when:'Feb 2016',pre:'Say you went in too. You’re losing about $1 billion a year in China. And you’re still far behind.',q:'How do you play China now?',
   o:[['talks','Quietly open talks with your rival.',1,'Opened talks'],['spend','Raise more money, and keep spending to catch up.',-1,'Kept spending'],['focus','Cut back to a few cities you can win.',0,'Cut back']],
   vs:{talks:'You beat Uber: you opened talks early.',spend:'Same as Uber: you kept spending.',focus:'You cut back. Uber kept spending.'},
   E:{talks:'You look for a way out before losing more.',spend:'More cash, same gap. The losses keep growing.',focus:'Smaller losses, but your rival still rules.'},
   did:'Uber kept spending for months.',bb:'spend', me:'You stop a costly fight early.'},
- {when:'Summer 2016',pre:'Your rival just raised over $7 billion, including $1 billion from Apple.',q:'What now?',
+ {when:'Summer 2016',pre:'Say you kept spending too. Your rival just raised over $7 billion, including $1 billion from Apple.',q:'What happens to your China business?',
   o:[['fight','Fight on. Raise even more, and keep going.',-1,'Fought on'],['close','Shut down in China, and walk away.',0,'Walked away'],['sell','Sell your China business to them, for a share.',1,'Sold for a share']],
   vs:{fight:'You fought on. Uber made a deal.',close:'You walked away. Uber made a deal.',sell:'Same as Uber: you sold for a share.'},
   E:{fight:'More billions, against a rival that won’t quit.',close:'The losses stop, but you leave with nothing.',sell:'The losses stop, and you own a piece of the winner.'},
@@ -180,17 +180,17 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Uber</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In China, two ride apps fought a war with <b>cheap rides</b>.']},
-  {cls:'deep open', lines:['One was losing about <b>$1 billion</b> a year.']},
-  {cls:'deep open', lines:['Now <b>you</b> run the fight.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:CARS2('30%'), lines:['Price War'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['In 2014, a ride app with lots of cash looked at <b>China</b>.']},
+  {cls:'deep open', lines:['Local ride apps were <b>already big</b> there.']},
+  {cls:'deep open', lines:['This is the story of <b>one huge market</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:CARS2('30%'), lines:['The Road to China'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:CITYM('28%'), kicker:'San Francisco, 2014', lines:['You run Uber, the fast‑growing ride app, with lots of investor cash.','Your next target: <b>China</b>, home to some of the world’s biggest cities.'], chips:['🚗 Ride app','💰 Investor cash','🏙️ Huge cities'], chipsLabel:'What you have'},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:SUBS('30%'), kicker:'Money word', lines:['To win riders and drivers, both sides pay out <b>subsidies</b>.','A subsidy is money you pay to make something cheaper, like bonuses for drivers and discounts for riders.']},
   {cls:'cream', fx:'buzz', art:GIANTS('28%'), kicker:'2015', lines:['China’s two biggest local apps join forces. The new company is <b>Didi</b>.','It’s backed by China’s internet giants, Alibaba and Tencent.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:SHARE85('30%'), kicker:'Early 2016', lines:['Didi has about <b>85%</b> of China’s private ride bookings.','Uber China has about 8%.']},
-  {cls:'cream', fx:'hum', art:BAGS('28%'), kicker:'May 2016', lines:['Apple invests <b>$1 billion</b> in Didi.','Didi’s war chest is now far bigger than yours.']},
+  {cls:'cream', fx:'hum', art:BAGS('28%'), kicker:'May 2016', lines:['Apple invests <b>$1 billion</b> in Didi.','Didi’s war chest is now far bigger than Uber’s.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:SHAKE('30%'), kicker:'August 2016', lines:['Didi buys Uber China. Uber gets about <b>18%</b> of Didi’s value, and Didi invests $1 billion in Uber.','The war had cost Uber over $2 billion in two years.']},
   {cls:'green', art:STAKEUP('30%'), kicker:'The real story', lines:['When Didi listed its shares in 2021, Uber’s stake was worth about <b>$8.1 billion</b>.','Uber lost the war, but owned a piece of the winner.']},
