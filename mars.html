@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Secret Partner</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Chocolate Runs Short</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -142,7 +142,7 @@ const CALLS=[
   vs:{army:'Same as Mars: you sold to soldiers.',treat:'You went fancy. Mars sold to soldiers.',shops:'You chose shops. Mars sold to soldiers.'},
   E:{army:'A huge buyer, and millions of new fans.',treat:'Small sales, in hard times.',shops:'Good, but sugar is short at home.'},
   did:'During the war, M&M’s went to soldiers.',bb:'army', me:'You find the biggest buyer.'},
- {when:'1949',pre:'The war is over, and you no longer need Hershey’s chocolate.',q:'What do you do?',
+ {when:'1949',pre:'Say you took a partner too. The war is over. And you no longer need Hershey’s chocolate.',q:'What happens to your partnership?',
   o:[['sell','Sell the whole business to Hershey.',-1,'Sold to Hershey'],['buyout','Buy out Murrie’s share, and go it alone.',1,'Bought him out'],['keep','Keep him on as your partner for good.',0,'Kept partner']],
   vs:{sell:'You sold out. Mars bought his partner out.',buyout:'Same as Mars: you bought him out.',keep:'You kept your partner. Mars bought him out.'},
   E:{sell:'Cash now, but you lose your best idea.',buyout:'Now the whole business is yours.',keep:'Friendly, but you share every decision.'},
@@ -284,15 +284,15 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['Chocolate was about to <b>run short</b>.']},
   {cls:'deep open', lines:['He had a new sweet, and <b>big plans</b>.']},
-  {cls:'deep open', lines:['This is how one sweet <b>beat the shortage</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:D_CANDY('30%'), lines:['The Secret Partner'], small:'A Reals story · 90 seconds'},
+  {cls:'deep open', lines:['This is the story of <b>Forrest Mars</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:D_CANDY('30%'), lines:['Chocolate Runs Short'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:E_MAP('28%'), kicker:'New Jersey, 1940', lines:['You’re Forrest Mars. In Europe, you saw sugar-coated chocolate that <b>doesn’t melt</b> easily.','You want to make it in America.'], chips:['🍬 New idea','🌍 War coming'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:D_PIE('30%'), kicker:'Money word', lines:['A <b>stake</b> is a share of a business.','A 20% stake means you own one fifth of it.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'1941', lines:['The deal brings <b>Hershey chocolate</b>, money and know-how.','You name the sweet after you both: M&M, for Mars and Murrie.']},
+  {cls:'deep', fx:'thud', art:D_PIE('30%'), kicker:'Money word', lines:['A <b>stake</b> is a share of a business.','A 20% stake means you own one fifth of it.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'1941', lines:['The deal brings <b>Hershey chocolate</b>, money and know-how.','Mars names the sweet after them both: M&M, for Mars and Murrie.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_FLAG('28%'), kicker:'The war years', lines:['Soldiers carry M&M’s <b>around the world</b>.','When they come home, they still want them.']},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'After the war', lines:['Rationing ends. Chocolate is <b>easy to buy</b> again.','You and Murrie don’t agree on where to take the company.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'After the war', lines:['Rationing ends. Chocolate is <b>easy to buy</b> again.','Mars and Murrie don’t agree on where to take the company.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'Today', lines:['M&M’s are sold in more than <b>100 countries</b>.','Mars becomes one of Hershey’s biggest rivals.']},
   {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['His partner gave him what he lacked: <b>chocolate</b>.','When the need was gone, he took back full control.']},
