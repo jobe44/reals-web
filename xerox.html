@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Mouse That Got Away</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Office of the Future</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -136,12 +136,12 @@ const CALLS=[
   vs:{ship:'You made a product. Xerox kept the Alto inside.',simpler:'You went simpler. Xerox kept the Alto inside.',lab:'Same as Xerox: you kept it inside.'},
   E:{ship:'It’s early and expensive. But you’d own the idea before anyone else.',simpler:'Slower, but a cheaper machine could reach far more people.',lab:'Copiers make you rich today. But an idea kept in a lab earns nothing.'},
   did:'Xerox never sold the Alto. About 2,000 were built, for its own staff and for universities.',bb:'lab', me:'You get great ideas out the door.'},
- {when:'Late 1979',pre:'Apple, a fast-growing young computer maker, will sell you 100,000 shares at $10.50 each, about $1 million. In return, Steve Jobs wants a tour of your lab.',q:'What do you do?',
+ {when:'Late 1979',pre:'Apple, a fast-growing computer maker, offers you 100,000 of its shares at $10.50 each, about $1 million. The catch: its co-founder, Steve Jobs, wants a tour of your lab.',q:'What do you do?',
   o:[['no','Say no. Apple is too small to matter.',-1,'Said no'],['both','Buy the shares, and give the tour.',0,'Gave tour'],['licence','Buy the shares, but Apple pays a licence for any ideas it uses.',1,'Licence']],
   vs:{licence:'You asked for a licence. Xerox just gave the tour.',both:'Same as Xerox: you bought and gave the tour.',no:'You said no. Xerox bought and gave the tour.'},
   E:{licence:'You get the shares, plus a fee if your ideas end up in Apple’s products.',both:'You get a bargain stake in Apple. But a rival sees what your lab can do.',no:'You skip a bargain stake in one of the fastest-growing companies around.'},
   did:'Xerox bought the shares. In December 1979, Steve Jobs and his team got their tour.',bb:'both', me:'You protect what you invent.'},
- {when:'Early 1981',pre:'Your office computer, the Star, is ready. It has the mouse, windows and icons, plus networking and laser printing.',q:'How do you sell it?',
+ {when:'Early 1981',pre:'Your office computer, the Star, is ready: mouse, windows and icons, plus networking and laser printing. Now it has to sell.',q:'How do you sell it?',
   o:[['cheap','Make a cheaper, simpler version that lots of offices can afford.',1,'Cheaper'],['wait','Hold it back until it’s cheaper to build.',0,'Waited'],['premium','Sell the full system to big companies at $16,595 a desk.',-1,'Top price']],
   vs:{cheap:'You went cheaper. Xerox charged $16,595 a desk.',wait:'You waited. Xerox launched at $16,595 a desk.',premium:'Same as Xerox: you charged $16,595 a desk.'},
   E:{cheap:'Fewer features, but far more offices can say yes.',wait:'Safer for profits, but every month gives rivals time to catch up.',premium:'Each sale is big, but few offices can afford many desks.'},
@@ -182,14 +182,14 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Xerox</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In 1973, Xerox built a computer with <b>a mouse</b>, windows and icons.']},
-  {cls:'deep open', lines:['<b>Apple and Microsoft</b> made those ideas famous.']},
-  {cls:'deep open', lines:['This is how Xerox <b>gave away</b> the future.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:ALTO('40%'), lines:['The Mouse That Got Away'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:COPIER('40%'), kicker:'1973', lines:['You run Xerox, the copier giant.','Copiers make you a fortune. In 1970, you opened a lab in California called PARC, to invent the office of the future.','Spending money now to invent future products is called <b>R&amp;D</b>: research and development.']},
+  {cls:'deep open', lines:['Nobody else had <b>anything like it</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Xerox</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:ALTO('40%'), lines:['The Office of the Future'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:COPIER('40%'), kicker:'1973', lines:['You run Xerox, the copier giant.','Copiers make you a fortune. But in 1970, you opened a lab in California, PARC, to invent the office of the future.','Spending money now to invent future products is called <b>R&amp;D</b>: research and development.']},
   {cls:'green', call:0},
-  {cls:'cream', art:PRINTER('42%'), kicker:'The 1970s', lines:['A lab full of firsts.','Your lab also invents Ethernet, to link computers together, and the laser printer.','About 2,000 Altos get built, but not one is sold.']},
+  {cls:'cream', art:PRINTER('42%'), kicker:'The 1970s', lines:['A lab full of firsts.','Your lab keeps inventing: Ethernet, to link computers together, and the laser printer.','Then, in 1979, a young company comes knocking.']},
   {cls:'green', call:1},
-  {cls:'cream', art:MOUSE('30%'), kicker:'December 1979', lines:['The tour.','Steve Jobs and his team watch the Alto’s mouse and windows in action.','A year later, in December 1980, Apple goes public.']},
+  {cls:'cream', art:MOUSE('30%'), kicker:'December 1979', lines:['The tour.','Steve Jobs and his team watch the Alto’s mouse and windows in action.','In December 1980, Apple goes public. Meanwhile, your own office computer is almost ready.']},
   {cls:'green', call:2},
   {cls:'cream', art:STAR('44%'), kicker:'April 1981', lines:['The Star arrives.','It’s the first computer sold with a desktop of folders and icons.','But each desk costs $16,595. The same year, IBM launches a much cheaper personal computer, and the Star sells poorly.']},
   {cls:'deep', art:PRICES, kicker:'1983 to 1984', lines:['Others take off.','Apple’s Lisa arrives in 1983 at $9,995. In 1984, the Macintosh brings the mouse and windows to many more people for $2,495.']},

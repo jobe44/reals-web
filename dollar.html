@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1899',pre:'Two lawyers want the right to bottle Coke across most of the country. They’ll buy your syrup at a fixed price.',q:'What do you do?',
+ {when:'1899',pre:'The lawyers want the right to bottle Coke across most of the country, and to buy your syrup at a fixed price.',q:'What do you do?',
   o:[['no','Say no, and keep Coke at the soda fountain, where it sells.',-1,'Said no'],['limit','Say yes, but only for 5 years, even if that scares them off.',1,'Set limits'],['dollar','Give them the rights: they build factories, you sell more syrup.',0,'Sold for $1']],
   vs:{no:'You said no. Coca-Cola sold the rights for $1.',limit:'You set limits. Coca-Cola sold the rights for $1.',dollar:'Same as Coca-Cola: you sold the rights for $1.'},
   E:{no:'Safe, but someone else may build the bottled-drink market.',limit:'They might walk away, but you can change the deal later.',dollar:'Free growth for you, but the price is fixed with no end date.'},
   did:'Asa Candler sold the bottling rights for $1, with a fixed syrup price and no end date.',bb:'dollar', me:'You never sign a deal that can’t change.'},
- {when:'1920',pre:'After World War I, sugar prices soar. You still sell syrup to bottlers at the old fixed price.',q:'What do you do?',
+ {when:'1920',pre:'Your syrup needs lots of sugar, and its price keeps climbing. But bottlers still pay the old fixed price.',q:'What do you do?',
   o:[['talk','Ask bottlers to share the extra cost until prices settle.',1,'Shared the cost'],['cancel','End the old price, since a 20-year-old deal can’t last forever.',-1,'Cancelled it'],['absorb','Keep the old price, and wait for sugar prices to fall again.',0,'Waited']],
   vs:{talk:'You asked to share. Coca-Cola cancelled the old price.',cancel:'Same as Coca-Cola: you cancelled the old price.',absorb:'You waited. Coca-Cola cancelled the old price.'},
   E:{talk:'You keep your partners on your side while you work it out.',cancel:'Fast, but your own partners take you to court.',absorb:'Peace with bottlers, but you lose money on every gallon.'},
@@ -182,14 +182,14 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['A company sold the right to bottle its drink <b>for one dollar</b>.']},
   {cls:'deep open', lines:['It took <b>over 20 years</b>, and a court battle, to fix the deal.']},
-  {cls:'deep open', lines:['This is how a bad deal <b>haunted a company</b> for decades.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Coca-Cola</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:DOLLARBW('26%'), lines:['Sold for a Dollar'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:FOUNT('48%'), kicker:'1899', lines:['You’re Asa Candler, the boss of Coca-Cola.','Coke sells at soda fountains: syrup mixed with fizzy water, poured into a glass.','Two lawyers from Tennessee come to see you.']},
+  {cls:'cream', art:FOUNT('48%'), kicker:'1899', lines:['You’re Asa Candler, the boss of Coca-Cola.','Coke sells at soda fountains: syrup mixed with fizzy water, poured into a glass.','Then two lawyers from Tennessee walk in with an idea.']},
   {cls:'cream', art:PEN('30%'), kicker:'Money words', lines:['Your brand, their business.','A <b>franchise</b> lets someone else run a business with your brand, in their own area, under your rules.']},
   {cls:'green', call:0},
-  {cls:'cream', art:ROW('52%'), kicker:'1900 to 1920', lines:['Bottles everywhere.','In 1900 there were two Coke bottlers. By 1920, there were about 1,000.','They pay the same syrup price as in 1899, with no end date.']},
+  {cls:'cream', art:ROW('52%'), kicker:'1900 to 1920', lines:['Bottles everywhere.','In 1900 there were two Coke bottlers. By 1920, there were about 1,000.','They still pay the 1899 syrup price, with no end date. In 1919, Candler sells the company. Then sugar prices soar.']},
   {cls:'green', call:1},
-  {cls:'cream', art:GAVEL2('46%'), kicker:'1920', lines:['The verdict.','A judge rules the 1899 contract never ends. You can’t change the price on your own.']},
+  {cls:'cream', art:GAVEL2('46%'), kicker:'1920', lines:['The verdict.','A judge rules the 1899 contract has no end date. You can’t change the price on your own. So what now?']},
   {cls:'green', call:2},
   {cls:'cream', art:DOLLARB('22%'), kicker:'The real story', lines:['Everywhere.','Bottles took Coke almost anywhere people went. By 1928, bottles outsold soda fountains.','Over the years, the company spent heavily buying back the rights it once sold for $1.']},
   {cls:'amber last', lesson:true},
