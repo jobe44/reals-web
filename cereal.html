@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — Breakfast for Rent</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Air Mattress</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2008',pre:'You’re about $30,000 in debt on credit cards, and there’s no investor money in sight.',q:'What do you do?',
+ {when:'2008',pre:'You’re about $30,000 in debt on credit cards. No investor money in sight.',q:'What do you do?',
   o:[['quit','Shut it down, pay off the debt, and get a normal job.',-1,'Quit'],['stunt','Make a quirky product that gets press, and sell it for cash.',1,'Made a stunt'],['family','Borrow from family to buy a few more months.',0,'Borrowed']],
   vs:{quit:'You quit. Chesky made a stunt.',stunt:'Same as Chesky: you made a stunt.',family:'You borrowed. Chesky made a stunt.'},
   E:{quit:'Safe and sensible, but the idea dies with it.',stunt:'Odd and risky, but it brings cash and attention at once.',family:'More time, but the same problem, and now family money is at risk.'},
   did:'The founders designed election-themed cereals and sold the boxes for $40 each.',bb:'stunt', me:'You find a creative way to stay in the game.'},
- {when:'January 2009',pre:'You pitch Paul Graham, who runs Y Combinator, a famous school that invests in start-ups. He doesn’t get your idea at all.',q:'What do you do?',
+ {when:'January 2009',pre:'You pitch Paul Graham. He runs Y Combinator, a famous school that invests in start-ups. He doesn’t get your idea at all.',q:'What do you do?',
   o:[['proof','Show him proof of how hard you’ll fight, not just the idea.',1,'Showed grit'],['pivot','Offer to change your idea to whatever he thinks is better.',-1,'Pivoted'],['leave','Thank him politely, and leave before you waste his time.',0,'Left']],
   vs:{proof:'Same as Chesky: you showed your grit.',pivot:'You offered to change. Chesky showed his grit.',leave:'You left politely. Chesky showed his grit.'},
   E:{proof:'Investors back people as much as ideas.',pivot:'Eager to please, but it shows you don’t believe in your own idea.',leave:'Polite, but you walk out with nothing.'},
   did:'As the meeting ended, a co-founder handed Graham a box of the cereal, and told him how they’d sold it.',bb:'proof', me:'You show the grit behind the idea.'},
- {when:'March 2020',pre:'A pandemic stops travel around the world. Your revenue drops about 80% in two weeks.',q:'What do you do?',
+ {when:'March 2020',pre:'Eleven years later, a pandemic stops travel around the world. Your revenue crashes about 80% in two weeks.',q:'What do you do?',
   o:[['wait','Keep all staff and spending, and wait for travel to return.',-1,'Waited'],['sell','Sell the company to a bigger travel firm while you still can.',0,'Sold up'],['cut','Cut costs hard, and raise emergency money to survive.',1,'Cut costs']],
   vs:{wait:'You waited it out. Chesky cut costs and raised money.',sell:'You sold up. Chesky cut costs and raised money.',cut:'Same as Chesky: you cut costs and raised money.'},
   E:{wait:'Kind to your team, but the money could run out first.',sell:'Safe for you, but at a crisis price.',cut:'Painful choices, but the company lives to fight on.'},
@@ -149,6 +149,7 @@ const CALLS=[
 const YRS=['Start','2008','2009','2020'];
 const CEREAL=w=>`<svg viewBox="0 0 200 150" width="${w}" aria-hidden="true"><rect x="64" y="16" width="72" height="118" rx="4" fill="#F3A48F" stroke="#13302A" stroke-width="3"/><path d="M64 32 H136" stroke="#13302A" stroke-width="3"/><ellipse cx="100" cy="86" rx="22" ry="16" fill="#F7F2E8" stroke="#13302A" stroke-width="2.5"/><g fill="#F2B33D" stroke="#13302A" stroke-width="1.5"><circle cx="92" cy="84" r="5"/><circle cx="104" cy="80" r="5"/><circle cx="106" cy="92" r="5"/></g><path d="M30 140 H170" stroke="#13302A" stroke-width="3" opacity=".4"/></svg>`;
 const CEREALW=w=>`<svg viewBox="0 0 200 150" width="${w}" aria-hidden="true"><rect x="64" y="16" width="72" height="118" rx="4" fill="#F3A48F" stroke="#13302A" stroke-width="3"/><path d="M64 32 H136" stroke="#13302A" stroke-width="3"/><ellipse cx="100" cy="86" rx="22" ry="16" fill="#F7F2E8" stroke="#13302A" stroke-width="2.5"/><g fill="#F2B33D" stroke="#13302A" stroke-width="1.5"><circle cx="92" cy="84" r="5"/><circle cx="104" cy="80" r="5"/><circle cx="106" cy="92" r="5"/></g></svg>`;
+const AIRMAT=w=>`<svg viewBox="0 0 200 150" width="${w}" aria-hidden="true"><path d="M8 134 H192" stroke="#13302A" stroke-width="3"/><path d="M150 22 a16 16 0 1 0 14 24 a12 12 0 1 1 -14 -24 Z" fill="#F2B33D" stroke="#13302A" stroke-width="2.5" stroke-linejoin="round"/><rect x="22" y="92" width="132" height="36" rx="17" fill="#7FB8C9" stroke="#13302A" stroke-width="3"/><path d="M52 94 V126 M82 94 V126 M112 94 V126" stroke="#13302A" stroke-width="2" opacity=".45"/><rect x="30" y="76" width="44" height="20" rx="9" fill="#F7F2E8" stroke="#13302A" stroke-width="3"/><path d="M154 112 C168 112 170 124 178 124" fill="none" stroke="#13302A" stroke-width="3"/><rect x="172" y="118" width="20" height="14" rx="4" fill="#F3A48F" stroke="#13302A" stroke-width="2.5"/></svg>`;
 const AIRBED=w=>`<svg viewBox="0 0 240 150" width="${w}" aria-hidden="true"><path d="M10 132 H230" stroke="#13302A" stroke-width="3"/><rect x="30" y="96" width="180" height="30" rx="14" fill="#D9EEF0" stroke="#13302A" stroke-width="3"/><path d="M60 96 V126 M100 96 V126 M140 96 V126 M180 96 V126" stroke="#13302A" stroke-width="2" opacity=".4"/><rect x="40" y="80" width="50" height="20" rx="8" fill="#F7F2E8" stroke="#13302A" stroke-width="3"/><path d="M150 40 L180 20 L210 40 V70 H150 Z" fill="#F2B33D" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><rect x="172" y="50" width="16" height="20" fill="#13302A"/></svg>`;
 const CARDS=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><g stroke="#13302A" stroke-width="3"><rect x="40" y="40" width="110" height="68" rx="8" fill="#F3A48F" transform="rotate(-10 95 74)"/><rect x="60" y="50" width="110" height="68" rx="8" fill="#F2B33D" transform="rotate(-2 115 84)"/><rect x="80" y="60" width="110" height="68" rx="8" fill="#7FD49B" transform="rotate(6 135 94)"/></g><path d="M94 86 H160" stroke="#13302A" stroke-width="6" transform="rotate(6 135 94)"/></svg>`;
 const PITCH=w=>`<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><path d="M10 132 H210" stroke="#13302A" stroke-width="3"/><rect x="40" y="90" width="140" height="10" fill="#1F5C46" stroke="#13302A" stroke-width="3"/><path d="M56 100 V132 M164 100 V132" stroke="#13302A" stroke-width="4"/><rect x="120" y="54" width="28" height="36" rx="3" fill="#F3A48F" stroke="#13302A" stroke-width="2.5"/><circle cx="134" cy="72" r="6" fill="#F7F2E8" stroke="#13302A" stroke-width="2"/><path d="M60 40 Q60 24 76 24 H100 Q116 24 116 40 Q116 56 100 56 H84 L72 66 V56 Q60 54 60 40 Z" fill="#F7F2E8" stroke="#13302A" stroke-width="3" stroke-linejoin="round"/><text x="88" y="46" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="18" fill="#13302A">?</text></svg>`;
@@ -180,17 +181,17 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Chesky</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Two broke founders sold <b>boxes of cereal</b> to keep their start-up alive.']},
-  {cls:'deep open', lines:['Twelve years later, it was worth <b>$100 billion</b>.']},
-  {cls:'deep open', lines:['This is how two founders <b>kept the dream</b> alive.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:CEREALW('30%'), lines:['Breakfast for Rent'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', art:AIRBED('50%'), kicker:'2008', lines:['You’re Brian Chesky.','You and two friends run a website where people rent out a spare room, or even an air mattress.','Investors keep saying no. Who would sleep in a stranger’s home?']},
+  {cls:'deep open', lines:['In 2008, two broke founders were <b>$30,000</b> in debt.']},
+  {cls:'deep open', lines:['Twelve years later, their company was worth <b>$100 billion</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Brian Chesky</b>.'], small:'Tap to begin'},
+  {cls:'green', title:true, art:AIRMAT('36%'), lines:['The Air Mattress'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', art:AIRBED('50%'), kicker:'2008', lines:['You’re Brian Chesky.','You and two friends run a website where people rent out a spare room, or even an air mattress.','Investors keep saying no. Who would sleep in a stranger’s home? And the bills keep piling up.']},
   {cls:'green', call:0},
-  {cls:'cream', art:CEREAL('28%'), kicker:'Autumn 2008', lines:['Obama O’s.','During the US election, you design cereal boxes for both candidates: Obama O’s and Cap’n McCain’s.','You sell them for $40 a box, and raise about $30,000.']},
+  {cls:'cream', art:CEREAL('28%'), kicker:'Autumn 2008', lines:['Obama O’s.','During the US election, you design cereal boxes for both candidates: Obama O’s and Cap’n McCain’s.','You sell them for $40 a box, and raise about $30,000. Then you get a meeting that could change everything.']},
   {cls:'green', call:1},
-  {cls:'cream', art:SEED('42%'), kicker:'2009', lines:['A first yes.','Y Combinator takes you in. A few months later, the top investor Sequoia puts in about $600,000.','That early money is called <b>seed funding</b>: cash that helps a young company grow, in return for a share of it.']},
+  {cls:'cream', art:SEED('42%'), kicker:'2009', lines:['A first yes.','Y Combinator takes your company, Airbnb, in. A few months later, the top investor Sequoia puts in about $600,000.','That early money is called <b>seed funding</b>: cash that helps a young company grow, in return for a share of it.']},
   {cls:'green', call:2},
-  {cls:'cream', art:BELL('48%'), kicker:'The real story', lines:['Airbnb.','Your company, Airbnb, survived the pandemic. In December 2020 it went public, and was worth over $100 billion on its first day.','It all started with a few air mattresses, and a lot of cereal.']},
+  {cls:'cream', art:BELL('48%'), kicker:'The real story', lines:['Through the storm.','Airbnb survived the pandemic. In December 2020 it went public, and was worth over $100 billion on its first day.','It all started with a few air mattresses, and a lot of cereal.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

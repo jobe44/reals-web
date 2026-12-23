@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'January 2007',pre:'Apple’s new phone has no keyboard.',q:'What do you do?',
+ {when:'January 2007',pre:'Apple’s new phone has no keyboard. Just a big glass screen.',q:'What do you do?',
   o:[['dismiss','Stay the course. Business users want keyboards.',-1,'Stayed the course'],['copy','Add a touchscreen to your next phone, fast.',0,'Copied fast'],['study','Start a new touchscreen phone from scratch, even if it takes years.',1,'Built a new phone']],
   vs:{dismiss:'Same as BlackBerry: you didn’t see the iPhone as a threat.',copy:'You reacted. BlackBerry didn’t, at first.',study:'You spotted the threat BlackBerry waved away.'},
   did:'Its bosses called the iPhone just one more phone, and stayed the course.',bb:'dismiss', E:{dismiss:'Your business users stay happy. But new buyers start wanting the internet in their pocket.',copy:'A touchscreen on old software looks new. Underneath, it’s the same old phone.',study:'No panic. You start building something better. It takes years, but it follows where customers are going.'}, skill:'Reading a rival', me:'You take a new rival seriously.'},
@@ -169,12 +169,12 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 2016, BlackBerry stopped making <b>its own phones</b>.']},
   {cls:'deep open', lines:['Eight years earlier, it was worth <b>$83 billion</b>.']},
-  {cls:'deep open', lines:['This is the morning it started to <b>go wrong</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>BlackBerry</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:BB('38%',true), lines:['The Keyboard King'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:BB('34%'), kicker:'January 2007', lines:['You run BlackBerry.','Bosses everywhere are hooked on it. They call it <b>CrackBerry</b>, a US dictionary’s 2006 Word of the Year.'], chips:['✉ Email anywhere','⌨ A real keyboard','🔒 Top security'], chipsLabel:'What made you #1'},
-  {cls:'cream', fx:'buzz', art:`<div class="vs">${BB('100%')}<span>vs</span>${GLASS('100%')}</div>`, kicker:'San Francisco, the same month', lines:['Steve Jobs walks on stage and holds up a new phone.','It has <b>no keyboard</b>.']},
+  {cls:'cream', fx:'hum', art:BB('34%'), kicker:'January 2007', lines:['You run BlackBerry.','Bosses everywhere are hooked. They call it <b>CrackBerry</b>, a US dictionary’s 2006 Word of the Year. Then a rival walks on stage.'], chips:['✉ Email anywhere','⌨ A real keyboard','🔒 Top security'], chipsLabel:'What made you #1'},
+  {cls:'cream', fx:'buzz', art:`<div class="vs">${BB('100%')}<span>vs</span>${GLASS('100%')}</div>`, kicker:'San Francisco, the same month', lines:['Apple’s Steve Jobs walks on stage and holds up a new phone: the iPhone.','It has <b>no keyboard</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', art:APPS('30%'), kicker:'July 2008', lines:['Apple opens the App Store: <b>500 apps</b> on day one.','10 million downloads in 3 days. People start choosing a phone for its apps, not its keyboard.']},
+  {cls:'cream', art:APPS('30%'), kicker:'July 2008', lines:['Apple opens the App Store: <b>500 apps</b> on day one.','10 million downloads in 3 days. People start choosing a phone for its apps, not its keyboard. Then a giant phone network calls you.']},
   {cls:'green', call:1},
   {cls:'cream', art:BUGS('34%'), kicker:'November 2008', lines:['The Storm arrives in time for Christmas. It’s full of bugs.','It looked new, but the software inside was built for keyboards. One of BlackBerry’s two bosses later said nearly every Storm sold had to be replaced.']},
   {cls:'green', art:MONEY, kicker:'The year to February 2011', lines:['And yet the money keeps pouring in: a record <b>$19.9 billion</b> in one year.','In 2010, BlackBerry is still the top-selling smartphone brand in America. Nothing looks wrong.']},
