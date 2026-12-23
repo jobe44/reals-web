@@ -137,14 +137,14 @@ const CALLS=[
   E:{move:'The hype stays hot, but four months is very little time.',small:'Less glamour, but a promise you can keep.',delay:'Awkward, but time to build it right.'},
   did:'He moved to a bare site, same dates.',bb:'move', me:'You buy time instead of breaking promises.'},
  {when:'Spring 2017',pre:'The date is getting close. The luxury villas aren’t built, and money is running short.',q:'What do you tell ticket buyers?',
-  o:[['truth','Say the villas aren’t ready, and offer refunds.',1,'Told the truth'],['sell','Keep promoting it as luxury, and keep selling.',-1,'Kept selling'],['cut','Quietly cut the guest list, and say nothing yet.',0,'Cut quietly']],
-  vs:{truth:'You beat McFarland: you told the truth.',sell:'Same as McFarland: you kept selling.',cut:'You cut quietly. McFarland kept selling.'},
-  E:{truth:'Some will ask for refunds, but nobody is fooled.',sell:'More money now, and a bigger fall later.',cut:'Fewer people hurt, but the promise is still false.'},
+  o:[['truth','Say there are no villas yet, and offer refunds.',1,'Told the truth'],['sell','Nothing yet. You need the sales to build it.',-1,'Kept selling'],['hint','Say that plans have changed, with news to follow.',0,'Dropped a hint']],
+  vs:{truth:'You beat McFarland: you told the truth.',sell:'Same as McFarland: you kept selling.',hint:'You dropped a hint. McFarland kept selling.'},
+  E:{truth:'Half of them could ask for their money, and you’re short of it. But nobody’s fooled.',sell:'It’s true, you do. But every new ticket is one more promise to break.',hint:'It’s a small warning. But it leaves out the part that they need to know.'},
   did:'Fyre kept promoting “limited” tickets.',bb:'sell', me:'You tell buyers the truth early.'},
  {when:'27 April 2017',pre:'This is it. Guests are heading for their planes. On the island, there are tents, not villas.',q:'What happens to your guests?',
-  o:[['warn','Fly them in, but warn them honestly first.',0,'Warned them'],['fly','Fly them in, and fix things when they land.',-1,'Flew them in'],['stop','Cancel now, before anyone flies, and refund everyone.',1,'Cancelled']],
+  o:[['warn','Tell them about the tents, and let them choose.',0,'Warned them'],['fly','Fly them in, and work all night to fix it.',-1,'Flew them in'],['stop','Cancel it now, while they’re at the airport.',1,'Cancelled']],
   vs:{warn:'You warned them. McFarland flew them in.',fly:'Same as McFarland: you flew them in.',stop:'You beat McFarland: you cancelled.'},
-  E:{warn:'Honest, but people still land in a mess.',fly:'No awkward call today, but guests arrive to chaos.',stop:'Brutal, but nobody gets stranded.'},
+  E:{warn:'It’s honest. But the ones who come still land in a mess.',fly:'You might fix some of it. But you can’t build villas in one night.',stop:'It could ruin you by lunchtime. But nobody gets stranded.'},
   did:'The planes kept landing.',bb:'fly', me:'You stop before people get hurt.'}];
 const YRS=['Start','Early','Spring','April'];
 const PALMF=w=>`<svg viewBox="0 0 160 220" width="${w}" aria-hidden="true"><path d="M4 176 Q24 166 44 176 T84 176 T124 176 T164 176 V220 H4 Z" fill="#7FB8C9" stroke="#13302A" stroke-width="4"/><path d="M30 178 Q80 150 130 178 Z" fill="#E2D6A8" stroke="#13302A" stroke-width="4"/><path d="M70 166 Q64 110 84 60" stroke="#C98B5B" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#7FD49B" stroke="#13302A" stroke-width="4" stroke-linejoin="round"><path d="M84 60 Q60 40 34 56 Q60 54 84 60 Z"/><path d="M84 60 Q108 36 134 50 Q108 52 84 60 Z"/><path d="M84 60 Q90 30 76 16 Q80 40 84 60 Z"/></g><path d="M112 110 l6 -10 l6 10 l-6 10 Z" fill="#F2B33D" stroke="#13302A" stroke-width="3"/><path d="M132 92 l4 -7 l4 7 l-4 7 Z" fill="#F3A48F" stroke="#13302A" stroke-width="3"/></svg>`;

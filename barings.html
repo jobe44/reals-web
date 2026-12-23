@@ -132,14 +132,14 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'July 1992',pre:'A new teammate sells 20 contracts instead of buying them. The mistake costs £20,000. And nobody else has noticed.',q:'What happens to the mistake?',
-  o:[['hide','Park it in a quiet error account, and fix it later.',-1,'Hid it'],['tell','Report it to London today, and explain the error.',1,'Told London'],['win','Make a quick trade to win it back, then tell London.',0,'Won it back']],
+  o:[['hide','Put it in the error account, and sort it out later.',-1,'Hid it'],['tell','Tell London today, even if someone gets fired.',1,'Told London'],['win','Win it back with one trade, then tell London.',0,'Won it back']],
   vs:{hide:'Same as Leeson: you hid it.',tell:'You beat Leeson: you told London.',win:'You traded first. Leeson hid it.'},
-  E:{hide:'No awkward call today, but now there’s a secret.',tell:'An awkward call, but nothing to hide.',win:'Might work, but you risk more to fix it.'},
+  E:{hide:'That’s what the account’s for. But if nobody ever looks there, it’s a secret.',tell:'It’s a hard call to make. But a small mistake stays small.',win:'It might work. But you risk more to fix it.'},
   did:'Leeson hid it in error account 88888.',bb:'hide', me:'You own mistakes while they’re small.'},
  {when:'Late 1994',pre:'Say you’re hiding those losses too. The hole needs cash, fast. And London still thinks your Japan bets are making a fortune.',q:'How do you deal with the hole?',
-  o:[['slow','Try to win it back slowly, with small, careful trades.',0,'Small trades'],['calm','Sell options that pay you now, if Japan’s market stays calm.',-1,'Bet calm'],['confess','Tell London everything, before it gets any bigger.',1,'Confessed']],
+  o:[['slow','Win it back slowly, with small, careful trades.',0,'Small trades'],['calm','Sell options that pay you now, if Japan stays calm.',-1,'Bet on calm'],['confess','Tell London, and face what happens to you.',1,'Confessed']],
   vs:{slow:'You went slow. Leeson bet on calm.',calm:'Same as Leeson: you bet on calm.',confess:'You beat Leeson: you confessed.'},
-  E:{slow:'Safer, but the hole stays hidden and keeps costing.',calm:'Quick cash, but a shock could cost a fortune.',confess:'Painful, but the bank can still fix it.'},
+  E:{slow:'It’s safer. But the hole stays hidden, and it keeps costing.',calm:'It’s quick cash, and Japan’s been calm. But one shock could cost a fortune.',confess:'You’ll lose your job, or worse. But the bank can still fix it.'},
   did:'He sold options betting Japan’s market stays calm.',bb:'calm', me:'You come clean before it grows.'},
  {when:'Jan 1995',pre:'Days after the earthquake, Japan’s market is sliding. And your bets are losing.',q:'What happens to your Japan bets?',
   o:[['cut','Close the bets now, and take the loss.',1,'Cut'],['hedge','Keep the bets, but buy protection from bigger falls.',0,'Hedged'],['more','Buy far more, betting Japan bounces back.',-1,'Doubled']],
