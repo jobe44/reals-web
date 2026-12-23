@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Great Khan</title><link rel="stylesheet" href="fonts.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reals — The Shah’s Mistake</title><link rel="stylesheet" href="fonts.css"><style>
 
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1206',pre:'The tribes now follow you, but they still fight each other. You need one army.',q:'How do you build it?',
-  o:[['clans','Keep each clan together under its own chief.',0,'Kept clans'],['family','Give the top jobs to your own family.',-1,'Family first'],['merit','Mix the clans, and promote people by skill.',1,'Promoted by skill']],
-  vs:{clans:'You kept the clans. Genghis mixed them.',family:'You chose family. Genghis promoted by skill.',merit:'Same as Genghis: you promoted by skill.'},
-  E:{clans:'Familiar, but old rivals stay rivals.',family:'Loyal at first, but talent goes elsewhere.',merit:'Old feuds fade, and the best people rise.'},
-  did:'He mixed the tribes and promoted by skill.',bb:'merit', me:'You promote people for what they can do.'},
- {when:'1219',pre:'Before you ride to war, your two eldest sons get into a fistfight over who should rule after you.',q:'Who do you name as your heir?',
-  o:[['eldest','Your eldest son, as tradition says.',0,'The eldest'],['calm','Your third son, Ögedei, a steady leader.',1,'The steady one'],['fighter','Your second son, the toughest fighter.',-1,'The fighter']],
-  vs:{eldest:'You chose the eldest. Genghis chose Ögedei.',calm:'Same as Genghis: you chose Ögedei.',fighter:'You chose the fighter. Genghis chose Ögedei.'},
-  E:{eldest:'Tradition, but his brother has said he won’t accept him.',calm:'Both brothers can live with him, so the empire holds.',fighter:'Tough, but the family may split in two.'},
-  did:'He named his third son, Ögedei.',bb:'calm', me:'You pick the leader everyone can follow.'},
- {when:'1219',pre:'You invade the empire of the Shah who killed your messengers. His soldiers are spread out across many walled cities.',q:'How do you attack?',
-  o:[['many','Strike from several sides at once.',1,'Several sides'],['big','Hit his biggest city with your whole army.',-1,'All on one city'],['lure','Wait for him to come out and fight.',0,'Waited']],
+ {when:'1219',pre:'Autumn 1219. You ride into the Shah’s empire. His soldiers wait behind the walls of many cities, far apart.',q:'How do you invade?',
+  o:[['big','Hit his biggest city with your whole army.',-1,'All on one city'],['many','Split up, and strike from several sides at once.',1,'Several sides'],['lure','Wait at the border for him to come out and fight.',0,'Waited']],
   vs:{big:'You hit one city. Genghis struck from several sides.',many:'Same as Genghis: you struck from several sides.',lure:'You waited. Genghis struck from several sides.'},
-  E:{big:'The other cities send help while you’re busy.',many:'Each city is alone, and none can help the others.',lure:'He may never come out.'},
-  did:'He attacked from several directions at once.',bb:'many', me:'You keep your rival too busy to gather.'}];
-const YRS=['Start','1206','1219','1219'];
+  E:{big:'The other cities stay safe and send help.',many:'Each city must fight alone. None can help the others.',lure:'He’s happy to wait behind his walls.'},
+  did:'He split his army and struck from several sides at once.',bb:'many', me:'You keep your rival too busy to gather.'},
+ {when:'Late 1219',pre:'The Shah’s armies guard the river road. Bukhara lies far behind them.',q:'How do you reach Bukhara?',
+  o:[['river','March down the river road, and fight your way through.',-1,'River road'],['wait','Wait for Otrar to fall, then go on together.',0,'Waited'],['desert','Cross the desert, and come at Bukhara from behind.',1,'Crossed the desert']],
+  vs:{river:'You took the river road. Genghis crossed the desert.',wait:'You waited. Genghis crossed the desert.',desert:'Same as Genghis: you crossed the desert.'},
+  E:{river:'Every town on the way is ready for you.',wait:'The Shah gets months to get ready.',desert:'No one is waiting for you on the other side.'},
+  did:'He led his army across the desert, to Bukhara.',bb:'desert', me:'You show up where no one is ready.'},
+ {when:'1220',pre:'Samarkand falls too. But the Shah escapes, and races west.',q:'What do you do about the Shah?',
+  o:[['hunt','Send Jebe and one other general after him, fast.',1,'Hunted him'],['all','Lead your whole army after him yourself.',-1,'Whole army'],['let','Let him run, and hold the cities you’ve won.',0,'Let him go']],
+  vs:{hunt:'Same as Genghis: you sent a fast force after him.',all:'You took everyone. Genghis sent a fast force.',let:'You let him go. Genghis sent a fast force after him.'},
+  E:{hunt:'He never gets the time to build a new army.',all:'The cities you won are left with no one to hold them.',let:'He could come back with a new army.'},
+  did:'He sent Jebe and Subutai after him.',bb:'hunt', me:'You never give a beaten rival time to recover.'}];
+const YRS=['Start','1219','Late 1219','1220'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -408,6 +408,7 @@ const C_EXHAUST=w=>EG(w,`<path d="M20 118 Q20 72 48 64 H112 Q140 72 140 118 V146
 const C_BENCH=w=>EG(w,`<path d="M44 60 Q20 34 48 26 L52 44 L66 48 L78 36 Q82 60 62 66 L112 134 Q122 150 110 158 Q98 164 90 150 Z" fill="#7FB8C9"/><circle cx="105" cy="146" r="6" fill="#F7F2E8" stroke-width="3"/><path d="M118 34 L132 48 L64 122 L50 108 Z" fill="#F2B33D"/><path d="M50 108 L64 122 L40 158 L26 164 L20 158 L26 144 Z" fill="#C98A5E"/>`);
 const C_ROLLERS=w=>EG(w,`<path d="M14 108 Q14 88 36 86 L52 62 H106 L126 86 Q146 88 146 108 V120 H14 Z" fill="#7FD49B"/><path d="M58 68 H78 V86 H46 Z M86 68 H102 L116 86 H86 Z" fill="#F7F2E8" stroke-width="3"/><circle cx="44" cy="122" r="15" fill="#2E4A40"/><circle cx="116" cy="122" r="15" fill="#2E4A40"/><g fill="#F2B33D" stroke-width="3"><circle cx="32" cy="148" r="11"/><circle cx="56" cy="148" r="11"/><circle cx="104" cy="148" r="11"/><circle cx="128" cy="148" r="11"/></g><path d="M12 166 H148" stroke-width="5"/>`);
 const K_CHOCPRICE=w=>EG(w,`<path d="M30 58 H96 V186 H30 Z" fill="#8A5A3B"/><path d="M30 90 H96 M30 122 H96 M63 58 V122" stroke-width="3"/><path d="M30 122 L41 114 L52 122 L63 114 L74 122 L85 114 L96 122 V186 H30 Z" fill="#F2B33D"/><path d="M30 146 H96" stroke-width="3"/><path d="M96 62 Q114 58 118 80" stroke-width="3"/><path d="M106 80 L130 80 L144 96 L130 112 L106 112 Z" fill="#F7F2E8" transform="rotate(18 124 96)"/><circle cx="132" cy="99" r="4" fill="#13302A" stroke="none"/><path d="M111 90 H124 M111 98 H126 M111 106 H120" stroke-width="3" transform="rotate(18 124 96)"/>`);
+const E_DESERT=w=>EG(w,`<circle cx="118" cy="60" r="18" fill="#F2B33D"/><path d="M14 152 Q52 110 94 142 Q124 114 150 134 V186 H14 Z" fill="#E8C39E"/><path d="M14 172 Q62 142 106 168 Q130 156 150 164 V186 H14 Z" fill="#E9C46A"/>`);
 const RV=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2];
 const BEST=CALLS.map(c=>c.o.reduce((a,b)=>b[2]>a[2]?b:a)[0]), REAL=CALLS.map(c=>c.bb);
 function roadPts(p,n){ let v=0; const out=[0]; for(let k=0;k<n;k++){ v+=RV(k,p[k]); out.push(v); } return out; }
@@ -432,20 +433,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Genghis</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He united the warring <b>tribes</b> of the steppe.']},
-  {cls:'deep open', lines:['His sons <b>fought over</b> who would rule after him.']},
+  {cls:'deep open', lines:['A rich empire killed his <b>merchants</b>.']},
+  {cls:'deep open', lines:['Its ruler thought his <b>walled cities</b> would keep him safe.']},
   {cls:'deep open', lines:['This is the story of <b>Genghis Khan</b>.'], small:'Tap to begin'},
-  {cls:'green', title:true, art:E_BOW('30%'), lines:['The Great Khan'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_TENT('28%'), kicker:'Mongolia, 1206', lines:['You’re Temüjin, about 44. After years of war, the tribes of the steppe follow you.','They give you a new name: <b>Genghis Khan</b>.'], chips:['🐎 Expert riders','⚔️ Old rivals'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_KNIGHT('30%'), kicker:'Strategy word', lines:['A <b>clan</b> is a big family group.','On the steppe, people were loyal to their clan first, and to everyone else second.']},
+  {cls:'green', title:true, art:E_BOW('30%'), lines:['The Shah’s Mistake'], small:'A Reals story · 90 seconds'},
+  {cls:'cream', fx:'hum', art:E_TENT('28%'), kicker:'Mongolia, 1218', lines:['You’re Genghis Khan, ruler of the steppe. Your army of horse riders is fast and tough.','To the west lies a rich empire, ruled by the <b>Shah</b>. You want to trade with him.'], chips:['🐎 Fast riders','🏰 A rich neighbour'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:E_CAMEL('28%'), kicker:'1218, the town of Otrar', lines:['You send a caravan of about 450 merchants. At the border town of Otrar, the governor has them <b>killed</b>.','You send messengers to ask for justice. The Shah kills one, and shaves the others’ beards.']},
+  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'Strategy word', lines:['A <b>siege</b> is when an army surrounds a walled city until it gives in.','The Shah has a big army. He splits it up across his walled cities, and waits for you.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_ARROWS('30%'), kicker:'Back in 1201', lines:['In a battle, an enemy archer shoots your horse out from under you.','When he’s captured, he owns up. You spare him, name him Jebe, “the arrow”, and make him a <b>general</b>.']},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'1218', lines:['You send a trade caravan to a rich empire in Central Asia.','Its governor kills your merchants. When you send messengers, the Shah has them <b>killed too</b>.']},
+  {cls:'cream', fx:'hum', art:E_DESERT('28%'), kicker:'Late 1219', lines:['Your sons surround Otrar. Other armies ride along the river.','Far behind the river lies the Shah’s rich city of <b>Bukhara</b>. Between you and it: the Kyzylkum, a desert few think an army can cross.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_HORSE('28%'), kicker:'1219', lines:['Your army is <b>ready</b>.','Now you ride west, to punish the Shah.']},
+  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'February 1220', lines:['You ride out of the desert, to the gates of <b>Bukhara</b>. The city falls.','A Persian historian later wrote that you called yourself “the punishment of God”. Next: the great city of Samarkand.']},
+  {cls:'deep', fx:'thud', art:E_ARROWS('30%'), kicker:'Your general', lines:['Jebe is one of your best generals. Back in 1201, he was an enemy archer who shot your horse out from under you.','When he was captured, he owned up. You spared him, and named him Jebe, “the arrow”.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'1219 to 1221', lines:['Your armies arrive from different directions. The Shah’s cities fall one by one.','The Shah flees, and <b>his empire collapses</b>.']},
-  {cls:'green', art:E_MAP('30%'), kicker:'The real story', lines:['You die in 1227. Ögedei takes over, and the brothers <b>accept him</b>.','The Mongol Empire becomes the largest connected land empire in history.']},
+  {cls:'green', art:E_MAP('30%'), kicker:'The real story', lines:['Jebe and Subutai chase the Shah to the Caspian Sea. He dies on a small island there, and <b>his empire collapses</b>.','You die in 1227. Your empire becomes the largest connected land empire in history.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -467,12 +468,12 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
   if(s.lesson){ film.innerHTML=`<div class="wrap hero">
     <div class="art">${E_STAR('18%')}</div>
     <p class="kicker">What you’ll remember</p>
-    <p class="line hero-t">Build your team by skill, not by name.</p>
-    <div class="rule"><span>Your rule</span><b>Promote people for what they can do, not who they’re related to.</b></div>
-    <div class="vals"><div><span>1206</span><b>Tribes united</b></div><i>→</i><div><span>1227</span><b>China to Iran</b></div></div>
+    <p class="line hero-t">Show up where they’re not ready.</p>
+    <div class="rule"><span>Your rule</span><b>Don’t fight where your rival is ready. Show up where he isn’t.</b></div>
+    <div class="vals"><div><span>1218</span><b>Merchants killed</b></div><i>→</i><div><span>1221</span><b>Empire won</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
-    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Genghis: skill first, family second.':strong.length===3?'Same calls as Genghis: skill first, family second.':strong.length?CALLS[strong[0][1]].me:'Now you know: build your team by skill, not by name.';
+    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Genghis: you struck where no one was ready.':strong.length===3?'Same calls as Genghis: you struck where no one was ready.':strong.length?CALLS[strong[0][1]].me:'Now you know: show up where they’re not ready.';
     const road0=pk=>{ let v=0; return [0,...pk.map((p,k)=>v+=R_(k,p))]; }, X=k=>30+k*80, Y=v=>60-v*16, path=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
     const me=road0(P), bb=road0(CALLS.map(c=>c.bb));
     film.innerHTML=`<div class="wrap left"><p class="kicker">Your verdict</p><p class="line sm">${head}</p>
@@ -582,7 +583,7 @@ body:has(#xwrap) #xout{display:none}
   const _r=render; render=function(){ _r(); deco(); }; deco();
 })();
 </script>
-<script id="wbjsS">window.WBS=["alliance", "cavalry", "chariot", "clan", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "regent", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war", "vassal"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+<script id="wbjsS">window.WBS=["alliance", "cavalry", "chariot", "divide and rule", "dynasty", "empire", "fyrd", "guerrilla", "invasion from the sea", "legitimacy", "momentum", "morale", "pardon", "peace treaty", "power base", "prestige", "regent", "reputation", "sea lanes", "siege", "soft power", "trireme", "two-front war", "vassal"]</script><style>.wbrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
 .wbrow span{font:700 13px 'DM Sans',sans-serif;color:#7FD49B;letter-spacing:.02em}
 .wbrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(242,179,61,.5);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .wbrow svg{width:22px;height:22px}.wbrow.lite span{color:#1F5C46}.wbrow.lite button{border-color:rgba(19,48,42,.35)}.wbrow.lite svg path{stroke:#13302A}</style>
@@ -625,7 +626,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "The tribes follow you now. But they still fight each other."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "A rich empire just killed your merchants. Its ruler thinks his walls will keep him safe."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
