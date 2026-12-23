@@ -136,15 +136,15 @@ const CALLS=[
   vs:{out:'You threw them out. Weiss let them steal.',shop:'Same as Weiss: you let them steal.',lock:'You locked it all away. Weiss let them steal.'},
   E:{out:'It feels great. Then Moscow sends 250 new ones, and you don’t know their names.',shop:'You know what they want. So you can choose what they get.',lock:'You can’t lock up a whole country. And now they know that you know.'},
   did:'He took his idea to the head of the CIA: let the spies take what’s on their list, but fix it first.',bb:'shop', me:'You use what you know.'},
- {when:'The gift',pre:'You can put a fault in the things that they steal. Soviet engineers will test everything.',q:'When should the fault show up?',
-  o:[['now','Right away, so that it never works.',-1,'Right away'],['slow','Never. Just make it a little bit slow.',0,'Never'],['later','Later, after it’s passed all the tests.',1,'Later']],
-  vs:{now:'You broke it right away. Weiss’s plan was for later.',slow:'You just made it slow. Weiss’s plan was for later.',later:'Same as Weiss’s plan: it goes wrong later.'},
-  E:{now:'They’ll throw it in the bin, and steal a better one.',slow:'It’s hard to spot. It’s also hardly a problem for them.',later:'By then, they’ve built it into something that matters.'},
+ {when:'The gift',pre:'You can put a fault in the things that they steal.',q:'When should the fault show up?',
+  o:[['later','Later on, even if you can’t say when.',1,'Later'],['now','Right away, so that it never helps them.',-1,'Right away'],['slow','Never. Just make it worse than yours.',0,'Never']],
+  vs:{later:'Same as Weiss’s plan: you chose later.',now:'You chose right away. Weiss’s plan was for it to break later.',slow:'You just made it worse. Weiss’s plan was for it to break later.'},
+  E:{later:'You lose control of it. But it’s passed all their tests, and they’ve built it into something that matters.',now:'They’d test it, throw it in the bin, and steal a better one.',slow:'It’s hard to spot. But second best is still a lot better than what they had.'},
   did:'Weiss wrote that they sent faulty computer chips, bad engine parts and wrong factory plans. American companies helped.',bb:'later', me:'You think past the first test.'},
  {when:'The end',pre:'Some of the stolen things are going wrong. Sooner or later, Moscow will work out why. You still know who the spies are.',q:'What do you do with the 250 names now?',
-  o:[['home','Send the spies home, all over the West.',1,'Sent them home'],['more','Nothing. Keep the trick going.',0,'Kept going'],['news','Give the whole story to the newspapers.',-1,'Told the papers']],
-  vs:{home:'Same as the West: you sent them home.',more:'You kept going. The West sent them home.',news:'You told the papers. The West sent them home.'},
-  E:{home:'No spies, and no idea which of their stolen things are any good.',more:'It’s tempting. But every good trick runs out.',news:'You’d look clever. And you’d tell Moscow exactly what to fix.'},
+  o:[['turn','Ask some of them to work for you.',-1,'Tried to hire them'],['home','Send the spies home, and give up the trick.',1,'Sent them home'],['more','Keep the trick going for as long as you can.',0,'Kept going']],
+  vs:{turn:'You tried to hire them. The West sent them home.',home:'Same as the West: you sent them home.',more:'You kept going. The West sent them home.'},
+  E:{turn:'It’s every spy boss’s dream. But if one says no, he’ll tell Moscow everything.',home:'It’s hard to stop when it’s working. But now Moscow has no spies, and no idea what it can trust.',more:'It’s tempting. But every good trick runs out.'},
   did:'America and its friends sent home nearly 150 spies.',bb:'home', me:'You stop while you’re ahead.'}];
 const YRS=['Start','The thieves','The gift','The end'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;

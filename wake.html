@@ -131,15 +131,15 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The link',pre:'Without a radio, London can’t send you guns or money. The nearest one is far away, and there are Germans on all the roads.',q:'How do you get a message to London?',
-  o:[['wait','Wait. They’ll soon notice, and send someone.',-1,'Waited'],['car','Send two of your men by car.',0,'Sent a car'],['bike','Get on a bike, and go yourself.',1,'Went by bike']],
-  vs:{wait:'You waited. Wake went by bike.',car:'You sent a car. Wake went by bike.',bike:'Same as Wake: you went by bike.'},
-  E:{wait:'The Germans have just attacked you. You haven’t got weeks.',car:'It’s quicker. But young men in a car get stopped at every checkpoint.',bike:'A woman on a bike? The Germans see a hundred of them a day.'},
+ {when:'The link',pre:'Without a radio, London can’t send you guns or money. The nearest one is hundreds of kilometres away, and there are Germans on all the roads.',q:'How do you get a message to London?',
+  o:[['chain','Pass it along, from village to village.',-1,'Passed it along'],['bike','Ride there yourself, on a bike.',1,'Went by bike'],['car','Send two of your best men, by car.',0,'Sent a car']],
+  vs:{chain:'You passed it along. Wake went by bike.',bike:'Same as Wake: you went by bike.',car:'You sent a car. Wake went by bike.'},
+  E:{chain:'You’d be safe. But each new person is one more who could be caught with it.',bike:'It’s a very long way. But the Germans see a hundred women on bikes a day.',car:'It’s much quicker. But young men in a car get stopped at every checkpoint.'},
   did:'She borrowed a bike. She thought that a woman had a much better chance than a man.',bb:'bike', me:'You do the hard part yourself.'},
- {when:'The look',pre:'It’s a very long way. If the soldiers guess how far you’ve come, they’ll ask why.',q:'How should you look on the road?',
-  o:[['neat','Neat and tidy, as if you’ve just left home.',1,'Neat and tidy'],['rough','Tired and dusty, like a poor farm worker.',0,'Like a farm worker'],['nurse','Like a nurse, on her way to a hospital.',-1,'Like a nurse']],
-  vs:{neat:'Same as Wake: you kept neat and tidy.',rough:'You looked like a farm worker. Wake kept neat and tidy.',nurse:'You dressed as a nurse. Wake kept neat and tidy.'},
-  E:{neat:'You’re just a housewife from the next village.',rough:'It’s easy. But dust says that you’ve come a long way.',nurse:'One phone call to the hospital, and it’s over.'},
+ {when:'The look',pre:'It’s days of riding, and there are soldiers at the checkpoints.',q:'How should you look on the road?',
+  o:[['rough','In old work clothes, so nobody looks twice.',0,'In work clothes'],['nurse','Like a nurse. People trust nurses.',-1,'Like a nurse'],['neat','Neat and tidy, every day, all the way.',1,'Neat and tidy']],
+  vs:{rough:'You wore old work clothes. Wake kept neat and tidy.',nurse:'You dressed as a nurse. Wake kept neat and tidy.',neat:'Same as Wake: you kept neat and tidy.'},
+  E:{rough:'It’s a good idea. But after a day, sweat and dust say that you’ve come a long way.',nurse:'They do. But one phone call to the hospital, and it’s over.',neat:'It’s hard work. But you look like a housewife from the next village.'},
   did:'She made sure that her clothes were always tidy, so that it looked like a short trip to the shops.',bb:'neat', me:'You fix the small clue that gives you away.'},
  {when:'The soldier',pre:'A German soldier puts his hand up. You’ve got no good reason to be here.',q:'How do you get past him?',
   o:[['turn','Turn around, and find another road.',-1,'Turned around'],['quiet','Show your papers, and say nothing.',0,'Said nothing'],['chat','Smile, and chat with him.',1,'Smiled and chatted']],

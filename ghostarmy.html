@@ -142,9 +142,9 @@ const CALLS=[
   E:{camp:'It’s safe. But thousands of soldiers, and nobody’s seen one?',mayor:'Real armies don’t announce it. It smells like a trick.',cafe:'A secret sounds true when you overhear it.'},
   did:'They sewed on the badges of the real division, and let people hear them talk about it.',bb:'cafe', me:'You let the rumour spread itself.'},
  {when:'The wait',pre:'You were only meant to pretend for about 60 hours. The real soldiers are late. German troops are right across from you.',q:'How long do you keep pretending?',
-  o:[['stay','Until the real soldiers get here.',1,'Stayed'],['leave','Stop on time. Your luck won’t last.',0,'Left on time'],['attack','Attack now, to look even stronger.',-1,'Attacked']],
-  vs:{stay:'Same as the Ghost Army: you stayed.',leave:'You left on time. The Ghost Army stayed.',attack:'You attacked. The Ghost Army stayed.'},
-  E:{stay:'It’s dangerous. But you’re all there is in this gap.',leave:'You’d be safe. The Germans could walk through the gap.',attack:'With what? Your tanks are full of air.'},
+  o:[['quiet','Stay, but go quiet, so that nobody looks too closely.',-1,'Went quiet'],['leave','Stop on time. No trick lasts forever.',0,'Left on time'],['stay','Keep the show going until someone comes.',1,'Stayed']],
+  vs:{quiet:'You went quiet. The Ghost Army kept the show going.',leave:'You left on time. The Ghost Army kept the show going.',stay:'Same as the Ghost Army: you kept the show going.'},
+  E:{quiet:'A whole tank division suddenly goes silent? That’d make them look.',leave:'You’d be safe. But the Germans could walk through the gap.',stay:'It gets more dangerous every day. But you’re all there is in this gap.'},
   did:'They kept it up for seven days. Then the real soldiers came, and filled the gap.',bb:'stay', me:'You stay until the job’s done.'}];
 const YRS=['Start','The tanks','The town','The wait'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;

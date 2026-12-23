@@ -136,15 +136,15 @@ const CALLS=[
   vs:{save:'You saved it. Tubman opened a laundry.',wash:'Same as Tubman: you opened a laundry.',give:'You shared it out. Tubman opened a laundry.'},
   E:{save:'Nobody would blame you. But it won’t change anything here.',wash:'The coins run out. A way to earn doesn’t.',give:'It’s kind. By next week, it’s gone.'},
   did:'She set up a wash-house, and the women washed clothes for the soldiers. She sold pies and root beer to earn her own money.',bb:'wash', me:'You help people help themselves.'},
- {when:'The river',pre:'The army wants to go up the Combahee River at night. The enemy has hidden bombs in the water. Nobody’s told you where.',q:'Who can tell you where the bombs are?',
-  o:[['maps','The officers. They’ve got the best maps.',0,'The officers'],['look','Nobody. Go slowly, and watch the water.',-1,'Nobody'],['people','The enslaved people along the river.',1,'The people there']],
-  vs:{maps:'You asked the officers. Tubman asked the people there.',look:'You asked nobody. Tubman asked the people there.',people:'Same as Tubman: you asked the people there.'},
-  E:{maps:'They know the river. They don’t know what’s in it.',look:'It’s dark. You’d find the first one by hitting it.',people:'They see everything, and nobody thinks to ask them.'},
+ {when:'The river',pre:'The army wants to go up the Combahee River at night. The enemy has hidden bombs in the water. Nobody’s told you where.',q:'Who do you ask about the bombs?',
+  o:[['people','People who work in the fields by the river.',1,'The people there'],['caught','Captured enemy soldiers.',0,'Captured soldiers'],['maps','Your own officers. They’ve got maps.',-1,'The officers']],
+  vs:{people:'Same as Tubman: you asked the people there.',caught:'You asked captured soldiers. Tubman asked the people there.',maps:'You asked the officers. Tubman asked the people there.'},
+  E:{people:'They’re enslaved, and nobody thinks to ask them. But they see everything.',caught:'They may know. They may also send you straight onto one.',maps:'Maps show the river. They don’t show what was hidden in it last month.'},
   did:'She and her scouts got the information from people who lived and worked along the river. Then they guided the boats around the bombs.',bb:'people', me:'You ask the people others ignore.'},
  {when:'The crowd',pre:'Hundreds of people run to the river. The small boats are full, but nobody will let go of them. They’re afraid that you won’t come back.',q:'How do you calm everyone down?',
-  o:[['sing','Sing to them.',1,'Sang'],['shout','Shout orders, as loudly as you can.',0,'Shouted'],['row','Pull away, and hope that they let go.',-1,'Pulled away']],
-  vs:{sing:'Same as Tubman: you sang.',shout:'You shouted. Tubman sang.',row:'You pulled away. Tubman sang.'},
-  E:{sing:'You can’t order people to trust you. But you can make them feel safe.',shout:'They’ve been shouted at all their lives.',row:'The boats could turn over, with children on board.'},
+  o:[['hold','Have the soldiers hold the crowd back.',-1,'Used the soldiers'],['promise','Promise that the boats will come back.',0,'Made a promise'],['sing','Start to sing.',1,'Sang']],
+  vs:{hold:'You used the soldiers. Tubman sang.',promise:'You made a promise. Tubman sang.',sing:'Same as Tubman: you sang.'},
+  E:{hold:'It’d keep the boats safe. But men with guns have pushed them around all their lives.',promise:'It’s true. But they’ve been lied to before, and hardly anyone could hear you.',sing:'It sounds strange. But a song reaches everyone, and it makes them feel safe.'},
   did:'She stood up and sang, and the crowd calmed down. People remember different songs.',bb:'sing', me:'You calm the fear first.'}];
 const YRS=['Start','The pay','The river','The crowd'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
