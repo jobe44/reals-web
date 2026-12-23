@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The word',pre:'You have to talk about submarines. Your language has no word for them. It’s from the desert.',q:'What do you call a submarine?',
-  o:[['eng','Just say “submarine”, in English.',-1,'Said it in English'],['long','Describe it: “a ship that goes under water”.',0,'Described it'],['fish','Name it after an animal.',1,'Named an animal']],
-  vs:{eng:'You said it in English. The team named an animal.',long:'You described it. The team named an animal.',fish:'Same as the team: you named an animal.'},
-  E:{eng:'Now the enemy knows exactly what you’re talking about.',long:'It’s clear. It’s also long, and in a battle, every second counts.',fish:'It’s short, it’s easy to remember, and it’s odd to anyone else.'},
+ {when:'The word',pre:'You have to talk about submarines. Your language comes from the desert, and it has no word for them.',q:'What do you call a submarine?',
+  o:[['new','Invent a brand-new word for it.',0,'Invented a word'],['fish','Name it after an animal.',1,'Named an animal'],['long','Describe it: “a ship that goes under water”.',-1,'Described it']],
+  vs:{new:'You invented a word. The team named an animal.',fish:'Same as the team: you named an animal.',long:'You described it. The team named an animal.'},
+  E:{new:'It’s very secret. But hundreds of made-up words are very hard to learn.',fish:'It’s short, and you can picture it. That makes it easy to remember.',long:'It’s clear. It’s also long, and in a battle, every second counts.'},
   did:'A submarine was “iron fish”. A fighter plane was “hummingbird”.',bb:'fish', me:'You keep it short and easy to picture.'},
- {when:'The risk',pre:'There are tens of thousands of Navajo speakers. The enemy could catch one of them, and make him listen.',q:'How do you keep your code safe?',
-  o:[['code','Make sure that even a Navajo couldn’t follow it.',1,'Hid it twice'],['fast','Speak as fast as you can.',-1,'Spoke fast'],['change','Change all the words every week.',0,'Kept changing it']],
-  vs:{code:'Same as the team: you hid it twice.',fast:'You spoke fast. The team hid it twice.',change:'You kept changing it. The team hid it twice.'},
-  E:{code:'He’d hear “iron fish”, and have no idea what you mean.',fast:'He grew up with the language. Fast won’t stop him.',change:'It’s safe. But your own men would soon mix it all up.'},
-  did:'It was a code inside a language. They also made a secret alphabet out of everyday words.',bb:'code', me:'You find your own weak spot first.'},
- {when:'The book',pre:'The code’s ready, with hundreds of words. Next stop: the battlefield. You could be captured there.',q:'Who gets a copy of the code?',
-  o:[['each','Every man. Nobody can remember it all.',-1,'One for each man'],['none','Nobody. Learn it all by heart.',1,'Learned by heart'],['one','One man in each team.',0,'One for each team']],
-  vs:{each:'You gave everyone a copy. The team learned it by heart.',none:'Same as the team: you learned it by heart.',one:'You gave each team a copy. The team learned it by heart.'},
-  E:{each:'If they lose just one, the whole code’s gone.',none:'Nobody can steal a book that isn’t there.',one:'That’s fewer books. But it only takes one.'},
+ {when:'The name',pre:'You can’t have a code word for everything. Now you have to send the name of a tiny island, and it isn’t on your list.',q:'How do you send the name of the island?',
+  o:[['num','Give each letter a number, and send those.',0,'Used numbers'],['more','Make up a new code word for every island.',-1,'Made more words'],['ant','Spell it with Navajo words: “ant” for A.',1,'Spelled it in Navajo']],
+  vs:{num:'You used numbers. The team spelled it in Navajo.',more:'You made more words. The team spelled it in Navajo.',ant:'Same as the team: you spelled it in Navajo.'},
+  E:{num:'It’s quick. But in all that noise, one wrong number means the wrong island.',more:'There are thousands of islands. You’d never learn them all.',ant:'Now you can send any name in the world, one letter at a time.'},
+  did:'The island of Tarawa was “turkey, ant, rabbit, ant, weasel, ant”, all in Navajo. Later, they added more words for each letter.',bb:'ant', me:'You make it work for anything.'},
+ {when:'The book',pre:'The code’s ready. It has hundreds of words, and one mistake in a battle could cost lives.',q:'Who gets a copy of the code?',
+  o:[['none','Nobody. You’ll have to trust your memory.',1,'Learned by heart'],['each','Every man, with orders to burn it if he’s caught.',-1,'One for each man'],['one','One man in each team, under guard.',0,'One for each team']],
+  vs:{none:'Same as the team: you learned it by heart.',each:'You gave everyone a copy. The team learned it by heart.',one:'You gave each team a copy. The team learned it by heart.'},
+  E:{none:'It’s a lot to learn. But nobody can steal a book that isn’t there.',each:'If just one man’s too slow, the whole code’s gone.',one:'That’s fewer books. But it only takes one.'},
   did:'They learned every word in training. No code talker carried it into battle.',bb:'none', me:'You leave nothing to steal.'}];
-const YRS=['Start','The word','The risk','The book'];
+const YRS=['Start','The word','The name','The book'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 186 H152"/>${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
