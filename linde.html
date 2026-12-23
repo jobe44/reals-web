@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1879',pre:'Brewers love your cold machine. More orders keep arriving.',q:'What do you do next?',
+ {when:'1879',pre:'Brewers love your cold machine. Order after order arrives.',q:'What do you do next?',
   o:[['sell','Sell your patent to a big machine maker, for cash.',0,'Sold patent'],['quit','Quit your job, and start a company to sell it.',1,'Started company'],['spare','Keep teaching, and build machines in spare time.',-1,'Spare time']],
   vs:{sell:'You sold. Linde kept it.',quit:'Same as Linde: you started a company.',spare:'You kept teaching. Linde went all in.'},
   E:{sell:'Quick cash, but someone else owns the future.',quit:'You own the idea, and everything it grows into.',spare:'Orders pile up, and faster rivals catch up.'},
   did:'He quit and started his own company.',bb:'quit', me:'You back your idea when buyers show up.'},
- {when:'1894',pre:'Your fridge company makes good money. Now you want to make air so cold it turns into a liquid.',q:'What do you do?',
+ {when:'1894',pre:'Your ice machine company makes good money. Now you want to make air so cold it turns into a liquid.',q:'What do you do?',
   o:[['stay','Stick to fridges. They already make good money.',0,'Stuck to fridges'],['allin','Bet the whole company on it, straight away.',-1,'Bet it all'],['lab','Test it in your own lab, using what you know.',1,'Tested in lab']],
   vs:{stay:'You stayed put. Linde kept exploring.',allin:'You bet it all. Linde tested it first.',lab:'Same as Linde: you tested it in the lab.'},
   E:{stay:'Safe, but you’d miss what comes next.',allin:'If it fails, the fridge business goes too.',lab:'You explore without risking what works.'},
@@ -182,10 +182,10 @@ const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>Y
 const S=[
   {cls:'deep open', lines:['In 1870s Munich, brewers had <b>a summer problem</b>.']},
   {cls:'deep open', lines:['Their beer needed cold, and <b>ice kept melting</b>.']},
-  {cls:'deep open', lines:['A young professor <b>had an idea</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['This is the story of <b>Carl Linde</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:ICEM('30%'), lines:['The Cold Maker'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:CELLAR('28%'), kicker:'Munich, 1871', lines:['You’re Carl Linde, 29, a professor who studies machines.','Lager beer has to be <b>kept cold</b> while it’s made. Brewers rely on ice cut from frozen lakes.'], chips:['🍺 Lager needs cold','🧊 Ice that melts','💡 Your idea: a cold machine'], chipsLabel:'What you see'},
-  {cls:'cream', fx:'buzz', art:BREWV('28%'), kicker:'1873',lines:['The Spaten Brewery in Munich helps pay for your research, and installs your first machine.','By 1876, your improved machine works reliably. You protect it with a <b>patent</b>, a legal right that stops others copying it for years.']},
+  {cls:'cream', fx:'buzz', art:BREWV('28%'), kicker:'1873',lines:['The Spaten Brewery in Munich helps pay for your research, and installs your first machine.','By 1876, your improved machine works reliably. You protect it with a <b>patent</b>, a legal right that stops others copying it for years. Then the orders start coming.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:MACH('30%'), kicker:'1879 to 1890', lines:['Linde’s Ice Machine Company is born. By 1890, it has sold <b>747 machines</b>.','After about ten years, you hand the day‑to‑day work to others, and go back to research.']},
   {cls:'cream', fx:'hum', art:CO2T('28%'), kicker:'1892', lines:['Guinness, in Dublin, orders a plant to turn carbon dioxide gas <b>into a liquid</b>.','It gets you wondering: how much colder could you go?']},
