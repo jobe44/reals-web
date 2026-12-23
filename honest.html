@@ -179,7 +179,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Doyle</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2009, a big pizza chain was <b>tied for last</b> on taste.']},
+  {cls:'deep open', lines:['In 2009, people said a pizza chain’s crust tasted like <b>cardboard</b>.']},
   {cls:'deep open', lines:['Its shares went on to <b>beat Google’s</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Domino’s</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:PIEB('34%'), lines:['The Pizza Problem'], small:'A Reals story · 90 seconds'},
