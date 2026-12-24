@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Day 1',pre:'Search planes buzz overhead, but they can’t see through the trees.',q:'What do you do?',
+ {when:'Day 1',pre:'Search planes buzz overhead, but they can’t see through the trees.',q:'What’s your first move?',
   o:[['water','Find water, and follow it downstream.',1,'Followed the water'],['stay','Stay near the crash. Searchers look there first.',0,'Stayed put'],['high','Climb to higher ground, to be seen.',-1,'Climbed higher']],
   vs:{water:'Same as Juliane: you followed the water.',stay:'You stayed put. Juliane followed the water.',high:'You climbed higher. Juliane followed the water.'},
   E:{water:'Hard going, but water leads to people.',stay:'Searchers start here, but they can’t see you.',high:'A better view, but the canopy still hides you.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{leave:'You left it. Juliane used the fuel.',fuel:'Same as Juliane: you used the fuel.',pick:'You picked them out. Juliane used the fuel.'},
   E:{leave:'Gentle, but the infection keeps growing.',fuel:'It stings, but it drives them out fast.',pick:'Careful, but slow, and you’ll miss some.'},
   did:'She remembered her father treating a dog’s wound with kerosene. She poured fuel on her arm and pulled out about 30 maggots.',bb:'fuel', me:'You remember what works, and act.'},
- {when:'Night',pre:'You’re weak and alone. The boat could carry you downriver, fast.',q:'What do you do?',
+ {when:'Night',pre:'You’re weak and alone. The boat could carry you downriver, fast.',q:'What about the boat?',
   o:[['boat','Take the boat, and head downriver now.',-1,'Took the boat'],['walk','Rest tonight, then walk on downstream.',0,'Walked on'],['stay','Stay in the hut, and wait for whoever uses it.',1,'Stayed at the hut']],
   vs:{boat:'You took the boat. Juliane stayed.',walk:'You walked on. Juliane stayed.',stay:'Same as Juliane: you stayed at the hut.'},
   E:{boat:'Fast, but you’re weak, and the river is unknown.',walk:'Still moving, but you’re fading.',stay:'Hard to wait, but people use this hut.'},

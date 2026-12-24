@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1899',pre:'The lawyers want the right to bottle Coke across most of the country, and to buy your syrup at a fixed price.',q:'What do you do?',
+ {when:'1899',pre:'The lawyers want the right to bottle Coke across most of the country, and to buy your syrup at a fixed price.',q:'What do you tell the lawyers?',
   o:[['no','Say no, and keep Coke at the soda fountain, where it sells.',-1,'Said no'],['limit','Say yes, but only for 5 years, even if that scares them off.',1,'Set limits'],['dollar','Give them the rights: they build factories, you sell more syrup.',0,'Sold for $1']],
   vs:{no:'You said no. Coca-Cola sold the rights for $1.',limit:'You set limits. Coca-Cola sold the rights for $1.',dollar:'Same as Coca-Cola: you sold the rights for $1.'},
   E:{no:'Safe, but someone else may build the bottled-drink market.',limit:'They might walk away, but you can change the deal later.',dollar:'Free growth for you, but the price is fixed with no end date.'},
   did:'Asa Candler sold the bottling rights for $1, with a fixed syrup price and no end date.',bb:'dollar', me:'You never sign a deal that can’t change.'},
- {when:'1920',pre:'Your syrup needs lots of sugar, and its price keeps climbing. But bottlers still pay the old fixed price.',q:'What do you do?',
+ {when:'1920',pre:'Your syrup needs lots of sugar, and its price keeps climbing. But bottlers still pay the old fixed price.',q:'What happens to the old price?',
   o:[['talk','Ask bottlers to share the extra cost until prices settle.',1,'Shared the cost'],['cancel','End the old price, since a 20-year-old deal can’t last forever.',-1,'Cancelled it'],['absorb','Keep the old price, and wait for sugar prices to fall again.',0,'Waited']],
   vs:{talk:'You asked to share. Coca-Cola cancelled the old price.',cancel:'Same as Coca-Cola: you cancelled the old price.',absorb:'You waited. Coca-Cola cancelled the old price.'},
   E:{talk:'You keep your partners on your side while you work it out.',cancel:'Fast, but your own partners take you to court.',absorb:'Peace with bottlers, but you lose money on every gallon.'},
   did:'The company cancelled the fixed price. A bottler sued, and the judge ruled the old contract had no end date.',bb:'cancel', me:'You share the pain with partners instead of fighting them.'},
- {when:'1921',pre:'You’ve lost in court. Coke now sells in bottles almost everywhere, through your bottlers.',q:'What do you do?',
+ {when:'1921',pre:'You’ve lost in court. Coke now sells in bottles almost everywhere, through your bottlers.',q:'How do you respond to the ruling?',
   o:[['appeal','Appeal to a higher court, which could still rule your way.',-1,'Appealed'],['buy','Buy back the biggest bottlers, and take control yourself.',0,'Bought back'],['deal','Offer bottlers a new contract with a price that can change.',1,'Made a deal']],
   vs:{appeal:'You appealed. Coca-Cola made a deal.',buy:'You bought back. Coca-Cola made a deal.',deal:'Same as Coca-Cola: you made a deal.'},
   E:{appeal:'You might win, but you’re at war with the people who sell your drink.',buy:'Control comes back, but it costs a fortune and takes years.',deal:'Both sides win: fair prices, and partners who stay loyal.'},

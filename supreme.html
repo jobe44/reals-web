@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2000s',pre:'Your T-shirts and hoodies sell out within days. Fans queue outside before you even open.',q:'What do you do?',
+ {when:'2000s',pre:'Your T-shirts and hoodies sell out within days. Fans queue outside before you even open.',q:'How much do you make?',
   o:[['small','Keep making small batches, even though you could sell more.',1,'Kept it small'],['more','Make much more of what sells out, so every fan gets one.',-1,'Made more'],['price','Keep making the same amount, but raise your prices a lot.',0,'Raised prices']],
   vs:{small:'Same as Jebbia: you kept it small.',more:'You made more. Jebbia kept it small.',price:'You raised prices. Jebbia kept it small.'},
   E:{small:'You leave sales on the table, but every drop feels special.',more:'More sales now, but once everyone has one, nobody needs one.',price:'More money per item, but fans may feel squeezed.'},
   did:'Jebbia kept making small amounts, and released new items almost every week.',bb:'small', me:'You keep demand bigger than supply.'},
- {when:'2017',pre:'Your brand is red-hot. Then a big investment firm calls. It wants a share.',q:'What do you do?',
+ {when:'2017',pre:'Your brand is red-hot. Then a big investment firm calls. It wants a share.',q:'How do you answer the firm?',
   o:[['keep','Say no, and keep 100% of a small, independent brand.',0,'Kept it all'],['half','Sell half for $500 million, and keep running the brand.',1,'Sold half'],['all','Sell the whole company now, while the hype is at its peak.',-1,'Sold it all']],
   vs:{keep:'You kept it all. Jebbia sold half.',half:'Same as Jebbia: you sold half.',all:'You sold it all. Jebbia sold half.'},
   E:{keep:'Total freedom, but all your wealth stays tied up in one brand.',half:'Half a billion in the bank, and you still steer the ship.',all:'A big payday, but you miss whatever comes next.'},
   did:'Jebbia sold about half of his brand to the Carlyle Group for around $500 million.',bb:'half', me:'You take some money off the table and keep control.'},
- {when:'2020',pre:'A giant clothing company offers $2.1 billion for the whole brand. You’d stay on to run it.',q:'What do you do?',
+ {when:'2020',pre:'A giant clothing company offers $2.1 billion for the whole brand. You’d stay on to run it.',q:'What do you say to $2.1 billion?',
   o:[['stay','Say no, and keep growing it with your current investors.',0,'Said no'],['ipo','List it on the stock market, and sell shares to the public.',-1,'Went public'],['sell','Accept the $2.1 billion, and stay on to run the brand.',1,'Sold it']],
   vs:{stay:'You said no. Jebbia sold.',ipo:'You went public. Jebbia sold.',sell:'Same as Jebbia: you sold.'},
   E:{stay:'You keep control, but the offer may never come again.',ipo:'Cash to grow, but the market will push you to sell more, every quarter.',sell:'A top price, and you still look after the brand.'},

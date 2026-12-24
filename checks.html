@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'July 2006',pre:'Other companies pay you fees to make products with your name on them. There are 23 of them around the world, each making its own version. The fees are easy money.',q:'What do you do?',
+ {when:'July 2006',pre:'Other companies pay you fees to make products with your name on them. There are 23 of them around the world, each making its own version. The fees are easy money.',q:'What happens to the 23 deals?',
   o:[['ask','Keep all 23, and ask each one to raise its quality.',0,'Asked nicely'],['more','Sign up even more of them, to grow faster with little effort.',-1,'Signed more'],['buy','Buy back the deals one by one, and run all design from London.',1,'Bought back']],
   vs:{ask:'You asked nicely. Ahrendts bought back the deals.',more:'You signed more. Ahrendts bought back the deals.',buy:'Same as Ahrendts: you bought back the deals.'},
   E:{ask:'Polite, but 23 bosses still decide what your brand looks like.',more:'Easy money now, but the brand gets even cheaper.',buy:'Costly and slow, but you control your own name again.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{save:'Same as Ahrendts: you used it less.',drop:'You dropped it. Ahrendts used it less.',keep:'You kept it everywhere. Ahrendts used it less.'},
   E:{save:'Fewer sales of cheap items, but the check feels rare again.',drop:'A clean break, but you throw away 150 years of history.',keep:'Sales stay steady, but the brand keeps sliding downmarket.'},
   did:'Ahrendts shut down 35 product lines covered in the check, and kept it for fewer pieces.',bb:'save', me:'You make your icon rare again.'},
- {when:'2009',pre:'New luxury shoppers in Asia and the Middle East are much younger, and live on their phones. Most luxury brands still avoid the internet.',q:'What do you do?',
+ {when:'2009',pre:'New luxury shoppers in Asia and the Middle East are much younger, and live on their phones. Most luxury brands still avoid the internet.',q:'How do you reach the new shoppers?',
   o:[['avoid','Stay off the internet, so the brand still feels hard to reach.',0,'Stayed offline'],['digital','Go big online: social media, live-streamed shows, a site for fans.',1,'Went digital'],['clear','Sell older stock cheaply online, to reach the new buyers fast.',-1,'Sold cheap']],
   vs:{avoid:'You stayed offline. Ahrendts went digital.',digital:'Same as Ahrendts: you went digital.',clear:'You sold cheap online. Ahrendts went digital.'},
   E:{avoid:'Feels exclusive, but young buyers never meet you.',digital:'Unusual for luxury, but you reach the next generation first.',clear:'Quick sales, but you undo all your work on the brand.'},

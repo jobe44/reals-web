@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Nov 2011',pre:'The global search is long. A member of your own search panel, Cyrus Mistry, is a strong option.',q:'What do you do?',
+ {when:'Nov 2011',pre:'The global search is long. A member of your own search panel, Cyrus Mistry, is a strong option.',q:'Who becomes chairman?',
   o:[['mistry','Pick him, with a year side by side first.',1,'Picked Mistry'],['star','Hire a famous global boss.',0,'Global star'],['wait','Keep searching for another year.',-1,'Kept searching']],
   vs:{mistry:'Same as Tata: you picked Mistry, with a handover.',star:'You went global. Tata picked Mistry.',wait:'You waited. Tata picked Mistry.'},
   E:{mistry:'He knows the group, and learns beside you for a year.',star:'Big name, but he doesn’t know the culture.',wait:'The group drifts while you look.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{veto:'Same as Tata: the trusts got a veto.',full:'You gave full control. Tata gave the trusts a veto.',list:'You beat Tata: you wrote down who decides what.'},
   E:{veto:'The owners are protected, but who leads?',full:'Fast, but the owners feel shut out.',list:'Everyone knows their role before a fight starts.'},
   did:'Trust-picked directors got the power to block key board decisions.',bb:'veto', me:'You write down who decides what.'},
- {when:'Oct 2016',pre:'The trusts have lost faith in Mistry. The board meets.',q:'What do you do?',
+ {when:'Oct 2016',pre:'The trusts have lost faith in Mistry. The board meets.',q:'What happens to Mistry?',
   o:[['remove','Remove him at once, at this meeting.',-1,'Removed him at once'],['plan','Agree a planned exit with him.',1,'Planned exit'],['truce','Keep him, and try a truce.',0,'Tried a truce']],
   vs:{remove:'Same as Tata: you removed him at once.',plan:'You beat Tata: you planned an exit.',truce:'You tried a truce. Tata removed him at once.'},
   E:{remove:'Shock headlines, and years in court.',plan:'A calm change, with less damage.',truce:'Kind, but the owners have already lost faith in him.'},

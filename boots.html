@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'January 1992',pre:'The board has talked about selling the small phone unit for cash. Phones are a small slice of sales, but they’re growing fast as new mobile networks spread.',q:'What do you do?',
+ {when:'January 1992',pre:'The board has talked about selling the small phone unit for cash. Phones are a small slice of sales, but they’re growing fast as new mobile networks spread.',q:'What happens to the phone unit?',
   o:[['sell','Sell the phone unit, and use the cash to save the big old businesses.',-1,'Sold phones'],['keep','Keep phones, and sell the old businesses one by one.',1,'Kept phones'],['even','Keep everything, and cut costs evenly across every business.',0,'Cut evenly']],
   vs:{sell:'You sold phones. Ollila kept them.',keep:'Same as Ollila: you kept phones.',even:'You cut evenly. Ollila kept phones.'},
   E:{sell:'Quick cash, but you sell the one part that’s growing.',keep:'A huge bet, but all your money goes where the growth is.',even:'Fair to everyone, but your best idea gets starved of money.'},
   did:'Ollila kept the phone unit, and started selling off rubber, cables and TVs to focus on telecoms.',bb:'keep', me:'You put your money where the growth is.'},
- {when:'1992',pre:'Your old analog phones still sell. But Europe is starting a new digital network, GSM, that lets one phone work across borders.',q:'What do you do?',
+ {when:'1992',pre:'Your old analog phones still sell. But Europe is starting a new digital network, GSM, that lets one phone work across borders.',q:'Which phones do you make?',
   o:[['gsm','Bet on GSM, and race to make some of its first phones.',1,'Bet on GSM'],['analog','Stick with analog phones, the ones that sell well today.',-1,'Analog'],['both','Make both kinds, and wait to see which one wins.',0,'Made both']],
   vs:{gsm:'Same as Ollila: you bet on GSM.',analog:'You stayed analog. Ollila bet on GSM.',both:'You made both. Ollila bet on GSM.'},
   E:{gsm:'Risky if it flops, but you’re first in line if it wins.',analog:'Safe sales now, but they vanish when digital arrives.',both:'Less risk, but rivals who commit will move faster.'},

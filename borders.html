@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'April 2001',pre:'Your website is small, and it’s losing money. Amazon offers to run it for you.',q:'What do you do?',
+ {when:'April 2001',pre:'Your website is small, and it’s losing money. Amazon offers to run it for you.',q:'Who runs your website?',
   o:[['amazon','Let Amazon run your website, for a cut of every sale.',-1,'Handed it over'],['close','Close the website. Focus on stores, where the money is.',0,'Closed it'],['build','Keep your own website and fix it, even at a loss for now.',1,'Built it']],
   vs:{amazon:'Same as Borders: you handed it to Amazon.',close:'You closed it. Borders handed it to Amazon.',build:'You beat Borders: you built your own.'},
   E:{amazon:'It cuts your losses, but your online shoppers become Amazon’s.',close:'Saves money now, but you can’t sell online later.',build:'Costly for now, but you learn what online shoppers want.'},
@@ -141,7 +141,7 @@ const CALLS=[
   vs:{books:'You beat Borders: you went back to books.',music:'Same as Borders: you went big on music.',stores:'You opened more stores. Borders went big on music.'},
   E:{books:'Less money from CDs now, but you leave a shrinking business early.',music:'Strong sales today, but music is moving online.',stores:'More reach, but big stores cost a lot to run for years.'},
   did:'Borders went heavy into CDs and DVDs. In 2006, nearly a fifth of its sales came from music.',bb:'music', me:'You cut back on what’s fading.'},
- {when:'2009',pre:'Amazon’s Kindle lets people buy and read e‑books on one device. Barnes & Noble is launching its own.',q:'What do you do?',
+ {when:'2009',pre:'Amazon’s Kindle lets people buy and read e‑books on one device. Barnes & Noble is launching its own.',q:'How do you sell e‑books?',
   o:[['later','Wait a year, then sell a small partner’s e‑reader in your stores.',-1,'Waited'],['own','Launch your own e‑reader and e‑book store now, whatever it costs.',1,'Went digital'],['big','Team up with a big tech firm to sell e‑books under your name.',0,'Teamed up']],
   vs:{later:'Same as Borders: you waited.',own:'You beat Borders: you went digital fast.',big:'You teamed up. Borders waited.'},
   E:{later:'Cheaper, but rivals already have the readers.',own:'Expensive, but you keep your readers when they go digital.',big:'Quicker, but you depend on someone else again.'},

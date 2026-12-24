@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2007',pre:'You want everyone to design online, easily. But you’re 19, with no money and no team.',q:'What do you do?',
+ {when:'2007',pre:'You want everyone to design online, easily. But you’re 19, with no money and no team.',q:'What do you build first?',
   o:[['small','Start small: an easy tool for one job, school yearbooks.',1,'Started small'],['big','Build the big tool for everyone, right away.',-1,'Went big'],['wait','Save the idea until you have more experience.',0,'Waited']],
   vs:{small:'Same as Melanie: you started small.',big:'You went big. Melanie started with yearbooks.',wait:'You waited. Melanie started small, right away.'},
   E:{small:'Not the dream yet, but you learn and earn.',big:'The full dream, but far too much for a tiny team.',wait:'Safe, but someone else could build it first.'},
   did:'She and her partner, Cliff Obrecht, started Fusion Books, an easy online tool for school yearbooks.',bb:'small', me:'You start with one problem you can solve today.'},
- {when:'2011',pre:'Investors keep saying no. Dozens of them.',q:'What do you do?',
+ {when:'2011',pre:'Investors keep saying no. Dozens of them.',q:'What now, after all those no’s?',
   o:[['company','Offer the idea to a big company to build.',-1,'Offered it away'],['grow','Stop pitching, and just grow the yearbook business.',0,'Grew yearbooks'],['pitch','Keep pitching, and fix your pitch after every no.',1,'Kept pitching']],
   vs:{company:'You gave it away. Melanie kept pitching.',grow:'You stopped pitching. Melanie kept going.',pitch:'Same as Melanie: you kept pitching.'},
   E:{company:'Easy, but it’s not your idea anymore.',grow:'Safe, but the big idea stays a dream.',pitch:'Tiring, but every no teaches you something.'},
   did:'She heard over 100 no’s. She kept improving her pitch, and even learned kitesurfing to join Bill’s kitesurf trips with investors.',bb:'pitch', me:'You turn every no into a better pitch.'},
- {when:'2012',pre:'Investors ask: who will build the technology? You have no top engineer.',q:'What do you do?',
+ {when:'2012',pre:'Investors ask: who will build the technology? You have no top engineer.',q:'Who builds the technology?',
   o:[['code','Learn to code, and build it yourself.',0,'Coded it yourself'],['partner','Find a top engineer, and make him a co-founder.',1,'Found a co-founder'],['outsource','Pay an outside firm to build it, cheap and fast.',-1,'Hired a firm']],
   vs:{code:'You coded it yourself. Melanie found a co-founder.',partner:'Same as Melanie: you found a top engineer.',outsource:'You hired a firm. Melanie found a co-founder.'},
   E:{code:'You learn a lot, but it takes years.',partner:'You share the company, but you get a builder who cares.',outsource:'Fast, but they don’t care about your dream.'},

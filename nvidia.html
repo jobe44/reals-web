@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'2006',pre:'Scientists want to use your gaming chips for big calculations, like weather and medicine. Making that easy would cost hundreds of millions.',q:'What do you do?',
+ {when:'2006',pre:'Scientists want to use your gaming chips for big calculations, like weather and medicine. Making that easy would cost hundreds of millions.',q:'How do you answer the scientists?',
   o:[['games','Stay focused on gaming. That’s what pays the bills.',0,'Stuck to games'],['tool','Make a free tool, so anyone can use your chips.',1,'Free tool'],['sell','Sell the idea to a bigger chipmaker for quick cash.',-1,'Sold the idea']],
   vs:{games:'You stuck to games. Nvidia built the tool.',tool:'Same as Nvidia: you made a free tool.',sell:'You sold the idea. Nvidia built the tool.'},
   E:{games:'Safe today, but you stay a gaming company.',tool:'You plant a seed for a future others can’t see yet.',sell:'Quick money, but someone else owns the future.'},
   did:'Nvidia built CUDA and gave it away.',bb:'tool', me:'You plant seeds for where the world is going.'},
- {when:'2012',pre:'Researchers just won a big AI contest. They trained their system on two of your gaming cards.',q:'What do you do?',
+ {when:'2012',pre:'Researchers just won a big AI contest. They trained their system on two of your gaming cards.',q:'How do you treat AI now?',
   o:[['allin','Go all in: build chips and tools made for AI.',1,'Went all in'],['side','Treat AI as a small side market for now.',0,'Side market'],['price','Charge researchers far more for the same cards.',-1,'Raised prices']],
   vs:{allin:'Same as Nvidia: you went all in.',side:'You held back. Nvidia went all in.',price:'You raised prices. Nvidia went all in.'},
   E:{allin:'You move first, while rivals are still unsure.',side:'Careful, but rivals get time to catch up.',price:'Quick profit, but you push your best fans away.'},
   did:'Nvidia went all in on AI.',bb:'allin', me:'You move fast when your bet starts to pay.'},
- {when:'Sept 2020',pre:'Chip designer Arm is for sale. Its designs run inside almost every phone.',q:'What do you do?',
+ {when:'Sept 2020',pre:'Chip designer Arm is for sale. Its designs run inside almost every phone.',q:'What about Arm?',
   o:[['buy','Buy Arm for $40 billion, and own its designs.',-1,'Bought Arm'],['license','Pay to use Arm’s designs, without buying it.',0,'Licensed it'],['grow','Keep growing your own products instead.',1,'Grew your own']],
   vs:{buy:'Same as Nvidia: you tried to buy Arm.',license:'You licensed it. Nvidia tried to buy Arm.',grow:'You beat Nvidia: you grew your own.'},
   E:{buy:'A giant deal that regulators and rivals may block.',license:'You get the designs, without the fight.',grow:'You focus on what’s already winning.'},

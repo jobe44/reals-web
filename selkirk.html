@@ -132,7 +132,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const H_GEM=w=>EG(w,`<path d="M46 62 H114 L140 96 L80 168 L20 96 Z" fill="#7FB8C9"/><path d="M20 96 H140 M46 62 L58 96 L80 168 L102 96 L114 62 M58 96 L80 62 L102 96" stroke-width="3"/><path d="M80 24 V42 M44 32 L52 46 M116 32 L108 46" stroke="#F2B33D" stroke-width="5"/>`);
 const CALLS=[
- {when:'Sep 1704',pre:'The captain wants to sail on. You think the ship could sink.',q:'What do you do?',
+ {when:'Sep 1704',pre:'The captain wants to sail on. You think the ship could sink.',q:'What’s your call on the ship?',
   o:[['sail','Sail on, and keep fixing the leaks at sea.',0,'Sailed on'],['stay','Ask to be left on the island, and wait for another ship.',1,'Stayed ashore'],['crew','Try to get the crew to stay and fix the ship here.',-1,'Rallied the crew']],
   vs:{sail:'You sailed on. Selkirk stayed ashore.',stay:'Same as Selkirk: you stayed ashore.',crew:'You rallied the crew. Selkirk stayed ashore.'},
   E:{sail:'You keep your crew, but the ship may not make it.',stay:'Lonely and risky, but you’re on solid ground.',crew:'Smart if they agree, but the captain is in charge.'},
@@ -142,7 +142,7 @@ const CALLS=[
   vs:{gun:'You used the gun. Selkirk learned to run goats down.',shore:'You lived off the shore. Selkirk ran goats down too.',run:'Same as Selkirk: you caught goats on foot.'},
   E:{gun:'Easy now, but nothing when it runs out.',shore:'Safe food, but not enough to stay strong.',run:'Hard to learn, but it never runs out.'},
   did:'When his gunpowder ran out, he learned to run goats down on foot. He also ate crayfish from the shore.',bb:'run', me:'You learn a skill that lasts.'},
- {when:'The ships',pre:'Spain is England’s enemy. These sailors could take you prisoner.',q:'What do you do?',
+ {when:'The ships',pre:'Spain is England’s enemy. These sailors could take you prisoner.',q:'What about the Spanish ship?',
   o:[['hide','Hide deep in the forest until they leave.',1,'Hid'],['signal','Signal them. Any ship is a way home.',-1,'Signalled'],['watch','Watch from the trees, then decide.',0,'Watched first']],
   vs:{signal:'You signalled. Selkirk hid.',watch:'You watched first. Selkirk hid.',hide:'Same as Selkirk: you hid.'},
   E:{signal:'A way off the island, but maybe into a prison.',watch:'Careful, but they may spot you first.',hide:'Lonely, but you stay free.'},

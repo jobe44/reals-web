@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'February 2008',pre:'Customers say your coffee isn’t what it used to be. It tastes different from shop to shop, and you need to fix it.',q:'What do you do?',
+ {when:'February 2008',pre:'Customers say your coffee isn’t what it used to be. It tastes different from shop to shop, and you need to fix it.',q:'How do you fix the coffee?',
   o:[['close','Close every US shop for an afternoon, and retrain everyone at once.',1,'Closed to train'],['night','Train baristas in small groups after hours, so no sales are lost.',0,'Trained at night'],['price','Cut drink prices, to win customers back while you fix things.',-1,'Cut prices']],
   vs:{close:'Same as Schultz: you closed to train.',night:'You trained at night. Schultz closed to train.',price:'You cut prices. Schultz closed to train.'},
   E:{close:'Costly for a day, but everyone hears it, and the world notices.',night:'No lost sales, but it takes months, and the message gets diluted.',price:'Brings visits, but cheap coffee that tastes the same fixes nothing.'},
   did:'On 26 February, Schultz locked 7,100 US shops for about three and a half hours to retrain baristas.',bb:'close', me:'You put quality first, even when it costs you.'},
- {when:'July 2008',pre:'But there’s a bigger problem. You opened shops so fast that many sit close to other Starbucks. Hundreds are losing money.',q:'What do you do?',
+ {when:'July 2008',pre:'But there’s a bigger problem. You opened shops so fast that many sit close to other Starbucks. Hundreds are losing money.',q:'What about the losing shops?',
   o:[['grow','Keep opening shops fast, so rivals can’t catch up.',-1,'Grew on'],['wait','Keep them all open, and wait for the economy to recover.',0,'Waited'],['shut','Close 600 weak shops, and slow down new openings.',1,'Closed 600']],
   vs:{grow:'You kept growing. Schultz closed 600 shops.',wait:'You waited. Schultz closed 600 shops.',shut:'Same as Schultz: you closed 600 shops.'},
   E:{grow:'Bigger, but each new shop steals from your own.',wait:'Kind, but losses keep piling up as the economy sinks.',shut:'Painful, but it stops the money leaking.'},
   did:'Schultz closed 600 US shops, most of them only a few years old.',bb:'shut', me:'You stop growth that hurts you.'},
- {when:'2009',pre:'McDonald’s starts selling lattes and cappuccinos for less. Money is tight, and your customers notice.',q:'What do you do?',
+ {when:'2009',pre:'McDonald’s starts selling lattes and cappuccinos for less. Money is tight, and your customers notice.',q:'How do you answer McDonald’s?',
   o:[['match','Cut your prices to match McDonald’s, cup for cup.',-1,'Matched'],['loyal','Keep prices, and reward regulars with free extras on a card.',1,'Rewarded regulars'],['ads','Spend big on TV ads, something Starbucks has rarely done.',0,'Ran TV ads']],
   vs:{match:'You matched prices. Schultz rewarded regulars.',loyal:'Same as Schultz: you rewarded regulars.',ads:'You ran TV ads. Schultz rewarded regulars.'},
   E:{match:'You win a price war, but lose what makes you special.',loyal:'Keeps the brand premium, and gives fans a reason to stay.',ads:'Loud, but it doesn’t give anyone a reason to pay more.'},
