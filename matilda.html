@@ -812,12 +812,12 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
   if(s.lesson){ film.innerHTML=`<div class="wrap hero">
     <div class="art">${L_CRACKCROWN('18%')}</div>
     <p class="kicker">What you’ll remember</p>
-    <p class="line hero-t">She never got the crown that she was promised. Her son did.</p>
-    <div class="rule"><span>Your rule</span><b>If you can’t win it yourself, help the next person to win it.</b></div>
+    <p class="line hero-t">She gave up a captured king to get her brother back.</p>
+    <div class="rule"><span>Your rule</span><b>Know who you can’t do without, and look after them.</b></div>
     <div class="vals"><div><span>1135</span><b>Crown lost</b></div><i>→</i><div><span>1154</span><b>Son crowned</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
-    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Matilda: careful, loyal and bold.':strong.length===3?'You played it like Matilda: you didn’t give up on your family.':strong.length?CALLS[strong[0][1]].me:'Now you know: if you can’t win it yourself, help the next person.';
+    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Matilda: careful, loyal and bold.':strong.length===3?'You played it like Matilda: you didn’t give up on your family.':strong.length?CALLS[strong[0][1]].me:'Now you know: look after the people you can’t do without.';
     const road0=pk=>{ let v=0; return [0,...pk.map((p,k)=>v+=R_(k,p))]; }, X=k=>30+k*80, Y=v=>60-v*16, path=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
     const me=road0(P), bb=road0(CALLS.map(c=>c.bb));
     film.innerHTML=`<div class="wrap left"><p class="kicker">Your verdict</p><p class="line sm">${head}</p>

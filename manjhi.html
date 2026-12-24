@@ -136,7 +136,7 @@ const CALLS=[
   vs:{state:'You asked the government. Manjhi started cutting.',all:'You asked the village first. Manjhi started cutting.',self:'Same as Manjhi: you started cutting.'},
   E:{state:'They’ve got the machines, and it’s their job. But you’re a poor man from a small village, and you could wait for ever.',all:'A hundred people could do it in a few years. But they’ve got their own fields, and most of them think that it can’t be done.',self:'It could take your whole life, and you might never finish. But a hill gets smaller every time you hit it.'},
   did:'He started in 1960, on his own. People called him a lunatic. That only made him more determined, he said.',bb:'self', me:'You start, even when you’re on your own.'},
- {when:'Tools',pre:'You need a good hammer and a chisel, and you’ve got no money. You’ve got three goats. For a family like yours, that’s a lot.',q:'How will you get your tools?',
+ {when:'Tools',pre:'You need a good hammer and a chisel, and you’ve got no money. Your family’s got three goats. In a poor village, that’s your milk, and it’s all you could sell if somebody got ill.',q:'How will you get your tools?',
   o:[['sell','Sell the goats.',1,'Sold the goats'],['borrow','Borrow them from a neighbour.',0,'Borrowed some tools'],['save','Save a little from every day’s work.',-1,'Saved up']],
   vs:{sell:'Same as Manjhi: you sold the goats.',borrow:'You borrowed some tools. Manjhi sold the goats.',save:'You saved up. Manjhi sold the goats.'},
   E:{sell:'If you give up next month, you’ll have lost them for nothing. But you’ll have your own tools, and you can start tomorrow.',borrow:'It’s free, and you’d keep the goats. But rock ruins tools, and he’ll want them back.',save:'Your family won’t go without. But you only earn enough to eat, and it could take a very long time.'},
@@ -782,7 +782,7 @@ const S=[
   {cls:'deep open', lines:['The doctor was <b>on the other side</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Dashrath Manjhi</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:L_HILLHOME('30%'), lines:['The Other Side of the Hill'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:L_GOAT('28%'), kicker:'Gehlaur, India, 1959', lines:['You’re <b>Dashrath Manjhi</b>. You work in other people’s fields, and you’re paid very little.','You’re married to <b>Falguni</b>. Your village is tucked behind a long, rocky hill.'], chips:['🌾 A farm worker','❤️ Married to Falguni'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:L_FARM('28%'), kicker:'Gehlaur, India, 1959', lines:['You’re <b>Dashrath Manjhi</b>. You work in other people’s fields, and you’re paid very little.','You’re married to <b>Falguni</b>. Your village is tucked behind a long, rocky hill.'], chips:['🌾 A farm worker','❤️ Married to Falguni'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'thud', art:L_HILLHOME('30%'), kicker:'The hill', lines:['People climb over the hill on a narrow path. Going round it takes you <b>55 kilometres</b>.','One day, Falguni’s on that path, and she falls. She’s badly hurt, and the doctor’s too far away. <b>You lose her</b>.']},
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:L_OILLAMP('30%'), kicker:'Love word', lines:['<b>Grief</b> is the love that you still feel for somebody who’s gone.','It can stop you doing anything at all. Or it can <b>give you a reason to get up</b>.']},
@@ -814,11 +814,11 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <div class="art">${L_CHISEL('18%')}</div>
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">He couldn’t save Falguni. So he spent 22 years making the road that she’d needed.</p>
-    <div class="rule"><span>Your rule</span><b>Start small, and don’t stop. That’s how big things get done.</b></div>
+    <div class="rule"><span>Your rule</span><b>It may be too late for you. Do it for the next person.</b></div>
     <div class="vals"><div><span>1960</span><b>55 km</b></div><i>→</i><div><span>1982</span><b>15 km</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
-    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Manjhi: stubborn, brave and generous.':strong.length===3?'You played it like Manjhi: you did it for somebody else.':strong.length?CALLS[strong[0][1]].me:'Now you know: start small, and don’t stop.';
+    const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Manjhi: stubborn, brave and generous.':strong.length===3?'You played it like Manjhi: you did it for somebody else.':strong.length?CALLS[strong[0][1]].me:'Now you know: do it for the next person.';
     const road0=pk=>{ let v=0; return [0,...pk.map((p,k)=>v+=R_(k,p))]; }, X=k=>30+k*80, Y=v=>60-v*16, path=pts=>pts.map((v,k)=>`${k?'L':'M'}${X(k)} ${Y(v)}`).join(' ');
     const me=road0(P), bb=road0(CALLS.map(c=>c.bb));
     film.innerHTML=`<div class="wrap left"><p class="kicker">Your verdict</p><p class="line sm">${head}</p>
