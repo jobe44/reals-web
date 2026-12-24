@@ -132,7 +132,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'Late 1997',pre:'Your fund has a strange problem: too much money. You can’t find enough good bets for all of it.',q:'How do you solve this strange problem?',
-  o:[['keep','Keep the money and keep your bets as they are.',0,'Kept it all'],['return','Hand back $2.7 billion, but keep every bet the same size.',-1,'Gave cash back'],['shrink','Hand back money and make your bets smaller to match.',1,'Shrank bets']],
+  o:[['keep','Keep the money and keep your bets as they are.',0,'Kept it all'],['return','Hand back billions, but keep every bet the same size.',-1,'Gave cash back'],['shrink','Hand back money and make your bets smaller to match.',1,'Shrank bets']],
   vs:{shrink:'You shrank your bets. LTCM gave cash back and kept them.',keep:'You kept your cushion. LTCM gave cash back and kept its bets.',return:'Same as LTCM: you gave cash back and kept the bets.'},
   E:{shrink:'Less money, smaller bets. Your safety cushion stays just as thick.',keep:'Your returns may dip, but you keep a thick cushion of your own money.',return:'The same bets with less of your own money means more borrowing. Your cushion gets thinner.'},
   did:'At the end of 1997, LTCM gave investors $2.7 billion back without shrinking its bets.',bb:'return', me:'You keep a thick cushion.'},

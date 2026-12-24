@@ -132,10 +132,10 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'The dogs',pre:'You’ve got to go hundreds of miles, there and back. The dog at the front picks the path. If that dog’s wrong, you all go through the ice.',q:'Which dog goes at the front?',
-  o:[['young','A strong young dog, at his very best.',0,'A young dog'],['old','An old one. He’s 12, but he’s seen it all.',1,'Picked Togo'],['swap','A new one each day, so that none gets tired.',-1,'Swapped every day']],
+  o:[['young','A strong young dog, at his very best.',0,'A young dog'],['old','An old one, who has seen it all.',1,'Picked Togo'],['swap','A new one each day, so that none gets tired.',-1,'Swapped every day']],
   vs:{young:'You picked a young dog. Seppala picked Togo.',old:'Same as Seppala: you picked Togo.',swap:'You swapped them. Seppala picked Togo.'},
   E:{young:'He’s faster, and he’ll last longer. But he hasn’t learned to read the ice.',old:'He’s very old for a sled dog. This could kill him. But he knows bad ice when he feels it.',swap:'It’s fair on the dogs. But a team runs best when it knows who to follow.'},
-  did:'He picked Togo, his leader for years. He left a younger dog, called Balto, at home.',bb:'old', me:'You trust what’s been tested.'},
+  did:'He picked Togo, 12 years old and his leader for years. He left a younger dog, called Balto, at home.',bb:'old', me:'You trust what’s been tested.'},
  {when:'Going back',pre:'You’ve got the medicine. But it’s getting dark, and a storm’s blowing in. Your dogs have already crossed the frozen sea once today.',q:'Which way do you go back?',
   o:[['ice','Straight over the frozen sea again, now.',1,'Over the ice'],['coast','Round the coast, on solid ground.',0,'Round the coast'],['wait','Nowhere tonight. Cross when it’s light.',-1,'Waited for light']],
   vs:{ice:'Same as Seppala: you went back over the ice.',coast:'You went round the coast. Seppala went back over the ice.',wait:'You waited for light. Seppala went back over the ice.'},

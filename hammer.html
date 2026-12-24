@@ -132,7 +132,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1990',pre:'Money is pouring in. Friends and family from your old neighbourhood want to work with you.',q:'How do you share your success?',
-  o:[['crew','Hire around 200 of them. You want to lift up your community.',-1,'Hired 200'],['gift','Give family generous one‑time gifts, but keep your staff small.',0,'One‑time gifts'],['team','Hire a small, skilled team, and invest to help your community later.',1,'Small team']],
+  o:[['crew','Hire lots of them. You want to lift up your community.',-1,'Hired 200'],['gift','Give family generous one‑time gifts, but keep your staff small.',0,'One‑time gifts'],['team','Hire a small, skilled team, and invest to help your community later.',1,'Small team']],
   vs:{crew:'Same as Hammer: you hired 200.',gift:'You gave gifts. Hammer hired 200.',team:'You beat Hammer: you kept the team small.'},
   E:{crew:'Generous, but it costs a fortune every single month.',gift:'Kind, and the cost ends. But it’s a lot of money at once.',team:'Less exciting, but your monthly costs stay under control.'},
   did:'Hammer’s payroll grew to about 200 people.',bb:'crew', me:'You keep monthly costs small.'},
