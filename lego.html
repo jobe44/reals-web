@@ -132,9 +132,9 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2004',pre:'You’re now the boss. Cash is running low, and many sets lose money.',q:'What do you do first?',
-  o:[['price','Cut prices to clear the stock already in shops.',0,'Cheaper'],['core','Cut the range hard, back to the core bricks.',1,'Basics'],['theme','Launch one big new theme to win kids back.',-1,'New theme']],
-  vs:{price:'You cut prices. Knudstorp went back to basics.',core:'Same as Knudstorp: you went back to basics.',theme:'You launched a theme. Knudstorp went back to basics.'},
-  E:{price:'Brings cash in fast, but the costly range stays the same.',core:'Fewer pieces means lower costs, and more focus on what sells.',theme:'Could be a hit. But it adds more pieces, and costs.'},
+  o:[['price','Cut prices to clear the stock already in shops.',0,'Cheaper'],['core','Cut the range hard, back to the core bricks.',1,'Basics'],['theme','Close a factory and cut staff, to save money fast.',-1,'Cut staff']],
+  vs:{price:'You cut prices. Knudstorp went back to basics.',core:'Same as Knudstorp: you went back to basics.',theme:'You cut staff. Knudstorp went back to basics.'},
+  E:{price:'Brings cash in fast, but the costly range stays the same.',core:'Fewer pieces means lower costs, and more focus on what sells.',theme:'Saves money, but the costly range of pieces stays the same.'},
   did:'Knudstorp cut back hard, refocusing the company on its core bricks and sets that made money.',bb:'core', me:'You cut back to what you do best.'},
  {when:'2005',pre:'Families love your four Legoland parks. But parks swallow huge sums, and you’re still in debt.',q:'What happens to the parks?',
   o:[['close','Close the weakest park, and keep the other three.',0,'Closed one'],['borrow','Keep all four parks, and borrow more to grow them.',-1,'Borrowed'],['sell','Sell most of the parks to an investor, and keep a share.',1,'Sold 70%']],
@@ -183,7 +183,7 @@ const S=[
   {cls:'cream', art:ONE('40%'), kicker:'2003', lines:['You’re Jørgen Vig Knudstorp, 34, a former consultant working at Lego.','The family company has raced into theme parks, video games and clothing.','Then it crashes. Sales fall by about a quarter, and Lego makes the biggest loss in its history.']},
   {cls:'cream', art:PILE('52%'), kicker:'The real problem', lines:['Something is eating the profits.','Since 1997, the number of different pieces has more than doubled, to over 14,000.','Most of the new ones are used just once. And every piece needs its own costly mould.']},
   {cls:'green', call:0},
-  {cls:'deep', art:ONE('44%'), kicker:'Back to the brick', lines:['Your core business.','A <b>core business</b> is the thing a company does best, and earns most from.','For Lego, that’s the brick. But the company still owns a lot more than bricks.']},
+  {cls:'deep', art:ONE('44%'), kicker:'Back to the brick', lines:['Your core business.','A <b>core business</b> is the thing a company does best, and earns most from.','For Lego, that’s the brick.']},
   {cls:'green', call:1},
   {cls:'cream', art:PARK('52%'), kicker:'2005', lines:['Profit again.','Just two years after its record loss, Lego is making money again.','But the comeback is young, and costs still need to fall.']},
   {cls:'green', call:2},
