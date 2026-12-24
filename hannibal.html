@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'218 BC',pre:'War with Rome begins. Rome controls the sea, and expects you to come by ship.',q:'How do you attack?',
+ {when:'218 BC',pre:'War with Rome begins. Rome controls the sea, and has far more soldiers to call on.',q:'How do you attack?',
   o:[['sea','Sail across, and land near Rome.',-1,'By sea'],['alps','March over the Alps into Italy.',1,'Over the Alps'],['defend','Stay in Spain, and let Rome come to you.',0,'Stayed in Spain']],
   vs:{sea:'You sailed. Hannibal crossed the Alps.',alps:'Same as Hannibal: you crossed the Alps.',defend:'You stayed. Hannibal crossed the Alps.'},
   E:{sea:'Rome’s navy is waiting for exactly that.',alps:'Brutal, but you arrive where Rome is weakest.',defend:'Safe, but Rome picks the time and place.'},

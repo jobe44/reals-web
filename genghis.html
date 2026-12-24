@@ -142,7 +142,7 @@ const CALLS=[
   E:{river:'Every town on the way is ready for you.',wait:'The Shah gets months to get ready.',desert:'No one is waiting for you on the other side.'},
   did:'He led his army across the desert, to Bukhara.',bb:'desert', me:'You show up where no one is ready.'},
  {when:'1220',pre:'Samarkand falls too. But the Shah escapes, and races west.',q:'What do you do about the Shah?',
-  o:[['hunt','Send Jebe and one other general after him, fast.',1,'Hunted him'],['all','Lead your whole army after him yourself.',-1,'Whole army'],['let','Let him run, and hold the cities you’ve won.',0,'Let him go']],
+  o:[['hunt','Send Jebe and one other general after him, fast.',1,'Hunted him'],['all','Lead your whole army after him, with Jebe at your side.',-1,'Whole army'],['let','Let him run, and have Jebe hold the cities you’ve won.',0,'Let him go']],
   vs:{hunt:'Same as Genghis: you sent a fast force after him.',all:'You took everyone. Genghis sent a fast force.',let:'You let him go. Genghis sent a fast force after him.'},
   E:{hunt:'He never gets the time to build a new army.',all:'The cities you won are left with no one to hold them.',let:'He could come back with a new army.'},
   did:'He sent Jebe and Subutai after him.',bb:'hunt', me:'You never give a beaten rival time to recover.'}];
@@ -441,7 +441,7 @@ const S=[
   {cls:'cream', fx:'buzz', art:E_CAMEL('28%'), kicker:'1218, the town of Otrar', lines:['You send a caravan of about 450 merchants. At the border town of Otrar, the governor has them <b>killed</b>.','You send messengers to ask for justice. The Shah kills one, and shaves the others’ beards.']},
   {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'Strategy word', lines:['A <b>siege</b> is when an army surrounds a walled city until it gives in.','The Shah has a big army. He splits it up across his walled cities, and waits for you.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'hum', art:E_DESERT('28%'), kicker:'Late 1219', lines:['Your sons surround Otrar. Other armies ride along the river.','Far behind the river lies the Shah’s rich city of <b>Bukhara</b>. Between you and it: the Kyzylkum, a desert few think an army can cross.']},
+  {cls:'cream', fx:'hum', art:E_DESERT('28%'), kicker:'Late 1219', lines:['Your sons surround Otrar. Other armies ride along the river.','Far behind the river lies the Shah’s rich city of <b>Bukhara</b>. Between you and it: the Kyzylkum, a huge desert.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'February 1220', lines:['You ride out of the desert, to the gates of <b>Bukhara</b>. The city falls.','A Persian historian later wrote that you called yourself “the punishment of God”. Next: the great city of Samarkand.']},
   {cls:'deep', fx:'thud', art:E_ARROWS('30%'), kicker:'Your general', lines:['Jebe is one of your best generals. Back in 1201, he was an enemy archer who shot your horse out from under you.','When he was captured, he owned up. You spared him, and named him Jebe, “the arrow”.']},
