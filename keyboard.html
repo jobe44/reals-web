@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'January 2007',pre:'Apple’s new phone has no keyboard. Just a big glass screen.',q:'How do you answer Apple’s phone?',
+ {when:'January 2007',pre:'Apple’s new phone has no keyboard. Just a big glass screen.',q:'How do you answer Apple?',
   o:[['dismiss','Stay the course. Business users want keyboards.',-1,'Stayed the course'],['copy','Add a touchscreen to your next phone, fast.',0,'Copied fast'],['study','Start a new touchscreen phone from scratch, even if it takes years.',1,'Built a new phone']],
   vs:{dismiss:'Same as BlackBerry: you didn’t see the iPhone as a threat.',copy:'You reacted. BlackBerry didn’t, at first.',study:'You spotted the threat BlackBerry waved away.'},
   did:'Its bosses called the iPhone just one more phone, and stayed the course.',bb:'dismiss', E:{dismiss:'Your business users stay happy. But new buyers start wanting the internet in their pocket.',copy:'A touchscreen on old software looks new. Underneath, it’s the same old phone.',study:'No panic. You start building something better. It takes years, but it follows where customers are going.'}, skill:'Reading a rival', me:'You take a new rival seriously.'},
