@@ -577,20 +577,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Darwin</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He had one of the biggest ideas in science, and he kept it <b>almost secret</b>.']},
-  {cls:'deep open', lines:['Then somebody he’d never met <b>worked it out too</b>.']},
+  {cls:'deep open', lines:['You’ve got an idea that could <b>shock the world</b>.']},
+  {cls:'deep open', lines:['It could upset people you love, even <b>your own wife</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Charles Darwin</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:B_FINCH('30%'), lines:['The Other Letter'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:B_FINCH('28%'), kicker:'Kent, England, 1844', lines:['You’re <b>Charles Darwin</b>. When you were 22, you sailed round the world for five years.','You saw birds on different islands that were almost the same, <b>but not quite</b>. You’ve wondered why ever since.'], chips:['🐢 Five years at sea','🤫 A big secret'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:B_FINCH('30%'), kicker:'Science word', lines:['<b>Natural selection</b> means that animals born with something useful live longer, and have more young.','Over a very, very long time, <b>that changes them</b>.']},
+  {cls:'cream', fx:'hum', art:B_FINCH('28%'), kicker:'Kent, England, 1844', lines:['You’re Charles Darwin.','At 22, you sailed round the world for five years. You saw birds on different islands that were almost the same, but not quite.','You’ve wondered why <b>ever since</b>.'], chips:['🐢 Five years at sea','🤫 A big secret'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:B_FINCH('28%'), kicker:'Science word', lines:['Your big idea.','<b>Natural selection</b> means that animals born with something useful live longer, and have more young.','Over a very, very long time, that changes them.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:B_BARNACLE('30%'), kicker:'14 years pass', lines:['You’re now a respected scientist. A few close friends know your secret. They keep telling you to <b>hurry up</b>.','One of them warns you that somebody else could <b>get there first</b>.']},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'18 June 1858', lines:['A thick letter comes from a collector on the other side of the world. His name’s <b>Alfred Russel Wallace</b>.','You read it. It’s your idea, <b>almost exactly</b>.']},
+  {cls:'cream', fx:'buzz', art:B_BARNACLE('28%'), kicker:'14 years pass', lines:['Hurry up.','You’re a respected scientist now. A few close friends know your secret, and they keep telling you to <b>hurry up</b>.','One of them warns you that somebody else could <b>get there first</b>.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'18 June 1858', lines:['A thick letter.','It comes from a collector on the other side of the world. His name’s <b>Alfred Russel Wallace</b>.','You read it. It’s your idea, <b>almost exactly</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'1 July 1858', lines:['Both men’s work is read out at a science club in London. You aren’t there. You’ve just <b>lost your baby son</b>.','Wallace isn’t there either. He <b>doesn’t even know yet</b>.']},
+  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'1 July 1858', lines:['Read out in London.','Both men’s work is read out at a science club in London. You aren’t there. You’ve just <b>lost your baby son</b>.','Wallace isn’t there either. He <b>doesn’t even know yet</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'The storm', lines:['Some people love the book, and some are furious. They’re <b>still arguing</b> about it today.','You stay at home, answer your letters, and <b>keep working</b>.']},
-  {cls:'green', art:B_FINCH('30%'), kicker:'The real story', lines:['And Wallace? He was <b>pleased</b>, and proud to be next to Darwin. They stayed friends for the rest of their lives.','Years later, he wrote his own book about the idea. He called it <b>“Darwinism”</b>.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'November 1859', lines:['The storm.','Some people love the book, and some are furious. They’re <b>still arguing</b> about it today.','You stay at home, answer your letters, and <b>keep working</b>.']},
+  {cls:'green', art:B_FINCH('30%'), kicker:'The real story', lines:['Friends for life.','And Wallace? He was <b>pleased</b>, and proud to be next to Darwin. They stayed friends for the rest of their lives.','Years later, he wrote his own book about the idea. He called it <b>“Darwinism”</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -772,7 +772,7 @@ function deco(){try{const s=S[i];if(!s||!s.end)return;if(!pick)pick=choose();if(
  w.innerHTML=`<div class="art">${pick.a||''}</div><p class="kicker">Up next · ${esc(pick.th)}</p><p class="line">${esc(pick.h)}</p><p class="small">${esc(pick.t)} · ${esc(pick.y)}</p><a class="again" href="${pick.f}.html">Play it now</a><a class="other" href="index.html">Done for now</a>`;
  w.dataset.upnx=pick.f}catch(e){}}
 const _r=render;render=function(){_r.apply(this,arguments);deco()};deco();
-})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "A big secret. Then the post arrives."};</script><script id="vdjs">(function(){
+})();</script><script id="vdmeta">window.VD_META={"k": "play", "h": "Somebody else has the same idea."};</script><script id="vdjs">(function(){
 const URL_='https://claude.ai/artifact/AYYmDycykG3QXd4po4kBv8';
 const me=(location.pathname.split('/').pop()||'').replace('.html','');
 const IC_WI='<svg viewBox="0 0 24 24" fill="none" stroke="#13302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';

@@ -577,20 +577,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Carter</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1922, almost everybody thought that the Valley of the Kings was <b>empty</b>.']},
-  {cls:'deep open', lines:['One man had been digging there for years, and had <b>found almost nothing</b>.']},
+  {cls:'deep open', lines:['November 1922. Under some old huts, your workers find <b>a step</b>.']},
+  {cls:'deep open', lines:['It’s cut into the rock, and it leads <b>down</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Howard Carter</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:B_TOMB('30%'), lines:['The Last Season'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:B_TOMB('28%'), kicker:'Egypt, 1922', lines:['You’re <b>Howard Carter</b>. You came to Egypt at 17 to copy paintings, and you never really left.','You’re looking for a king that hardly anyone’s heard of: <b>Tutankhamun</b>.'], chips:['🏺 Years of digging','⏳ Running out of time'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:B_DIG('30%'), kicker:'The clues', lines:['A cup with his name on it. Some scraps of gold. A few jars. You’re sure that he’s <b>in this valley</b>.','You and your Egyptian workers have moved <b>mountains of sand</b> to find him.']},
+  {cls:'cream', fx:'hum', art:B_TOMB('28%'), kicker:'Egypt, 1922', lines:['You’re Howard Carter.','You came to Egypt at 17 to copy old paintings, and you never really left.','Now you’re hunting for a king that hardly anyone’s heard of: <b>Tutankhamun</b>.'], chips:['🏺 Years of digging','⏳ Running out of time'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:B_DIG('28%'), kicker:'The clues', lines:['He’s here. Somewhere.','A cup with his name on it. Some scraps of gold. A few jars. You’re sure that he’s <b>in this valley</b>.','You and your Egyptian workers have moved mountains of sand. You’ve found <b>almost nothing</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:B_STEPS('30%'), kicker:'4 November 1922', lines:['The season’s only just started. Your workers clear away some <b>old stone huts</b>.','Underneath, there’s <b>a step</b>, cut into the rock.']},
+  {cls:'cream', fx:'buzz', art:B_STEPS('28%'), kicker:'4 November 1922', lines:['A step.','The season’s only just started. Your workers clear away some <b>old stone huts</b>.','Underneath, there’s <b>a step</b>, cut into the rock.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'26 November 1922', lines:['Carnarvon’s next to you now. You make a small hole, and hold up a candle.','“Can you see anything?” he asks. <b>“Yes, wonderful things.”</b>']},
+  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'26 November 1922', lines:['A candle in the dark.','Carnarvon’s next to you now. You make a small hole in a second sealed door, and hold up a candle.','“Can you see anything?” he asks. <b>“Yes, wonderful things.”</b>']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'The curse', lines:['A few months later, Carnarvon dies after an infected <b>mosquito bite</b>. Newspapers say that the tomb is cursed.','You think that it’s nonsense. You go on to live <b>another 16 years</b>.']},
-  {cls:'deep', fx:'thud', art:B_DIG('30%'), kicker:'Science word', lines:['An <b>archaeologist</b> digs up old things to find out how people lived.','To them, where something was found can matter <b>more than the gold</b>.']},
-  {cls:'green', art:B_MASK('30%'), kicker:'The real story', lines:['It’s the most complete royal tomb ever found in the valley. There were <b>more than 5,000 things</b> in it.','They stayed in Egypt, and millions of people have <b>gone to see them</b>.']},
+  {cls:'cream', fx:'buzz', art:B_DIG('28%'), kicker:'Science word', lines:['More than gold.','An <b>archaeologist</b> digs up old things to find out how people lived.','To them, where something was found can matter more than the gold.']},
+  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'The curse', lines:['The curse.','A few months later, Carnarvon dies after an infected mosquito bite. Newspapers say that the tomb is <b>cursed</b>.','You think that it’s nonsense. You go on to live <b>another 16 years</b>.']},
+  {cls:'green', art:B_MASK('30%'), kicker:'The real story', lines:['5,000 treasures.','It’s the most complete royal tomb ever found in the valley. There were <b>more than 5,000 things</b> in it.','They stayed in Egypt, and millions of people have <b>gone to see them</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -601,7 +601,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${B_FINCH('26%')}</div><p class="kicker">Up next</p><p class="line">A big secret. Then the post arrives.</p><p class="small">The Other Letter · 1858</p><a class="again" href="darwin.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${B_FINCH('26%')}</div><p class="kicker">Up next</p><p class="line">Somebody else has the same idea.</p><p class="small">The Other Letter · 1858</p><a class="again" href="darwin.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Carter’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];
