@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'February 1965',pre:'Three weeks before launch, an empty test ship blows up. The engineers blame a radio mix-up. The chief asks what you want to do.',q:'What do you tell the chief?',
+ {when:'February 1965',pre:'Three weeks before launch, an empty test ship blows up. The engineers blame a radio mix-up. Your mission chief asks what you want to do.',q:'What do you tell the mission chief?',
   o:[['wait','Wait for another test flight. It’ll take months.',0,'Waited for a test'],['go','Go. You’ve trained, and they’ve found the fault.',1,'Said go'],['half','Fly, but don’t go outside this time.',-1,'Stayed inside']],
   vs:{wait:'You waited for a test. Leonov said go.',go:'Same as Leonov: you said go.',half:'You stayed inside. Leonov said go.'},
   E:{wait:'You’d know much more. But it’s most of a year, and the Americans could be first.',go:'The test never finished, so nobody knows how your ship will land. But they know what went wrong, and you’re ready.',half:'It sounds safer. But you’d take almost all of the risk, and come home without the one thing you went for.'},
