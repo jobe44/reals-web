@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Who?',pre:'You want a court to throw this law out. Lots of mothers have the same problem, and women’s groups want it changed, too. But a case needs somebody at the centre of it, and people are going to talk about them.',q:'Who will the case be about?',
+ {when:'1990',pre:'Lots of mothers have this problem, and women’s groups want the law changed too. Whoever’s named in the case, people will talk about them.',q:'Who will the case be about?',
   o:[['self','You and your own family.',1,'Put herself in it'],['other','Another mother who wants to help.',0,'Found another mother'],['group','A women’s group, not one person.',-1,'Used a women’s group']],
   vs:{other:'You found another mother. Unity put herself in the case.',group:'You used a women’s group. Unity put herself in the case.',self:'Same as Unity: you put yourself in the case.'},
   E:{other:'You could be her lawyer, and keep your own family out of it. But she might get scared halfway through, and then it’s over.',group:'There’d be a lot of you, so nobody would be on their own. But the law hurts people, not groups, and a judge could send you home.',self:'People will talk about your marriage and your children. But you know the law, you know what it does, and you won’t give up.'},
   did:'She took her own government to court in 1990, in her own name.',bb:'self', me:'You put your own name on it.'},
- {when:'The court',pre:'The government’s lawyers say that this is tradition. Children belong to their father’s people. Women here have always known that, they say, and so did you when you got married.',q:'What’s your answer to them?',
-  o:[['change','Traditions have to change one day.',0,'Said that traditions change'],['const','The constitution covers women too.',1,'Used the constitution'],['world','Other countries don’t do this.',-1,'Talked about other countries']],
-  vs:{change:'You said that traditions change. Unity used the constitution.',const:'Same as Unity: you used the constitution.',world:'You talked about other countries. Unity used the constitution.'},
-  E:{change:'A lot of young people would agree with you. But a judge can’t throw out a law because it’s old.',const:'It never says in plain words that you can’t treat women differently, and they’ll use that. But no other law in Botswana can go against it.',world:'It’s true of a lot of places. But judges here have to follow Botswana’s laws, and nobody likes to be told what others do.'},
+ {when:'1991',pre:'The government’s lawyers say children belong to their father’s people. That’s tradition, and you knew it when you married.',q:'What’s your answer to them?',
+  o:[['change','Traditions have to change one day.',0,'Said that traditions change'],['const','The constitution covers women too.',1,'Used the constitution'],['world','Botswana signed a world promise against this.',-1,'Used a world promise']],
+  vs:{change:'You said that traditions change. Unity used the constitution.',const:'Same as Unity: you used the constitution.',world:'You used a world promise. Unity used the constitution.'},
+  E:{change:'A lot of young people would agree with you. But a judge can’t throw out a law because it’s old.',const:'It never says in plain words that you can’t treat women differently, and they’ll use that. But no other law in Botswana can go against it.',world:'It’s a real promise, and it might help. But judges here have to follow Botswana’s own laws first.'},
   did:'In 1991, the judge agreed with her. The government went to a higher court. In 1992, she won there too, by three judges to two.',bb:'const', me:'You use the rule that they can’t argue with.'},
- {when:'Nothing',pre:'It’s 1994. You won two years ago, but the government hasn’t changed the law. It still won’t treat children like yours as citizens.',q:'How do you make them listen?',
+ {when:'1994',pre:'You won two years ago. But the government still hasn’t changed the law, or treated your children as citizens.',q:'What’s your next move?',
   o:[['apply','Ask for your children’s papers now.',1,'Asked for citizenship'],['wait','Give them more time to do it.',-1,'Gave them more time'],['court','Take them back to court.',0,'Went back to court']],
   vs:{apply:'Same as Unity: you asked for your children’s citizenship.',wait:'You gave them more time. Unity asked for her children’s citizenship.',court:'You went back to court. Unity asked for her children’s citizenship.'},
   E:{apply:'They’ll probably say no, and your children will hear it. But then everybody can see that they’re ignoring their own court.',wait:'Laws take time, and you don’t want a fight with everybody. But they’ve had two years, and your children are growing up.',court:'You’ve beaten them twice already. But it could take years, and you’ve already got the answer that you need.'},
   did:'She asked, and so did other mothers. The government said no to her, and didn’t even answer the others. A human rights group told the world about it.',bb:'apply', me:'You make them say it out loud.'}];
-const YRS=['Start','Who?','The court','Nothing'];
+const YRS=['Start','1990','1991','1994'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Unity</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['She was born in Botswana. So were <b>her children</b>.']},
-  {cls:'deep open', lines:['The law said that two of them <b>were foreigners</b>.']},
+  {cls:'deep open', lines:['Botswana, 1990. Your three children were all <b>born here</b>.']},
+  {cls:'deep open', lines:['The law says that two of them are <b>foreigners</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Unity Dow</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_PASSPORT('30%'), lines:['The Citizenship Case'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_FAMILY('28%'), kicker:'Botswana, 1990', lines:['You’re <b>Unity Dow</b>, a lawyer. You’ve got three children, and your husband Peter’s from America.','If a man from Botswana marries a foreigner, his children are citizens. <b>If a woman does it, they aren’t</b>.'], chips:['⚖️ A lawyer','👧 A mother of three'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:J_FAMILY('28%'), kicker:'Botswana, 1990', lines:['You’re Unity Dow.','You’re a lawyer, with three children. Your husband, Peter, is <b>from America</b>.','If a man from Botswana marries a foreigner, his children are citizens. <b>If a woman does, they aren’t</b>.'], chips:['⚖️ A lawyer','👧 A mother of three'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_ONETWO('30%'), kicker:'One of three', lines:['Your first child was born before you got married. So she’s <b>a citizen</b>.','The other two were born after the wedding, in the same country, to the same parents. <b>They’re foreigners</b>.']},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Two years at a time', lines:['Your younger children can only stay because of <b>their father’s permit</b>. It never lasts for more than two years.','If it isn’t renewed, he’ll have to leave the country. <b>So will they</b>.']},
+  {cls:'cream', fx:'buzz', art:J_ONETWO('28%'), kicker:'One of three', lines:['Same parents. Same country.','Your first child was born before you got married. So she’s <b>a citizen</b>.','The other two were born after the wedding, to the same parents. <b>They’re foreigners</b>.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Two years at a time', lines:['A ticking clock.','Your younger two can only stay because of <b>their father’s permit</b>. It never lasts more than two years.','If it isn’t renewed, he has to leave the country. <b>So do they</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_CONST('30%'), kicker:'Law word', lines:['A <b>constitution</b> is a country’s most important law. All the other laws have to follow it.','Even the government has to follow it. That’s what the court has just told them. <b>And then nothing happens</b>.']},
+  {cls:'cream', fx:'buzz', art:J_CONST('28%'), kicker:'Law word', lines:['The top law.','A <b>constitution</b> is a country’s most important law. All the other laws have to follow it.','Even the government has to. The court’s just told it so. <b>And then nothing happens</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_PASSPORT2('30%'), kicker:'1995', lines:['The law’s changed at last. Now a mother can pass on her citizenship, <b>just like a father</b>.','Women in other African countries hear about your case, and <b>start to ask for the same thing</b>.']},
-  {cls:'deep', fx:'thud', art:J_JUDGE('30%'), kicker:'A new job', lines:['A few years later, there’s a new judge on Botswana’s High Court. She’s <b>the first woman to do the job</b>.','<b>It’s you</b>.']},
-  {cls:'green', art:E_BOOK('30%'), kicker:'The real story', lines:['Unity has written novels, and she’s been <b>a government minister</b>, too.','In Botswana, people still call it <b>the Citizenship Case</b>.']},
+  {cls:'cream', fx:'buzz', art:J_PASSPORT2('28%'), kicker:'1995', lines:['At last.','The law changes. Now a mother can pass on her citizenship, <b>just like a father</b>.','Women in other African countries hear about your case, and <b>start to ask for the same thing</b>.']},
+  {cls:'deep', fx:'thud', art:J_JUDGE('30%'), kicker:'A new job', lines:['A new judge.','A few years later, Botswana’s High Court gets a new judge. She’s <b>the first woman</b> to do the job.','<b>It’s you</b>.']},
+  {cls:'green', art:E_BOOK('30%'), kicker:'The real story', lines:['Still remembered.','Unity has written novels, and she’s been <b>a government minister</b>, too.','In Botswana, people still call it <b>the Citizenship Case</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

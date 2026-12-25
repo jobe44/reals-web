@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'$800',pre:'You asked McDonald’s for $20,000, for your medical bills. It offered you $800. So you’ve found a lawyer, Reed Morgan. He’s going to sue, and he needs to say what McDonald’s did wrong.',q:'What did McDonald’s do wrong?',
+ {when:'1992',pre:'You asked for $20,000 for your bills. McDonald’s offered $800. Now your lawyer must say what it did wrong.',q:'What did McDonald’s do wrong?',
   o:[['lid','The cup. It was hard to open.',-1,'Blamed the cup'],['hot','The coffee. It was much too hot.',1,'Blamed the heat'],['warn','The warning. It was too small.',0,'Blamed the warning']],
   vs:{lid:'You blamed the cup. Stella blamed the heat.',hot:'Same as Stella: you blamed the heat.',warn:'You blamed the warning. Stella blamed the heat.'},
   E:{lid:'You had to take the lid off to put your milk in, so it’s part of the story. But everybody opens cups like that, and you’re the one who spilled it.',hot:'McDonald’s will say that coffee’s meant to be hot, and that you knew it was. But people spill drinks every day, and they don’t end up in hospital.',warn:'There was one on the cup, and a jury might agree that nobody would see it. But a bigger warning doesn’t make the coffee any cooler.'},
   did:'Her lawyer said that it was much too hot. McDonald’s kept its coffee at more than 80°C. Before the trial, somebody neutral told both sides to settle for $225,000. McDonald’s said no.',bb:'hot', me:'You find the thing that really did the harm.'},
- {when:'The jury',pre:'It’s August 1994. You spilled the coffee yourself, and the jury knows it. McDonald’s says that people like their coffee hot. Your lawyer can’t make them remember everything.',q:'What should the jury remember most?',
+ {when:'1994',pre:'You spilled it yourself, and the jury knows it. McDonald’s says people like their coffee hot. Your lawyer has been through McDonald’s files.',q:'What should the jury remember most?',
   o:[['photos','The photos of your burns.',0,'Showed the photos'],['others','The other people who were burned.',1,'Showed the other people'],['money','How rich McDonald’s is.',-1,'Talked about the money']],
   vs:{photos:'You went for the photos. Stella’s side won it with the other people.',others:'Same as Stella: you went for the other people.',money:'You talked about the money. Stella’s side won it with the other people.'},
   E:{photos:'They’re terrible, and nobody will laugh after that. But they only show what happened to you, and McDonald’s will say that it was your mistake.',others:'McDonald’s will say that it sells billions of cups, so it’s hardly anybody. But then the jury will ask why it did nothing.',money:'The jury might want to teach a big company a lesson. But being rich isn’t against the law, and you’ll look greedy.'},
   did:'McDonald’s had been told about more than 700 people burned by its coffee, over 10 years. One of its own managers told the court that this wasn’t enough to make it change.',bb:'others', me:'You show that it wasn’t only you.'},
- {when:'The offer',pre:'The judge has cut it down to $640,000. Now both sides could go to a higher court. Or you could settle today. But you’d have to keep the amount secret, and people are already making jokes about you.',q:'How do you want this to end?',
+ {when:'1994',pre:'The judge cuts it to $640,000. Both sides could go to a higher court. Or you could settle now, but only if the amount stays secret.',q:'How do you want this to end?',
   o:[['appeal','Go on, for the full $2.7 million.',0,'Fought on'],['public','Settle, but only if it’s all public.',-1,'Asked for it to be public'],['settle','Settle, and keep the amount secret.',1,'Settled in private']],
   vs:{appeal:'You fought on. Stella settled in private.',public:'You asked for it to be public. Stella settled in private.',settle:'Same as Stella: you settled in private.'},
   E:{appeal:'The jury said that you deserved it. But it could take years, you’re 81, and a new court could give you nothing.',public:'Then people could see that you’re not a millionaire. But McDonald’s doesn’t want that, and there might be no deal.',settle:'People will go on thinking that you got millions, and you won’t be able to put them right. But it’ll be over, and your bills will be paid.'},
   did:'She settled. Nobody outside the case knows for sure how much she got.',bb:'settle', me:'You choose peace over being proved right.'}];
-const YRS=['Start','$800','The jury','The offer'];
+const YRS=['Start','1992','1994','1994'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Stella</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A woman spilled her coffee. Then <b>she took McDonald’s to court</b>.']},
+  {cls:'deep open', lines:['February 1992. A parked car, and a <b>49-cent coffee</b>.']},
   {cls:'deep open', lines:['You’ve probably heard the joke. <b>It leaves a lot out</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Stella Liebeck</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_CUP('30%'), lines:['The 49‑Cent Coffee'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_PARKED('28%'), kicker:'Albuquerque, USA, February 1992', lines:['You’re <b>Stella Liebeck</b>. You’re 79, and you’re in a parked car with a McDonald’s coffee. It cost <b>49 cents</b>.','You pull off the lid to put your milk and sugar in, and <b>it all goes over your legs</b>.'], chips:['☕ A 49‑cent coffee','🚗 In a parked car'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_WARD('30%'), kicker:'The hospital', lines:['You’re so badly burned that you’re in hospital for <b>about a week</b>. You need an operation on your skin.','You’ll need to see doctors <b>for two years</b>.']},
+  {cls:'cream', fx:'hum', art:J_PARKED('28%'), kicker:'Albuquerque, USA, February 1992', lines:['You’re Stella Liebeck.','You’re 79, and you’re sitting in a parked car with a McDonald’s coffee. It cost <b>49 cents</b>.','You pull off the lid to put your milk and sugar in, and <b>it all goes over your legs</b>.'], chips:['☕ A 49‑cent coffee','🚗 In a parked car'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_WARD('30%'), kicker:'The hospital', lines:['Burned.','Your burns are so bad that you’re in hospital for <b>about a week</b>. You need an operation on your skin.','You’ll need to see doctors <b>for two years</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:L_BILLS('30%'), kicker:'Law word', lines:['<b>Damages</b> are money that a court makes somebody pay you, because they’ve hurt you.','Some of it’s for what you lost. Some of it’s there to <b>teach them a lesson</b>.']},
+  {cls:'cream', fx:'buzz', art:L_BILLS('28%'), kicker:'Law word', lines:['Paying for it.','<b>Damages</b> are money that a court makes somebody pay you, because they’ve hurt you.','Some of it’s for what you lost. Some of it’s there to <b>teach them a lesson</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_SCALE8020('30%'), kicker:'18 August 1994', lines:['It was 20% your fault, the jury says. But it was <b>80% McDonald’s</b>.','You get $160,000 for your burns. Then the jury adds <b>$2.7 million</b>, to teach McDonald’s a lesson. That’s about two days of its coffee sales.']},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The joke', lines:['It’s all over the news. A woman spills her coffee, <b>and gets millions</b>.','Hardly anybody says anything about <b>the hospital, or the $800</b>.']},
+  {cls:'deep', fx:'thud', art:J_SCALE8020('30%'), kicker:'18 August 1994', lines:['The verdict.','It was 20% your fault, the jury says. But it was <b>80% McDonald’s</b>. You get $160,000 for your burns.','Then the jury adds <b>$2.7 million</b>, to teach McDonald’s a lesson. That’s about two days of its coffee sales.']},
+  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'The joke', lines:['The joke.','It’s all over the news. A woman spills her coffee, <b>and gets millions</b>.','Hardly anybody says anything about <b>the hospital, or the $800</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_LIDS('30%'), kicker:'The other side', lines:['For years, people use your name to laugh at silly court cases. <b>You don’t get your side out</b>.','You only wanted your bills paid. <b>You asked for $20,000</b>.']},
-  {cls:'green', art:J_CUP('30%'), kicker:'The real story', lines:['Stella died in 2004, when she was 91. In 2011, a film called Hot Coffee <b>told her side</b>.','The next time you hear a joke like that, <b>find out what really happened</b>.']},
+  {cls:'cream', fx:'buzz', art:J_LIDS('28%'), kicker:'The other side', lines:['Your side.','For years, people use your name to laugh at silly court cases. <b>You don’t get your side out</b>.','You only wanted your bills paid. <b>You asked for $20,000</b>.']},
+  {cls:'green', art:J_CUP('30%'), kicker:'The real story', lines:['Hot Coffee.','Stella died in 2004, when she was 91. In 2011, a film called Hot Coffee <b>told her side</b>.','The next time you hear a joke like that, <b>find out what really happened</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

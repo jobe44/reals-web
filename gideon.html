@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Day one',pre:'You’ve asked the judge for a lawyer, because you can’t pay for one. He says no. In Florida, you only get a free lawyer if you could be sentenced to death. The jury’s waiting.',q:'What will you do without a lawyer?',
+ {when:'1961',pre:'You ask for a free lawyer. The judge says no: in Florida, you only get one if you could be sentenced to death. The jury’s waiting.',q:'What will you do without a lawyer?',
   o:[['deal','Plead guilty, and ask for less time.',0,'Pleaded guilty'],['self','Question the witnesses yourself.',1,'Defended himself'],['quiet','Say nothing. This isn’t a fair trial.',-1,'Said nothing']],
   vs:{deal:'You pleaded guilty. Gideon defended himself.',self:'Same as Gideon: you defended yourself.',quiet:'You said nothing. Gideon defended himself.'},
   E:{deal:'You’d probably be out sooner, and a jury might not believe you anyway. But you’d be saying that you did it, and it’s hard to take that back.',self:'You don’t know the rules, and one wrong question could make things worse. But the jury will hear that somebody’s fighting for you.',quiet:'You’ve got a point, and people might see it later. But the jury will only hear one side today.'},
   did:'He made a speech to the jury, questioned the witnesses, and called some of his own. The Supreme Court said later that he did about as well as anybody could without training. He still lost.',bb:'self', me:'You fight with what you’ve got.'},
- {when:'The letter',pre:'It’s January 1962. You’re writing to the Supreme Court, in pencil, on prison paper. You need one strong point that will make nine busy judges stop and read.',q:'What’s your main point?',
+ {when:'1962',pre:'In pencil, on prison paper, you write to the Supreme Court. One point has to make nine busy judges stop.',q:'What’s your main point?',
   o:[['innocent','You didn’t do it.',0,'Said he was innocent'],['years','Five years is far too long.',-1,'Said it was too long'],['lawyer','You asked for a lawyer, and got none.',1,'Said he had no lawyer']],
   vs:{innocent:'You said that you were innocent. Gideon wrote about the lawyer.',years:'You said that it was too long. Gideon wrote about the lawyer.',lawyer:'Same as Gideon: you wrote about the lawyer.'},
   E:{innocent:'It’s what matters most to you. But a jury’s already decided that, and these judges almost never decide it again.',years:'A lot of people would agree with you. But the law lets a judge do it, so there’s not much for them to fix.',lawyer:'20 years ago, this same court said that states don’t have to give you one. But if they change their minds, it’ll help everybody who’s poor.'},
   did:'The Court took his case. It gave him a lawyer, too: Abe Fortas, one of the best in Washington.',bb:'lawyer', me:'You say exactly what went wrong.'},
- {when:'New trial',pre:'You’re back in the same town, with the same judge. Two lawyers have come from Miami to defend you for free. One of them works with a famous group that fights for people’s rights.',q:'Who will defend you this time?',
+ {when:'1963',pre:'Same town, same judge. Two lawyers have come from Miami to defend you, free. One of them works with a famous rights group.',q:'Who will defend you this time?',
   o:[['miami','The two lawyers from Miami.',0,'Took the Miami lawyers'],['local','Fred Turner, a lawyer from the town.',1,'Asked for Fred Turner'],['self','You will. You know the case best.',-1,'Defended himself again']],
   vs:{miami:'You took the Miami lawyers. Gideon asked for Fred Turner.',local:'Same as Gideon: you asked for Fred Turner.',self:'You defended yourself again. Gideon asked for Fred Turner.'},
   E:{miami:'They’re good, they’re free, and they care about your case. But they don’t know this town, and the jury doesn’t know them.',local:'You’d be saying no to two lawyers who came a long way to help you. But he knows this court, and he knows the people in it.',self:'You’ve read a lot of law since last time. But you’ve just spent two years showing why nobody should have to do this alone.'},
   did:'He said no to the Miami lawyers, and asked for Turner. Turner already knew the main witness. He’d been his lawyer before.',bb:'local', me:'You pick the right help, not the most famous.'}];
-const YRS=['Start','Day one','The letter','New trial'];
+const YRS=['Start','1961','1962','1963'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -805,20 +805,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Gideon</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Somebody broke into a pool hall. They took <b>some drinks, and a few coins</b>.']},
-  {cls:'deep open', lines:['One man was arrested. He said that <b>it wasn’t him</b>.']},
+  {cls:'deep open', lines:['Florida, 1961. A courtroom, a jury, and <b>nobody on your side</b>.']},
+  {cls:'deep open', lines:['You say that <b>you didn’t do it</b>. Nobody’s there to say it for you.']},
   {cls:'deep open', lines:['This is the story of <b>Clarence Gideon</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_PENCIL('30%'), lines:['The Pencil Letter'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_POOL('28%'), kicker:'Florida, 1961', lines:['You’re <b>Clarence Gideon</b>. You’re 50, you’ve got no money, and you’ve been to prison before.','A man says that he saw you inside a pool hall, early in the morning, <b>on the day of the break‑in</b>.'], chips:['⚖️ On trial','💵 No money'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:J_POOL('28%'), kicker:'Florida, 1961', lines:['You’re Clarence Gideon.','You’re 50, you’ve got no money, and you’ve been to prison before. Somebody’s broken into a pool hall, and taken <b>some drinks and a few coins</b>.','A man says that he saw you inside, <b>early that morning</b>.'], chips:['⚖️ On trial','💵 No money'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_LAWBOOKS('30%'), kicker:'Guilty', lines:['The judge sends you to prison for <b>five years</b>. It’s for some drinks, and a few coins.','The prison’s got a library, so you start to read about the law. You ask Florida’s top court to let you go. It says no, and <b>it doesn’t say why</b>.']},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Law word', lines:['A <b>petition</b> asks a court to do something, like look at your case.','Anybody can send one to the Supreme Court, the highest court in America. <b>It says no to most of them</b>.']},
+  {cls:'deep', fx:'thud', art:J_LAWBOOKS('30%'), kicker:'Guilty', lines:['Five years.','The judge gives you <b>five years</b> in prison, for some drinks and a few coins.','In the prison library, you read law books. Florida’s top court won’t let you go, and <b>won’t say why</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'Law word', lines:['One last door.','A <b>petition</b> is a letter that asks a court to do something, like look at your case.','Anybody can send one to the Supreme Court, the highest court in America. <b>It says no to most</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_NINE('30%'), kicker:'Washington, 18 March 1963', lines:['All nine judges agree. If you’re charged with a serious crime, and you can’t pay for a lawyer, <b>you have to be given one</b>.','You aren’t free yet. But <b>you’ll get a new trial</b>.']},
+  {cls:'cream', fx:'buzz', art:J_NINE('28%'), kicker:'Washington, 18 March 1963', lines:['Nine to nothing.','All nine judges agree. If you’re charged with a serious crime, and can’t pay, <b>you must be given a lawyer</b>.','You aren’t free yet. But you’ll get <b>a new trial</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_BOARDS('30%'), kicker:'The window', lines:['The witness says that he saw you through the window. Fred Turner shows that there were <b>big adverts in the way</b>.','Then a taxi driver tells the jury that he drove you that morning. You weren’t carrying <b>any drinks at all</b>.']},
-  {cls:'deep', fx:'thud', art:J_DOOR('30%'), kicker:'5 August 1963', lines:['The jury goes out. You wait for about an hour.','<b>Not guilty</b>. You’ve been locked up for about two years. Now you’re free to go.']},
-  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['Thousands of other prisoners in Florida were freed, or <b>got a new trial</b>.','Today, anybody in America who’s charged with a serious crime can have a lawyer, <b>even if they can’t pay</b>.']},
+  {cls:'cream', fx:'buzz', art:J_BOARDS('28%'), kicker:'The window', lines:['The window.','The man who says he saw you says that he looked through the window. Fred Turner shows the jury that there were <b>big adverts in the way</b>.','Then a taxi driver says that he drove you that morning. You weren’t carrying <b>any drinks at all</b>.']},
+  {cls:'deep', fx:'thud', art:J_DOOR('30%'), kicker:'5 August 1963', lines:['One hour.','The jury goes out. You wait for about <b>an hour</b>.','<b>Not guilty</b>. After about two years locked up, you walk out free.']},
+  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['Thousands more.','Thousands of other prisoners in Florida were freed, or <b>got a new trial</b>.','Today, anybody in America who’s charged with a serious crime can have a lawyer, <b>even if they can’t pay</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

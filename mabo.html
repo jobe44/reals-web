@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1981',pre:'You give a talk about your island at the university. Afterwards, there are lawyers who want to help you go to court. No court in Australia has ever said that land belonged to its first people.',q:'Whose land will the case be about?',
-  o:[['island','One small island. Five of you.',1,'Chose one island'],['all','Every first people’s, everywhere.',0,'Went for the whole country'],['self','Only your own family’s.',-1,'Kept it to one family']],
+ {when:'1981',pre:'Lawyers offer to help you go to court. No Australian court has ever said land belonged to its first people.',q:'Whose land will the case be about?',
+  o:[['island','Your island, with a few other islanders.',1,'Chose one island'],['all','Every first people’s, everywhere.',0,'Went for the whole country'],['self','Only your own family’s.',-1,'Kept it to one family']],
   vs:{island:'Same as Eddie: you chose one island.',all:'You went for the whole country. Eddie chose one island.',self:'You kept it to one family. Eddie chose one island.'},
   E:{island:'People could say that it’s tiny, and that it won’t help anybody else. But if a court says yes once, it’s much harder to say no the next time.',all:'They’ve all lost land, and there’d be a lot of you. But there are hundreds of different peoples, and you’d have to prove it for every one of them.',self:'It’s simple, and it’s the land that you care about most. But if one judge doesn’t believe your story, there’s nothing left.'},
   did:'In May 1982, he and four other people from the island took the state of Queensland to court. The case was only about their island.',bb:'island', me:'You start small, and aim high.'},
- {when:'Proof',pre:'You have to show that your people owned this land long before the British came. You haven’t got any papers from then. Nobody on the island wrote it down.',q:'How will you prove it?',
+ {when:'1989',pre:'You must prove your people owned this land before the British came. Nobody on the island ever wrote it down.',q:'How will you prove it?',
   o:[['expert','With experts who’ve studied it.',0,'Used experts'],['elders','With the old people of the island.',1,'Asked the old people'],['maps','With maps that the first ships made.',-1,'Used old maps']],
   vs:{expert:'You used experts. Eddie’s side asked the old people.',elders:'Same as Eddie: your side asked the old people.',maps:'You used old maps. Eddie’s side asked the old people.'},
   E:{expert:'Judges trust people with degrees, and you’ll need some of them. But they only know what your people have told them.',elders:'They’re old, some of them are ill, and a lawyer will try to catch them out. But they know who planted what, and who had it before.',maps:'Judges like something that they can hold. But sailors drew the coast. They didn’t ask whose garden was whose.'},
   did:'In 1989, the court went to the island for three days. 16 people spoke there, and most of them were old. They talked about whose land was whose, and how it was passed on.',bb:'elders', me:'You ask the people who remember.'},
- {when:'Your land',pre:'It’s 1990. A judge has checked all the facts. He says that you weren’t really adopted by the parents who brought you up, so your own land isn’t yours. But your friends’ claims are still alive.',q:'What about your own claim?',
-  o:[['appeal','Fight on. It’s your family’s land.',0,'Fought for his own land'],['stop','Stop the case. It isn’t fair.',-1,'Stopped the case'],['all','Leave it out. Help the others win.',1,'Left his claim out']],
+ {when:'1990',pre:'Your uncle raised you, the island’s way. Now a judge says that doesn’t count as adoption, so your land isn’t yours. Your friends’ claims go on.',q:'What about your own claim?',
+  o:[['appeal','Fight on. It’s your family’s land.',0,'Fought for his own land'],['stop','Stop the case. It isn’t fair.',-1,'Stopped the case'],['all','Let your claim go, and keep the case moving.',1,'Left his claim out']],
   vs:{appeal:'You fought for your own land. Eddie’s claim was left out.',stop:'You stopped the case. Eddie’s claim was left out, and the case went on.',all:'Same as Eddie: your claim was left out, and the case went on.'},
   E:{appeal:'He’s wrong about your family, and it hurts. But it’d take more time, and it’d all be about you, not about the island.',stop:'Why should you go on, after eight years, if it isn’t for your own home? But then nobody gets anything.',all:'Your name will be on the case, and your own land won’t be in it. But if your friends win, your whole people win.'},
   did:'The case went on without his own claim. He was very ill by then. But it still had his name on it.',bb:'all', me:'You think of everybody, not only you.'}];
-const YRS=['Start','1981','Proof','Your land'];
+const YRS=['Start','1981','1989','1990'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Eddie</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['His family had <b>always lived on the island</b>.']},
-  {cls:'deep open', lines:['Then somebody told him that <b>it wasn’t theirs</b>.']},
+  {cls:'deep open', lines:['Your family’s lived on this island <b>for ever</b>.']},
+  {cls:'deep open', lines:['Then you find out that, by law, <b>it isn’t theirs</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Eddie Mabo</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_ISLAND('30%'), lines:['Whose Island?'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_SPADE('28%'), kicker:'Townsville, Australia, 1974', lines:['You’re <b>Eddie Mabo</b>. You’re a gardener at a university. You come from Mer, a small island in the far north.','One day, you tell two history teachers about <b>your family’s land</b> on the island.'], chips:['🌴 From the island of Mer','🌱 A gardener'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_ISLAND2('30%'), kicker:'Bad news', lines:['By law, they tell you, it isn’t your land at all. <b>It belongs to the government</b>.','You’re shocked. Your people have lived there <b>for longer than anybody can count</b>.']},
+  {cls:'cream', fx:'hum', art:J_SPADE('28%'), kicker:'Townsville, Australia, 1974', lines:['You’re Eddie Mabo.','You’re a gardener at a university, far from home. Home is Mer, <b>a small island</b> in the far north.','One day, you tell two history teachers about <b>your family’s land</b> there.'], chips:['🌴 From the island of Mer','🌱 A gardener'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_ISLAND2('30%'), kicker:'Bad news', lines:['Not yours.','By law, they tell you, it isn’t your family’s land at all. <b>It belongs to the government</b>.','You’re shocked. Your people have lived there <b>for longer than anybody can count</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_MAP2('30%'), kicker:'Law word', lines:['<b>Terra nullius</b> is Latin. It means land that belongs to nobody.','When the British came to Australia, that’s how the law treated it. But <b>people were already living there</b>.']},
-  {cls:'deep', fx:'thud', art:J_TORN('30%'), kicker:'1985', lines:['Queensland makes a new law. It says that your people <b>lost any rights to the island in 1879</b>. If it stands, your case is over.','In 1988, the High Court throws that law out, <b>by four judges to three</b>.']},
+  {cls:'cream', fx:'buzz', art:E_MAP2('28%'), kicker:'Law word', lines:['Nobody’s land.','<b>Terra nullius</b> means land that belongs to nobody. It’s Latin.','When the British came to Australia, that’s how the law treated it. But <b>people were already living there</b>.']},
+  {cls:'deep', fx:'thud', art:J_TORN('30%'), kicker:'1985', lines:['Wiped out?','Queensland makes a new law. It says that your people <b>lost any rights to the island in 1879</b>. If it stands, your case is over.','In 1988, the High Court throws that law out, <b>by four judges to three</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The long wait', lines:['It’s been eight years. One of the five people who started this with you <b>has died</b>.','Another one <b>has pulled out</b>.']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'The long wait', lines:['Eight years.','It’s been eight years. One of the five people who started this with you <b>has died</b>.','Another one <b>has pulled out</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_SUNISLE('30%'), kicker:'3 June 1992', lines:['Six of the seven judges agree. The land <b>belongs to the people of Mer</b>, and it always has.','But you never hear it. You died of cancer in January, <b>less than five months earlier</b>.']},
-  {cls:'green', art:J_ISLAND2('30%'), kicker:'The real story', lines:['The next year, Australia made a law so that other first peoples could <b>claim their land</b>, too.','Eddie’s buried on his island. Every 3 June, people there celebrate <b>Mabo Day</b>.']},
+  {cls:'deep', fx:'thud', art:J_SUNISLE('30%'), kicker:'3 June 1992', lines:['Six to one.','Six of the seven judges agree. The land <b>belongs to the people of Mer</b>, and it always has.','But you never hear it. You died of cancer in January, <b>less than five months earlier</b>.']},
+  {cls:'green', art:J_ISLAND2('30%'), kicker:'The real story', lines:['Mabo Day.','The next year, Australia made a law so that other first peoples could <b>claim their land</b>, too.','Eddie’s buried on his island. Every 3 June, people there celebrate <b>Mabo Day</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
