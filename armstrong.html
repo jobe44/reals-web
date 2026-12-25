@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1968',pre:'Seven months later, another pilot jumps out of one too. Your bosses don’t want anybody to die in practice. But nothing else on Earth flies like the real lander.',q:'What do you tell your bosses about the machine?',
+ {when:'1968',pre:'Seven months later, another pilot has to jump out of one of these machines too. Your bosses don’t want anybody to die in practice. But nothing else on Earth flies like the real lander.',q:'What do you tell your bosses about the machine?',
   o:[['stop','Stop flying it. Use the simulators on the ground.',0,'Used simulators'],['safer','Ask for a safer one, and wait for it.',-1,'Waited for a safer one'],['keep','Keep flying it. You need the practice.',1,'Kept flying it']],
   vs:{stop:'You used the simulators. Armstrong kept flying it.',safer:'You waited for a safer one. Armstrong kept flying it.',keep:'Same as Armstrong: you kept flying it.'},
   E:{stop:'They’re good, and nobody dies in a simulator. But nobody’s ever scared in one, either.',safer:'It’s the sensible thing to ask for. But it could take a year or more, and the Moon landing’s only months away.',keep:'It’s nearly killed you once, and the whole mission needs you alive. But the first time you land like this can’t be on the Moon.'},
@@ -578,7 +578,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Armstrong</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['You’re above the Moon, with <b>30 seconds</b> to land or leave.']},
-  {cls:'deep open', lines:['Hardly anybody knows how close they came to <b>not landing at all</b>.']},
+  {cls:'deep open', lines:['Hardly anybody knows how close you came to <b>not landing at all</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Neil Armstrong</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:B_MOON('30%'), lines:['Before the Small Step'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:B_TRAINER('28%'), kicker:'Houston, Texas, May 1968', lines:['You’re Neil Armstrong.','You’re a test pilot and an astronaut, and your job now is to practise landing on the Moon.','You train in a strange flying machine. The pilots call it <b>the flying bedstead</b>.'], chips:['🚀 A race to the Moon','🧊 Very calm'], chipsLabel:'Your situation'},

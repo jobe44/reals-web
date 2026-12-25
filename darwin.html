@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1844',pre:'Your idea fills 230 pages. It’ll shock people, and your own wife may be upset by it. You’re not famous for this kind of science yet.',q:'What do you do with your 230 pages?',
+ {when:'1844',pre:'Your idea fills 230 pages, and it’ll shock people. You’re not famous for this kind of science yet. Once it’s out, you can’t take it back.',q:'What do you do with your 230 pages?',
   o:[['now','Publish them now, before somebody else does.',0,'Published early'],['proof','Put them away, and collect more proof.',1,'Collected proof'],['hide','Publish them, but don’t say who wrote them.',-1,'Hid his name']],
   vs:{now:'You published early. Darwin collected more proof.',proof:'Same as Darwin: you collected more proof.',hide:'You hid your name. Darwin collected more proof.'},
   E:{now:'Nobody could beat you to it. But experts would pick at every gap, and you’d only get one first chance.',proof:'You could spend years on it, and be beaten by somebody quicker. But a big claim needs a lot of proof.',hide:'You’d be safe, and people would talk about it. But nobody trusts a big idea if its owner’s hiding.'},

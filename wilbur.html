@@ -591,8 +591,8 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Wilbur</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['December 1903. Frozen puddles, and wind over <b>20 miles an hour</b>.']},
-  {cls:'deep open', lines:['A famous scientist with <b>$50,000</b> has already crashed.']},
+  {cls:'deep open', lines:['December 1903. A famous scientist’s machine has just <b>crashed into a river</b>.']},
+  {cls:'deep open', lines:['You and your brother have built your own. Now it’s <b>your turn</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Wilbur Wright</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:B_FLYER('30%'), lines:['The Bicycle Makers'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:B_FLYER('28%'), kicker:'North Carolina, USA, 1901', lines:['You’re Wilbur Wright.','You and your brother <b>Orville</b> run a bicycle shop in Ohio.','Every year, you take a new glider to a windy beach, and try to fly it.'], chips:['🚲 A bicycle shop','🪽 A big dream'], chipsLabel:'Your situation'},
