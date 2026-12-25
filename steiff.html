@@ -131,17 +131,17 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The bear',pre:'Richard’s bear is as big as a baby. It’s made of expensive fluffy cloth, and its arms and legs move. It’s heavy, and it costs a lot more than your other toys.',q:'What do you say to Richard?',
+ {when:'The bear',pre:'Richard’s bear is big, and its arms and legs move. It costs far more than your other toys.',q:'What do you say to Richard?',
   o:[['fair','Take it to the big toy fair, and see.',1,'Took it to the fair'],['small','Make it smaller and cheaper first.',0,'Asked for changes'],['no','No. Keep to the soft little animals that sell.',-1,'Said no']],
   vs:{fair:'Same as Margarete: you let him take it to the fair.',small:'You asked for changes. Margarete let him take it.',no:'You said no. Margarete let him try.'},
   E:{fair:'If it flops, everybody in the business will see it. But the buyers will tell you things that you can’t guess.',small:'You may well be right. But you’d be fixing it before you know what’s wrong with it, and the fair won’t wait.',no:'Those animals built the company. But Richard may take his next idea somewhere else.'},
   did:'She had her doubts, but she let him take it to the toy fair in Leipzig, in March 1903.',bb:'fair', me:'You let someone else’s idea have a chance.'},
- {when:'The orders',pre:'One big order has turned into many. Every bear is cut, sewn and stuffed by hand, and your workshops are full. Nobody knows if people will still want bears in two years.',q:'How do you make enough bears?',
+ {when:'The orders',pre:'Orders keep pouring in, and every bear is made by hand. Nobody knows how long it will last.',q:'How do you make enough bears?',
   o:[['share','Let other toymakers make them, and pay you a fee.',0,'Let others make them'],['slow','Make what you can, and raise the price.',-1,'Raised the price'],['build','Put up bigger workshops, and hire more people.',1,'Built more workshops']],
   vs:{share:'You let others make them. Margarete built more workshops.',slow:'You raised the price. Margarete built more workshops.',build:'Same as Margarete: you built more workshops.'},
   E:{share:'It’s fast, and there’s no risk for you. But you can’t check every bear, and you’d be teaching your rivals how to do it.',slow:'You’d make good money, and never be stuck with empty rooms. But someone else would sell to all the people you turned away.',build:'It’s a big bet on one toy. But if the bears stop selling, good workers can sew something else.'},
   did:'Richard had designed a new factory, made of steel and glass, so that the workers had plenty of light. More soon followed.',bb:'build', me:'You’re careful with ideas, and bold once they work.'},
- {when:'Copies',pre:'Everybody’s making teddy bears now. Some are cheap copies of yours. In a shop window, it’s hard to tell them apart.',q:'How do you beat the copies?',
+ {when:'Copies',pre:'Everybody’s making teddy bears now. In a shop window, the cheap copies look just like yours.',q:'How do you beat the copies?',
   o:[['court','Take the companies that copy you to court.',0,'Went to court'],['mark','Put a mark on every toy that you make.',1,'Marked every toy'],['cheap','Sell a cheaper bear of your own.',-1,'Sold a cheaper bear']],
   vs:{court:'You went to court. Margarete’s company marked every toy.',mark:'Same as Margarete: you marked every toy.',cheap:'You sold a cheaper bear. Margarete’s company marked every toy.'},
   E:{court:'You might stop one or two. But anyone can make a bear, and there’s always another copy.',mark:'It won’t stop anyone from making copies. But parents can see which one’s real, if you keep the quality up.',cheap:'You’d reach more children. But then your own bear is a cheap copy too.'},
