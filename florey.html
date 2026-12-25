@@ -131,12 +131,12 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1940',pre:'The German army could be here in weeks. If it comes, you must run, and your mould mustn’t be lost, or found.',q:'How do you save the mould?',
+ {when:'1940',pre:'The German army could be here in weeks. If it comes, you’ll burn your notes, and run. Your mould took months to grow. It mustn’t be lost, or found.',q:'How do you save the mould?',
   o:[['ship','Post some to America now, while you still can.',0,'Posted it'],['bury','Bury it in a sealed jar, and come back later.',-1,'Buried it'],['coat','Rub it into your coats.',1,'Rubbed it into coats']],
   vs:{ship:'You posted it. Florey’s team rubbed it into their coats.',bury:'You buried it. Florey’s team rubbed it into their coats.',coat:'Same as Florey’s team: you used your coats.'},
   E:{ship:'It’d be far from the war. But ships are being sunk every week, and nobody over there knows how to grow it.',bury:'Nobody would find it. But you might not be able to come back for years, and damp earth could kill it.',coat:'It sounds mad, and you might lose the coat. But the tiny seeds of a mould can sleep in cloth for years, and nobody searches for a stain.'},
   did:'It was Norman Heatley’s idea. Only one of them had to get away, and the work could start again. In the end, they never needed it.',bb:'coat', me:'You hide it where nobody would look.'},
- {when:'1941',pre:'In a few weeks, you’ll have the same small amount again. And you still have to prove that it works.',q:'Who do you treat next?',
+ {when:'1941',pre:'You had enough for one man, and it wasn’t enough. Soon you’ll have that much again. The hospital’s full of people who’ll die without it, and you must prove it works.',q:'Who do you treat next?',
   o:[['store','Nobody, until you’ve got plenty of it.',0,'Waited for more'],['child','Children, before any more adults.',1,'Chose children'],['soldier','A wounded soldier. The army would pay for more.',-1,'Chose a soldier']],
   vs:{store:'You waited for more. Florey’s team chose children.',child:'Same as Florey’s team: you chose children.',soldier:'You chose a soldier. Florey’s team chose children.'},
   E:{store:'You’d never have to stop half-way again. But it could take a year to make that much, and people are dying now.',child:'If a child dies, it’ll break your heart, and maybe end the whole thing. But a small body needs a lot less of it.',soldier:'The army has money, and they’d love it to work. But a big man needs as much as the last patient did.'},

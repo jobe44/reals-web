@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1990',pre:'A year goes by, and nothing happens. Your lab studies tiny bits of matter, not computers, and there’s no money for one.',q:'How do you get your idea started?',
+ {when:'1990',pre:'A year goes by, and nothing happens. Your boss likes you, but your lab studies tiny bits of matter, not computers, and there’s no money for one.',q:'How do you get your idea started?',
   o:[['company','Take it to a computer company.',-1,'Took it to a company'],['quiet','Ask for a new computer to try out, and build it on that.',1,'Built it quietly'],['top','Go over your boss’s head, to the people at the top.',0,'Went to the top']],
   vs:{company:'You took it to a company. Berners-Lee built it quietly.',quiet:'Same as Berners-Lee: you built it quietly.',top:'You went to the top. Berners-Lee built it quietly.'},
   E:{company:'They’ve got money and engineers. But if your own boss can’t see what it is, how will they?',quiet:'It isn’t your real job, and somebody could tell you to stop. But it’s easier to like something that you can see.',top:'If they say yes, you’ll have a real team. But if they say no, that’s the end of it.'},
