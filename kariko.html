@@ -141,10 +141,10 @@ const CALLS=[
   vs:{small:'You used very little. Karikó looked at other kinds of RNA.',hide:'You added a drug. Karikó looked at other kinds of RNA.',copy:'Same as Karikó: you looked at other kinds of RNA.'},
   E:{small:'It’s simple, and it might be safe. But if it’s too little to notice, it’s probably too little to work.',hide:'Doctors already have drugs like that. But then your patient can’t fight real germs.',copy:'It could take years, and there may not be an answer. But your body’s full of RNA, and it isn’t fighting itself.'},
   did:'One kind didn’t cause any trouble. She found that some of its letters were slightly different. So they changed one letter in theirs, and the fighting nearly stopped.',bb:'copy', me:'You look at where the problem isn’t.'},
- {when:'2013',pre:'You’re 58. Hardly anybody noticed your answer, and the university won’t give you your old job back. Your husband’s here in America. You’ve had a few offers.',q:'Where do you go now?',
+ {when:'2013',pre:'You’re 58. Hardly anybody noticed your discovery, and the university won’t give you your old job back. Your husband’s here in America. You’ve had a few offers.',q:'Where do you go now?',
   o:[['small','A small German company that’s never sold a medicine.',1,'Joined the small company'],['own','Start your own company, with Drew.',-1,'Started her own'],['stay','Stay in your lab with Drew. It’s working.',0,'Stayed with Drew']],
   vs:{small:'Same as Karikó: you joined the small company.',own:'You started your own. Karikó joined a small German company.',stay:'You stayed with Drew. Karikó joined a small German company.'},
-  E:{small:'You’ll be an ocean away from your husband, and it could close next year. But they want to turn your idea into real medicines.',own:'You’d be the boss. But you’ve tried that once with Drew, and you couldn’t get the money.',stay:'You know the place, and he’s the best partner that you’ve ever had. But a lab writes papers. It doesn’t make medicine.'},
+  E:{small:'You’ll be an ocean away from your husband, and it could close next year. But they want to turn your idea into real medicines.',own:'You’d be the boss. But starting a company takes money, and nobody’s given you any for years.',stay:'You know the place, and he’s the best partner that you’ve ever had. But a lab writes papers. It doesn’t make medicine.'},
   did:'The company was called BioNTech. People at the university laughed, and said that it didn’t even have a website.',bb:'small', me:'You go where they believe in it.'}];
 const YRS=['Start','1995','2000s','2013'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
@@ -627,7 +627,7 @@ const S=[
   {cls:'cream', fx:'buzz', art:B_FLASK('28%'), kicker:'The two of you', lines:['Night and day.','Drew’s quiet. You talk all the time. You work <b>at night, and at weekends</b>.','Your husband works out what you really earn. It’s about <b>a dollar an hour</b>.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:B_DNA('28%'), kicker:'Science word', lines:['Tiny machines.','A <b>protein</b> is a tiny machine that your body builds. Proteins do nearly every job inside you.','mRNA is the instructions for building one.']},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'2005', lines:['Waiting for the phone.','You publish it. You tell Drew that the phone’s <b>going to ring and ring</b>.','<b>It doesn’t.</b>']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'2005', lines:['Waiting for the phone.','You publish your discovery. You tell Drew that the phone’s <b>going to ring and ring</b>.','<b>It doesn’t.</b>']},
   {cls:'green', call:2},
   {cls:'cream', fx:'buzz', art:B_VIAL('28%'), kicker:'November 2020', lines:['It works.','The world’s shut down by a new virus. Your company’s made a vaccine from mRNA, and the results are in. <b>It works</b>.','You celebrate on your own, with <b>a big box of chocolate peanuts</b>.']},
   {cls:'green', art:B_MEDAL('30%'), kicker:'The real story', lines:['A Nobel Prize.','In 2023, she and Drew won the <b>Nobel Prize</b>. Her mum used to listen for her name every year. She’d died five years before.','Her daughter grew up, and won <b>two Olympic gold medals</b>.']},

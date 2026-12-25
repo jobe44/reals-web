@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1970s',pre:'You’ve made sticky notes by hand. Millions need a thin, perfect strip of glue, and the factory says its machines can’t do it. It isn’t worth the trouble, it says.',q:'How do you get your notes made?',
+ {when:'1970s',pre:'You’ve made sticky notes by hand. Making millions of them needs a thin, perfect strip of glue, and the factory says its machines can’t do it. It isn’t worth the trouble, it says.',q:'How do you get your notes made?',
   o:[['build','Build a machine yourself, at home.',1,'Built a machine'],['boss','Ask your boss to order the factory to do it.',0,'Asked his boss'],['other','Pay another company to make them.',-1,'Paid another company']],
   vs:{build:'Same as Fry: you built a machine at home.',boss:'You asked your boss. Fry built a machine at home.',other:'You paid another company. Fry built a machine at home.'},
   E:{build:'It’ll take all your evenings, and it may not work. But nobody can say that it’s impossible if it’s running in front of them.',boss:'They’d have to do it. But people who don’t believe in something always find a reason that it doesn’t work.',other:'You’d get some made quickly. But you’d be giving your secret away, before you’ve even sold one.'},
