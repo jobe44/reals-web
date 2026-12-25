@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The code',pre:'A man called Charles Barbier shows you raised dots. You love them, but each sign needs up to 12 dots, with no spelling or numbers.',q:'What do you do with Barbier’s dots?',
+ {when:'1821',pre:'A man called Charles Barbier shows you raised dots. You love them, but each sign needs up to 12 dots, with no spelling or numbers.',q:'What do you do with Barbier’s dots?',
   o:[['learn','Learn it well. It’s far better than nothing.',0,'Learned it'],['own','Make your own, starting again from the beginning.',1,'Made his own'],['ask','Give him a list of what to change, and wait.',-1,'Waited for changes']],
   vs:{learn:'You learned it. Braille made his own.',own:'Same as Braille: you made your own.',ask:'You waited. Braille made his own.'},
   E:{learn:'You could be writing by next week, and so could your friends. But a sign that’s bigger than your finger will always be slow.',own:'You’re 12, and he’s a grown man who’s worked on it for years. But he can see, so he’s never needed it like you do.',ask:'It’s his idea, and he knows it best. But he’s proud of it, and why would he listen to a child?'},
   did:'He worked on it at night and in the holidays. By the time he was 15, he’d got it down to six dots, small enough for one fingertip.',bb:'own', me:'You build it for the people who’ll use it.'},
- {when:'The letters',pre:'Your friends can write to each other now. But your family can’t read dots, so somebody who can see writes home for you.',q:'What do you work on next?',
+ {when:'1830s',pre:'Your friends can write to each other now. But your family can’t read dots, so somebody who can see writes home for you.',q:'What do you work on next?',
   o:[['teach','Teach your dots to people who can see.',0,'Taught the dots'],['fast','Make your dots even quicker to write.',-1,'Made it quicker'],['shape','Find a way for blind people to make normal letters.',1,'Made normal letters']],
   vs:{teach:'You taught the dots. Braille found a way to make letters.',fast:'You made it quicker. Braille found a way to make letters.',shape:'Same as Braille: you found a way to make letters.'},
   E:{teach:'If everybody knew them, the problem would be gone. But most people will never need them, so most won’t learn.',fast:'It’d help everybody who uses them. But you’d still only be able to write to each other.',shape:'You’ll be making letters that you can’t see, and it’s slow work. But then you can write to anybody, in private.'},
   did:'In 1839, he showed how to draw normal letters with little dots, using a grid. Later, a blind friend built a machine that did it.',bb:'shape', me:'You build a bridge to the other side.'},
- {when:'The ban',pre:'The new head thinks your dots cut blind people off. He bans them, and has 73 old books burned. You need this job.',q:'What do you do about the ban?',
+ {when:'1840',pre:'The new head thinks your dots cut blind people off. He bans them, and has 73 old books burned. You need this job.',q:'What do you do about the ban?',
   o:[['leave','Leave, and start your own school.',-1,'Left the school'],['quiet','Carry on using your dots, quietly.',1,'Carried on quietly'],['wait','Stop for now, and try to change his mind.',0,'Stopped for now']],
   vs:{leave:'You left. Braille carried on quietly.',quiet:'Same as Braille: you carried on quietly.',wait:'You stopped for now. Braille carried on quietly.'},
   E:{leave:'You’d be free to teach what you like. But you’ve got no money and bad lungs, and your students would still be there.',quiet:'If you’re caught, you could lose everything. But if the children stop using it, it’s gone.',wait:'He isn’t a bad man, and he might listen. But every month without it, there are children who don’t learn to read.'},
   did:'He and the students kept it going in secret. They wrote with nails, knitting needles, and anything sharp.',bb:'quiet', me:'You keep it alive until people are ready.'}];
-const YRS=['Start','The code','The letters','The ban'];
+const YRS=['Start','1821','1830s','1840'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

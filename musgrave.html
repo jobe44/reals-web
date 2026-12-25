@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The hands',pre:'Testing tools in a freezing room, you’ve got frostbite in eight fingers. You’ll need them all, and the launch is about six months away.',q:'What do you tell NASA about your hands?',
+ {when:'1993',pre:'Testing tools in a freezing room, you’ve got frostbite in eight fingers. You’ll need them all, and the launch is about six months away.',q:'What do you tell NASA about your hands?',
   o:[['delay','Ask them to move the launch until you’re better.',-1,'Asked for more time'],['train','Tell them that you’ll heal, and keep training.',1,'Kept training'],['swap','Let your backup take your place.',0,'Stepped aside']],
   vs:{delay:'You asked for more time. Musgrave kept training.',train:'Same as Musgrave: you kept training.',swap:'You stepped aside. Musgrave kept training.'},
   E:{delay:'It’s fair to ask. But the whole world’s waiting, and hundreds of people have planned for this date.',train:'If your hands don’t heal, you’ll have wasted everybody’s time, six months before launch. But nobody knows this job like you do.',swap:'It’s the safe choice, and he’s good. But he’d have to learn, in six months, what you’ve been learning for years.'},
   did:'He was back in the training pool within days. His fingers healed in time.',bb:'train', me:'You stay in while there’s still time to get better.'},
- {when:'The doors',pre:'Hours later, the new parts are in. But the telescope’s big doors won’t shut, and if they stay open, it can’t work.',q:'What do you do about the doors?',
+ {when:'1993',pre:'Hours later, the new parts are in. But the telescope’s big doors won’t shut, and if they stay open, it can’t work.',q:'What do you do about the doors?',
   o:[['push','Push harder. They shut fine on Earth.',-1,'Pushed harder'],['later','Leave them, and come back tomorrow.',0,'Left them open'],['strap','Pull them shut with a strap.',1,'Used a strap']],
   vs:{push:'You pushed harder. Musgrave used a strap.',later:'You left them open. Musgrave used a strap.',strap:'Same as Musgrave: you used a strap.'},
   E:{push:'You’re tired, and one good push might do it. But if you bend them, nobody can ever mend them.',later:'You’d be fresh, and the experts would have all night to think. But every day’s already full, and the doors may get worse.',strap:'Nobody planned it, and the experts on the ground are worried that it’ll bend the doors. But you can do it a tiny bit at a time.'},
   did:'The people on the ground talked about it for a long time. In the end, they let him. One of them worked at the top, one at the bottom, and the doors shut.',bb:'strap', me:'You go slowly when you can’t afford to break it.'},
- {when:'The wing',pre:'An old solar wing, 12 metres long, is bent and won’t roll up. Experts wanted it brought home, to study.',q:'What does your team do with the bent wing?',
+ {when:'1993',pre:'An old solar wing, 12 metres long, is bent and won’t roll up. Experts wanted it brought home, to study.',q:'What does your team do with the bent wing?',
   o:[['drop','Take it off, and let it go in space.',1,'Let it go'],['force','Roll it up by hand, and bring it home.',0,'Rolled it up'],['keep','Leave it on. It still makes some power.',-1,'Left it on']],
   vs:{drop:'Same as Musgrave’s team: you let it go.',force:'You rolled it up. Musgrave’s team let it go.',keep:'You left it on. Musgrave’s team let it go.'},
   E:{drop:'You’ll lose it for ever, and leave a huge piece of junk up there. It mustn’t hit you on the way. But it’ll be gone in a minute.',force:'Experts would love to see it. But it’s bent metal, next to people in soft suits, and it could snap.',keep:'You’d save hours. But the old wings shake the telescope, and that’s half of what you came to fix.'},
   did:'Kathy Thornton held it still in the dark, and waited for the sun to come up. Then she let go. It floated away like a giant bird.',bb:'drop', me:'You let go of what you can’t save.'}];
-const YRS=['Start','The hands','The doors','The wing'];
+const YRS=['Start','1993','1993','1993'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

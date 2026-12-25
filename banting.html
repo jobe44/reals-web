@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The offer',pre:'Better scientists have failed at this. Still, a Toronto professor lends you a small lab for the summer, and one student. No pay.',q:'What do you say to the professor?',
+ {when:'1921',pre:'Better scientists have failed at this. Still, a Toronto professor lends you a small lab for the summer, and one student. No pay.',q:'What do you say to the professor?',
   o:[['wait','Not yet. Study first, and come back ready.',0,'Studied first'],['else','No. Look for a place that believes in you.',-1,'Looked elsewhere'],['go','Yes. Leave your patients, and go.',1,'Took the lab']],
   vs:{wait:'You studied first. Banting took the lab.',else:'You looked elsewhere. Banting took the lab.',go:'Same as Banting: you took the lab.'},
   E:{wait:'You’ve never done research, and he knows it. But the lab’s only empty this summer.',else:'A place that believes in you would pay you, too. But you’ve got no results to show anybody.',go:'You’ve got debts, and no job to come back to. But it’s a lab, and you only need one summer to find out.'},
   did:'He took it. His student, Charles Best, had won a coin toss to work with him first. They started in May 1921.',bb:'go', me:'You take the small chance, and make it count.'},
- {when:'The patent',pre:'It works, and drug companies everywhere want it. You want every sick child to be able to get it.',q:'What do you do with the rights to insulin?',
+ {when:'January 1923',pre:'It works, and drug companies everywhere want it. You want every sick child to be able to get it.',q:'What do you do with the rights to insulin?',
   o:[['uni','Sell them to the university, for one dollar.',1,'Sold for a dollar'],['free','Own nothing, and publish exactly how it’s made.',0,'Let anyone make it'],['firm','Sell them to the biggest drug company.',-1,'Sold to a company']],
   vs:{uni:'Same as Banting: you sold for a dollar.',free:'You let anyone make it. Banting sold for a dollar.',firm:'You sold to a company. Banting sold for a dollar.'},
   E:{uni:'You’ll never get rich from it, and you’re trusting other people to be fair. But they can check that every bottle’s safe.',free:'It’s the kindest-looking choice. But a badly made bottle can kill, and somebody else could claim the idea, and stop you making it.',firm:'They could make a lot of it, fast. But one company would set the price for the whole world.'},
   did:'The team sold the rights to the University of Toronto for a dollar. The university decided who could make it, and checked it.',bb:'uni', me:'You keep it safe without keeping it for yourself.'},
- {when:'The prize',pre:'You’ve won the Nobel Prize, shared with the professor. Charles Best, at your side every day, gets nothing. You’re furious.',q:'What do you do about the Nobel Prize?',
+ {when:'October 1923',pre:'You’ve won the Nobel Prize, shared with the professor. Charles Best, at your side every day, gets nothing. You’re furious.',q:'What do you do about the Nobel Prize?',
   o:[['no','Turn it down, and tell the world why.',0,'Turned it down'],['half','Take it, and give Best half of your money.',1,'Shared the money'],['ask','Take it, and ask them to add Best’s name.',-1,'Asked them to change it']],
   vs:{no:'You turned it down. Banting shared the money.',half:'Same as Banting: you shared the money.',ask:'You asked them to change it. Banting shared the money.'},
   E:{no:'Everybody would hear about Best. But it would become a story about a fight, and it’s Canada’s first Nobel Prize.',half:'The winners’ list will always leave Best out, and you can’t change that. But everybody will know what you think.',ask:'It’s only fair to ask. But they never change a prize once it’s been given, and you’d wait for nothing.'},
   did:'He told everyone that half of it was Best’s. Then the professor, John Macleod, shared his half with the chemist, James Collip.',bb:'half', me:'You fix the part that you can fix.'}];
-const YRS=['Start','The offer','The patent','The prize'];
+const YRS=['Start','1921','Jan 1923','Oct 1923'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The test',pre:'Three weeks before launch, an empty test ship blows up. The engineers blame a radio mix-up. The chief asks what you want to do.',q:'What do you tell the chief?',
+ {when:'February 1965',pre:'Three weeks before launch, an empty test ship blows up. The engineers blame a radio mix-up. The chief asks what you want to do.',q:'What do you tell the chief?',
   o:[['wait','Wait for another test flight. It’ll take months.',0,'Waited for a test'],['go','Go. You’ve trained, and they’ve found the fault.',1,'Said go'],['half','Fly, but don’t go outside this time.',-1,'Stayed inside']],
   vs:{wait:'You waited for a test. Leonov said go.',go:'Same as Leonov: you said go.',half:'You stayed inside. Leonov said go.'},
   E:{wait:'You’d know much more. But it’s most of a year, and the Americans could be first.',go:'The test never finished, so nobody knows how your ship will land. But they know what went wrong, and you’re ready.',half:'It sounds safer. But you’d take almost all of the risk, and come home without the one thing you went for.'},
   did:'They both said that they were ready. On 18 March 1965, they took off.',bb:'go', me:'You go when you’re ready, and not when it’s certain.'},
- {when:'The suit',pre:'Your suit’s blown up like a balloon. You’re too stiff to get back in feet first, as you practised. It’ll be dark in five minutes.',q:'How do you get back in?',
+ {when:'March 1965',pre:'Your suit’s blown up like a balloon. You’re too stiff to get back in feet first, as you practised. It’ll be dark in five minutes.',q:'How do you get back in?',
   o:[['air','Let some of the air out of your suit.',1,'Let the air out'],['ask','Tell mission control, and do what they say.',0,'Asked mission control'],['push','Keep trying, as you’ve practised. Pull harder.',-1,'Pulled harder']],
   vs:{air:'Same as Leonov: you let some air out.',ask:'You asked mission control. Leonov let the air out.',push:'You pulled harder. Leonov let the air out.'},
   E:{air:'If you let out too much, or do it too fast, you could pass out, or worse. But it’s the only thing that makes the suit smaller.',ask:'They’ve got the best engineers in the country. But they’ve never seen this either, and they need time that you haven’t got.',push:'You know every move by heart. But the suit’s changed, and every pull makes you hotter and more tired.'},
   did:'He opened a valve, a little at a time, and squeezed back in. Later, he told it as a last-minute choice. But his own report says that he’d planned for it.',bb:'air', me:'You fix the problem that you’ve got, and not the one you practised.'},
- {when:'The forest',pre:'A helicopter can’t land in the trees, so it drops a rope ladder. Your suit’s wet inside, and it’s well below zero.',q:'How do you get out of the forest?',
+ {when:'March 1965',pre:'A helicopter can’t land in the trees, so it drops a rope ladder. Your suit’s wet inside, and it’s well below zero.',q:'How do you get out of the forest?',
   o:[['ladder','Climb the ladder. It’s your way home.',-1,'Climbed the ladder'],['walk','Walk to somewhere open, where it can land.',0,'Walked out'],['stay','Stay with the ship, and wait for people on the ground.',1,'Stayed with the ship']],
   vs:{ladder:'You climbed the ladder. Leonov stayed with the ship.',walk:'You walked out. Leonov stayed with the ship.',stay:'Same as Leonov: you stayed with the ship.'},
   E:{ladder:'You could be warm in an hour. But it’s a thin, swinging ladder, and you’re in a heavy, stiff suit.',walk:'Moving keeps you warm. But the snow’s up to your chest, and there are wolves and bears in these woods.',stay:'It’ll be a long, freezing night, and nobody knows how long it’ll take. But they know where the ship is.'},
   did:'They took off their wet clothes, wrung them out, and spent the night in the ship. Rescuers on skis reached them the next day.',bb:'stay', me:'You stay where people can find you.'}];
-const YRS=['Start','The test','The suit','The forest'];
+const YRS=['Start','Feb 1965','Mar 1965','Mar 1965'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The idea',pre:'The germ is in almost every ulcer patient. But Australia’s stomach doctors won’t let you speak at their big meeting.',q:'Who do you tell next?',
+ {when:'1983',pre:'The germ is in almost every ulcer patient. But Australia’s stomach doctors won’t let you speak at their big meeting.',q:'Who do you tell next?',
   o:[['press','The newspapers. Patients should know.',-1,'Told the newspapers'],['germs','Germ experts in other countries.',1,'Told germ experts'],['more','Nobody yet. Test more patients first.',0,'Tested more patients']],
   vs:{press:'You told the newspapers. Marshall told germ experts.',germs:'Same as Marshall: you told germ experts.',more:'You tested more patients. Marshall told germ experts.'},
   E:{press:'The whole country would hear you. But if you’re wrong about one thing, no doctor will ever listen again.',germs:'They can’t change how ulcers are treated, and you’ll look like you’re going behind people’s backs. But they know what they’re looking at.',more:'Your case would be stronger. But the same doctors would still say the same thing, only a year later.'},
   did:'He took it to a meeting of germ experts in Europe in 1983. They were excited, and started looking for it in their own patients.',bb:'germs', me:'You find people who can see what you see.'},
- {when:'The test',pre:'Finding a germ next to an ulcer isn’t enough. You have to show that it can make a healthy stomach ill.',q:'How do you test your idea now?',
+ {when:'1984',pre:'Finding a germ next to an ulcer isn’t enough. You have to show that it can make a healthy stomach ill.',q:'How do you test your idea now?',
   o:[['animals','Try again, with different animals.',0,'Tried other animals'],['people','Ask for healthy volunteers.',-1,'Asked for volunteers'],['self','Swallow the germs yourself.',1,'Swallowed the germs']],
   vs:{animals:'You tried other animals. Marshall used himself.',people:'You asked for volunteers. Marshall used himself.',self:'Same as Marshall: you used yourself.'},
   E:{animals:'It’s the proper way, and nobody gets hurt. But it could take years, and maybe this germ only likes people.',people:'It’s a real test, with more than one person. But you’d be making healthy people ill, and you don’t know how ill.',self:'It’s dangerous, and one person doesn’t prove much. Nobody should copy it. But you’re the only one that you’ve got the right to risk.'},
   did:'He had his stomach checked first. Then he mixed the germs into a drink, and swallowed it. He hadn’t asked anyone’s permission.',bb:'self', me:'You take the risk yourself, and don’t pass it on.'},
- {when:'The proof',pre:'You’ve shown that the germ can make a stomach ill. But millions take pills for the acid, and the pills do help.',q:'How do you change doctors’ minds?',
+ {when:'1984',pre:'You’ve shown that the germ can make a stomach ill. But millions take pills for the acid, and the pills do help.',q:'How do you change doctors’ minds?',
   o:[['cure','Kill the germ in ulcer patients, and see if they stay well.',1,'Treated ulcer patients'],['book','Write a book for the public.',0,'Wrote a book'],['again','Do it again, with other doctors watching.',-1,'Did it again']],
   vs:{cure:'Same as Marshall: you treated ulcer patients.',book:'You wrote a book. Marshall treated ulcer patients.',again:'You did it again. Marshall treated ulcer patients.'},
   E:{cure:'It’s slow. You’ll have to follow them for a year, and the result might prove you wrong. But nobody can argue with patients who stay well.',book:'People love a good story, and they’d ask their doctors about it. But doctors don’t change medicines because of a book.',again:'Everyone would talk about it. But it would only prove the same thing twice, and you’d be ill again.'},
   did:'He ran a trial with ulcer patients. When the germ was gone, far fewer of the ulcers came back.',bb:'cure', me:'You let the results do the talking.'}];
-const YRS=['Start','The idea','The test','The proof'];
+const YRS=['Start','1983','1984','1984'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

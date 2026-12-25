@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The paper',pre:'The top scientists in London turn your paper down. One boy isn’t enough, they say. And now there’s no cowpox to test anybody else.',q:'What do you do with your paper?',
+ {when:'1797',pre:'The top scientists in London turn your paper down. One boy isn’t enough, they say. And now there’s no cowpox to test anybody else.',q:'What do you do with your paper?',
   o:[['print','Print it now. People are dying.',-1,'Printed it at once'],['back','Wait, test more people, and send it to them again.',0,'Sent it again'],['self','Wait, test more people, and print it yourself.',1,'Printed it himself']],
   vs:{print:'You printed it at once. Jenner tested more people first.',back:'You sent it again. Jenner printed it himself.',self:'Same as Jenner: you tested more, and printed it yourself.'},
   E:{print:'Every month counts. But they’d say the same thing again, this time in public, and nobody would try it.',back:'If they say yes, everybody will listen. But they could sit on it for another year, or say no again.',self:'You’ll pay for it yourself, and if you’re wrong, everybody will know your name. But any doctor can read it, and try it.'},
   did:'Cowpox came back in spring 1798. He tested more people, and paid for a thin book himself. He never sent it back to the scientists.',bb:'self', me:'You fix what’s wrong, and don’t wait for a yes.'},
- {when:'London',pre:'You spend nearly three months in London. Nobody will let you try it on them, and your patients at home are waiting.',q:'What do you do about London?',
+ {when:'1798',pre:'You spend nearly three months in London. Nobody will let you try it on them, and your patients at home are waiting.',q:'What do you do about London?',
   o:[['leave','Go home, and leave some with a doctor there.',1,'Left it with a doctor'],['stay','Stay until one family says yes.',0,'Stayed in London'],['pay','Pay poor people to try it.',-1,'Paid people']],
   vs:{leave:'Same as Jenner: you left it with a doctor.',stay:'You stayed. Jenner left it with a doctor.',pay:'You paid people. Jenner left it with a doctor.'},
   E:{leave:'If he does it badly, it’s your name on the book. But his patients know him, and they don’t know you.',stay:'You only need one yes. But you’ve heard no for three months, and you’re still a stranger.',pay:'You’d get your patients. But people would say that you had to buy them, and trust it even less.'},
   did:'He gave some to a famous surgeon called Henry Cline. Cline tried it on a child that summer, and it worked. Then other doctors wanted it.',bb:'leave', me:'You let somebody that they trust go first.'},
- {when:'The post',pre:'Letters pour in from doctors everywhere. But it goes bad in a few days, and if they get it wrong, people could die.',q:'How do you get it to them?',
+ {when:'1800',pre:'Letters pour in from doctors everywhere. But it goes bad in a few days, and if they get it wrong, people could die.',q:'How do you get it to them?',
   o:[['teach','Make them come and learn it from you first.',0,'Taught them first'],['send','Dry it on bits of thread, and post it to them.',1,'Posted it'],['few','Send it to a few of the best doctors only.',-1,'Sent it to a few']],
   vs:{teach:'You taught them first. Jenner posted it.',send:'Same as Jenner: you posted it.',few:'You sent it to a few. Jenner posted it.'},
   E:{teach:'They’d all do it right. But a doctor in America can’t cross an ocean for a lesson.',send:'Some of it will go bad, and some doctors will make a mess of it. But it’ll get there years sooner.',few:'You could trust them. But smallpox is everywhere, and the best doctors are only in the big cities.'},
   did:'He answered so many letters that he called himself the world’s vaccine clerk. In a few years, people were using it in Europe, America and India.',bb:'send', me:'You choose fast and far over perfect.'}];
-const YRS=['Start','The paper','London','The post'];
+const YRS=['Start','1797','1798','1800'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

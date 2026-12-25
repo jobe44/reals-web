@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The door',pre:'Your work’s in all the reports, but you’re kept out of the meetings about them. Women don’t go, they say.',q:'What do you do about the meetings?',
+ {when:'1950s',pre:'Your work’s in all the reports, but you’re kept out of the meetings about them. Women don’t go, they say.',q:'What do you do about the meetings?',
   o:[['ask','Ask one of the men to tell you what they said.',0,'Got it second-hand'],['top','Complain to the head of the whole place.',-1,'Complained'],['keep','Keep asking, again and again.',1,'Kept asking']],
   vs:{ask:'You got it second-hand. Johnson kept asking.',top:'You complained. Johnson kept asking.',keep:'Same as Johnson: you kept asking.'},
   E:{ask:'You’d get most of it, with no trouble. But you’d miss the one thing that he forgets to tell you.',top:'You’re right, and you might win. But it’s 1958, and you’d have to work with those men tomorrow.',keep:'They’ll get tired of you, and you’ll hear “no” a lot. But there isn’t really a rule, and they need your answers.'},
   did:'She asked if there was a law against it. There wasn’t. In the end, they got tired of saying no, and let her in.',bb:'keep', me:'You ask until “no” is harder than “yes”.'},
- {when:'The landing',pre:'If the numbers are a little bit wrong, the astronaut lands far from the waiting ship, and nobody finds him. You offer to do the maths.',q:'Where do you start your sums?',
+ {when:'1960',pre:'If the numbers are a little bit wrong, the astronaut lands far from the waiting ship, and nobody finds him. You offer to do the maths.',q:'Where do you start your sums?',
   o:[['start','At the start. Follow him all the way up.',0,'Started at take-off'],['end','At the end. Choose where he lands, and go back.',1,'Started at the landing'],['top','In the middle, at the highest point.',-1,'Started in the middle']],
   vs:{start:'You started at take-off. Johnson started at the landing.',end:'Same as Johnson: you started at the landing.',top:'You started in the middle. Johnson started at the landing.'},
   E:{start:'It’s the way that it happens, so it’s easy to follow. But every tiny mistake grows, all the way to the sea.',end:'It feels strange, and you have to do everything backwards. But the landing’s the part that has to be right.',top:'It’s neat, because the two halves nearly match. But the Earth’s turning under him, so they don’t quite.'},
   did:'She told them where she wanted him to land, and worked out when he had to take off. In 1960, it became a report with her name on it.',bb:'end', me:'You start with the part that can’t be wrong.'},
- {when:'The check',pre:'It’s 1962. A new computer has planned John Glenn’s trip round the Earth. He’ll only go if you say its numbers are good.',q:'How do you check the computer’s numbers?',
+ {when:'1962',pre:'A new computer has planned John Glenn’s trip round the Earth. He’ll only go if you say its numbers are good.',q:'How do you check the computer’s numbers?',
   o:[['hand','Do all of it again, by hand.',1,'Did it all by hand'],['key','Check only the landing, where a mistake would kill him.',0,'Checked the landing'],['twice','Run it on the computer again, and compare.',-1,'Ran it again']],
   vs:{hand:'Same as Johnson: you did it all by hand.',key:'You checked the landing. Johnson did it all by hand.',twice:'You ran it again. Johnson did it all by hand.'},
   E:{hand:'It’ll take you more than a day, and everybody’s waiting for you. But if you both get the same answer, you know.',key:'It’s quick, and it’s the most dangerous part. But if it went wrong earlier, the landing would be wrong too, and you’d never see why.',twice:'It’s fast. But if there’s a mistake inside, it’ll make the same mistake twice.'},
   did:'She used a noisy adding machine, and pages and pages of paper. Her numbers matched the computer’s. Glenn said that he was ready to go.',bb:'hand', me:'You check it in a different way, all the way through.'}];
-const YRS=['Start','The door','The landing','The check'];
+const YRS=['Start','1950s','1960','1962'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

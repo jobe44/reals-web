@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The clue',pre:'So that’s the difference. Doctors cut up dead bodies, wash with soap, then go straight to the mothers. Midwives never touch the bodies.',q:'What do you change in your ward?',
+ {when:'May 1847',pre:'So that’s the difference. Doctors cut up dead bodies, wash with soap, then go straight to the mothers. Midwives never touch the bodies.',q:'What do you change in your ward?',
   o:[['soap','Make them wash with soap for longer.',-1,'Used more soap'],['split','Keep those doctors away from the mothers.',0,'Kept them away'],['chlorine','Make them wash in something much stronger.',1,'Used something stronger']],
   vs:{soap:'You used more soap. Semmelweis used something stronger.',split:'You kept them away. Semmelweis made them wash.',chlorine:'Same as Semmelweis: you used something stronger.'},
   E:{soap:'It’s easy, and nobody would complain. But you can still smell the bodies on their hands afterwards.',split:'It’d work. But this is a teaching hospital. The same doctors have to learn from the dead, and look after the living.',chlorine:'It burns their skin, it stinks, and they’ll hate you for it. But if the smell of the bodies goes, maybe the thing that kills goes too.'},
   did:'He used a kind of bleach. In April, about 18 in every 100 mothers had died. By June, it was about two.',bb:'chlorine', me:'You don’t know what it is, so you follow the smell.'},
- {when:'The bed',pre:'It’s October, and mothers are dying again. The first patient on the doctors’ round has a badly infected cancer.',q:'What do you do about the new deaths?',
+ {when:'October 1847',pre:'Mothers are dying again. The first patient on the doctors’ round has a badly infected cancer.',q:'What do you do about the new deaths?',
   o:[['move','Move her to a room of her own.',0,'Moved her'],['each','Make them wash after every single patient.',1,'Washed every time'],['strong','Make the wash stronger.',-1,'Made it stronger']],
   vs:{move:'You moved her. Semmelweis made them wash every time.',each:'Same as Semmelweis: you made them wash every time.',strong:'You made it stronger. Semmelweis made them wash every time.'},
   E:{move:'It’d stop this one. But next week, there’ll be another sick woman, and you may not notice her in time.',each:'They’re already angry about washing once. But if it can come from the living too, once isn’t enough.',strong:'If it worked before, more of it might work better. But their hands are already raw, and they’ll stop doing it.'},
   did:'He’d thought that it only came from the dead. He’d been wrong, and he changed the rule.',bb:'each', me:'You change your mind when the facts change.'},
- {when:'The job',pre:'In 1849, your job ends. Your boss blames bad air, and many doctors feel insulted: you’re saying they’ve killed their own patients.',q:'What do you do after Vienna says no?',
+ {when:'1849',pre:'Your job ends. Your boss blames bad air, and many doctors feel insulted: you’re saying they’ve killed their own patients.',q:'What do you do after Vienna says no?',
   o:[['fight','Stay in Vienna, and keep fighting.',-1,'Stayed to fight'],['book','Write it all down in a book first.',0,'Wrote the book'],['home','Go home to Hungary, and do it again there.',1,'Went home']],
   vs:{fight:'You stayed to fight. Semmelweis went home.',book:'You wrote the book. Semmelweis went home.',home:'Same as Semmelweis: you went home.'},
   E:{fight:'The best doctors in the world are here, and a few are on your side. But without a ward, you can’t show anybody anything.',book:'Doctors everywhere could read it, and it’s what your friends want. But a book is easy to laugh at, and mothers are dying now.',home:'It’s a smaller hospital, they won’t pay you, and Vienna will say that you ran away. But if it works there too, it wasn’t luck.'},
   did:'He worked for free in a hospital in Pest. Deaths there fell to fewer than one in 100.',bb:'home', me:'You go where you can prove it again.'}];
-const YRS=['Start','The clue','The bed','The job'];
+const YRS=['Start','May 1847','Oct 1847','1849'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

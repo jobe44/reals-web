@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The money',pre:'Lord Carnarvon has paid for all your digging. Now he tells you it’s over. But there’s one small corner you haven’t checked.',q:'What do you say to Lord Carnarvon?',
+ {when:'1922',pre:'Lord Carnarvon has paid for all your digging. Now he tells you it’s over. But there’s one small corner you haven’t checked.',q:'What do you say to Lord Carnarvon?',
   o:[['other','Suggest a different place to dig in Egypt.',0,'Moved somewhere else'],['new','Thank him, and look for somebody else to pay.',-1,'Looked for new money'],['own','Ask for one last season, and offer to pay for it yourself.',1,'Asked for one more']],
   vs:{other:'You moved somewhere else. Carter asked for one more season.',new:'You looked for new money. Carter asked for one more season.',own:'Same as Carter: you asked for one more season.'},
   E:{other:'He might like a fresh start, and you’d keep your job. But you’d never know what was in that corner.',new:'You’d stay friends. But he owns the right to dig there, so someone else could get your corner.',own:'You’re not a rich man, and it could ruin you. But it shows him how sure you are, and it’s only one more winter.'},
   did:'Carnarvon was moved. He agreed to one last season, and he paid for it himself.',bb:'own', me:'You put your own money behind your word.'},
- {when:'The door',pre:'More steps lead down to a door with ancient seals. Carnarvon’s in England, more than two weeks away.',q:'What do you do about the door?',
+ {when:'1922',pre:'More steps lead down to a door with ancient seals. Carnarvon’s in England, more than two weeks away.',q:'What do you do about the door?',
   o:[['open','Open it. You’ve waited long enough.',0,'Opened it alone'],['fill','Cover it all up again, and send for him.',1,'Covered it up'],['news','Tell the newspapers, so that nobody can steal it.',-1,'Told the newspapers']],
   vs:{open:'You opened it. Carter covered it up and waited.',fill:'Same as Carter: you covered it up and waited.',news:'You told the newspapers. Carter covered it up and waited.'},
   E:{open:'It’s your life’s work, and it might be empty anyway. But he paid for every day of it, and he’d miss the best one.',fill:'You’ll lie awake for weeks, and it may only be a store room. But it’s safe under the sand, and you keep your promise.',news:'The whole world would be watching it. But so would every thief, and you’ve got no idea what’s inside.'},
   did:'He filled the stairs with sand, and sent a telegram: “At last have made wonderful discovery in Valley.” Then he waited.',bb:'fill', me:'You wait for the people who believed in you.'},
- {when:'The rooms',pre:'Gold is piled high, and some things fall apart at a touch. Reporters wait outside, and the king must be further in.',q:'How do you empty the tomb?',
+ {when:'1922',pre:'Gold is piled high, and some things fall apart at a touch. Reporters wait outside, and the king must be further in.',q:'How do you empty the tomb?',
   o:[['king','Go straight to the king. He’s what matters most.',-1,'Went to the king first'],['fast','Quickly. Get it all to a museum before it’s stolen.',0,'Emptied it fast'],['slow','One thing at a time, with a photo and notes for each.',1,'Went slowly']],
   vs:{king:'You went to the king first. Carter went slowly.',fast:'You emptied it fast. Carter went slowly.',slow:'Same as Carter: you went slowly.'},
   E:{king:'It’s what the whole world wants to see. But you’d have to climb over thousands of things that you can never put back.',fast:'It would be safe from thieves. But a bead that falls off its string in a hurry can’t tell you anything.',slow:'It’ll take years, and people will get angry with you. But you only get one chance to see how it was left.'},
   did:'Every single thing got a number, a photo and a card. It took him about ten years.',bb:'slow', me:'You go slowly when you can’t do it twice.'}];
-const YRS=['Start','The money','The door','The rooms'];
+const YRS=['Start','1922','1922','1922'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);

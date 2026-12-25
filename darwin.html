@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The secret',pre:'It’s 1844. Your idea fills 230 pages, and you know it’ll shock people. You’re not famous for this kind of science yet.',q:'What do you do with your 230 pages?',
+ {when:'1844',pre:'Your idea fills 230 pages, and you know it’ll shock people. You’re not famous for this kind of science yet.',q:'What do you do with your 230 pages?',
   o:[['now','Publish them now, before somebody else does.',0,'Published early'],['proof','Put them away, and collect more proof.',1,'Collected proof'],['hide','Publish them, but don’t say who wrote them.',-1,'Hid his name']],
   vs:{now:'You published early. Darwin collected more proof.',proof:'Same as Darwin: you collected more proof.',hide:'You hid your name. Darwin collected more proof.'},
   E:{now:'Nobody could beat you to it. But experts would pick at every gap, and you’d only get one first chance.',proof:'You could spend years on it, and be beaten by somebody quicker. But a big claim needs a lot of proof.',hide:'You’d be safe, and people would talk about it. But nobody trusts a big idea if its owner’s hiding.'},
   did:'He told his wife to publish it if he died. Then he spent years on more proof, and eight of them on barnacles.',bb:'proof', me:'You make sure before you make a noise.'},
- {when:'The letter',pre:'Wallace doesn’t know that you’ve had the same idea. He asks you to pass his pages on to a famous scientist.',q:'What do you do with Wallace’s letter?',
+ {when:'June 1858',pre:'Wallace doesn’t know that you’ve had the same idea. He asks you to pass his pages on to a famous scientist.',q:'What do you do with Wallace’s letter?',
   o:[['rush','Get your own pages printed first, then send his on.',-1,'Rushed out his own'],['give','Send it on, and let him have all the credit.',0,'Gave it all away'],['pass','Send it on, and ask your friends what’s fair.',1,'Asked what’s fair']],
   vs:{rush:'You rushed yours out. Darwin asked his friends what’s fair.',give:'You gave it all away. Darwin asked his friends what’s fair.',pass:'Same as Darwin: you asked what’s fair.'},
   E:{rush:'You did have it first, by many years. But one day he’d find out, and so would everybody else.',give:'It’s generous, and nobody could blame you. But it isn’t quite true either. You’ve got 20 years of work that he hasn’t.',pass:'You could lose everything, and your friends will be on your side, so it may not look fair to him. But nothing’s hidden.'},
   did:'He said that he’d rather burn his whole book than have people think he’d been unfair. His friends had both men’s work read out together.',bb:'pass', me:'You let someone else judge when it’s about you.'},
- {when:'The book',pre:'Your giant book of proof is only half done, and you’re often ill. Now the idea’s out, for anyone to use.',q:'What do you do about your giant book?',
+ {when:'July 1858',pre:'Your giant book of proof is only half done, and you’re often ill. Now the idea’s out, for anyone to use.',q:'What do you do about your giant book?',
   o:[['short','Stop, and write a much shorter one.',1,'Wrote a short one'],['finish','Finish it. It has to be perfect.',0,'Finished the big one'],['both','Ask Wallace to write it with you.',-1,'Wrote it with Wallace']],
   vs:{short:'Same as Darwin: you wrote a short one.',finish:'You finished the big one. Darwin wrote a short one.',both:'You asked Wallace. Darwin wrote a short one himself.'},
   E:{short:'You’ll have to leave out most of your proof, and people will ask where it is. But everybody can read it, and it’ll be done.',finish:'Nobody could argue with it. But it could take years more, and hardly anyone would get to the end.',both:'It’s a kind idea. But he’s on the other side of the world, and a letter takes months.'},
   did:'He wrote it in about 13 months. On the Origin of Species came out in November 1859, and the shops quickly ordered every copy.',bb:'short', me:'You finish something good, and not something perfect.'}];
-const YRS=['Start','The secret','The letter','The book'];
+const YRS=['Start','1844','Jun 1858','Jul 1858'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
