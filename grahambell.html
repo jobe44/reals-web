@@ -131,7 +131,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1875',pre:'The two rich men paying you want a better telegraph. Rivals are close to it, and they think sending a voice is a waste of time.',q:'What do you work on?',
+ {when:'1875',pre:'The two men paying you want a better telegraph. One is the father of Mabel, who you love. To them, sending a voice is a waste of time.',q:'What do you work on?',
   o:[['voice','The voice, whatever they say.',1,'Worked on the voice'],['first','The telegraph first. The voice can wait.',0,'Did the telegraph first'],['new','The voice. But find new people to pay you.',-1,'Looked for new backers']],
   vs:{voice:'Same as Bell: you worked on the voice.',first:'You did the telegraph first. Bell worked on the voice.',new:'You looked for new backers. Bell worked on the voice.'},
   E:{voice:'You could lose the money, and the girl. But lots of people can make a better telegraph, and hardly anybody’s trying this.',first:'It’d make you rich, and then you could do what you like. But if somebody else sends a voice first, it’s too late.',new:'They’d believe in you from the start. But it’d take months, and you haven’t got anything to show them.'},
@@ -639,7 +639,7 @@ const S=[
   {cls:'deep', fx:'thud', art:B_WAVE('30%'), kicker:'Science word', lines:['A <b>vibration</b> is a very fast shake. Sound is air that’s vibrating.','A phone turns the shake into electricity, and then <b>back into sound</b>.']},
   {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'The same day', lines:['You asked for your patent on 14 February 1876. Another inventor, Elisha Gray, sent in his papers <b>on the very same day</b>.','People still <b>argue about it</b> now.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Free', lines:['You’re rich, and you married <b>the girl</b>. You gave her nearly all your shares as a present.','You leave the phone business, and go back to <b>inventing things</b>.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'Free', lines:['You’re rich now. When you married <b>Mabel</b>, you gave her nearly all your shares as a present.','You leave the phone business, and go back to <b>inventing things</b>.']},
   {cls:'green', art:B_HORN('30%'), kicker:'The real story', lines:['When he was buried in 1922, every phone in North America <b>went silent for a minute</b>.','He didn’t like having a phone <b>in his own study</b>. It kept interrupting him.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
