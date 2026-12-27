@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The seat',pre:'You ask for a downstairs ticket, and you get one for upstairs. You go back to change it. The woman says that she isn’t allowed to sell you one, and now you understand why.',q:'Where do you go now?',
+ {when:'1946',pre:'You asked for a downstairs ticket, and got an upstairs one. You go back. The woman says that she isn’t allowed to sell you one.',q:'Where do you go now?',
   o:[['up','Go upstairs, and complain tomorrow.',0,'Went upstairs'],['down','Sit downstairs anyway.',1,'Sat downstairs'],['leave','Ask for your money, and leave.',-1,'Left the cinema']],
   vs:{up:'You went upstairs. Desmond sat downstairs.',down:'Same as Desmond: you sat downstairs.',leave:'You left. Desmond sat downstairs.'},
   E:{up:'You’re on your own, in a town that you don’t know. A good letter can do a lot. But they can throw a letter away.',down:'You can’t see well from far away, and you’ve offered to pay more. But they could call the police, and nobody here knows you.',leave:'They don’t deserve your money. But tomorrow, they’ll do the same thing to somebody else, and nobody will know that you were here.'},
   did:'She walked in and sat down, quietly. The manager called a policeman. They carried her out to the street, and she was locked up for the night.',bb:'down', me:'You stay calm, and you stay where you are.'},
- {when:'The judge',pre:'You haven’t got a lawyer, and nobody’s told you that you can ask for one. The manager says that you didn’t pay all the tax. Now it’s your turn to speak.',q:'What do you tell the judge?',
+ {when:'1946',pre:'You haven’t got a lawyer, and nobody’s told you that you can ask for one. Now it’s your turn to speak.',q:'What do you tell the judge?',
   o:[['colour','It’s because of your colour.',0,'Talked about colour'],['sorry','You’re sorry. You didn’t know.',-1,'Said sorry'],['pay','You tried to pay. They said no.',1,'Said you’d tried to pay']],
   vs:{colour:'You talked about colour. Desmond said she’d tried to pay.',sorry:'You said sorry. Desmond said she’d tried to pay.',pay:'Same as Desmond: you said you’d tried to pay.'},
   E:{colour:'It’s the truth, and you’d be right to say it. But he only wants to talk about tax, and he could say that it’s got nothing to do with this.',sorry:'You’ll be home sooner, and you’ve got a business to run. But then it’ll look like you did something wrong.',pay:'It’s an answer to the thing that they say you did. But it lets them all go on pretending that this is about money.'},
   did:'She said that she’d offered to pay more, and that they wouldn’t take it. The judge still said that she was guilty.',bb:'pay', me:'You answer with a simple fact.'},
- {when:'Back home',pre:'You’ve paid 26 dollars, and you’re home. Your husband thinks that you should forget it. Some people around you are worried that if you fight, things will get worse for everybody.',q:'Is it over?',
+ {when:'1946',pre:'You’re home. Your husband thinks that you should forget it. Some people worry that a fight will make things worse for everybody.',q:'What will you do now?',
   o:[['fight','Get a lawyer. Go to a higher court.',1,'Went to a higher court'],['forget','Put it behind you, and go to work.',-1,'Went back to work'],['talk','Tell the newspapers. Not a judge.',0,'Told the newspapers']],
   vs:{fight:'Same as Desmond: you went to a higher court.',forget:'You went back to work. Desmond went to a higher court.',talk:'You told the newspapers. Desmond went to a higher court.'},
   E:{fight:'You could lose again, with everybody watching. But if nobody asks a higher court, this will always be right on paper.',forget:'You’ve got customers and students who need you. But it’ll still say that you’re guilty, for the rest of your life.',talk:'It’s quick, and a lot of people will be angry for you. But a newspaper can’t change what the judge said.'},
   did:'People from her church helped her, and a new group raised money. She found a lawyer, and he took it to the top court in Nova Scotia.',bb:'fight', me:'You don’t let a wrong answer stay on paper.'}];
-const YRS=['Start','The seat','The judge','Back home'];
+const YRS=['Start','1946','1946','1946'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Desmond</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['She went to the cinema, because <b>her car had broken down</b>.']},
-  {cls:'deep open', lines:['What happened there took <b>more than 60 years</b> to put right.']},
-  {cls:'deep open', lines:['This is the story of <b>Viola Desmond</b>, and one cent.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A woman’s car <b>breaks down</b>. So she goes to the cinema.']},
+  {cls:'deep open', lines:['What happens next takes <b>more than 60 years</b> to put right.']},
+  {cls:'deep open', lines:['This is the story of <b>Viola Desmond</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_CENT('30%'), lines:['One Cent'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_BEAUTY('28%'), kicker:'Canada, 8 November 1946', lines:['You’re <b>Viola Desmond</b>. You make beauty products for Black women, and you’ve got your own school.','You’re on a work trip when your car breaks down. It’ll take hours. So <b>you go to see a film</b>.'], chips:['💄 Your own business','🚗 A broken car'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_SEATS('30%'), kicker:'The cinema', lines:['Downstairs costs 40 cents, and upstairs costs 30. But it isn’t really about the price.','Here, <b>downstairs is for white people</b>. It isn’t a law. It’s just what this cinema does, and you didn’t know.']},
+  {cls:'cream', fx:'hum', art:J_BEAUTY('28%'), kicker:'New Glasgow, Canada, 1946', lines:['You’re Viola Desmond.','You make <b>beauty products</b> for Black women, and you run your own school.','On a work trip, <b>your car breaks down</b>. It’ll take hours to fix. So you go to the cinema.'], chips:['💄 Business owner','🎬 A night at the cinema'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_SEATS('30%'), kicker:'The cinema', lines:['Two prices.','Downstairs costs 40 cents, and upstairs costs 30. But it isn’t really about the price.','Here, downstairs is <b>for white people</b>. It isn’t a law. It’s just what this cinema does.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_TICKETS('30%'), kicker:'The next morning', lines:['There’s no law that says where you have to sit. So the manager finds a different one.','The tax on a downstairs ticket is three cents, and you only paid two. He says that <b>you cheated the government</b> out of one cent.']},
+  {cls:'deep', fx:'thud', art:J_TICKETS('30%'), kicker:'The next morning', lines:['One cent.','There’s no law about where you sit. So the manager <b>finds a different law</b>.','The tax on a downstairs ticket is three cents. You paid two. He says that you cheated the government out of <b>one cent</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_FINE('30%'), kicker:'On paper', lines:['The judge’s notes are only three pages long. They talk about tickets, seats and tax.','There isn’t <b>one word about your colour</b>.']},
+  {cls:'deep', fx:'thud', art:J_FINE('30%'), kicker:'On paper', lines:['Not one word.','The judge fines you <b>26 dollars</b>. His notes are three pages long, about tickets, seats and tax.','There isn’t one word about <b>your colour</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'1947', lines:['You’re too late to ask in the normal way. So your lawyer tries another, and the judges say <b>it’s the wrong one</b>.','One judge writes that <b>something wrong was done to you</b>. But he says that he can’t fix it like this.']},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Law word', lines:['A <b>free pardon</b> doesn’t mean “we forgive you”.','It means that <b>you never did anything wrong</b>. The mistake was theirs.']},
-  {cls:'green', art:J_TENNOTE('30%'), kicker:'The real story', lines:['In 2010, Nova Scotia <b>said sorry</b>, and gave her a free pardon. She’d died in 1965.','Since 2018, her face has been on <b>Canada’s ten‑dollar note</b>.']},
+  {cls:'cream', fx:'buzz', art:J_GAVEL2('28%'), kicker:'1947', lines:['The wrong door.','You’re too late to ask the normal way. Your lawyer tries another, and the judges say it’s <b>the wrong one</b>.','One judge writes that something wrong was done to you. But <b>he can’t fix it</b> like this.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'Law word', lines:['Not “we forgive you”.','A <b>free pardon</b> doesn’t mean “we forgive you”.','It means that <b>you did nothing wrong</b>. The mistake was theirs.']},
+  {cls:'green', art:J_TENNOTE('30%'), kicker:'The real story', lines:['Sorry, at last.','In 2010, Nova Scotia gave her a <b>free pardon</b>, and said sorry. She’d died in 1965.','Since 2018, her face has been on Canada’s <b>ten‑dollar note</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -938,7 +938,7 @@ function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
 function fx(f){ if(f==='buzz') buzz([60,80,60]); if(f==='thud') buzz(180); }
 function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)+'%';
   document.body.className=s.cls||''; document.getElementById('back').style.visibility=i?'visible':'hidden';
-  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${J_PARLDOOR('26%')}</div><p class="kicker">Up next</p><p class="line">In Egypt, only men can vote. You’re tired of waiting.</p><p class="small">The Daughter of the Nile · 1951</p><a class="again" href="shafik.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
+  if(s.end){ film.innerHTML=`<div class="wrap"><div class="art">${J_ROOSTER('26%')}</div><p class="kicker">Up next</p><p class="line">Your rooster wakes the neighbours. Now they’ve asked a judge.</p><p class="small">The Rooster in Court · 2019</p><a class="again" href="fesseau.html">Play it now</a><a class="other" href="index.html">Done for now</a></div>`; film.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation()); return; }
   if(s.call!=null){ const c=CALLS[s.call], me=P[s.call];     if(me&&peek){ const ch=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair']; film.innerHTML=`<div class="wrap left lk"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p><p class="lockd">🔒 You’ve made this call</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="pkl">${c.o.map(([k,t,r])=>{const v=ch(r);return `<div class="pko${k===me?' mine':''}"><div class="pkt">${t}</div><div class="pkm"><span class="chip ${v[0]}">${v[1]}</span>${k===c.bb?`<span class="pkw cp">Desmond’s pick</span>`:''}</div></div>`}).join('')}</div><p class="tapc">Tap to see your result</p></div>`; return; }     if(!me){ film.innerHTML=`<div class="wrap left"><p class="kicker">Your call · ${s.call+1} of 3 · ${c.when}</p>${c.pre?`<p class="body">${c.pre}</p>`:''}<p class="line sm">${c.q}</p><div class="btns calls">${c.o.map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div></div>`;
       film.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); P[s.call]=b.dataset.c; buzz(30); render(); }); return; }
     const o=c.o.find(x=>x[0]===me), b=c.o.find(x=>x[0]===c.bb), chip=r=>r>0?['up','↑ Strong']:r<0?['down','↓ Risky']:['flat','→ Fair'];

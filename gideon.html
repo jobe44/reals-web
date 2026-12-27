@@ -805,7 +805,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Gideon</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Florida, 1961. A courtroom, a jury, and <b>nobody on your side</b>.']},
+  {cls:'deep open', lines:['A Florida courtroom. A jury, and <b>nobody on your side</b>.']},
   {cls:'deep open', lines:['You say that <b>you didn’t do it</b>. Nobody’s there to say it for you.']},
   {cls:'deep open', lines:['This is the story of <b>Clarence Gideon</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_PENCIL('30%'), lines:['The Pencil Letter'], small:'A Reals story · 90 seconds'},

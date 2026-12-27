@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Letters',pre:'It’s October 1989, and you’ve only just heard about the plan. In Kenya, it’s dangerous to say no to the government. Some of the money for the tower is coming from outside the country.',q:'Who do you tell first?',
+ {when:'October 1989',pre:'Some of the money for the tower comes from other countries. Once you speak, the government will know your name.',q:'Who do you tell first?',
   o:[['president','Only the president. Be polite.',0,'Told the president'],['all','Everybody, in Kenya and abroad.',1,'Told everybody'],['march','Your friends. Meet in the park.',-1,'Met in the park']],
   vs:{president:'You told the president. Maathai told everybody.',all:'Same as Maathai: you told everybody.',march:'You met in the park. Maathai wrote letters first.'},
   E:{president:'He could stop it with one word, and you wouldn’t make him look bad. But if he doesn’t answer, nobody else will ever know that you asked.',all:'They’ll say that you’re working against your own country. But it’s hard to hide a tower when the whole world’s asking about it.',march:'People love that park, and they’d come. But the police would come too, and nobody knows about the plan yet.'},
   did:'She wrote to the president, the city and the newspaper that wanted the tower. She wrote to the United Nations, and to Britain. You wouldn’t build this in Hyde Park, she said.',bb:'all', me:'You make sure that a lot of people are watching.'},
- {when:'The hole',pre:'It’s 15 November, and they’ve started digging. People all over the city are talking about it. You’re going to the High Court. The judges there don’t often say no to the government.',q:'What do you ask a judge to do?',
-  o:[['ban','Say that it can never be built.',0,'Asked for a ban'],['stop','Stop the digging now. Then talk.',1,'Asked them to stop'],['plan','Make them show everybody the plan.',-1,'Asked to see the plan']],
+ {when:'November 1989',pre:'They’ve started digging. You’re going to the High Court. Its judges don’t often say no to the government.',q:'What do you ask a judge to do?',
+  o:[['ban','Say that it can never be built.',0,'Asked for a ban'],['plan','Make them show everybody the plan.',-1,'Asked to see the plan'],['stop','Stop the digging now. Then talk.',1,'Asked them to stop']],
   vs:{ban:'You asked for a ban. Maathai asked them to stop digging.',stop:'Same as Maathai: you asked them to stop digging.',plan:'You asked to see the plan. Maathai asked them to stop digging.'},
   E:{ban:'It’s what you really want, and people would cheer. But it’s the hardest thing for a scared judge to say, and they’d go on digging while he thought about it.',stop:'It wouldn’t save the park, only give you time. But once there’s a huge hole, it’s hard to go back.',plan:'Nobody could say that it isn’t fair, so a judge might even agree. But they can show you a plan and dig at the same time.'},
   did:'She asked the High Court to stop the work. Nobody could say that she hadn’t followed the rules.',bb:'stop', me:'You stop the damage first.'},
- {when:'After court',pre:'The judge has thrown your case out, so they can go on digging. And you’ve been told to leave your office. It’s where your tree group works, and thousands of women need it.',q:'What do you do now?',
+ {when:'December 1989',pre:'Now you’ve been told to leave your office. It’s where your tree group works, and thousands of women need it.',q:'What do you do next?',
   o:[['loud','Keep telling the world about it.',1,'Kept talking'],['appeal','Ask a higher court.',0,'Went to a higher court'],['wait','Protect your group. Go quiet now.',-1,'Went quiet for a while']],
   vs:{loud:'Same as Maathai: you kept talking.',appeal:'You went to a higher court. Maathai kept talking.',wait:'You went quiet for a while. Maathai kept talking.'},
   E:{appeal:'The first judge might be wrong. But a case can take years, and a tower only takes a few.',wait:'Your group plants trees all over Kenya, and they could shut it down. But if you stop now, they’ll know how to stop you next time.',loud:'They’ve already taken your office, and it could get worse. But the people who are paying for the tower read the newspapers, too.'},
   did:'She ran everything from her own small house, and newspapers in other countries kept writing about it. The president said that she should respect men, and be quiet. She didn’t stop.',bb:'loud', me:'You don’t stop when somebody tells you to be quiet.'}];
-const YRS=['Start','Letters','The hole','After court'];
+const YRS=['Start','Oct 1989','Nov 1989','Dec 1989'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Maathai</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The government wanted a <b>60‑storey tower</b>. It wanted it in the middle of a park.']},
-  {cls:'deep open', lines:['One woman asked why. It made <b>some very powerful people</b> angry.']},
+  {cls:'deep open', lines:['Kenya’s government wants a <b>60‑storey tower</b>.']},
+  {cls:'deep open', lines:['It wants it in the middle of a park. Then one woman <b>stands in the way</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Wangari Maathai</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_TOWERPARK('30%'), lines:['The Tower in the Park'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_PARK('28%'), kicker:'Nairobi, Kenya, 1989', lines:['You’re <b>Wangari Maathai</b>. You’re a scientist, and you started a group that pays women to plant trees.','Uhuru Park is the big green park in the middle of the city. “Uhuru” means <b>freedom</b>.'], chips:['🌳 A tree planter','🏙️ A very powerful government'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_TOWERPARK('30%'), kicker:'The plan', lines:['There’ll be offices and shops, and <b>parking for 2,000 cars</b>. A newspaper that belongs to the president’s party will be in there, too.','There’ll also be <b>a big statue of the president</b>.']},
+  {cls:'cream', fx:'hum', art:J_PARK('28%'), kicker:'Nairobi, Kenya, 1989', lines:['You’re Wangari Maathai.','You’re a scientist. You started a group that pays women to <b>plant trees</b>.','Uhuru Park is the big green park in the middle of the city. “Uhuru” means <b>freedom</b>.'], chips:['🌳 A tree planter','🏙️ A very powerful government'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_TOWERPARK('30%'), kicker:'The plan', lines:['A tower in the park.','Offices, shops, parking for 2,000 cars, and a <b>big statue of the president</b>.','In Kenya, saying no to the government is <b>dangerous</b>. And you’ve only just heard about it.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:L_MEETING('30%'), kicker:'Parliament', lines:['They talk about you in parliament. They say that your group isn’t real, and that you’re all <b>divorced women</b>.','If you like writing to Europe so much, they say, <b>go and live there</b>.']},
+  {cls:'deep', fx:'thud', art:L_MEETING('30%'), kicker:'Parliament', lines:['Laughed at.','In parliament, they say that your group isn’t real, and that you’re all <b>divorced women</b>.','If you like writing to Europe so much, they say, <b>go and live there</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'11 December 1989', lines:['The judge says that this <b>isn’t your problem</b>. The park isn’t yours, so you can’t go to court about it.','Only the <b>government’s own lawyer</b> can do that, he says.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'Law word', lines:['Stop, right now.','An <b>injunction</b> is when a judge tells somebody to stop doing something, straight away.','It’s what you asked for. Now you <b>wait for the answer</b>.']},
+  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'11 December 1989', lines:['Thrown out.','The judge says that the park isn’t yours, so <b>you can’t go to court</b> about it.','Only the government’s own lawyer can do that. The digging <b>goes on</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Law word', lines:['An <b>injunction</b> is when a judge tells somebody to stop doing something, <b>straight away</b>.','It’s what you asked for. It’s useful when, if you wait, <b>it’ll be too late</b>.']},
-  {cls:'deep', fx:'thud', art:J_NOTOWER('30%'), kicker:'January 1990', lines:['The people from other countries <b>take their money away</b>. Without it, there’s no tower.','You lost in court, and <b>the park’s still there</b>.']},
-  {cls:'green', art:B_TREE('30%'), kicker:'The real story', lines:['In 2004, she won the <b>Nobel Peace Prize</b>. She was the first African woman to get one.','Kenya got a new constitution in 2010. Now, <b>anybody can go to court</b> to protect a place like that.']},
+  {cls:'cream', fx:'buzz', art:J_NOTOWER('28%'), kicker:'January 1990', lines:['The money leaves.','The other countries <b>take their money away</b>. Without it, there’s no tower.','You lost in court. But <b>the park is still there</b>.']},
+  {cls:'green', art:B_TREE('30%'), kicker:'The real story', lines:['A Nobel prize.','In 2004, she won the <b>Nobel Peace Prize</b>. She was the first African woman to get one.','Since 2010, Kenya’s laws let <b>anybody go to court</b> to protect a place like that.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

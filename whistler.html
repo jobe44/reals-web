@@ -914,7 +914,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Whistler</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['London, 1877. A famous critic writes <b>one nasty line</b> about your painting.']},
+  {cls:'deep open', lines:['A famous critic writes <b>one nasty line</b> about your painting.']},
   {cls:'deep open', lines:['Now people are <b>laughing at you</b>.']},
   {cls:'deep open', lines:['This is the story of <b>James Whistler</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_PAINT('30%'), lines:['The Pot of Paint'], small:'A Reals story · 90 seconds'},

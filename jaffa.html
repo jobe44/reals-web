@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The rival',pre:'Another company, Burton’s, makes orange cakes just like yours. This year, you took it to court for copying your box, and you lost. Now the tax office is after both of you, and Burton’s wants to help.',q:'Do you want its help?',
+ {when:'1991',pre:'Burton’s makes orange cakes just like yours. This year, you lost a court case against it for copying your box. Now it wants to help you.',q:'What do you tell Burton’s?',
   o:[['alone','No. You can win this on your own.',0,'Said no to Burton’s'],['yes','Yes. Use its experts, too.',1,'Worked with Burton’s'],['own','No. It should fight its own case.',-1,'Told it to go alone']],
   vs:{alone:'You said no to Burton’s. The team worked with it.',yes:'Same as the team: you worked with Burton’s.',own:'You told it to go alone. The team worked with Burton’s.'},
   E:{alone:'They’re your cakes, and you know them best. But if you lose, you’ll wish that you’d had more people on your side.',yes:'If you win, you’ll save them a lot of money, and they’ll go on copying you. But two companies saying the same thing sounds better than one.',own:'You don’t owe them anything. But if they lose first, the judge will probably say the same thing to you.'},
   did:'Burton’s sent its own experts to help. A few months before, they’d been fighting each other in court.',bb:'yes', me:'You can work with somebody that you don’t like.'},
- {when:'The size',pre:'A cake’s something that you cut into slices, says the tax office. This is five centimetres wide. You eat it in two bites, with your fingers. That’s a biscuit.',q:'How do you answer that?',
+ {when:'1991',pre:'A cake is something that you cut into slices, says the tax office. You eat a Jaffa Cake in two bites, with your fingers.',q:'How do you answer that?',
   o:[['small','Bring in other very small cakes.',0,'Showed small cakes'],['law','Say that size isn’t in the law.',-1,'Talked about the law'],['giant','Bake a giant one for the judge.',1,'Baked a giant one']],
   vs:{small:'You showed small cakes. The team baked a giant one.',law:'You talked about the law. The team baked a giant one.',giant:'Same as the team: you baked a giant one.'},
   E:{small:'It’s a good point, because some cakes are tiny. But those cakes aren’t sold in a long box, next to the biscuits.',law:'You’d be right, and it’s quick. But judges hear that kind of thing all day, and he might not remember it.',giant:'It’s silly, and the newspapers will laugh at you. But once he’s seen it, he’ll never see a biscuit again.'},
   did:'They baked one that was 12 inches wide. That’s about 30 centimetres. It’s hard to call that a biscuit.',bb:'giant', me:'You show people, and don’t only tell them.'},
- {when:'Best proof',pre:'The judge doesn’t want to hear any more from experts. He says that normal people know what a cake is. So you need something that anybody can understand.',q:'What’s your best proof?',
+ {when:'1991',pre:'Normal people know what a cake is, says the judge. So you need proof that anybody can understand.',q:'What’s your best proof?',
   o:[['stale','What happens when it gets old.',1,'Talked about old cakes'],['name','It’s called a cake. It’s on the box.',0,'Talked about the name'],['ask','Ask people who buy them.',-1,'Asked the public']],
   vs:{stale:'Same as the team: you talked about old cakes.',name:'You talked about the name. The team talked about old cakes.',ask:'You asked the public. The team talked about old cakes.'},
   E:{stale:'You’re a food company, and you’d be talking about old food. But anybody can try it at home.',name:'It’s been the name since 1927, so you didn’t make it up for this. But you can call a thing anything you like.',ask:'He says that he cares about normal people, and here they are. But your last judge didn’t listen when you did that.'},
   did:'Leave a biscuit out, and it goes soft. Leave a cake out, and it goes hard. A Jaffa Cake goes hard.',bb:'stale', me:'You find proof that anybody can check.'}];
-const YRS=['Start','The rival','The size','Best proof'];
+const YRS=['Start','1991','1991','1991'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -915,19 +915,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>The team</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['In Britain, you pay tax on a <b>chocolate biscuit</b>.']},
-  {cls:'deep open', lines:['You don’t pay it on <b>a cake</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>a very small cake</b>. Or was it a biscuit?'], small:'Tap to begin'},
+  {cls:'deep open', lines:['But you don’t pay it on <b>a cake</b>.']},
+  {cls:'deep open', lines:['This is the story of a very <b>small cake</b>. Or was it a biscuit?'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_JAFFA('30%'), lines:['Cake or Biscuit?'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_JAFFA('28%'), kicker:'Britain, 1991', lines:['You work for <b>McVitie’s</b>. It makes Jaffa Cakes: a bit of sponge, some orange jelly, and chocolate on top.','For 18 years, the tax office has said that they’re cakes. <b>Now it’s changed its mind</b>.'], chips:['🍊 A famous snack','💷 A lot of tax'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_TAXPLATE('30%'), kicker:'The rule', lines:['A cake’s food, so there’s <b>no tax</b> on it. It doesn’t matter if it’s got chocolate on.','But a biscuit with chocolate on <b>counts as a sweet</b>. So you have to pay.']},
+  {cls:'cream', fx:'hum', art:J_JAFFA('28%'), kicker:'Britain, 1991', lines:['You work for McVitie’s.','It makes <b>Jaffa Cakes</b>: a bit of sponge, orange jelly, and chocolate on top.','For 18 years, the tax office called them cakes. Now it says that they’re <b>biscuits</b>.'], chips:['🍊 Jaffa Cakes','🧾 The tax office'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_TAXPLATE('30%'), kicker:'The rule', lines:['A lot of money.','A cake is food, so there’s <b>no tax</b> on it. A chocolate biscuit counts as a sweet, so <b>you pay</b>.','Lose, and Jaffa Cakes will cost more <b>in every shop</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_BISCUITSHELF('30%'), kicker:'What the tax office says', lines:['It’s in the <b>biscuit part</b> of the shop. It’s in a biscuit box. People eat it like a biscuit.','To be fair, <b>that’s all true</b>.']},
+  {cls:'cream', fx:'buzz', art:J_BISCUITSHELF('28%'), kicker:'The case against you', lines:['It looks like a biscuit.','It’s sold next to biscuits, in a <b>biscuit box</b>. People eat it like a biscuit.','And it’s only <b>five centimetres wide</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'Everybody’s laughing', lines:['Grown men and women are in court, talking about cake. <b>The newspapers love it</b>.','But if you lose, <b>it’ll cost you a lot of money</b>. And your cakes will cost more in the shop.']},
+  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'Everybody’s laughing', lines:['The whole country laughs.','Grown men and women are in court, <b>talking about cake</b>. The newspapers love it.','Then the judge says that he doesn’t want to hear <b>any more experts</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_LAWBOOKS('30%'), kicker:'Law word', lines:['<b>Ordinary meaning</b> is how a normal person uses a word.','If the law doesn’t say what a cake is, a judge can ask: <b>what would most people say</b>?']},
-  {cls:'deep', fx:'thud', art:J_GIANT('30%'), kicker:'The answer', lines:['It’s a bit of both, says the judge. It looks like a biscuit, and it’s sold like one. But it’s made like a cake, and it goes hard like one.','There’s enough cake in it, he says. <b>It’s a cake</b>.']},
-  {cls:'green', art:J_TEA('30%'), kicker:'The real story', lines:['The British tax office still uses this case today, to help it decide <b>what’s a cake</b>.','People still argue about it. So: <b>what do you think</b>?']},
+  {cls:'cream', fx:'buzz', art:J_LAWBOOKS('28%'), kicker:'Law word', lines:['What most people say.','A word’s <b>ordinary meaning</b> is how a normal person uses it.','If the law doesn’t say what a cake is, a judge asks: <b>what would most people say?</b>']},
+  {cls:'deep', fx:'thud', art:J_GIANT('30%'), kicker:'The answer', lines:['The verdict.','It looks like a biscuit, and it’s sold like one. But it’s <b>made like a cake</b>, and it goes hard like one.','There’s enough cake in it, says the judge. <b>It’s a cake.</b>']},
+  {cls:'green', art:J_TEA('30%'), kicker:'The real story', lines:['Still used today.','The tax office still uses this case to decide <b>what’s a cake</b>.','People still argue about it. So, <b>what do you think</b>?']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

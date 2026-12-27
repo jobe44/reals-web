@@ -914,7 +914,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bosman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Belgium, 1990. Your contract is nearly over. But <b>you won’t be free</b>.']},
+  {cls:'deep open', lines:['Your contract is nearly over. But <b>you won’t be free</b>.']},
   {cls:'deep open', lines:['What you do next will change <b>football all over Europe</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Jean‑Marc Bosman</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_BALLCHAIN('30%'), lines:['Out of Contract'], small:'A Reals story · 90 seconds'},

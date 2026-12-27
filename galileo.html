@@ -605,7 +605,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Galileo</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Rome, 1633. You’re 69, and you’re <b>on trial</b>.']},
+  {cls:'deep open', lines:['You’re 69, and you’re <b>on trial</b> in Rome.']},
   {cls:'deep open', lines:['It all started with a tube pointed <b>at the sky</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Galileo</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:B_TELESCOPE('30%'), lines:['The Spyglass'], small:'A Reals story · 90 seconds'},
