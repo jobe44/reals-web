@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The guess',pre:'You can read only some of each message. The rest is blank. But you think that AF is Midway, a tiny American island.',q:'When do you tell the admiral?',
-  o:[['sure','When you’ve read every word.',0,'Waited'],['now','Now, with what you’ve got.',1,'Told him now'],['pass','Let Washington tell him.',-1,'Left it to Washington']],
-  vs:{sure:'You waited. Rochefort told him right away.',now:'Same as Rochefort: you told him right away.',pass:'You left it to Washington. Rochefort told him himself.'},
-  E:{sure:'You’d be certain. And the attack would be over.',now:'He needs time to move his ships. Time’s the one thing you can give him.',pass:'It’s the polite way. But Washington doesn’t agree with you.'},
-  did:'He told the admiral, Chester Nimitz. Nimitz believed him. Washington didn’t.',bb:'now', me:'You share a good guess while it’s still useful.'},
- {when:'The proof',pre:'Washington thinks that you’ve got the wrong place. The admiral can’t risk his last ships on an argument.',q:'How do you prove that AF is Midway?',
-  o:[['trap','Send a fake message, and see what Japan says.',1,'Sent a fake message'],['plane','Send planes to look for the enemy.',0,'Sent planes'],['check','Ask another team of codebreakers to check it.',-1,'Asked another team']],
-  vs:{trap:'Same as Rochefort: you sent a fake message.',plane:'You sent planes. Rochefort sent a fake message.',check:'You asked another team. Rochefort sent a fake message.'},
-  E:{trap:'It’s a gamble. But they know the answer. You just need them to say it.',plane:'It’s a very big ocean. And the enemy hasn’t set off yet.',check:'If they agree, it’s still only an opinion. Washington wants proof.'},
-  did:'His teammate had an idea. Midway sent a fake message, with no code: our water machine’s broken. Soon, Japan told its own ships: AF is short of water.',bb:'trap', me:'You let the other side give you the answer.'},
- {when:'The date',pre:'Washington agrees on the place. Now it says you’ve got the date wrong. It says mid-June. You say it’s much sooner.',q:'What date do you give the admiral?',
-  o:[['both','Early June, but say that you’re not sure.',0,'“Not sure”'],['mid','Mid-June. Washington has more people on it.',-1,'Mid-June'],['early','Early June. If you’re wrong, it’s on you.',1,'Early June']],
-  vs:{both:'You said you weren’t sure. Rochefort said early June.',mid:'You said mid-June. Rochefort said early June.',early:'Same as Rochefort: you said early June.'},
-  E:{both:'It’s honest. But he has to move his ships now, and a “maybe” won’t move them.',mid:'They could be right. But if they’re wrong, your ships will be in the wrong place.',early:'It could cost you your job. But it’s what the messages say.'},
-  did:'He stuck to it. Nimitz sent his ships out early. On 4 June, the Japanese came.',bb:'early', me:'You stand by your work.'}];
-const YRS=['Start','The guess','The proof','The date'];
+ {when:'1942',pre:'You can read only parts of each message. But you think that AF is Midway, a small American island.',q:'When do you tell Nimitz?',
+  o:[['every','When you’ve read every word.',0,'Waited for every word'],['now','Now, with what you have.',1,'Told him now'],['wash','When Washington agrees with you.',-1,'Waited for Washington']],
+  vs:{every:'You waited for every word. Rochefort told Nimitz now.',now:'Same as Rochefort: you told Nimitz now.',wash:'You waited for Washington. Rochefort told Nimitz now.'},
+  E:{every:'You’d be certain. But the attack could come before you finish.',now:'You could be wrong, in front of everyone. But he needs time to get ready.',wash:'More experts would check it. But they’re far away, and it takes time.'},
+  did:'He told Nimitz. Nimitz believed him. But Washington’s codebreakers thought that AF was somewhere else.',bb:'now', me:'You share what you know while it can still help.'},
+ {when:'1942',pre:'Washington thinks that AF is somewhere else. Nimitz can’t risk his last ships on an argument.',q:'How do you prove that AF is Midway?',
+  o:[['check','Ask another team to check your work.',-1,'Asked for a check'],['planes','Send planes out to look for Japan’s ships.',0,'Sent planes'],['fake','Trick Japan into saying it, with a fake message.',1,'Sent a fake message']],
+  vs:{check:'You asked for a check. Rochefort’s team sent a fake message.',planes:'You sent planes. Rochefort’s team sent a fake message.',fake:'Same as Rochefort’s team: you sent a fake message.'},
+  E:{check:'A second opinion sounds wise. But they’d be reading the same half-read messages.',planes:'Seeing ships would be real proof. But the ocean is huge, and planes might find them too late.',fake:'Japan might ignore it. But if it answers, it proves it in Japan’s own words.'},
+  did:'His teammate, Jasper Holmes, had the idea. Midway sent a message, not in code, saying that its water machine was broken. Soon, Japan told its ships: AF is short of water.',bb:'fake', me:'You stop arguing, and run a test.'},
+ {when:'1942',pre:'Washington agrees on the place now. But it says that the attack comes in mid‑June. You think it’s much sooner.',q:'What date do you give Nimitz?',
+  o:[['sure','Early June, and say that you’re sure.',1,'Early June, sure'],['unsure','Early June, but say that you aren’t sure.',0,'Early June, unsure'],['mid','Mid‑June. Washington has more people.',-1,'Mid-June']],
+  vs:{sure:'Same as Rochefort: early June, and sure.',unsure:'You weren’t sure. Rochefort said early June, and was sure.',mid:'You said mid‑June. Rochefort said early June, and was sure.'},
+  E:{sure:'If you’re wrong, it’s your fault. But a clear date lets him move his ships in time.',unsure:'It’s honest. But a date you aren’t sure of makes it easy to wait.',mid:'More people worked on it. But if they’re wrong, his ships arrive too late.'},
+  did:'He said early June, and meant it. Nimitz sent his ships out early. On 4 June, Japan’s planes came.',bb:'sure', me:'You say it clearly, and take the blame if you’re wrong.'}];
+const YRS=['Start','1942','1942','1942'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Rochefort</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Spring 1942. Japan is winning the war <b>in the Pacific</b>.']},
-  {cls:'deep open', lines:['Its navy is about to strike again. The target is <b>two letters</b>: AF.']},
-  {cls:'deep open', lines:['This is the story of <b>the codebreaker in the basement</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Japan’s navy is about to <b>strike again</b>.']},
+  {cls:'deep open', lines:['Its target is hidden in <b>two letters</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Joe Rochefort</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_AF('30%'), lines:['Two Letters'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:Y_RADIO('28%'), kicker:'Pearl Harbor, Hawaii, 1942', lines:['You’re Joe Rochefort. You run a team of codebreakers in <b>a basement</b> with no windows.','Six months ago, Japan bombed this harbour, and nobody saw it coming. You <b>won’t let that happen</b> again.'], chips:['🧩 Codebreaker','💡 Basement office'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_MAP('30%'), kicker:'AF', lines:['Messages are flying between Japan’s ships. Something <b>huge</b> is coming.','The same two letters keep turning up. It’s where they’re going to <b>attack</b>.']},
+  {cls:'cream', fx:'hum', art:Y_RADIO('28%'), kicker:'Pearl Harbor, Hawaii, 1942', lines:['You’re Joe Rochefort.','You lead the US Navy’s <b>codebreakers</b> here, in a basement with no windows.','Six months ago, Japan bombed this harbour, and <b>nobody saw it coming</b>.'], chips:['🔐 A codebreaker','🪟 A room with no windows'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_MAP('30%'), kicker:'AF', lines:['Two letters.','Japan’s messages say that a <b>huge attack</b> is coming. Again and again, the target is called <b>AF</b>.','Admiral <b>Chester Nimitz</b> leads America’s navy in the Pacific. He has to know where.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Spy word', lines:['A <b>cipher</b> or code hides a message, so that only a friend can read it.','Codebreakers don’t get the key. They have to find it, one small piece <b>at a time</b>.']},
+  {cls:'cream', fx:'buzz', art:E_KEY('28%'), kicker:'Spy word', lines:['Breaking the code.','A <b>cipher</b> or code hides a message, so that only friends can read it.','You can’t read all of Japan’s code. You fill in the gaps, <b>piece by piece</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_ANCHOR('30%'), kicker:'Three days', lines:['One of the admiral’s few aircraft carriers, the Yorktown, is badly damaged. The repair was going to take <b>months</b>.','He gives the workers three days. They <b>do it</b>.']},
+  {cls:'deep', fx:'thud', art:E_ANCHOR('30%'), kicker:'Three days', lines:['A race.','The Yorktown, a huge ship that carries planes, is <b>badly damaged</b>. Repairs should take months.','Nimitz gives the workers <b>three days</b>. They do it.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'4 June 1942', lines:['Japan’s planes attack Midway. They think that America’s ships are <b>far away</b>.','They aren’t. They’re close by, <b>waiting</b>.']},
-  {cls:'cream', fx:'buzz', art:E_WAVE('28%'), kicker:'Three days later', lines:['Japan has lost all <b>four</b> of its aircraft carriers there. America has lost one: the Yorktown.','Many people call it <b>the turning point</b> of the war in the Pacific.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Nimitz asked for a medal for Rochefort. Washington <b>said no</b>, and took some of the credit.','He got it in the end, in <b>1986</b>. It was ten years after he’d died.']},
+  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'4 June 1942', lines:['The trap.','Japan’s planes attack Midway. They think that America’s ships are <b>far away</b>.','They aren’t. They’re close by, <b>waiting</b>.']},
+  {cls:'cream', fx:'buzz', art:E_WAVE('28%'), kicker:'Three days later', lines:['Turned around.','Japan loses <b>all four</b> of its big plane-carrying ships there. America loses one: the Yorktown.','Many people call it <b>the turning point</b> of the war in the Pacific.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['A medal, at last.','Nimitz asked for a medal for Rochefort. <b>Washington said no</b>.','He got it in <b>1986</b>, ten years after he died.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

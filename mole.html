@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The search',pre:'He knows every trick, because he’s spent years catching spies. You need proof, and you can’t get caught looking.',q:'What do you go after first?',
-  o:[['desk','The locked drawers in his desk.',0,'His desk'],['phone','His phone calls, at work and at home.',-1,'His phone calls'],['thing','The little computer in his pocket.',1,'His pocket computer']],
-  vs:{desk:'You went for his desk. O’Neill watched what he kept close.',phone:'You went for his calls. O’Neill watched what he kept close.',thing:'Same as O’Neill: you watched what he kept close.'},
-  E:{desk:'He’d expect that. He’d leave nothing there, and he’d notice that you’d looked.',phone:'He knows how phones are tapped. He’d never say it on one.',thing:'People keep their secrets where they can feel them.'},
-  did:'It was a Palm Pilot. He kept it on him, and he checked it all the time.',bb:'thing', me:'You notice what matters to people.'},
- {when:'The gadget',pre:'You need his Palm Pilot for a few minutes, so that the experts can copy it. It’s always in his pocket, or in his bag.',q:'How do you get it off him?',
-  o:[['update','Say that every gadget needs a security check.',-1,'Said it needs a check'],['rush','Rush him out, and hope that he forgets it.',1,'Rushed him out'],['slip','Bump into him, and slip it out of his pocket.',0,'Took it from his pocket']],
-  vs:{update:'You asked for it. The FBI rushed him out of the room.',rush:'Same as the FBI: you rushed him out of the room.',slip:'You took it from his pocket. The FBI rushed him out of the room.'},
-  E:{update:'It sounds official. But he’s a computer expert. He’d know, and he’d never put it down again.',rush:'It could easily go wrong. But people forget things when they’ve got no time to think.',slip:'He checks it all the time. He’d miss it before you’d finished copying it.'},
-  did:'Two senior men walked in, put $20 on his desk, and dared him to a shooting match. He went. The Palm Pilot stayed in his bag.',bb:'rush', me:'You break his routine.'},
- {when:'The bag',pre:'You’re back with the Palm Pilot. The bag has four pockets, all the same. Which one was it? And he’s on his way.',q:'What do you do with the Palm Pilot?',
-  o:[['desk','Leave it on his desk.',-1,'Left it on the desk'],['keep','Keep it, and say that you found it.',0,'Kept it'],['guess','Pick a pocket, and sit back down.',1,'Picked a pocket']],
-  vs:{desk:'You left it on his desk. O’Neill picked a pocket.',keep:'You kept it. O’Neill picked a pocket.',guess:'Same as O’Neill: you picked a pocket, and sat down.'},
-  E:{desk:'He knows that he didn’t leave it there.',keep:'“Found” it where? He never drops it.',guess:'He might think that he’d moved it himself. If you look calm.'},
-  did:'He guessed, zipped up the bag, and got back to his chair. His boss came back and checked the bag. He didn’t seem to notice.',bb:'guess', me:'You stay calm when it counts.'}];
-const YRS=['Start','The search','The gadget','The bag'];
+ {when:'2001',pre:'He spent years catching spies, so he knows every trick. He locks his desk, makes calls all day, and carries a small computer.',q:'What do you go after first?',
+  o:[['drawers','The locked drawers in his desk.',0,'His desk'],['palm','The small computer that he carries.',1,'His computer'],['phone','His phone calls, at work and at home.',-1,'His phone calls']],
+  vs:{drawers:'You went for his desk. O’Neill went for his computer.',palm:'Same as O’Neill: you went for his computer.',phone:'You went for his phone calls. O’Neill went for his computer.'},
+  E:{drawers:'A spy might keep papers there. But a man this careful wouldn’t leave proof where somebody could look.',palm:'It’s always with him, so it’s hard to get. But that’s exactly why it might hold his secrets.',phone:'A spy has to talk to somebody. But he knows that phones can be listened to, so he’d say nothing on them.'},
+  did:'It was a Palm Pilot, a small computer for notes and dates. He kept it on him, and checked it all the time.',bb:'palm', me:'You look where they never let go.'},
+ {when:'2001',pre:'The experts need his Palm Pilot for a few minutes, to copy it. It’s always in his pocket or in his bag.',q:'How do you get it away from him?',
+  o:[['check','Say that every gadget needs a security check.',-1,'Asked for a check'],['bump','Bump into him, and take it from his pocket.',0,'Took it from his pocket'],['out','Get him out of the office, without his bag.',1,'Got him out']],
+  vs:{check:'You asked for a check. The FBI team got him out of the office.',bump:'You took it from his pocket. The FBI team got him out of the office.',out:'Same as the FBI team: you got him out of the office.'},
+  E:{check:'It sounds official. But a spy who hears “security check” knows that he’s being watched.',bump:'It’s quick. But he checks it all the time, so he’d notice in minutes.',out:'You can’t control what he takes with him. But if the bag stays, you have time.'},
+  did:'Two senior FBI men put $20 on his desk and dared him to a shooting match. He went. The Palm Pilot stayed in his bag.',bb:'out', me:'You change their routine, not their mind.'},
+ {when:'2001',pre:'The bag has four pockets that look the same. You can’t remember which one it was in. He’s nearly back.',q:'Where does the Palm Pilot go?',
+  o:[['pocket','Into a pocket, and you sit down fast.',1,'Into a pocket'],['desk','On his desk, as if he left it out.',-1,'On his desk'],['hand','In your hand, and you say you found it.',0,'In his hand']],
+  vs:{pocket:'Same as O’Neill: you put it into a pocket.',desk:'You left it on his desk. O’Neill put it into a pocket.',hand:'You kept it in your hand. O’Neill put it into a pocket.'},
+  E:{pocket:'If it’s the wrong pocket, he might notice. But it’s where he expects it to be.',desk:'He might think that he forgot it. But a man this careful doesn’t forget things.',hand:'It sounds innocent. But a spy who finds you holding his computer starts asking questions.'},
+  did:'He guessed a pocket, zipped up the bag, and got back to his chair. Hanssen came back and checked the bag. He didn’t seem to notice.',bb:'pocket', me:'You keep calm, and leave things how they were.'}];
+const YRS=['Start','2001','2001','2001'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>O’Neill</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2001, a young man at the FBI got <b>a new boss</b>.']},
-  {cls:'deep open', lines:['The boss was clever, strict and hard to please. And there was <b>one more thing</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the spy in the next room</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A young man gets a <b>new boss</b> at the FBI.']},
+  {cls:'deep open', lines:['The boss may be <b>a spy</b> for Moscow.']},
+  {cls:'deep open', lines:['This is the story of <b>Eric O’Neill</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_BOSS('30%'), lines:['The New Boss'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:N_BANK('28%'), kicker:'FBI headquarters, Washington', lines:['You’re Eric O’Neill. Your job is to follow people <b>without being seen</b>. You’re still in your twenties, and you’re good at it.','Now you’ve got a desk, a suit and a new boss: <b>Robert Hanssen</b>.'], chips:['👔 New job','👀 Secret job'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_ENVELOPE('30%'), kicker:'What they told you', lines:['Someone inside the FBI has been selling secrets to <b>Moscow</b> for years. People have died because of it.','They think it’s him. You’ll sit <b>right outside his door</b>.']},
+  {cls:'cream', fx:'hum', art:N_BANK('28%'), kicker:'FBI headquarters, Washington, 2001', lines:['You’re Eric O’Neill.','You work for the <b>FBI</b>, America’s police for big crimes. You follow people <b>without being seen</b>.','Now you get a desk, a suit, and a new boss: <b>Robert Hanssen</b>.'], chips:['👔 A new desk','👀 A secret job'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_ENVELOPE('30%'), kicker:'The real job', lines:['Watch him.','Somebody inside the FBI has sold secrets to <b>Moscow</b> for years. People have died because of it.','They think it’s Hanssen. You’ll sit <b>right outside his door</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'Spy word', lines:['A <b>mole</b> is a spy who’s been hidden inside for a long time.','The word’s perfect: they dig quietly, and you only see <b>the damage</b>.']},
+  {cls:'cream', fx:'buzz', art:E_EYE('28%'), kicker:'Spy word', lines:['Hidden inside.','A <b>mole</b> is a spy hidden inside a group for a long time.','Like the animal, a mole digs quietly. You only see <b>the damage</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:H_PAGER('28%'), kicker:'Your pager buzzes', lines:['The experts are still copying. Then you get the message: the shooting’s over. He’s <b>on his way back</b>.','You grab the Palm Pilot, and you <b>run</b>.']},
+  {cls:'cream', fx:'buzz', art:H_PAGER('28%'), kicker:'The shooting range', lines:['He’s coming back.','The experts are still copying. Then a message comes: the shooting is over. Hanssen is <b>on his way back</b>.','You grab the Palm Pilot, and <b>run</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:S_JUNGLE('30%'), kicker:'What was on it', lines:['A code name, a date and a time: <b>18 February, 8:00</b>.','That day, Hanssen goes to a quiet park, and hides a bag of secrets under a small bridge. The FBI is <b>waiting</b>.']},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'The wrong man', lines:['Before Hanssen, the FBI had been sure it was someone else: <b>Brian Kelley</b> of the CIA. They’d searched his home and tapped his phones.','He was <b>innocent</b>. The FBI said sorry.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Hanssen had spied for Moscow, on and off, for more than <b>20 years</b>. He got life in prison.','For part of that time, his job had been to help <b>find the mole</b>.']},
+  {cls:'deep', fx:'thud', art:S_JUNGLE('30%'), kicker:'What was on it', lines:['A date and a time.','On the Palm Pilot: <b>18 February, 8:00</b>.','That day, Hanssen hides a bag of secrets <b>under a small bridge</b> in a park. The FBI is waiting.']},
+  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'The wrong man', lines:['Not him.','Before Hanssen, the FBI was sure that the spy was somebody else: <b>Brian Kelley</b>, from the CIA.','He was <b>innocent</b>. The FBI said sorry.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Caught.','Hanssen had spied for Moscow, on and off, for <b>more than 20 years</b>. He got life in prison.','For part of that time, his job had been to <b>help find the mole</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

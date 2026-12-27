@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The prison',pre:'There are guards, thick walls and very little time. Your friends could be shot any day now.',q:'How do you free your friends?',
-  o:[['swap','Offer to swap them for German prisoners.',-1,'Offered a swap'],['inside','Walk up to the prison, and find someone who’ll talk.',1,'Someone inside'],['fight','Get local fighters, and attack the prison at night.',0,'Attacked it']],
-  vs:{swap:'You offered a swap. Christine found someone inside.',inside:'Same as Christine: you found someone inside.',fight:'You attacked it. Christine found someone inside.'},
-  E:{swap:'It’s been done before. But first you’d need a prisoner, and then a deal. That takes time.',inside:'You could be arrested too. But a door’s easier to open from the inside.',fight:'It’s brave. But the prisoners could be shot at the first bang.'},
-  did:'She asked a kind old policeman to take some things to her “husband”. He led her to a man who worked with the Gestapo.',bb:'inside', me:'You look for a person, not a wall.'},
- {when:'The price',pre:'His name’s Schenck. He can’t open the cells, but he knows who can. It’ll cost two million francs, a fortune. And he may be lying.',q:'How do you handle the money?',
-  o:[['half','Offer half now, and half when they’re free.',0,'Offered half'],['later','Show him the money, but pay when they’re free.',-1,'Paid at the end'],['get','Pay it all now, and hope that he’s honest.',1,'Paid it all']],
-  vs:{half:'You offered half. Christine paid it all.',later:'You kept it until the end. Christine paid it all.',get:'Same as Christine: you paid it all.'},
-  E:{half:'It’s good business. But this isn’t a day for good business.',later:'It’s fair. But he’s scared too. Why would he trust you?',get:'You could lose a fortune. But haggling costs days, and you haven’t got days.'},
-  did:'She sent a message to her bosses in Algiers. The money came down by parachute.',bb:'get', me:'You know what time is worth.'},
- {when:'The boss',pre:'You’re face to face with the Gestapo’s Max Waem. He can let your friends go. He can also have you shot.',q:'What do you tell Max Waem?',
-  o:[['wife','You’re just a wife. Beg him for mercy.',0,'Begged him'],['spy','You’re a British agent, and he’s in trouble.',1,'Told him who she was'],['lawyer','It’s a mistake. They’re just farmers.',-1,'Said it was a mistake']],
-  vs:{wife:'You begged. Christine told him that she was a British agent.',spy:'Same as Christine: you told him you’re a British agent.',lawyer:'You said it was a mistake. Christine told him that she was a British agent.'},
-  E:{wife:'He’s heard people beg before.',spy:'It could get you shot. But he’s the one who should be scared now.',lawyer:'If he believed that, they wouldn’t be in a cell.'},
-  did:'She said the Allies would be there in hours, and only she could protect him. She even said that a famous British general was her uncle. He wasn’t.',bb:'spy', me:'You show him what he stands to lose.'}];
-const YRS=['Start','The prison','The price','The boss'];
+ {when:'1944',pre:'The prison has guards and thick walls. You’re on your own, and you may have only days.',q:'How do you get your friends out?',
+  o:[['attack','Attack it at night, with local fighters.',0,'Attacked at night'],['talk','Go to the prison, and find somebody to talk to.',1,'Went to talk'],['swap','Offer to swap them for German prisoners.',-1,'Offered a swap']],
+  vs:{attack:'You attacked at night. Christine went to the prison to talk.',talk:'Same as Christine: you went to the prison to talk.',swap:'You offered a swap. Christine went to the prison to talk.'},
+  E:{attack:'Local fighters know the town. But the guards could shoot the prisoners first.',talk:'Walking in could get you caught too. But one person on the inside could open the doors.',swap:'It sounds fair. But it takes days to set up, and you may not have days.'},
+  did:'She asked an old policeman to take some things to her “husband”. He led her to a man who worked for the Germans, called Schenck.',bb:'talk', me:'You walk in and look for a door.'},
+ {when:'1944',pre:'Schenck can’t open the cells, but he knows who can. His price: two million francs, a fortune. He may be lying.',q:'How do you deal with the money?',
+  o:[['half','Pay half now, and half when they’re free.',0,'Paid half first'],['after','Pay it all, but only when they’re free.',-1,'Paid after'],['now','Pay it all now, and trust him.',1,'Paid it all now']],
+  vs:{half:'You paid half first. Christine got all the money at once.',after:'You paid after. Christine got all the money at once.',now:'Same as Christine: you got all the money at once.'},
+  E:{half:'It protects half the money. But a nervous man may not want to wait for the rest.',after:'It protects all the money. But he takes all the risk, and might just walk away.',now:'If he’s lying, the money is gone. But there’s no time to argue, and he has to believe that you’re serious.'},
+  did:'She asked her bosses in Algiers for the money. It came down by parachute.',bb:'now', me:'You don’t argue about money when time is short.'},
+ {when:'1944',pre:'The Allies are coming closer, and Waem knows it. One wrong word, and you’re in a cell too.',q:'What do you tell Max Waem?',
+  o:[['agent','That you’re a British agent, and he’s in danger.',1,'Said she was an agent'],['wife','That you’re a wife, and beg for mercy.',0,'Begged for mercy'],['farmers','That they’re farmers, and it’s a mistake.',-1,'Said it was a mistake']],
+  vs:{agent:'Same as Christine: you said you were a British agent.',wife:'You begged for mercy. Christine said she was a British agent.',farmers:'You said it was a mistake. Christine said she was a British agent.'},
+  E:{agent:'It tells him exactly who you are. But it shows him what he loses if he says no.',wife:'It’s what he expects to hear. But begging gives him no reason to help.',farmers:'It keeps your secret. But he can check, and a lie he catches makes it worse.'},
+  did:'She said that the Allies would arrive in hours, and only she could protect him. She even said that a famous British general was her uncle. He wasn’t.',bb:'agent', me:'You show people what they could lose.'}];
+const YRS=['Start','1944','1944','1944'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Christine</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['August 1944. Three secret agents are <b>locked in a prison</b> in France.']},
-  {cls:'deep open', lines:['They’ll be <b>shot</b> any day now. They have one friend left.']},
+  {cls:'deep open', lines:['Three secret agents are <b>in prison</b> in France.']},
+  {cls:'deep open', lines:['They could be <b>shot any day</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Christine Granville</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_BARS('30%'), lines:['Before They’re Shot'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_MOUNTAIN('28%'), kicker:'South of France, 1944', lines:['You’re Christine Granville. You were born in <b>Poland</b>, and you’ve been a secret agent for Britain since the war began.','You work with <b>Francis Cammaerts</b>, who leads the secret fighters here.'], chips:['🎿 Fearless','🤐 Secret agent'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'13 August', lines:['Cammaerts and two others are stopped at <b>a roadblock</b>. They’re taken to the prison in Digne.','You hear the news. You get there as fast as you can.']},
+  {cls:'cream', fx:'hum', art:E_MOUNTAIN('28%'), kicker:'South of France, 1944', lines:['You’re Christine Granville.','You were born in Poland. You’re a <b>secret agent</b> for Britain.','You work with <b>Francis Cammaerts</b>, who leads the secret fighters here.'], chips:['🇵🇱 Born in Poland','🕵️ A secret agent'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_GATE('30%'), kicker:'A roadblock', lines:['Caught.','The Germans stop Cammaerts and two other agents. They’re taken to the <b>prison in Digne</b>.','Agents caught like this are often <b>shot</b>. You race to Digne.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:N_BOAT('30%'), kicker:'15 August', lines:['Big news: Allied soldiers have <b>landed</b> on the south coast of France.','For the men holding your friends, it’s starting to look <b>very bad</b>.']},
+  {cls:'cream', fx:'buzz', art:H_BADGE('28%'), kicker:'Spy word', lines:['Hitler’s secret police.','Schenck works with the <b>Gestapo</b>, Nazi Germany’s secret police.','They could arrest anybody, for anything. Most people <b>stayed far away</b>.']},
+  {cls:'deep', fx:'thud', art:N_BOAT('30%'), kicker:'Big news', lines:['A landing.','Allied soldiers land on the <b>south coast</b> of France.','For the Germans in Digne, things suddenly <b>look bad</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_BADGE('30%'), kicker:'Spy word', lines:['The <b>Gestapo</b> was Nazi Germany’s secret police.','They could arrest anyone, for anything. Most people did all they could to <b>stay away</b>.']},
+  {cls:'deep', fx:'thud', art:E_TOWER('30%'), kicker:'The boss', lines:['Face to face.','Schenck takes you to <b>Max Waem</b>, a Gestapo officer. He can free your friends.','He can also have <b>you shot</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'That evening', lines:['The three men are led out of their cells. They think that they’re going to <b>be shot</b>.','They’re put in a car. And there, waiting for them, is <b>Christine</b>.']},
-  {cls:'deep', fx:'thud', art:E_TOWER('30%'), kicker:'Two days later', lines:['American soldiers reach Digne. The town is free.','Your friends are <b>there to see it</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Britain gave her the George Medal for bravery, and France gave her the <b>Croix de Guerre</b>.','She walked in alone, and talked three men <b>out of a death sentence</b>.']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'That evening', lines:['Out of the cells.','The three men are led out. They think that they’re <b>going to be shot</b>.','They’re put in a car. And waiting for them is <b>Christine</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Free.','Two days later, American soldiers <b>reached Digne</b>.','Britain and France both gave her <b>medals for bravery</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

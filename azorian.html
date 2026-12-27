@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The ship',pre:'To lift a submarine, you need one of the strangest ships ever built. It’s nearly 190 metres long.',q:'How do you hide a ship that size?',
-  o:[['parts','Build it in pieces, in secret places.',0,'Built it in pieces'],['open','Don’t. Show it off, and make up a reason for it.',1,'Showed it off'],['navy','Paint it like a navy ship. Navies have secrets.',-1,'Made it a navy ship']],
-  vs:{parts:'You built it in pieces. The CIA showed it off, with a story.',open:'Same as the CIA: you showed it off, with a story.',navy:'You made it a navy ship. The CIA showed it off, with a story.'},
-  E:{parts:'It’s easy to hide the pieces. But one day, a whole ship has to sail.',open:'Nobody digs for a secret when they think they already know.',navy:'They do. That’s why Soviet spies watch navy ships all day.'},
-  did:'They said that it belonged to Howard Hughes, a very odd billionaire, who wanted to mine metal from the sea floor. People believed it.',bb:'open', me:'You give people an answer they like.'},
- {when:'The visitors',pre:'You’re over the submarine at last. Then a Soviet navy ship turns up. It asks what you’re doing here.',q:'What do you tell the Soviet ship?',
-  o:[['mine','You’re testing mining gear. Carry on.',1,'Kept to the story'],['leave','Nothing. Pack up, and go.',0,'Packed up'],['push','Nothing. Call your navy for help.',-1,'Called the navy']],
-  vs:{mine:'Same as the CIA: you kept to the story.',leave:'You packed up. The CIA kept to the story.',push:'You called the navy. The CIA kept to the story.'},
-  E:{mine:'It’s what a real mining ship would say. So say it like one.',leave:'It’s safe. But you’ve spent years, and a fortune, getting here.',push:'Warships, to guard a mining ship? Now they’d know it isn’t one.'},
-  did:'The Soviets watched for almost two weeks. They were right above their own submarine. Then they sailed away.',bb:'mine', me:'You live your cover story.'},
- {when:'The claw',pre:'You’ve got it. It’s on the way up. Then part of the giant claw snaps, and most of the submarine falls back down.',q:'What do you do with the broken claw?',
-  o:[['again','Go back down for the rest, while you’re here.',-1,'Went back down'],['stop','Stop the lift, and try to fix it down there.',0,'Tried to fix it'],['save','Keep lifting. Bring up what you’ve still got.',1,'Saved what was left']],
-  vs:{again:'You went back down. The CIA saved what was left.',stop:'You tried to fix it. The CIA saved what was left.',save:'Same as the CIA: you saved what was left.'},
-  E:{again:'You may never get another chance. But with a broken claw, you could lose the lot.',stop:'It sounds careful. But it’s five kilometres down, and the rest could fall too.',save:'A small win in your hands beats a big one on the sea floor.'},
-  did:'They brought up what they still had, and started to plan a second trip.',bb:'save', me:'You keep the win that you’ve got.'}];
-const YRS=['Start','The ship','The visitors','The claw'];
+ {when:'1970',pre:'The ship will be nearly 190 metres long, and very strange. Soviet spies will notice it.',q:'How do you hide a ship that size?',
+  o:[['pieces','Build it in pieces, in different places.',0,'Built it in pieces'],['show','Show it off, with a made-up reason for it.',1,'Showed it off'],['navy','Paint it like a navy ship, with navy guards.',-1,'Made it a navy ship']],
+  vs:{pieces:'You built it in pieces. The CIA showed it off.',show:'Same as the CIA: you showed it off.',navy:'You made it a navy ship. The CIA showed it off.'},
+  E:{pieces:'Nobody sees the whole thing. But one day it has to be put together, and sail.',show:'Everybody will see it. But if the reason sounds boring, nobody asks a second question.',navy:'Navies keep secrets all the time. But a strange navy ship is exactly what spies look for.'},
+  did:'They said that it belonged to Howard Hughes, a very rich, very private businessman, who wanted to mine metal from the sea floor. People believed it.',bb:'show', me:'You hide it in plain view, with a boring reason.'},
+ {when:'July 1974',pre:'It’s a Soviet navy ship. It comes close, and asks what you’re doing, right above its lost submarine.',q:'How do you answer the Soviet ship?',
+  o:[['mining','Tell them you’re mining, and carry on.',1,'Kept mining'],['leave','Say nothing, pack up, and leave.',0,'Left'],['navy','Say nothing, and call your navy.',-1,'Called the navy']],
+  vs:{mining:'Same as the CIA: you said you were mining, and carried on.',leave:'You left. The CIA said it was mining, and carried on.',navy:'You called the navy. The CIA said it was mining, and carried on.'},
+  E:{mining:'They might not believe you, and they’re watching. But it’s what your ship is supposed to be doing.',leave:'Nobody gets hurt. But you’d leave the submarine behind, maybe for good.',navy:'Your navy would protect you. But warships rushing here would tell them exactly what’s down there.'},
+  did:'The crew said that they were testing mining gear. The Soviets watched for about two weeks. Then they sailed away.',bb:'mining', me:'You stick to your story, even when they’re watching.'},
+ {when:'August 1974',pre:'Halfway up, part of the claw breaks. Most of the submarine falls back to the sea floor. You still hold one piece.',q:'What do you do with the broken claw?',
+  o:[['back','Go back down for the rest, now.',-1,'Went back down'],['fix','Stop, and try to fix it down there.',0,'Tried to fix it'],['keep','Keep lifting the piece that you still have.',1,'Kept lifting']],
+  vs:{back:'You went back down. The CIA kept lifting.',fix:'You tried to fix it. The CIA kept lifting.',keep:'Same as the CIA: you kept lifting.'},
+  E:{back:'The rest is right there. But a broken claw could drop everything.',fix:'Fixing it might save more. But nobody can work five kilometres down.',keep:'You lose most of it. But a piece in your hands is real, and the rest can wait.'},
+  did:'They kept lifting, brought up what they still had, and began to plan a second trip.',bb:'keep', me:'You keep what you have, and plan for the rest.'}];
+const YRS=['Start','1970','Jul 1974','Aug 1974'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the CIA</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1968, a Soviet submarine sank <b>in the Pacific</b>, with its secrets inside.']},
-  {cls:'deep open', lines:['The Soviets couldn’t find it. <b>The Americans could</b>.']},
+  {cls:'deep open', lines:['A Soviet submarine sinks, with <b>its secrets</b> inside.']},
+  {cls:'deep open', lines:['Only America knows <b>where it is</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Project Azorian</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_CLAW('30%'), lines:['Five Kilometres Down'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_WAVE('28%'), kicker:'CIA headquarters, 1970', lines:['You lead a secret CIA team. A Soviet submarine, the <b>K-129</b>, is lying on the sea floor.','It has missiles on board, and maybe secret codes too. It’s also <b>five kilometres down</b>.'], chips:['🌊 Very deep','🤫 Very secret'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:Y_CLAW('30%'), kicker:'The plan', lines:['A ship with a hole in its belly will lower <b>a giant claw</b>. It’ll grab the submarine, and lift it up inside.','Nobody has ever lifted anything this heavy from <b>this deep</b>.']},
+  {cls:'cream', fx:'hum', art:E_WAVE('28%'), kicker:'CIA headquarters, 1970', lines:['You lead a secret CIA team.','A Soviet submarine, the <b>K-129</b>, lies on the floor of the Pacific. It may hold missiles and secret codes.','It’s <b>five kilometres</b> down.'], chips:['🌊 Five kilometres down','🤫 A secret team'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:Y_CLAW('30%'), kicker:'The plan', lines:['A giant claw.','A ship with a hole in its belly will lower a <b>giant claw</b>, grab the submarine, and lift it inside.','Nobody has ever lifted anything <b>this heavy</b> from this deep.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Spy word', lines:['A <b>front</b> is a real-looking business that hides something else.','The best ones are a bit boring. Nobody asks a second question about <b>metal from the sea floor</b>.']},
-  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'4 July 1974', lines:['The ship reaches the right spot, in the middle of the Pacific. Slowly, the claw <b>goes down</b>.','Two weeks later, on the horizon, you see <b>another ship</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'Spy word', lines:['A cover business.','A <b>front</b> is a real-looking business that hides something else.','The best ones are boring. <b>Nobody asks</b> about mining the sea floor.']},
+  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'July 1974', lines:['In position.','The ship reaches the spot, far out in the Pacific. Slowly, the <b>claw goes down</b>.','Then, on the horizon, <b>another ship</b> appears.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_ANCHOR('28%'), kicker:'1 August', lines:['The claw has closed around the submarine. The lift begins. It’ll take <b>days</b>.','Everyone on board is <b>holding their breath</b>.']},
+  {cls:'cream', fx:'buzz', art:E_ANCHOR('28%'), kicker:'The lift', lines:['Going up.','The claw closes around the submarine. The lift begins. It will take <b>days</b>.','Nobody on board <b>can relax</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The secret gets out', lines:['Burglars had broken into one of Howard Hughes’s offices, and papers went missing. In 1975, <b>the newspapers</b> get the story.','The second trip is called off.']},
-  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['They’d found six Soviet sailors, and buried them at sea <b>with honour</b>. In 1992, the CIA gave Russia the film of it.','When reporters asked about the ship, the CIA said it could “neither confirm nor deny” it. People <b>still say that</b> today.']},
+  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'1975', lines:['Found out.','Burglars break into an office of Howard Hughes, and papers go missing. Soon, newspapers have the story.','The second trip is <b>cancelled</b>.']},
+  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['Neither yes nor no.','The team found six Soviet sailors, and buried them at sea <b>with honour</b>.','Asked about the ship, the CIA said it could <b>“neither confirm nor deny”</b> it. People still use those words.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

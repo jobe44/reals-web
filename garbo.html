@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The no',pre:'You offer to spy for Britain. The embassy isn’t interested. You’re nobody, and you know nothing.',q:'How do you change their minds?',
-  o:[['again','Go back every week until they say yes.',-1,'Kept asking'],['london','Get to London, and offer again there.',0,'Went to London'],['german','Offer to spy for the Germans instead.',1,'Joined the Germans']],
-  vs:{again:'You kept asking. Pujol went to the Germans.',london:'You went to London. Pujol went to the Germans.',german:'Same as Pujol: you went to the Germans.'},
-  E:{again:'They’ll know your face. But you’ve still got nothing to offer.',london:'It’s brave. But they’d see the same man, with the same empty hands.',german:'It’s dangerous. But then you’d have something Britain wants.'},
-  did:'He played a huge fan of Hitler. The Germans gave him money, invisible ink and a mission: go to Britain, and spy.',bb:'german', me:'You make yourself worth having.'},
- {when:'The reports',pre:'The Germans think that you’re in London. You’re in Lisbon, in Portugal. They want news, and they want it now.',q:'How do you write your reports?',
-  o:[['sick','Tell them you’re ill, and stall.',0,'Stalled'],['book','Use a guidebook, and make it up.',1,'Made it up'],['real','Go to London, and find real secrets.',-1,'Went to London']],
-  vs:{sick:'You stalled. Pujol made his reports up.',book:'Same as Pujol: you made it all up.',real:'You went to London. Pujol made his reports up.'},
-  E:{sick:'It works once or twice. Then they stop paying, and start wondering.',book:'They can’t easily check. And you can say whatever you like.',real:'Real secrets would help the people you’re trying to beat.'},
-  did:'He used a guidebook, train times and newsreels. He invented ships, and then he invented people.',bb:'book', me:'You use what you’ve got.'},
- {when:'The big lie',pre:'It’s June 1944. The Allies have landed in Normandy, in France. German tanks could still push them back into the sea.',q:'What do you tell the Germans?',
-  o:[['save','Nothing yet. Save your trust for a bigger day.',-1,'Said nothing yet'],['trick','“It’s a trick. The real attack is coming.”',1,'It’s a trick'],['small','“It’s real, but it’s only a small one.”',0,'It’s a small one']],
-  vs:{save:'You said nothing yet. Pujol said that it was a trick.',trick:'Same as Pujol: you said that it was a trick.',small:'You said it was small. Pujol said that it was a trick.'},
-  E:{save:'There won’t be a bigger day. This is the one it was all for.',trick:'It’s a giant lie. But you’ve spent three years earning their trust for this.',small:'They can see the ships. They’d know that you’re wrong by lunch.'},
-  did:'He said the real attack would hit Calais, far up the coast. The Germans kept a whole army there, waiting, for weeks.',bb:'trick', me:'You save your biggest move for the right day.'}];
-const YRS=['Start','The no','The reports','The big lie'];
+ {when:'1941',pre:'Britain wants spies who already know secrets. You don’t know any. And it has said no twice.',q:'How do you change Britain’s mind?',
+  o:[['ask','Keep asking, until they say yes.',-1,'Kept asking'],['germans','Work for the Germans first, then go back.',1,'Worked for the Germans'],['london','Get to London, and ask there.',0,'Went to London']],
+  vs:{ask:'You kept asking. Pujol worked for the Germans first.',germans:'Same as Pujol: you worked for the Germans first.',london:'You went to London. Pujol worked for the Germans first.'},
+  E:{ask:'It shows that you mean it. But they’ve said no twice, and asking again changes nothing.',germans:'It sounds crazy, and it’s dangerous. But a man working for the Germans has something Britain wants.',london:'London has more people to ask. But getting there in a war is hard, and you’d still know no secrets.'},
+  did:'He pretended to be a big fan of Hitler. The Germans gave him money, invisible ink and a job: go to Britain, and spy.',bb:'germans', me:'You get something to offer before you ask.'},
+ {when:'1941',pre:'The Germans think that you’re in London. They want news about Britain, now. If it sounds wrong, they’ll know.',q:'How do you write your reports?',
+  o:[['guide','Make them up, from a guidebook.',1,'Made them up'],['ill','Say that you’re ill, and wait.',0,'Said he was ill'],['london','Go to London, and find real news.',-1,'Went to London']],
+  vs:{guide:'Same as Pujol: you made them up.',ill:'You said you were ill. Pujol made his reports up.',london:'You went to London. Pujol made his reports up.'},
+  E:{guide:'One wrong detail could give you away. But you choose every word, and nobody can catch you in Portugal.',ill:'It buys a little time. But a spy who sends nothing soon stops getting paid, and stops being trusted.',london:'Real news would sound right. But you have no way in, no help, and Britain catches German spies.'},
+  did:'He used a guidebook, train timetables and the news at the cinema. He made up ships, and then he made up people.',bb:'guide', me:'You build a story out of real details.'},
+ {when:'1944',pre:'Germany trusts you more than any other spy. Its tanks nearby could still push the Allies back into the sea.',q:'What do you tell the Germans?',
+  o:[['wait','“Wait. I’ll know more soon.”',-1,'Said wait'],['small','“It’s real, but it’s only a small attack.”',0,'Said it was small'],['trick','“It’s a trick. The real attack is still coming.”',1,'Said it was a trick']],
+  vs:{wait:'You said wait. Pujol said it was a trick.',small:'You said it was small. Pujol said it was a trick.',trick:'Same as Pujol: you said it was a trick.'},
+  E:{wait:'It keeps their trust safe. But these days decide everything, and saying nothing helps nobody.',small:'It sounds believable. But Germany would still send its tanks, even to a small attack.',trick:'It’s the biggest lie you’ve ever told, and they could catch you. But if they believe it, their tanks wait somewhere else.'},
+  did:'He said that the real attack would come at Calais, further up the coast. Germany kept a whole army waiting there for weeks.',bb:'trick', me:'You spend all your trust on the day it matters.'}];
+const YRS=['Start','1941','1941','1944'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Pujol</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1941, a man in Spain decided to <b>fight Hitler</b>.']},
-  {cls:'deep open', lines:['He had no gun, no training and <b>no boss</b>.']},
+  {cls:'deep open', lines:['A chicken farmer wants to <b>fight Hitler</b>.']},
+  {cls:'deep open', lines:['He has <b>no training</b> and no gun.']},
   {cls:'deep open', lines:['This is the story of <b>Agent Garbo</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_CROWD('30%'), lines:['The Spy Nobody Wanted'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:F_HAT('28%'), kicker:'Madrid, Spain, 1941', lines:['You’re Juan Pujol. You once ran a <b>chicken farm</b>. It didn’t go well.','You’ve seen what men like Hitler do, and you want to help stop him.'], chips:['🐔 Ex-chicken farmer','🙅 No experience'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:F_HAT('28%'), kicker:'Madrid, Spain, 1941', lines:['You’re Juan Pujol.','You once ran a chicken farm. You have <b>no training</b>, and no friends in power.','But you’ve seen what Hitler’s Germans do, and you want to <b>help stop them</b>.'], chips:['🐔 A chicken farmer','🎯 One big wish'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_GATE('30%'), kicker:'The British embassy', lines:['Nobody wants you.','You offer to spy for Britain, in Madrid or in London. The British embassy <b>says no</b>.','You go back. They <b>say no again</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'Lisbon, 1941', lines:['The Germans send you off to London. You get as far as <b>Portugal</b>, and stop.','You don’t speak English. You’ve never seen <b>London</b>. And your first report is due.']},
+  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'Lisbon, Portugal', lines:['Not London.','The Germans send you to London. You get only as far as <b>Lisbon</b>, in Portugal, and stop.','You don’t speak English. You’ve never seen London. And your <b>first report</b> is due.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_SHIP('30%'), kicker:'Britain takes notice', lines:['British codebreakers read the German messages, and find <b>a spy in Britain</b> that they’ve never heard of.','The odd thing is, his reports are <b>nonsense</b>. In 1942, they work out that it’s you. Now they want you.']},
-  {cls:'deep', fx:'thud', art:S_MASK('30%'), kicker:'Spy word', lines:['A <b>double agent</b> is a spy who pretends to work for one side, but really works for the other.','Britain gives you a new name: <b>Garbo</b>, after the great actress.']},
-  {cls:'deep', fx:'thud', art:Y_CROWD('30%'), kicker:'Your team', lines:['You now have <b>27 helpers</b>, all over Britain. The Germans pay for every one of them.','Not one of them is real. When one had to go quiet, you “killed” him. There was even a notice <b>in the newspaper</b>.']},
-  {cls:'cream', fx:'buzz', art:Y_RADIO('28%'), kicker:'The night before D-Day', lines:['Britain lets you send the Germans a warning: <b>the invasion’s coming</b>. It’s true. It’s also timed to arrive too late to help.','If they work out who you really are, <b>it’s all over</b>.']},
+  {cls:'cream', fx:'buzz', art:S_MASK('28%'), kicker:'Spy word', lines:['Playing both sides.','In 1942, British codebreakers find your made-up reports, and Britain takes you on. You’re a <b>double agent</b>: you seem to spy for Germany, but work for Britain.','Your new code name: <b>Garbo</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_CROWD('28%'), kicker:'Your team', lines:['27 helpers.','You tell the Germans that you have <b>27 helpers</b> all over Britain. Germany pays every one.','Not one is real. When one had to go, you <b>“killed” him</b>, with a notice in the newspaper.']},
+  {cls:'deep', fx:'thud', art:Y_RADIO('30%'), kicker:'6 June 1944', lines:['D-Day.','Allied soldiers land on the beaches of <b>Normandy</b>, in France. It’s the biggest attack from the sea ever.','The Germans don’t know yet if it’s <b>the real attack</b>. They ask you.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Germany gave him the Iron Cross for his “extraordinary services”. Britain gave him a medal <b>as well</b>.','After the war, he had his own death announced, and moved to Venezuela. He was found, alive and well, <b>in 1984</b>.']},
+  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Two medals.','Germany gave him the <b>Iron Cross</b>, one of its medals. Britain gave him a medal too.','After the war, he let people believe that he had died, and moved to Venezuela. He was found <b>alive</b> in 1984.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
