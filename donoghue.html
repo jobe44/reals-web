@@ -135,14 +135,14 @@ const CALLS=[
   o:[['cafe','The café that served it.',0,'Went after the café'],['maker','The company that made it.',1,'Went after the maker'],['none','Nobody. You can’t afford a court.',-1,'Let it go']],
   vs:{cafe:'You went after the café. May went after the maker.',maker:'Same as May: you went after the maker.',none:'You let it go. May went after the maker.'},
   E:{cafe:'They’re the ones who gave it to you. But the bottle’s made of dark glass, and nobody in the café could’ve seen inside.',maker:'They’ve never met you, and the law says that they don’t owe you a thing. But they’re the only ones who could’ve kept that snail out.',none:'You haven’t got much money, and you could lose what you have. But then nobody ever has to be more careful.'},
-  did:'She took David Stevenson to court, and asked for £500. She tried the café’s owner for a while, too, but she dropped that part.',bb:'maker', me:'You go after the one who could’ve stopped it.'},
- {when:'1931',pre:'One court’s left, in London. Lose, and you could owe the other side’s costs. You’ve got less than £5.',q:'How will you pay for the last court?',
-  o:[['poor','Tell the court that you’re too poor to pay.',1,'Said that she was poor'],['borrow','Borrow it from family and friends.',0,'Borrowed the money'],['deal','You won’t. Ask Stevenson for a deal.',-1,'Asked for a deal']],
+  did:'She took David Stevenson to court, and asked for £500. She went after the café’s owner for a while, too, but she dropped that part.',bb:'maker', me:'You go after the one who could’ve stopped it.'},
+ {when:'1931',pre:'One court’s left, in London. Lose, and you could have to pay the other side’s lawyers. You’ve got less than £5.',q:'How will you pay for the last court?',
+  o:[['poor','Tell the court that you’re too poor to pay.',1,'Said that she was poor'],['borrow','Borrow the money from family and friends.',0,'Borrowed the money'],['deal','You won’t. Ask Stevenson for a deal.',-1,'Asked for a deal']],
   vs:{poor:'Same as May: you told the court that you were poor.',borrow:'You borrowed the money. May told the court that she was poor.',deal:'You asked for a deal. May told the court that she was poor.'},
   E:{poor:'You’ll have to prove it, and the word “pauper”, meaning very poor, will be next to your name for ever. But you won’t have to pay the other side if you lose.',borrow:'It’s more private, and they might want to help. But if you lose, you’ll owe money that you can never pay back.',deal:'A little money now is better than a big bill. But he’s just won, so he’s got no reason to give you anything.'},
   did:'Her minister and two church elders signed a paper to say that she was poor. In the law books, the case still has the word “pauper” next to her name.',bb:'poor', me:'You don’t let pride stop you.'},
- {when:'1934',pre:'You asked for £500. Now Stevenson’s died, and his side offers £200. Say no, and at a trial, you must prove there really was a snail.',q:'How will you finish it?',
-  o:[['trial','Go to trial, for the full £500.',0,'Went to trial'],['sorry','Ask them to say sorry instead.',-1,'Asked for an apology'],['take','Settle for the £200.',1,'Took the £200']],
+ {when:'1934',pre:'You asked for £500. Now Stevenson’s died, and his side offers £200 to end the case. Say no, and at a trial, you must prove there really was a snail.',q:'How will you finish it?',
+  o:[['trial','Go to trial, for the full £500.',0,'Went to trial'],['sorry','Ask them to say sorry instead.',-1,'Asked for an apology'],['take','Take the £200, and end it.',1,'Took the £200']],
   vs:{trial:'You went to trial. May took the £200.',sorry:'You asked for an apology. May took the £200.',take:'Same as May: you took the £200.'},
   E:{trial:'You’ve come this far, and people would hear the whole story. But the bottle was four years ago, and it’s your word against theirs.',sorry:'It’d be nice to hear. But the man who could say it has died, and you still haven’t got any money.',take:'Some people will always say that there was never a snail. But it’s a lot of money to you, and the law’s changed already.'},
   did:'She took it. So nobody ever proved that there was a snail in the bottle.',bb:'take', me:'You know when you’ve already won.'}];
@@ -805,7 +805,7 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>May</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Scotland, 1928. You pour the last of your drink, and <b>something comes out</b>.']},
+  {cls:'deep open', lines:['Scotland, 1928. Your friend pours the last of your drink. <b>Something comes out</b> with it.']},
   {cls:'deep open', lines:['It will change the law <b>all over the world</b>.']},
   {cls:'deep open', lines:['This is the story of <b>May Donoghue</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_SNAIL('30%'), lines:['The Snail in the Bottle'], small:'A Reals story · 90 seconds'},
