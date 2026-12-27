@@ -142,10 +142,10 @@ const CALLS=[
   E:{old:'You’d win, because it really was wrong. But it’s gone now, so your father still wouldn’t come home.',again:'It’s clean and simple. But it starts the wait all over again, and they could do the same trick twice.',change:'The judge could say no, and you’d lose the day. But you keep your place, and you fight what’s holding him now.'},
   did:'She asked the court to let her change her case. The next day, it said yes.',bb:'change', me:'You keep up when they change the rules.'},
  {when:'1972',pre:'To win here, the judges would have to say that their own old rule was wrong. That’s hard for any court.',q:'What do you ask the top court?',
-  o:[['one','To free my father, nothing more.',0,'Asked only for her father'],['wait','Nothing yet. Wait for a better time.',-1,'Waited'],['general','To decide if the general could ever rule.',1,'Asked about the general']],
-  vs:{one:'You asked only for your father. Asma asked if the general was ever allowed to rule.',wait:'You waited. Asma asked if the general was ever allowed to rule.',general:'Same as Asma: you asked if the general was ever allowed to rule.'},
+  o:[['one','To free my father, nothing more.',0,'Asked only for her father'],['wait','Nothing yet. Wait for a better time.',-1,'Waited'],['general','To decide if the general had any right to rule.',1,'Asked about the general']],
+  vs:{one:'You asked only for your father. Asma asked if the general had any right to rule.',wait:'You waited. Asma asked if the general had any right to rule.',general:'Same as Asma: you asked if the general had any right to rule.'},
   E:{one:'It’s small, so it’s easier to say yes to. But the old rule is in the way, and a small question can’t move it.',wait:'Martial law might end soon anyway. But your father is in jail today.',general:'It’s the biggest question a court can get, and they could say no. But if they say yes, his rules fall too.'},
-  did:'Her side said that the general never had the right to take power. So his rules couldn’t keep anybody in jail.',bb:'general', me:'You ask who made the rule.'}];
+  did:'Her side said that the general took over with no right to. So his rules weren’t real law, and couldn’t keep anybody in jail.',bb:'general', me:'You ask who made the rule.'}];
 const YRS=['Start','1971','1971','1972'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
@@ -919,7 +919,7 @@ const S=[
   {cls:'deep open', lines:['This is the story of <b>Asma Jilani</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_DOORNIGHT('30%'), lines:['The General’s Law'], small:'A Reals story · 90 seconds'},
   {cls:'cream', fx:'hum', art:J_LAHORE('28%'), kicker:'Lahore, Pakistan, 1971', lines:['You’re Asma Jilani.','Your father’s in politics, and he <b>speaks against the army</b>.','Now he’s in jail, <b>with no trial</b>. It isn’t the first time.'], chips:['👧 19 years old','🪖 The army’s rules'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'hum', art:J_CAPLAW('30%'), kicker:'Martial law', lines:['The army’s rules.','<b>Martial law</b> is when the army makes the rules. Pakistan has had it for nearly <b>three years</b>.','The general who ruled has just stepped down. But <b>his rules haven’t gone</b>.']},
+  {cls:'deep', fx:'hum', art:J_CAPLAW('30%'), kicker:'Martial law', lines:['The army’s rules.','Nearly three years ago, a general <b>took over</b> Pakistan. Under <b>martial law</b>, the army makes the rules.','The general who ruled has just stepped down. But <b>his rules haven’t gone</b>.']},
   {cls:'green', call:0},
   {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Your lawyer', lines:['A real chance.','Your lawyer finds a <b>mistake</b> in the order that put your father in jail.','If the judge sees it, your father could <b>go free</b>.']},
   {cls:'green', call:1},
