@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Too early',pre:'It’s 2017. The house next door is a holiday home. The couple who own it say that Maurice is much too early, and much too loud. They’d like you to do something about it.',q:'What do you do about Maurice?',
-  o:[['home','Find him a new home.',0,'Found him a new home'],['dark','Make his house dark and quiet.',1,'Made his house dark'],['sorry','Say sorry. Roosters do that.',-1,'Changed nothing']],
-  vs:{home:'You found him a new home. Fesseau made his house dark.',dark:'Same as Fesseau: you made his house dark.',sorry:'You changed nothing. Fesseau made his house dark.'},
-  E:{home:'You’d have nice, quiet neighbours again. But you love him, and somebody else’s neighbours would have to listen to him.',dark:'It’s a lot of work, and he might sing anyway. But if they’re still angry later, you can show that you tried.',sorry:'It’s true, and most people here don’t mind. But they’ve asked you for help, and that sounds like a no.'},
-  did:'She put egg boxes on the walls, and kept out the light until eight. He still knew when it was half past six.',bb:'dark', me:'You try to fix it before you fight about it.'},
- {when:'The letter',pre:'The neighbours have come back again and again. Now there’s an official letter. Somebody whose job is to help people agree is asking you to sort it out, or it could go to court.',q:'How do you answer the letter?',
-  o:[['summer','Move him away every summer.',0,'Moved him in summer'],['people','Ask other people to back you.',1,'Asked people for help'],['wait','Do nothing until there’s a judge.',-1,'Waited for a judge']],
-  vs:{summer:'You moved him in summer. Fesseau asked people for help.',people:'Same as Fesseau: you asked people for help.',wait:'You waited for a judge. Fesseau asked people for help.'},
-  E:{summer:'They aren’t here all year, so everybody gets something. But you’d be saying that he’s a problem, and next they might want the spring.',people:'It’ll make the neighbours look bad, and it’ll be hard to be friends after that. But you’ll find out if you’re the only one who thinks that he’s fine.',wait:'They might get tired of it, and it’s free. But if they don’t, you’ll be alone when it starts.'},
-  did:'She started a petition, and walked through the town with Maurice. Nearly 30,000 people signed it that summer. By 2019, it was about 140,000.',bb:'people', me:'You find the people who are on your side.'},
- {when:'In court',pre:'It’s July 2019. The neighbours’ lawyer says that this isn’t the countryside. It’s a street of houses, and people sleep there. Now it’s your side’s turn.',q:'What’s your best point?',
-  o:[['country','This is life in the countryside.',0,'Talked about the country'],['train','Nobody can train a rooster.',-1,'Said he can’t be trained'],['two','Hardly anybody else minds.',1,'Said that few people mind']],
-  vs:{country:'You talked about the country. Fesseau’s lawyer said that few people mind.',train:'You said he can’t be trained. Fesseau’s lawyer said that few people mind.',two:'Same as Fesseau’s lawyer: you said that few people mind.'},
-  E:{country:'All of France is talking about it, and people love it. But there’s a map, and it says that you live in a street of houses.',train:'It’s true, and it might make the judge smile. But then he could say that Maurice has to go.',two:'The two who do mind still can’t sleep, and that matters. But the judge has to decide if this noise is more than people should have to live with.'},
-  did:'Her lawyer said that there were 40 neighbours, and that only two of them were bothered.',bb:'two', me:'You answer the question that the judge has to answer.'}];
-const YRS=['Start','Too early','The letter','In court'];
+ {when:'2017',pre:'Roosters crow when the sun comes up. In summer, that’s early. The neighbours want their mornings back, and they keep asking.',q:'What do you do about Maurice?',
+  o:[['home','Find Maurice a new home.',0,'Found him a new home'],['dark','Keep his house dark until eight.',1,'Kept him in the dark'],['sorry','Say sorry. Roosters crow.',-1,'Said sorry']],
+  vs:{home:'You gave Maurice away. Fesseau kept him, and kept him in the dark.',dark:'Same as Fesseau: you kept his house dark.',sorry:'You said sorry. Fesseau tried to keep him quiet.'},
+  E:{home:'The neighbours would be happy, and it would end tonight. But this is his home, and you’d lose him for a few quiet mornings.',dark:'It’s work, and it might not be enough. But it shows that you really tried.',sorry:'It’s true, and it’s the countryside. But it tells them that you won’t help, and that’s how fights start.'},
+  did:'She covered his walls with egg boxes, and kept out the light until eight. He still knew when it was half past six.',bb:'dark', me:'You try to fix it first.'},
+ {when:'2017',pre:'You love Maurice, and you’ve already tried to keep him quiet. If this goes to court, you could lose him for good.',q:'How do you answer the letter?',
+  o:[['summer','Send Maurice away when they visit.',0,'Sent him away for visits'],['town','Ask the town to back you.',1,'Asked the town for help'],['wait','Do nothing until a judge says so.',-1,'Waited for a judge']],
+  vs:{summer:'You sent him away when they visited. Fesseau asked the town for help.',town:'Same as Fesseau: you asked the town to back you.',wait:'You waited for a judge. Fesseau asked the town for help.'},
+  E:{summer:'They’re only here on holiday, so it could work. But every time, Maurice would have to leave home.',town:'It turns a quiet fight into a loud one, and the neighbours won’t like it. But a judge would see that you aren’t alone.',wait:'Maybe it never gets that far. But if it does, you’ll have nothing to show.'},
+  did:'She started a petition, a list of names, and walked around town with Maurice. Nearly 30,000 people signed it that summer.',bb:'town', me:'You show that you aren’t alone.'},
+ {when:'2019',pre:'The neighbours’ lawyer says that this is a street of houses, not a farm, and people sleep here. Now it’s your side’s turn.',q:'What’s your best point?',
+  o:[['country','This is life in the countryside.',0,'Said it’s the countryside'],['train','Nobody can train a rooster.',-1,'Said he can’t be trained'],['others','Hardly anybody else minds.',1,'Said nobody else minds']],
+  vs:{country:'You talked about the countryside. Fesseau’s lawyer said that nobody else minded.',train:'You said he can’t be trained. Fesseau’s lawyer said that nobody else minded.',others:'Same as Fesseau: you said that hardly anybody else minds.'},
+  E:{country:'Lots of people would agree. But the other lawyer has just said that this street isn’t the countryside.',train:'It’s true. But it sounds like you’ve given up, and the judge could say: then he has to go.',others:'It doesn’t prove that the neighbours are wrong. But it makes the noise sound small.'},
+  did:'Her lawyer said that she had about 40 neighbours, and that only two of them were bothered.',bb:'others', me:'You show how small the problem really is.'}];
+const YRS=['Start','2017','2017','2019'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -913,20 +913,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Fesseau</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Every morning, on an island in France, <b>a rooster sang</b>.']},
-  {cls:'deep open', lines:['The couple next door wanted to sleep. In the end, <b>they asked a judge</b>.']},
+  {cls:'deep open', lines:['On a French island, a rooster <b>sings every morning</b>.']},
+  {cls:'deep open', lines:['The neighbours want quiet. So they <b>go to court</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Corinne Fesseau</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_ROOSTER('30%'), lines:['The Rooster in Court'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_COOP('28%'), kicker:'Oléron, France, 2017', lines:['You’re <b>Corinne Fesseau</b>. You’ve lived on this island for about 35 years, and you sing.','You wanted a hen. But your little chick grew up, <b>and he started to crow</b>. You called him Maurice.'], chips:['🐓 One rooster','🏠 About 40 neighbours'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:J_COOP('28%'), kicker:'Oléron, France, 2017', lines:['You’re Corinne Fesseau.','You’ve lived on this <b>quiet island</b> for about 35 years.','You wanted a hen. But your chick grew up into a rooster: <b>Maurice</b>.'], chips:['🐓 One rooster','🏡 The couple next door'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:J_HOLIDAY('30%'), kicker:'Half past six', lines:['Too early.','Next door is a <b>holiday home</b>. The retired couple who own it come here <b>on holiday</b>.','Every morning, Maurice wakes them up. They want you to <b>make him stop</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_HOLIDAY('30%'), kicker:'The couple next door', lines:['They aren’t bad people. They’re retired, and the husband was a farmer. They only want <b>a quiet morning</b>.','In winter, about 7,000 people live in your town. In summer, <b>it’s 35,000</b>.']},
+  {cls:'deep', fx:'thud', art:J_NEXTDOOR('30%'), kicker:'A letter', lines:['Not enough.','The neighbours go to an official. His job is to <b>help neighbours agree</b>.','His letter says: sort it out, or this <b>could go to court</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_ROOSTERSHIRT('30%'), kicker:'A famous rooster', lines:['Maurice is in newspapers all over the world. People wear T‑shirts with his face on. They say: <b>“Let me sing.”</b>','On the day in court, people bring their own birds. <b>Maurice stays at home</b>.']},
+  {cls:'cream', fx:'buzz', art:J_ROOSTERSHIRT('28%'), kicker:'Around the world', lines:['A famous rooster.','By 2019, about <b>140,000 people</b> have signed. People wear T‑shirts with his face: “Let me sing.”','But the neighbours don’t give up. They <b>take you to court</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'Law word', lines:['Too much to live with.','A <b>nuisance</b> is a noise or smell that’s more than neighbours should have to live with.','The neighbours say that Maurice starts at <b>four in the morning</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_THREENIGHTS('30%'), kicker:'Three nights', lines:['A court official has slept next door for three nights, to listen. The neighbours say that it starts <b>at four in the morning</b>.','He heard Maurice between half past six and seven, <b>and not all the time</b>. With the window shut, he could hardly hear him.']},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'September 2019', lines:['The judge says that the neighbours <b>haven’t proved it</b>. Maurice can stay, and he can sing.','They have to pay you <b>1,000 euros</b>.']},
-  {cls:'deep', fx:'thud', art:J_NEXTDOOR('30%'), kicker:'Law word', lines:['A <b>nuisance</b> is something that hurts how your neighbours live, more than <b>they should have to put up with</b>.','One loud morning isn’t enough. <b>You have to show it</b>.']},
-  {cls:'green', art:J_COWBELL('30%'), kicker:'The real story', lines:['Maurice died in 2020. He was <b>six years old</b>.','In 2021, France made a new law. It says that the <b>sounds and smells of the countryside</b> are part of what makes it special.']},
+  {cls:'deep', fx:'thud', art:J_THREENIGHTS('30%'), kicker:'September 2019', lines:['Maurice stays.','A court official slept next door for three nights. He heard Maurice <b>between half past six and seven</b>.','The judge says Maurice can sing. The neighbours must <b>pay you 1,000 euros</b>.']},
+  {cls:'green', art:J_COWBELL('30%'), kicker:'The real story', lines:['A law for the countryside.','Maurice died in 2020, when he was <b>six years old</b>.','In 2021, France made a law: country <b>sounds and smells</b> are part of what makes it special.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -948,7 +948,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
   if(s.lesson){ film.innerHTML=`<div class="wrap hero">
     <div class="art">${J_ROOSTER('18%')}</div>
     <p class="kicker">What you’ll remember</p>
-    <p class="line hero-t">She’d tried to keep him quiet. Then she stood up for him.</p>
+    <p class="line hero-t">She tried to keep him quiet first. Then she stood up for him.</p>
     <div class="rule"><span>Your rule</span><b>Try to fix it first. Then you can stand up for yourself.</b></div>
     <div class="vals"><div><span>They said</span><b>Four o’clock</b></div><i>→</i><div><span>The court heard</span><b>Half past six</b></div></div>
   </div>`; return; }

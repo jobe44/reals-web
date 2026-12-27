@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'New file',pre:'It’s March 2015. Your usual cases are about schools, rubbish and the metro. You’ve never even seen an orangutan. Some people at work are making jokes about it.',q:'Where do you start?',
-  o:[['law','With the law on animals.',0,'Started with the law'],['experts','With people who study apes.',1,'Asked the experts'],['higher','Send it to a higher court.',-1,'Sent it higher']],
-  vs:{law:'You started with the law. Liberatori asked the experts.',experts:'Same as Liberatori: you asked the experts.',higher:'You sent it higher. Liberatori asked the experts.'},
-  E:{law:'You’re a judge, and there’s a law against being cruel to animals. But it’s from 1954, and nobody was thinking about this question then.',experts:'They don’t know the law, and it’ll take months. But you can’t decide what’s good for her if you don’t know what she is.',higher:'It’s a huge question, and one judge might be too small for it. But it’s your case, and she’ll still be waiting.'},
-  did:'She talked to experts in Australia, Canada and the United States, on video. Somebody from the court went to see Sandra every week.',bb:'experts', me:'You learn before you judge.'},
- {when:'The words',pre:'The law only has two boxes: things and people. You can own a thing. But a person has rights. A company isn’t a human, and even a company counts as a person in law.',q:'What’s Sandra, in law?',
-  o:[['thing','A thing. But treat her well.',0,'Said she’s a thing'],['same','A person, the same as us.',-1,'Said she’s like us'],['new','Something new, with its own rights.',1,'Used new words']],
-  vs:{thing:'You said she’s a thing. Liberatori used new words.',same:'You said she’s like us. Liberatori used new words.',new:'Same as Liberatori: you used new words.'},
-  E:{thing:'That’s what the law says, and other judges would agree. But then only her owner can go to court for her, and that’s the city.',same:'It’s strong, and it’d be in every newspaper. But does she vote? Does she pay tax? People will laugh, and you’ll lose the ones who agree with you.',new:'There’s nothing like it in the law, so a higher court could take it out. But it says what you mean: she isn’t one of us, and she isn’t a chair.'},
-  did:'She called Sandra a “non‑human person”. She said that it didn’t give her human rights. It gave her the right to a good life, for an orangutan.',bb:'new', me:'You look for a third answer.'},
- {when:'The move',pre:'The lawyers want Sandra out of the zoo, and into a sanctuary. She’s 29. She was born in a zoo in Germany, and she’s never lived in a forest.',q:'Do you move her now?',
-  o:[['now','Yes. She’s waited long enough.',0,'Moved her now'],['first','Not yet. Let experts plan it.',1,'Let experts plan it'],['stay','No. She stays where she is.',-1,'Kept her there']],
-  vs:{now:'You moved her now. Liberatori let experts plan it.',first:'Same as Liberatori: you let experts plan it.',stay:'You kept her there. Liberatori let experts plan it.'},
-  E:{now:'Every day there is another day in a cage. But it’s a long way, and nobody’s checked if she’d be safe when she got there.',first:'It could take years, and people will say that you’ve changed nothing. But if you get this wrong, she’s the one who’ll pay for it.',stay:'A zoo’s all she’s ever known, and a long trip could scare her. But it’d still be a zoo, with people looking at her.'},
-  did:'She told the city to give Sandra a better home straight away. Three experts had to say what came next, and the city had to listen.',bb:'first', me:'You take care with the last step.'}];
-const YRS=['Start','New file','The words','The move'];
+ {when:'2015',pre:'Your cases are usually about schools and rubbish. You’ve never even seen an orangutan. At work, people are making jokes about it.',q:'Where do you start?',
+  o:[['law','With the law on animals.',0,'Started with the law'],['experts','With people who study apes.',1,'Asked ape experts'],['higher','Send it to a higher court.',-1,'Sent it higher']],
+  vs:{law:'You started with the law. Liberatori asked people who study apes.',experts:'Same as Liberatori: you asked people who study apes.',higher:'You sent it higher. Liberatori kept it, and asked ape experts.'},
+  E:{law:'It’s what judges do, and nobody could laugh at it. But the law was written before anybody asked this question.',experts:'It takes time, and some people will laugh even more. But you’ll know who Sandra really is.',higher:'It’s a huge question, and it isn’t your usual kind of case. But Sandra would wait even longer, and nobody would look at her.'},
+  did:'She talked to ape experts in Australia, Canada and the United States, on video. Somebody from the court went to see Sandra every week.',bb:'experts', me:'You find out before you decide.'},
+ {when:'2015',pre:'The law only has two boxes. A thing can be owned. A person has rights. And even a company counts as a person in law.',q:'What’s Sandra, in law?',
+  o:[['thing','A thing. But treat her well.',0,'Called her a thing'],['same','A person, the same as us.',-1,'Called her a person'],['new','Something new, with its own rights.',1,'Made a new box']],
+  vs:{thing:'You called her a thing. Liberatori made a new box.',same:'You called her a person like us. Liberatori made a new box.',new:'Same as Liberatori: you made a new box.'},
+  E:{thing:'It’s safe, and no higher court would change it. But a thing can be sold, and a thing can’t ask for anything.',same:'It gives her the most rights. But she can’t vote or go to school, and a higher court would throw it out.',new:'Some people will say that you’ve made it up. But it fits what she really is.'},
+  did:'She called Sandra a “non‑human person”. It didn’t give her human rights. It gave her the right to a good life, for an orangutan.',bb:'new', me:'You look for a third answer.'},
+ {when:'2015',pre:'Some lawyers want Sandra sent to a sanctuary, a big, safe place for animals. She was born in a zoo, and she’s never lived in a forest.',q:'What do you order for Sandra?',
+  o:[['now','Send her to a sanctuary now.',0,'Sent her away now'],['plan','Better care now. Experts plan the move.',1,'Let experts plan'],['city','Let the city decide what’s best.',-1,'Let the city decide']],
+  vs:{now:'You sent her away now. Liberatori let experts plan it.',plan:'Same as Liberatori: better care now, and experts plan the move.',city:'You let the city decide. Liberatori told it what to do.'},
+  E:{now:'She’s waited long enough. But a big move could scare her, and nobody’s found the right place yet.',plan:'It’s slower, and some people will say that you’re afraid. But she gets help today, and the move is done right.',city:'The city runs the zoo, and knows her. But the city has had 20 years to fix it.'},
+  did:'She told the city to give Sandra a better life straight away. Three experts had to decide what came next, and the city had to listen.',bb:'plan', me:'You make it better now, and do the rest right.'}];
+const YRS=['Start','2015','2015','2015'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Liberatori</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Sandra lived <b>in a zoo in Argentina</b>. She’d been there for 20 years.']},
-  {cls:'deep open', lines:['Then somebody took the city to court. <b>It was for Sandra</b>.']},
+  {cls:'deep open', lines:['Sandra the orangutan lives in a zoo, <b>on her own</b>.']},
+  {cls:'deep open', lines:['Then some lawyers say that <b>she has rights</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Elena Liberatori</b>, the judge.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_ORANG('30%'), lines:['Is Sandra a Person?'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_COURTFILE('28%'), kicker:'Buenos Aires, Argentina, 2015', lines:['You’re <b>Elena Liberatori</b>. You’re a judge for the city.','The person who works with you comes in with a new case. This one, they tell you, <b>is for an animal</b>.'], chips:['⚖️ A judge','🦧 Doesn’t know orangutans'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:J_COURTFILE('28%'), kicker:'Buenos Aires, Argentina, 2015', lines:['You’re Elena Liberatori.','You’re a <b>judge</b> for the city of Buenos Aires.','A new case arrives. It isn’t for a person. It’s for <b>an orangutan</b>.'], chips:['⚖️ A city judge','🦧 An orangutan called Sandra'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:J_APECAGE('30%'), kicker:'The zoo', lines:['Twenty years.','Sandra has lived in the city zoo for <b>20 years</b>. For a long time, she’s been <b>on her own</b>.','Some lawyers say that she has rights, like a person. They want her <b>out</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_VIDEOCALL('30%'), kicker:'What they tell you', lines:['Sandra can think a lot like <b>a child of about eight</b>. She’s curious, and she needs things to do.','And she isn’t like a machine, they say. <b>She can feel things</b>.']},
+  {cls:'cream', fx:'buzz', art:J_VIDEOCALL('28%'), kicker:'What the experts say', lines:['She can feel.','Sandra is clever and curious. She needs things to do, or she gets <b>bored and unhappy</b>.','She isn’t like a machine, they say. <b>She can feel things.</b>']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_APECAGE('30%'), kicker:'Her home', lines:['She lives behind glass, with rocks that aren’t real. She’s been <b>on her own for years</b>.','Orangutans come from the forests <b>of Asia</b>. This one’s in the middle of a big city.']},
+  {cls:'cream', fx:'buzz', art:J_COMPANYPERSON('28%'), kicker:'Law word', lines:['Not only humans.','A <b>legal person</b> is anybody who can have rights in law. It doesn’t have to be a human.','A company can be one. In New Zealand, <b>so can a river</b>.']},
+  {cls:'deep', fx:'thud', art:B_TREE('30%'), kicker:'Her home', lines:['Behind glass.','She lives behind glass, with <b>rocks that aren’t real</b>. Orangutans come from forests in Asia.','Moving her across the world <b>won’t be easy</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'June 2016', lines:['The city goes to a higher court. The judges there <b>don’t keep your new words</b>. They won’t call her a person.','But they agree with you on this: she can feel, and <b>she has to be looked after</b>.']},
-  {cls:'deep', fx:'thud', art:J_PLANEBOX('30%'), kicker:'A long way', lines:['The city closes the zoo, and starts to turn it into a park. The experts <b>look for the right place</b> for Sandra.','She leaves in September 2019. You’re there <b>to say goodbye</b>.']},
-  {cls:'deep', fx:'thud', art:J_COMPANYPERSON('30%'), kicker:'Law word', lines:['A <b>legal person</b> is anybody who can have rights in law. It doesn’t always mean a human.','A company can be one. In New Zealand, <b>so can a river</b>.']},
-  {cls:'green', art:J_SWING('30%'), kicker:'The real story', lines:['Sandra lives at the <b>Center for Great Apes</b>, in Florida. When she got there, she was shy. Then she saw the swings.','Another judge in Argentina did the same thing for <b>a chimpanzee called Cecilia</b>. She’s in a sanctuary in Brazil.']},
+  {cls:'deep', fx:'thud', art:J_PLANEBOX('30%'), kicker:'2016 to 2019', lines:['A long wait.','A higher court won’t use your words, “non‑human person”. But it agrees: <b>she can feel</b>, and she must be cared for.','The city closes the zoo. In 2019, Sandra <b>flies to Florida</b>.']},
+  {cls:'green', art:J_SWING('30%'), kicker:'The real story', lines:['Swings at last.','Sandra lives at the <b>Center for Great Apes</b>. At first, she was shy. Then she saw <b>the swings</b>.','Another judge in Argentina did the same for a chimpanzee, <b>Cecilia</b>. She’s in a sanctuary in Brazil.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
