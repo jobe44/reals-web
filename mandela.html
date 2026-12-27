@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The plea',pre:'The court asks you if you’re guilty. You did plan sabotage, and you’re not going to lie about it. But you think that the real crime is how the government treats black people.',q:'What will you say to the court?',
+ {when:'1963',pre:'The court asks if you’re guilty. You did plan sabotage, and you won’t lie about it. But you think the real crime is how the government treats black people.',q:'What will you say to the court?',
   o:[['notguilty','“Not guilty”. Blame the government.',1,'Blamed the government'],['guilty','“Guilty”. You did it, and say why.',0,'Pleaded guilty'],['silent','Nothing. The court isn’t fair.',-1,'Refused to answer']],
   vs:{guilty:'You pleaded guilty. Mandela said “not guilty”, and blamed the government.',notguilty:'Same as Mandela: you blamed the government.',silent:'You refused to answer. Mandela said “not guilty”, and blamed the government.'},
   E:{guilty:'It’s honest, and people would respect it. But there’d be no real trial, so hardly anybody would hear your side.',notguilty:'It’ll make the judge angry, and he’s the one who decides if you live. But there’ll be a trial, and the world will be watching.',silent:'Why play along, if black people had no say in these laws? But then only the government gets to tell the story.'},
   did:'He said that the government should be on trial, and not him. All of the others pleaded not guilty, too.',bb:'notguilty', me:'You say who should really be on trial.'},
- {when:'Your turn',pre:'It’s April 1964, and it’s your side’s turn at last. The court’s full of reporters. You can answer questions as a witness, or you can make a statement. If it’s only a statement, nobody’s allowed to question you.',q:'How will you tell your side?',
+ {when:'April 1964',pre:'It’s your side’s turn at last, and the court’s full of reporters. A witness has to answer questions. A statement can’t be questioned, but judges trust it less.',q:'How will you tell your side?',
   o:[['statement','Make a statement from the dock.',1,'Made a statement'],['witness','Be a witness, and take questions.',0,'Took questions'],['lawyers','Let your lawyers do the talking.',-1,'Let the lawyers talk']],
   vs:{statement:'Same as Mandela: you made a statement.',witness:'You took questions. Mandela made a statement.',lawyers:'You let the lawyers talk. Mandela made a statement.'},
   E:{statement:'A judge might not trust it as much, because nobody can test it. But you can say all of it, in your own words.',witness:'It shows that you’ve got nothing to hide. But you can only answer what they ask you, and they’ll choose the questions.',lawyers:'They know the law, and they won’t say anything that could hurt you. But people want to hear it from you.'},
   did:'He spoke for about three hours. He said that he’d helped to plan sabotage, and he explained why.',bb:'statement', me:'You tell it in your own words.'},
- {when:'The last line',pre:'Your speech ends like this: a free and equal country is something that you’re ready to die for. Your lawyers are scared. They think that it’s asking the judge to sentence you to death.',q:'What will you do with the last line?',
+ {when:'April 1964',pre:'Your speech ends like this: a free and equal country is something that you’re ready to die for. Your lawyers fear it asks the judge for a death sentence.',q:'What will you do with the last line?',
   o:[['cut','Cut it. You’ve said enough.',-1,'Cut the line'],['asis','Say it just as you wrote it.',0,'Said it as it was'],['soften','Keep it, but soften it a little.',1,'Kept it, but softer']],
   vs:{cut:'You cut the line. Mandela kept it, but a little softer.',asis:'You said it as it was. Mandela made it a little softer.',soften:'Same as Mandela: you kept it, but a little softer.'},
   E:{cut:'You can’t help anybody if you’re dead, and the rest of the speech is strong. But you’d know what you left out, and so would they.',asis:'It’s what you believe, and nobody could call you a coward. But it could sound as if you want to die, and you don’t.',soften:'It could still cost you your life. But it tells the judge that you want to live, and that you won’t take it back.'},
   did:'He added three small words: “if needs be”. People don’t agree about whose idea that was. The speech ended with “it is an ideal for which I am prepared to die”.',bb:'soften', me:'You bend on the words, not on what they mean.'}];
-const YRS=['Start','The plea','Your turn','The last line'];
+const YRS=['Start','1963','Apr 1964','Apr 1964'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mandela</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Ten men were on trial. They could all <b>be sentenced to death</b>.']},
-  {cls:'deep open', lines:['One of them was <b>already in prison</b>.']},
+  {cls:'deep open', lines:['South Africa, 1963. You could be <b>sentenced to death</b>.']},
+  {cls:'deep open', lines:['And you’re <b>already in prison</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Nelson Mandela</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_SPEECH('30%'), lines:['The First Accused'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_DOCK('28%'), kicker:'South Africa, 1963', lines:['You’re <b>Nelson Mandela</b>. You’re a lawyer, and you’re already in prison. Now you’re on trial again, with nine other men.','In your country, black people can’t vote. The law tells them where to live, and where to work. <b>It’s called apartheid</b>.'], chips:['⚖️ Accused number one','⛓️ Already in prison'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_PYLON('30%'), kicker:'The charge', lines:['For years, your side protested in peace. The government banned it. So you helped to start a group that <b>attacked government buildings and power lines</b>. That’s sabotage.','You say that you didn’t want to hurt anybody. The government says that <b>you were getting ready for a war</b>.']},
+  {cls:'cream', fx:'hum', art:J_DOCK('28%'), kicker:'South Africa, 1963', lines:['You’re Nelson Mandela.','You’re a lawyer, and you’re already in prison. Now you’re on trial again, <b>with nine other men</b>.','In your country, black people can’t vote, and the law says where they live and work. <b>It’s called apartheid</b>.'], chips:['⚖️ Accused number one','⛓️ Already in prison'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_PYLON('30%'), kicker:'The charge', lines:['The charge.','Peaceful protest was banned. So you helped to start a group that attacked government buildings and power lines. That’s <b>sabotage</b>.','You say that you didn’t want to hurt anybody. The government says that <b>you were getting ready for a war</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_DOCK('30%'), kicker:'Law word', lines:['The <b>dock</b> is the place in a court where the accused person stands.','For months, you sit there, and listen to the government’s witnesses. <b>You wait for your turn</b>.']},
+  {cls:'cream', fx:'buzz', art:J_DOCK('28%'), kicker:'Law word', lines:['Waiting.','The <b>dock</b> is the place in a court where the accused person stands.','For months, you sit there, and listen to the government’s witnesses. <b>You wait for your turn</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_CELL('30%'), kicker:'Before you speak', lines:['You’ve worked on this speech for weeks. <b>Now your lawyers have read it</b>.','<b>One line worries them</b>.']},
+  {cls:'cream', fx:'buzz', art:J_CELL('28%'), kicker:'Before you speak', lines:['One line.','You’ve worked on this speech for weeks. <b>Now your lawyers have read it</b>.','<b>One line worries them</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'12 June 1964', lines:['Eight of you have been found guilty. You and some of the others have agreed that if it’s death, <b>you won’t ask a higher court to save you</b>.','The judge reads out the sentence. <b>It’s life in prison</b>.']},
-  {cls:'deep', fx:'thud', art:J_ROCKS('30%'), kicker:'The island', lines:['You’re sent to Robben Island, and you have to break rocks. Your speech is banned, but <b>people all over the world read it</b>.','In February 1990, after 27 years in prison, <b>you walk out</b>.']},
-  {cls:'green', art:J_BALLOT('30%'), kicker:'The real story', lines:['In 1994, everybody in South Africa could vote for the first time. They chose <b>Nelson Mandela as president</b>.','When he came out of prison, he said the last line of his speech <b>all over again</b>.']},
+  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'12 June 1964', lines:['The sentence.','Eight of you are guilty. Some of you have agreed that if it’s death, <b>you won’t ask a higher court to save you</b>.','The judge reads out the sentence. <b>It’s life in prison</b>.']},
+  {cls:'cream', fx:'buzz', art:J_ROCKS('28%'), kicker:'The island', lines:['27 years.','On Robben Island, you have to break rocks. Your speech is banned, but <b>people all over the world read it</b>.','In February 1990, after 27 years in prison, <b>you walk out</b>.']},
+  {cls:'green', art:J_BALLOT('30%'), kicker:'The real story', lines:['President.','In 1994, everybody in South Africa could vote for the first time. They chose <b>Nelson Mandela as president</b>.','When he came out of prison, he said the last line of his speech <b>all over again</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Doubt',pre:'The experts agree that dirty air is hurting the marble. But there are hundreds of factories. Nobody can say exactly how much of the damage comes from each one.',q:'What do you do about the doubt?',
+ {when:'1996',pre:'Experts agree that dirty air is hurting the marble. But with hundreds of factories, nobody can say how much of the damage comes from each one.',q:'What do you do about the doubt?',
   o:[['study','Ask for a better study first.',0,'Asked for a new study'],['prove','Make them prove that they’re clean.',1,'Made the factories prove it'],['biggest','Only act against the biggest ones.',-1,'Went for the biggest']],
   vs:{study:'You asked for a new study. Singh made the factories prove it.',prove:'Same as Singh: you made the factories prove it.',biggest:'You went for the biggest. Singh made the factories prove it.'},
   E:{study:'You’d be surer, and it’d be fairer to the factories. But there’ve already been a lot of studies, and marble doesn’t turn white again on its own.',prove:'Some of them may have done very little, and it’s hard to prove that you’re clean. But if you wait until you’re certain, it could be too late.',biggest:'It’s quick, and people would see that you’d done something. But a few hundred small chimneys can make as much smoke as a big one.'},
   did:'The judges said that you don’t have to wait for perfect proof. It’s the factories that have to show that they’re doing no harm.',bb:'prove', me:'You don’t wait for the damage to be certain.'},
- {when:'Factories',pre:'There are 292 factories on your list. They burn coal and coke, and a lot of people work in them. Some are big, but most are small.',q:'What should happen to them?',
+ {when:'1996',pre:'There are 292 factories on your list. They burn coal and coke, and a lot of people work in them. Most of them are small.',q:'What should happen to them?',
   o:[['close','Close them all, for good.',0,'Closed them'],['filter','Give them time to fit filters.',-1,'Asked for filters'],['gas','Use gas instead, or move away.',1,'Told them to change or move']],
   vs:{close:'You closed them all. Singh told them to change or move.',filter:'You asked for filters. Singh told them to change or move.',gas:'Same as Singh: you told them to change or move.'},
   E:{close:'The smoke would stop straight away. But a lot of people would lose their jobs, and not all of them did anything wrong.',filter:'It’s cheap, and nobody has to leave. But the coal would still be burning, and somebody would have to check 292 chimneys.',gas:'Some of them can’t afford it, and they’ve only got a year. But they’ve got a way to stay open, and the coal smoke stops.'},
   did:'They had to use natural gas instead. If they couldn’t, or wouldn’t, they had to stop working near the Taj Mahal.',bb:'gas', me:'You give people a way to put it right.'},
- {when:'Workers',pre:'Moving a factory costs a lot of money. Somebody has to look after the workers, too. If it all costs too much, some owners will just close, and then nobody will have a job.',q:'What do the workers get?',
-  o:[['bonus','Their jobs, and a year’s extra pay.',1,'Protected the workers'],['fund','Money from the government.',0,'Asked the government to pay'],['owners','Let each factory work it out.',-1,'Left it to the owners']],
+ {when:'1996',pre:'Moving a factory costs a lot, and somebody has to look after the workers. If it costs too much, some owners will just close, and nobody will have a job.',q:'What do the workers get?',
+  o:[['bonus','Their jobs, and extra pay on top.',1,'Protected the workers'],['fund','Money from the government.',0,'Asked the government to pay'],['owners','Let each factory work it out.',-1,'Left it to the owners']],
   vs:{bonus:'Same as Singh: you protected the workers.',fund:'You asked the government to pay. Singh made the owners do it.',owners:'You left it to the owners. Singh told them what to pay.'},
   E:{bonus:'It’s a lot of money, and some owners might close instead. But the people with the least shouldn’t pay the most.',fund:'It won’t push any factories out of business. But everybody would be paying for smoke that they didn’t make.',owners:'Every factory’s different, and they know their own workers. But a worker with no job can’t argue with a boss.'},
   did:'Workers who moved with their factory kept their jobs. They were to be paid while it moved, and to get a year’s wages on top. If a factory closed instead, its workers were to get six years’ extra wages.',bb:'bonus', me:'You think about who pays for it.'}];
-const YRS=['Start','Doubt','Factories','Workers'];
+const YRS=['Start','1996','1996','1996'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Singh</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The Taj Mahal is <b>white</b>.']},
-  {cls:'deep open', lines:['In the 1980s, a visitor saw that it was <b>turning yellow</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the judge who had to decide why</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['The Taj Mahal is meant to be <b>white</b>.']},
+  {cls:'deep open', lines:['Now it’s <b>turning yellow</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Kuldip Singh</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_TAJ('30%'), lines:['The Yellow Marble'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_MUSEUM('28%'), kicker:'New Delhi, India', lines:['You’re <b>Kuldip Singh</b>, a judge in the Supreme Court. This case has been here since the 1980s.','A lawyer called M.C. Mehta visited the Taj Mahal, and saw that the marble was changing. <b>He asked your court to stop it</b>.'], chips:['⚖️ A top judge','🕌 A 350‑year‑old building'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_SMOKE('30%'), kicker:'What’s in the air', lines:['Near the Taj Mahal, there are <b>hundreds of small factories</b>. There’s a big oil refinery, too, but you’re dealing with that one separately.','Their smoke mixes with water in the air, and it makes <b>a weak acid</b>. That eats into the marble.']},
+  {cls:'cream', fx:'hum', art:J_MUSEUM('28%'), kicker:'New Delhi, India, 1996', lines:['You’re Kuldip Singh.','You’re a judge in India’s Supreme Court. This case has been here <b>since the 1980s</b>.','A lawyer, M.C. Mehta, saw that the Taj Mahal’s marble was changing. <b>He asked your court to stop it</b>.'], chips:['⚖️ A top judge','🕌 A 350‑year‑old building'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_SMOKE('30%'), kicker:'What’s in the air', lines:['Acid in the air.','Near the Taj Mahal, there are <b>hundreds of small factories</b>, burning coal.','Their smoke mixes with water in the air, and makes <b>a weak acid</b>. It eats into the marble.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_SHIELD('30%'), kicker:'Law word', lines:['The <b>precautionary principle</b> says that if something could do serious harm, you don’t wait to be certain. You act.','<b>It’s now part of the law in India</b>, you say.']},
+  {cls:'cream', fx:'buzz', art:J_SHIELD('28%'), kicker:'Law word', lines:['Don’t wait.','The <b>precautionary principle</b> is a rule: if something could do serious harm, you don’t wait to be certain. You act.','<b>It’s now part of the law in India</b>, you say.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_WORKERS('30%'), kicker:'The other side', lines:['It isn’t only about a building. <b>People here live off these factories</b>.','You say that the country needs its industry. But it needs <b>clean air, too</b>.']},
+  {cls:'cream', fx:'buzz', art:J_WORKERS('28%'), kicker:'The other side', lines:['Jobs, too.','It isn’t only about a building. <b>People here live off these factories</b>.','The country needs its industry, you say. But it needs <b>clean air, too</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_TAJ2('30%'), kicker:'30 December 1996', lines:['Two of you sign the decision. It isn’t only for the Taj Mahal, you say. It’s for <b>the people who live there, too</b>.','Factories that don’t follow it will have to close. Three years later, the court <b>closes more than 150</b>.']},
-  {cls:'deep', fx:'thud', art:J_BRUSH('30%'), kicker:'It isn’t over', lines:['The Taj Mahal still isn’t safe. There’s more traffic now, and <b>the river’s dirty</b>.','Workers put wet clay on the marble, and wash it off again. <b>It takes the yellow away for a while</b>.']},
-  {cls:'green', art:J_TAJ('30%'), kicker:'The real story', lines:['The case stayed open for more than <b>40 years</b>. Judges had to come back to it again and again.','<b>Millions of people</b> still visit the Taj Mahal every year.']},
+  {cls:'deep', fx:'thud', art:J_TAJ2('30%'), kicker:'30 December 1996', lines:['The decision.','You and another judge sign it. It isn’t only for the Taj Mahal, you say. It’s for <b>the people who live there, too</b>.','Factories that don’t follow it will have to close. Three years later, the court <b>closes more than 150</b>.']},
+  {cls:'cream', fx:'buzz', art:J_BRUSH('28%'), kicker:'It isn’t over', lines:['Still yellow.','The Taj Mahal still isn’t safe. There’s more traffic now, and <b>the river’s dirty</b>.','Workers put wet clay on the marble, and wash it off again. <b>It takes the yellow away for a while</b>.']},
+  {cls:'green', art:J_TAJ('30%'), kicker:'The real story', lines:['40 years.','The case stayed open for more than <b>40 years</b>. Judges had to come back to it again and again.','<b>Millions of people</b> still visit the Taj Mahal every year.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

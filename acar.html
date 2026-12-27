@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1984',pre:'The Metropolitan Museum in New York has about 50 pieces, just like the ones that you’ve been looking for. The label says “East Greek”. It doesn’t say a word about Turkey.',q:'You think it’s stolen. What’s first?',
+ {when:'1984',pre:'The Metropolitan Museum in New York has about 50 pieces, just like the ones that you’ve been looking for. The label says “East Greek”. Nothing about Turkey.',q:'What’s your first move?',
   o:[['print','Print the story before it’s hidden.',0,'Printed it straight away'],['ask','Ask the museum where it got them.',-1,'Asked the museum'],['proof','Keep quiet, and look for proof.',1,'Looked for proof']],
   vs:{print:'You printed it straight away. Acar looked for proof first.',ask:'You asked the museum. Acar looked for proof first.',proof:'Same as Acar: you looked for proof first.'},
   E:{print:'Everybody would hear about it, and somebody might come forward. But all you’ve got is a feeling, and the museum can just say that you’re wrong.',ask:'It’s fair to ask, and they might tell you. But if they’ve got something to hide, you’ve just warned them.',proof:'It’ll take a long time, and somebody else could get the story first. But then it won’t be only your word against theirs.'},
   did:'He collected photos, papers and what people in the villages told him. His story came out in 1986.',bb:'proof', me:'You get the proof before you make the noise.'},
- {when:'The answer',pre:'Turkey asks for the treasure back. The museum says no. It says that it bought everything from well‑known art dealers. It’s one of the biggest museums in the world, and it’s got very good lawyers.',q:'What should Turkey do now?',
+ {when:'1986',pre:'The museum says no. It bought everything from well‑known art dealers, it says. It’s one of the biggest museums in the world, with very good lawyers.',q:'What should Turkey do now?',
   o:[['court','Sue the museum in New York.',1,'Went to court'],['share','Offer to share the treasure.',0,'Offered to share it'],['ban','Stop working with American museums.',-1,'Cut off the museums']],
   vs:{court:'Same as Acar’s side: you went to court.',share:'You offered to share it. Turkey went to court.',ban:'You cut off American museums. Turkey went to court.'},
   E:{court:'It’ll cost a fortune, and you’d be fighting on their home ground. But a judge can make them answer your questions.',share:'You’d get some of it back soon, and nobody would lose face. But you’d be saying that some of it’s really theirs.',ban:'It’d hurt, and other museums might tell this one to give in. But it’d hurt your own museums, too, and it proves nothing.'},
   did:'Turkey sued in May 1987. For three years, the two sides fought about one thing: had Turkey waited too long to ask?',bb:'court', me:'You take it to somebody who can make them answer.'},
- {when:'Proof',pre:'The tombs were robbed almost 25 years ago. The museum can say that the treasure could’ve come from anywhere.',q:'What will be hardest to argue with?',
-  o:[['diggers','The men who say that they dug it up.',0,'Used the diggers'],['walls','Bits of wall that fit the tombs.',1,'Matched the walls'],['style','Experts who know the style.',-1,'Used the style']],
+ {when:'1990',pre:'The tombs were robbed almost 25 years ago. The museum can say that the treasure could’ve come from anywhere.',q:'What will be hardest to argue with?',
+  o:[['diggers','The men who dug it up, under oath.',0,'Used the diggers'],['walls','Bits of wall that fit the tombs.',1,'Matched the walls'],['style','Experts who can match each piece to Uşak.',-1,'Used the style']],
   vs:{diggers:'You used the diggers. Turkey’s experts matched the walls, too.',walls:'Same as Acar’s side: you matched the walls.',style:'You used the style. Turkey’s experts matched the walls.'},
   E:{diggers:'They were there, and they know what they took. But they broke the law, and it was a long time ago, so the museum will say that you can’t trust them.',walls:'The tombs are badly damaged, and it’s slow work. But if a piece in New York fits a hole in Turkey, there’s not much left to say.',style:'Judges listen to experts, and yours are very good. But the museum’s got experts, too, and they’ll say something else.'},
   did:'Pieces of painted wall in the museum’s basement matched the parts that were missing from the tombs.',bb:'walls', me:'You find the piece that fits.'}];
-const YRS=['Start','1984','The answer','Proof'];
+const YRS=['Start','1984','1986','1990'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Acar</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['A museum in New York had some <b>beautiful old gold and silver</b>.']},
-  {cls:'deep open', lines:['A journalist from Turkey <b>didn’t believe the label</b>.']},
+  {cls:'deep open', lines:['1984. A famous museum in New York shows off <b>ancient gold and silver</b>.']},
+  {cls:'deep open', lines:['The label says where it’s from. <b>You don’t believe it</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Özgen Acar</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_JUG('30%'), lines:['What the Label Said'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_PRESS('28%'), kicker:'Turkey, 1970', lines:['You’re <b>Özgen Acar</b>, a journalist. A British reporter comes to see you with a story that he can’t prove.','A treasure’s been smuggled out of Turkey, he says. An American museum’s bought it, and <b>it’s a big secret</b>.'], chips:['📰 A journalist','🤫 Only a rumour'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_TOMB('30%'), kicker:'The villages', lines:['In the 1960s, people near the town of Uşak broke into <b>tombs that were 2,500 years old</b>. They sold what they found.','You ask about it for years. Then, in 1984, <b>you find it</b>.']},
+  {cls:'cream', fx:'hum', art:J_PRESS('28%'), kicker:'Turkey, 1970', lines:['You’re Özgen Acar.','You’re a journalist. A British reporter comes to you with a story that <b>he can’t prove</b>.','A treasure’s been smuggled out of Turkey, he says. An American museum bought it, and <b>it’s a big secret</b>.'], chips:['📰 A journalist','🤫 Only a rumour'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:J_TOMB('30%'), kicker:'The villages', lines:['Robbed tombs.','In the 1960s, people near the town of Uşak broke into <b>tombs that were 2,500 years old</b>, and sold what they found.','You ask questions for years. Then, in 1984, <b>you find it</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_MUSEUM('30%'), kicker:'1986', lines:['Your story’s in the newspaper, and everybody’s talking about it. Now <b>the government’s on your side</b>.','It writes to New York, and asks for <b>its treasure back</b>.']},
+  {cls:'cream', fx:'buzz', art:J_MUSEUM('28%'), kicker:'1986', lines:['Front page.','Your story’s in the newspaper, and everybody’s talking about it. Now <b>the government’s on your side</b>.','It writes to New York, and asks for <b>its treasure back</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_FOLDERS('30%'), kicker:'Law word', lines:['<b>Discovery</b> is when each side has to show the other what it’s got, before a trial.','In 1990, the judge says that Turkey isn’t too late. The case can go on. <b>Now the museum has to open its files</b>.']},
+  {cls:'cream', fx:'buzz', art:J_FOLDERS('28%'), kicker:'Law word', lines:['Open the files.','<b>Discovery</b> is when each side has to show the other what it’s got, before a trial.','In 1990, the judge says that Turkey isn’t too late. <b>Now the museum has to open its files</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_BOX('30%'), kicker:'September 1993', lines:['There’s never a trial. The museum agrees to <b>give the treasure back</b>.','It says that most of it may really have been taken from the tombs in secret. But it was a deal, so <b>no judge ever decided who was right</b>.']},
-  {cls:'deep', fx:'thud', art:J_HOME('30%'), kicker:'Home', lines:['It took <b>six years in court</b>. It was 23 years since you first heard the rumour.','The gold and silver go back to Turkey. Today, you can see them in Uşak, <b>near the tombs that they came from</b>.']},
-  {cls:'green', art:J_JUG('30%'), kicker:'The real story', lines:['Turkey’s asked for many other things back since then, and <b>it’s got a lot of them</b>.','The next time you’re in a museum, read the label. Then ask <b>how it got there</b>.']},
+  {cls:'deep', fx:'thud', art:J_BOX('30%'), kicker:'September 1993', lines:['No trial.','There’s never a trial. The museum agrees to <b>give the treasure back</b>.','It says that most of it may really have come from the tombs. But it’s a deal, so <b>no judge ever decides who was right</b>.']},
+  {cls:'cream', fx:'buzz', art:J_HOME('28%'), kicker:'Home', lines:['Home again.','It took <b>six years in court</b>, and 23 years since you first heard the rumour.','Today, you can see the gold and silver in Uşak, <b>near the tombs that they came from</b>.']},
+  {cls:'green', art:J_JUG('30%'), kicker:'The real story', lines:['Read the label.','Turkey’s asked for many other things back since then, and <b>it’s got a lot of them</b>.','The next time you’re in a museum, read the label. Then ask <b>how it got there</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
