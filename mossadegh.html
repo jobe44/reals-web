@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The order',pre:'It’s July 1951. The world’s top court hasn’t decided anything yet. Until it does, it says, five people should watch over the oil: two from Iran, two from Britain, and one from somewhere else. Britain says yes.',q:'How do you answer the court?',
+ {when:'July 1951',pre:'The world’s top court hasn’t decided yet. Until it does, it says, five people should watch over the oil: two from Iran, two from Britain, one from elsewhere. Britain agrees.',q:'How do you answer the court?',
   o:[['yes','Say yes. It’s only for now.',0,'Said yes for now'],['no','Say no. Iran runs its own oil.',1,'Said no'],['change','Ask for three people from Iran.',-1,'Asked for more seats']],
   vs:{yes:'You said yes for now. Mossadegh said no.',no:'Same as Mossadegh: you said no.',change:'You asked for more seats. Mossadegh said no.'},
   E:{yes:'The oil would keep flowing, and you’d look fair. But “for now” could last for years, and you’d be sharing something that you’ve just taken back.',no:'Britain will say that you don’t respect the court. But if you say yes, you’re agreeing that somebody else can decide.',change:'You’d have the most votes, so it might work. But you’d still be letting a court decide who runs your oil.'},
   did:'He said no. This was Iran’s own business, he said, and the court had no right to give the order.',bb:'no', me:'You think about what a yes would mean.'},
- {when:'New York',pre:'It’s October 1951. Britain’s told the United Nations that you’re a danger to peace, because you didn’t follow the order. The meeting’s in New York. At home, there’s no oil money coming in, and people are worried.',q:'How do you answer Britain?',
-  o:[['send','Send your ambassador.',0,'Sent the ambassador'],['skip','Stay away. It’s not their business.',-1,'Stayed away'],['go','Go there, and speak yourself.',1,'Went himself']],
+ {when:'October 1951',pre:'Britain tells the United Nations that you’re a danger to peace. The meeting’s in New York. Iran’s ambassador there could speak for you. At home, no oil money is coming in.',q:'Who will speak for Iran?',
+  o:[['send','Let your ambassador speak.',0,'Sent the ambassador'],['skip','Nobody. It isn’t their business.',-1,'Stayed away'],['go','Go there, and speak yourself.',1,'Went himself']],
   vs:{send:'You sent your ambassador. Mossadegh went himself.',skip:'You stayed away. Mossadegh went himself.',go:'Same as Mossadegh: you went yourself.'},
   E:{send:'He knows the people there, and you’re needed at home. But a newspaper won’t put an ambassador on its front page.',skip:'It’s what you told the court, so it makes sense. But then the only story that people hear is Britain’s.',go:'You’ll be away for weeks, and if it goes badly, it’s all on you. But the world will hear it from you.'},
   did:'He went, and told them that the oil had done nothing for the people of Iran. Britain couldn’t get enough votes.',bb:'go', me:'You tell your own story.'},
- {when:'The Hague',pre:'It’s June 1952, and it’s time for the court. You’ve got a very good lawyer, a professor from Belgium. But you’ve come, too, and you’ll speak first. There are 14 judges in front of you.',q:'What will you talk about?',
-  o:[['law','The law. It’s a court.',0,'Talked about the law'],['people','What this has done to Iran.',1,'Talked about Iran'],['deal','The deal that you’d accept.',-1,'Offered a deal']],
+ {when:'1952',pre:'Now it’s time for the court, in The Hague, in the Netherlands. You’ve got a very good lawyer, a professor from Belgium. But you’ve come too, and you speak first. Fourteen judges are listening.',q:'What will you talk about?',
+  o:[['people','What this has done to Iran.',1,'Talked about Iran'],['law','The law. It’s a court.',0,'Talked about the law'],['deal','The deal that you’d accept.',-1,'Offered a deal']],
   vs:{law:'You talked about the law. Mossadegh left that to his lawyer.',people:'Same as Mossadegh: you talked about Iran.',deal:'You offered a deal. Mossadegh talked about Iran.'},
   E:{law:'You studied law, and it’s all that the judges can use. But your lawyer’s going to say the same thing, and he does it every day.',people:'Judges aren’t supposed to decide with their hearts. But they’ll know why this matters before the lawyers start.',deal:'You need the money, and it might end all of this. But you’d be showing Britain your lowest price, in front of everybody.'},
   did:'He talked about what was right, and about Iran’s history. Then the professor talked about the law.',bb:'people', me:'You let everybody do what they’re best at.'}];
-const YRS=['Start','The order','New York','The Hague'];
+const YRS=['Start','Jul 1951','Oct 1951','1952'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mossadegh</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The oil was under <b>Iran</b>.']},
-  {cls:'deep open', lines:['The company that sold it was <b>British</b>.']},
+  {cls:'deep open', lines:['Iran, 1951. The oil is under <b>your country</b>.']},
+  {cls:'deep open', lines:['But for 40 years, <b>a British company</b> has sold it.']},
   {cls:'deep open', lines:['This is the story of <b>Mohammad Mossadegh</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_DERRICK('30%'), lines:['The Country and the Company'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_DERRICK('28%'), kicker:'Iran, 1951', lines:['You’re <b>Mohammad Mossadegh</b>, the new prime minister. For about 40 years, a British company has sold Iran’s oil. Iran gets a small part of the money.','Your parliament has voted to <b>take it over</b>.'], chips:['🛢️ A lot of oil','👥 Most Iranians agree'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_REFINERY('30%'), kicker:'What Britain says', lines:['The company found the oil, and it built everything. It had <b>a deal until 1993</b>, and Iran had signed it.','You can’t just tear up a deal, says Britain. So it <b>takes Iran to court</b>.']},
+  {cls:'cream', fx:'hum', art:J_DERRICK('28%'), kicker:'Iran, 1951', lines:['You’re Mohammad Mossadegh.','You’re Iran’s new prime minister. A British company sells your oil, and Iran gets <b>a small part of the money</b>.','Your parliament has just voted to <b>take it over</b>.'], chips:['🛢️ A lot of oil','👥 Most Iranians agree'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:J_REFINERY('28%'), kicker:'What Britain says', lines:['Britain says no.','The company found the oil, and built everything. It has <b>a deal until 1993</b>, and Iran signed it.','You can’t just break a deal, says Britain. So it <b>takes Iran to the world’s top court</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_TANKER('30%'), kicker:'Nobody’s buying', lines:['The British workers leave. Britain stops sending you sugar and steel. It says that anybody who buys your oil is <b>buying stolen goods</b>.','You’ve got one of the biggest oil refineries in the world. But <b>hardly any oil is leaving</b>.']},
+  {cls:'deep', fx:'thud', art:J_TANKER('30%'), kicker:'Nobody’s buying', lines:['The oil stops.','The British workers leave. Britain says that anybody who buys your oil is <b>buying stolen goods</b>.','You’ve got one of the biggest oil plants in the world. But <b>hardly any oil is leaving</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'The bank’s idea', lines:['In early 1952, the World Bank offers to run the oil for about two years, and keep part of the money until <b>you and Britain agree</b>.','It wants to be free to hire British workers. You don’t want them back. <b>There’s no deal</b>.']},
+  {cls:'cream', fx:'buzz', art:N_BANK('28%'), kicker:'The bank’s idea', lines:['One more offer.','In 1952, the World Bank offers to run the oil for about two years, until <b>you and Britain agree</b>.','It wants to be free to hire British workers again. You don’t want them back. <b>There’s no deal</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_COURTMAP('30%'), kicker:'Law word', lines:['<b>Jurisdiction</b> is a court’s right to decide a case. If it hasn’t got it, <b>it can’t say who’s right</b>.','The old deal was between Iran and a company, says your lawyer. It wasn’t between <b>two countries</b>.']},
-  {cls:'deep', fx:'thud', art:J_NINEFIVE('30%'), kicker:'22 July 1952', lines:['<b>You win, by nine votes to five</b>. The court says that it can’t decide this case. The British judge agrees.','It doesn’t say who’s right about the oil. And there’s <b>still nearly nobody buying it</b>.']},
-  {cls:'green', art:J_DERRICK('30%'), kicker:'The real story', lines:['In 1953, he lost power. Britain and America had secretly helped to <b>push him out</b>. He was in prison for three years, and then he had to stay at home until he died.','A year later, a group of <b>foreign companies</b> was running Iran’s oil.']},
+  {cls:'cream', fx:'buzz', art:J_COURTMAP('28%'), kicker:'Law word', lines:['Can it decide?','<b>Jurisdiction</b> is a court’s right to decide a case. Without it, a court can’t say who’s right.','Your lawyer says the old deal was between Iran and a company, <b>not between two countries</b>.']},
+  {cls:'deep', fx:'thud', art:J_NINEFIVE('30%'), kicker:'22 July 1952', lines:['Nine votes to five.','<b>You win</b>. The court says that it can’t decide this case. Even the British judge agrees.','But it doesn’t say who’s right about the oil. And <b>almost nobody is buying it</b>.']},
+  {cls:'green', art:J_DERRICK('30%'), kicker:'The real story', lines:['Pushed out.','In 1953, he lost power. Britain and America had secretly helped to <b>push him out</b>. He was in prison for three years, and then he had to stay at home until he died.','A year later, a group of <b>foreign companies</b> was running Iran’s oil.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

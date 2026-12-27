@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'First vote',pre:'Everybody agrees that Penn spoke in the street. He says so himself. But he asked which law he’d broken, and the judge said that he couldn’t explain it in a moment. Now he wants your answer.',q:'What does the jury say?',
+ {when:'September 1670',pre:'Penn says himself that he spoke in the street. But he asked which law that broke, and the judge didn’t explain. Now the judge wants your answer.',q:'What will the jury say?',
   o:[['guilty','Guilty. He says that he did it.',0,'Said guilty'],['speaking','Guilty of speaking in the street.',1,'Said guilty of speaking'],['split','That you can’t all agree.',-1,'Said they couldn’t agree']],
   vs:{guilty:'You said guilty. Bushel’s jury only said guilty of speaking.',speaking:'Same as Bushel: you only said what was proved.',split:'You said that you couldn’t agree. Bushel’s jury found an answer.'},
-  E:{guilty:'The judges know the law, and you don’t. But you’d be saying that he broke it, and nobody’s shown you how.',speaking:'It’s true, and nobody can say that you’re lying. But speaking isn’t a crime, so the judges will say that it isn’t an answer.',split:'It’s honest, because eight of you wanted one thing, and four wanted another. But then Penn stays in prison, and somebody else decides.'},
+  E:{guilty:'The judges know the law, and you don’t. But you’d be saying that he broke it, and nobody’s shown you how.',speaking:'It’s true, and nobody can say that you’re lying. But speaking isn’t a crime, so the judges will say that it isn’t an answer.',split:'It’s honest: at first, eight of you wanted one thing, and four wanted another. But then Penn stays in prison, and somebody else decides.'},
   did:'That’s all they’d say: “Guilty of speaking in Gracechurch Street.” The judge said that they might as well have said nothing.',bb:'speaking', me:'You only say what you know is true.'},
- {when:'Monday',pre:'You’ve had two nights with no food. You’ve given the same answer again and again, and they’ve sent you back every time. This morning, the judge won’t let the clerk read it out. He wants one word, or two: guilty, or not guilty.',q:'Which answer will you give?',
+ {when:'September 1670',pre:'Two nights, and no food. You’ve given the same answer again and again, and they keep locking you up again. Now the judge wants one word, or two: guilty, or not guilty.',q:'Which answer will you give?',
   o:[['same','The same one as before.',0,'Gave the same answer'],['mercy','Guilty, but ask him to be kind.',-1,'Said guilty, with mercy'],['not','Not guilty.',1,'Said not guilty']],
   vs:{same:'You gave the same answer. Bushel’s jury said not guilty.',mercy:'You said guilty. Bushel’s jury said not guilty.',not:'Same as Bushel: you said not guilty.'},
   E:{same:'Nobody could say that you gave in. But he’s just told you that he won’t take it, and one of you says that he’s ill.',mercy:'You’d all go home today, and Penn might only get a small punishment. But the judge doesn’t have to be kind, and he hasn’t been so far.',not:'Everybody knows that Penn was there, and the judge will be furious. But if you have to pick one, there’s only one that fits.'},
   did:'Not guilty, they said. So the judge made all of them say it, one by one. They did.',bb:'not', me:'You don’t let them choose your words.'},
- {when:'The fine',pre:'The judge fines every one of you 40 marks. That’s more than £26, and a lot of people don’t make that in a year. You’ll stay in prison until you pay. You’ve got the money.',q:'Do you pay the fine?',
-  o:[['pay','Yes. Pay it, and complain later.',0,'Paid the fine'],['court','No. Ask a higher court to free you.',1,'Went to a higher court'],['king','No. Ask the king to forgive you.',-1,'Asked the king']],
+ {when:'September 1670',pre:'The judge fines each of you 40 marks, more than £26. Many people don’t earn that in a year. You’ll stay in prison until you pay. You can afford it.',q:'What will you do about the fine?',
+  o:[['court','Don’t pay. Ask a higher court to free you.',1,'Went to a higher court'],['pay','Pay it, and complain later.',0,'Paid the fine'],['king','Don’t pay. Ask the king to forgive you.',-1,'Asked the king']],
   vs:{pay:'You paid the fine. Bushel went to a higher court.',court:'Same as Bushel: you went to a higher court.',king:'You asked the king. Bushel went to a higher court.'},
   E:{pay:'You’ve done the right thing already, and your family needs you. But once you’ve paid, not many people will want to hear about it.',court:'It’ll cost you a lot, and you could be in prison for months. But if you win, no jury will have to pay again.',king:'He could let you out tomorrow. But people only ask to be forgiven when they’ve done something wrong.'},
   did:'He didn’t pay. He stayed in prison, and asked another court to say if that was legal.',bb:'court', me:'You fight the rule, not only the bill.'}];
-const YRS=['Start','First vote','Monday','The fine'];
+const YRS=['Start','Sep 1670','Sep 1670','Sep 1670'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bushel</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['12 men were locked in a room, with <b>no food, no water and no fire</b>.']},
-  {cls:'deep open', lines:['They hadn’t broken the law. <b>They were the jury</b>.']},
+  {cls:'deep open', lines:['London, 1670. Twelve men are locked in a room, with <b>no food and no water</b>.']},
+  {cls:'deep open', lines:['They haven’t broken any law. <b>They’re the jury</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Edward Bushel</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_PLATE('30%'), lines:['The Hungry Jury'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_JURY('28%'), kicker:'London, September 1670', lines:['You’re <b>Edward Bushel</b>. You’re on a jury. You tried to get out of it, and you couldn’t.','William Penn and William Mead are on trial. Soldiers had locked their church, so <b>Penn spoke to people in the street</b>.'], chips:['⚖️ One of 12 jurors','👥 Hundreds were there'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_HATS('30%'), kicker:'The hats', lines:['The two men come in with no hats on. The mayor tells somebody to put their hats back on. Then the judge <b>fines them for wearing hats</b>.','When they ask too many questions, <b>they’re taken out of the room</b>.']},
+  {cls:'cream', fx:'hum', art:J_JURY('28%'), kicker:'London, September 1670', lines:['You’re Edward Bushel.','You’re one of 12 people on a jury. You tried to get out of it, and <b>you couldn’t</b>.','William Penn is on trial, with his friend William Mead. Soldiers locked their church, so <b>Penn spoke to people in the street</b>.'], chips:['⚖️ One of 12 jurors','👥 Hundreds were there'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:J_HATS('28%'), kicker:'The hats', lines:['Trouble in court.','London’s mayor sits with the judge. He has the men’s hats put back on. Then they’re <b>fined for wearing hats</b>.','When they ask too many questions, <b>they’re taken out of the room</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_PLATE('30%'), kicker:'Locked in', lines:['You’ll be locked up, the judge says, without “<b>meat, drink, fire, and tobacco</b>”.','He says that it’s all your fault, Bushel. The mayor says that he’ll <b>cut your throat</b> as soon as he can.']},
+  {cls:'deep', fx:'thud', art:J_PLATE('30%'), kicker:'Locked in', lines:['No food. No fire.','The judge locks you all up without “<b>meat, drink, fire, and tobacco</b>”.','He says it’s your fault, Bushel. The mayor says that he’ll <b>cut your throat</b> as soon as he can.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:J_CELL('30%'), kicker:'Prison', lines:['Everybody’s delighted, except the judge. He’s sorry, he says, that you followed <b>your own opinions</b>, and not his advice.','Penn and Mead aren’t guilty. But they still haven’t paid for the hats, so <b>you all go to prison</b>.']},
+  {cls:'deep', fx:'thud', art:J_CELL('30%'), kicker:'Prison', lines:['The judge is angry.','He’s sorry, he says, that you followed <b>your own opinions</b>, and not his advice.','Penn and Mead still owe for the hats, so <b>they go to prison</b>. Then the judge turns to you.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_SCROLL('30%'), kicker:'Law word', lines:['<b>Habeas corpus</b> is Latin. It’s a way to ask a court: is it legal to keep this person locked up?','If it isn’t, <b>they have to let you go</b>. People still use it today.']},
-  {cls:'deep', fx:'thud', art:J_DOOR('30%'), kicker:'November 1670', lines:['The chief judge of another court says that you can’t punish a jury <b>because you don’t like its answer</b>.','<b>You’re free</b>. From then on, a jury in England could say what it really thought.']},
-  {cls:'green', art:J_JURY('30%'), kicker:'The real story', lines:['There’s a sign about them in London’s most famous court. It says that they <b>wouldn’t give a verdict against Penn and Mead</b>.','Penn went to America, and started a new colony there. <b>It’s called Pennsylvania</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCROLL('28%'), kicker:'Law word', lines:['Is it legal?','<b>Habeas corpus</b> is a way to ask a court: is it legal to keep this person locked up? It’s Latin.','If it isn’t, <b>they have to let you go</b>. People still use it today.']},
+  {cls:'cream', fx:'buzz', art:J_DOOR('28%'), kicker:'November 1670', lines:['Free.','A top judge says that you can’t punish a jury <b>because you don’t like its answer</b>.','<b>You walk out</b>. From then on, a jury in England can say what it really thinks.']},
+  {cls:'green', art:J_JURY('30%'), kicker:'The real story', lines:['A sign in court.','In London’s most famous court, there’s a sign about your jury. It says that they <b>wouldn’t say guilty</b>, even when they were locked up.','Penn went to America later, and started a new colony. <b>It’s called Pennsylvania</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

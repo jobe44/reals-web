@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The offer',pre:'It’s spring 1990, and your contract with RFC Liège ends in June. The club offers you one more year. But it wants to pay you 30,000 francs a month, the least that it’s allowed to. That’s about a quarter of what you get now.',q:'Do you take the offer?',
-  o:[['no','No. Look for another club.',1,'Looked for a new club'],['sign','Yes. Play well, and ask for more.',0,'Signed the offer'],['union','No. Complain to the football union.',-1,'Complained to the union']],
-  vs:{sign:'You signed. Bosman looked for a new club.',no:'Same as Bosman: you looked for a new club.',union:'You complained to the union. Bosman looked for a new club.'},
-  E:{sign:'You’d still be playing, and one good season could change everything. But next year, they’d know that you’ll say yes to anything.',no:'If nobody wants you, you’ll have nothing. And your old club can still ask for money. But you’re 25, and somebody might pay you what you’re worth.',union:'It’s their job to be fair. But their own rules say that the club can do this.'},
+ {when:'1990',pre:'Liège offers you one more year, but at the lowest pay it’s allowed to give: 30,000 Belgian francs a month. That’s about a quarter of what you get now.',q:'What’s your answer to the club?',
+  o:[['no','Say no, and look for another club.',1,'Looked for a new club'],['sign','Sign, play well, and ask for more later.',0,'Signed the offer'],['union','Say no, and complain to Belgium’s football association.',-1,'Complained to the association']],
+  vs:{sign:'You signed. Bosman looked for a new club.',no:'Same as Bosman: you looked for a new club.',union:'You complained to the football association. Bosman looked for a new club.'},
+  E:{sign:'You’d still be playing, and one good season could change everything. But next year, they’d know that you’ll say yes to anything.',no:'If nobody wants you, you’ll have nothing. And your old club can still ask for money. But you’re 25, and somebody might pay you what you’re worth.',union:'It’s their job to be fair. But their own rules let the club do this.'},
   did:'He said no. In July, he found a club in France: Dunkerque, in the second division.',bb:'no', me:'You find out what you’re worth.'},
- {when:'No paper',pre:'You’ve agreed everything with Dunkerque. But you can’t play in France until your old club asks for one piece of paper. It doesn’t ask. It isn’t sure that Dunkerque can pay. Then it suspends you, so you can’t play at all.',q:'The season’s starting. What now?',
-  o:[['back','Go back to the small contract.',0,'Took the small contract'],['wait','Train, and wait for a new club.',-1,'Waited'],['sue','Take your club to court.',1,'Took the club to court']],
+ {when:'1990',pre:'To play in France, you need one paper from Liège. Liège doesn’t send it: it isn’t sure that Dunkerque can pay. Then it suspends you, so you can’t play anywhere.',q:'How will you get to play again?',
+  o:[['back','Go back, and take the small contract.',0,'Took the small contract'],['wait','Train, and wait for another club.',-1,'Waited'],['sue','Take your club to court.',1,'Took the club to court']],
   vs:{back:'You took the small contract. Bosman took the club to court.',wait:'You waited. Bosman took the club to court.',sue:'Same as Bosman: you took the club to court.'},
   E:{back:'You’d be playing again next week, and they might forget all about it. But you’d be back where you started, with less money.',wait:'You’d keep all your friends in football. But the next club would need the same piece of paper.',sue:'Clubs don’t like players who go to court, and you might not get another good one. But nothing else will make them let you go.'},
-  did:'He went to court on 8 August 1990. That November, a judge said that nobody could stop him from working.',bb:'sue', me:'You don’t wait for them to change their minds.'},
- {when:'How far?',pre:'It’s 1991. The courts in Liège have been on your side so far. You could ask for your money, and finish it there. But your club didn’t make this rule up. It’s the same all over Europe.',q:'Who will you take to court?',
-  o:[['club','Only your club. Get this finished.',0,'Kept it to the club'],['uefa','The people who make the rules, too.',1,'Took on the rules'],['talk','Nobody else. Ask for a meeting.',-1,'Asked for a meeting']],
+  did:'He went to court in August 1990. That November, a judge said that nobody could stop him from working.',bb:'sue', me:'You don’t wait for them to change their minds.'},
+ {when:'1991',pre:'So far, the courts in Liège have been on your side. You could ask for your money, and end it there. But this rule isn’t only your club’s. It’s used all over Europe.',q:'Who will you take to court?',
+  o:[['club','Only your club. Get this finished.',0,'Kept it to the club'],['uefa','The people who make the rules, too.',1,'Took on the rules'],['talk','Nobody else. Ask the clubs for a meeting.',-1,'Asked for a meeting']],
   vs:{club:'You kept it to your club. Bosman took on the rules.',uefa:'Same as Bosman: you took on the rules.',talk:'You asked for a meeting. Bosman took on the rules.'},
   E:{club:'You could be back to normal in a few months. But every other player would still have the same problem.',uefa:'They’ve got a lot of money, a lot of lawyers, and all the time in the world. You don’t. But it’s the rule that’s wrong, not only one club.',talk:'It’s cheap, and it’s polite. But they like the rule, so they’ve got no reason to meet you.'},
   did:'In August 1991, he took UEFA to court, too. That’s the group that runs football in Europe. The case went all the way to the European Court.',bb:'uefa', me:'You go after the rule, not only the club.'}];
-const YRS=['Start','The offer','No paper','How far?'];
+const YRS=['Start','1990','1990','1991'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -914,20 +914,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bosman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['His contract was over. In football, that didn’t mean <b>that he was free</b>.']},
-  {cls:'deep open', lines:['What he did next changed <b>football all over Europe</b>.']},
+  {cls:'deep open', lines:['Belgium, 1990. Your contract is nearly over. But <b>you won’t be free</b>.']},
+  {cls:'deep open', lines:['What you do next will change <b>football all over Europe</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Jean‑Marc Bosman</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:J_BALLCHAIN('30%'), lines:['Out of Contract'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:J_SHIRT('28%'), kicker:'Liège, Belgium, 1990', lines:['You’re <b>Jean‑Marc Bosman</b>. You’re a midfielder, and you used to be captain of Belgium’s under‑21 team.','You’ve been at RFC Liège for two years. <b>You don’t play much any more</b>.'], chips:['⚽ Age 25','📄 Contract nearly over'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:J_PRICETAG('30%'), kicker:'The rule', lines:['When your contract ends, you don’t get paid. But <b>you aren’t free</b>.','If another club wants you, it still has to <b>pay your old one</b>. If they can’t agree, you’re stuck.']},
+  {cls:'cream', fx:'hum', art:J_SHIRT('28%'), kicker:'Liège, Belgium, 1990', lines:['You’re Jean‑Marc Bosman.','You’re 25, and you play for RFC Liège. You used to be <b>captain of Belgium’s under‑21 team</b>.','Now <b>you don’t play much</b>, and your contract ends in June.'], chips:['⚽ Age 25','📄 Contract nearly over'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:J_PRICETAG('28%'), kicker:'The rule', lines:['Stuck.','When your contract ends, the club stops paying you. But <b>you still can’t just leave</b>.','If another club wants you, it has to <b>pay your old club</b>. If the clubs can’t agree, you’re stuck.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:J_HANDSHAKE('30%'), kicker:'27 July 1990', lines:['Dunkerque will take you for a year, and it can <b>keep you after that</b>. Everybody’s signed.','The first game’s on <b>2 August</b>.']},
+  {cls:'cream', fx:'buzz', art:J_HANDSHAKE('28%'), kicker:'July 1990', lines:['A new club.','Dunkerque will take you for a year, and it can <b>keep you after that</b>. Everybody signs.','The first game is on 2 August. There’s just <b>one more thing</b> to do.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_GOAL('30%'), kicker:'Smaller and smaller clubs', lines:['You play for a small club in France. It <b>runs out of money</b> a few months later.','Later, you say in court that Europe’s clubs are <b>staying away from you</b>.']},
+  {cls:'deep', fx:'thud', art:F_GOAL('30%'), kicker:'Smaller and smaller clubs', lines:['Fewer chances.','You play for a small club in France. It <b>runs out of money</b> a few months later.','Later, you tell a court that Europe’s clubs are <b>staying away from you</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:J_EURO('30%'), kicker:'Law word', lines:['<b>Free movement</b> is a rule in the European Union. If you’re from one of its countries, you can <b>go and work in another one</b>.','It’s for nurses, and for builders. So you ask: <b>what about footballers</b>?']},
-  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'15 December 1995', lines:['<b>You win</b>. When a contract’s over, the court says, a player from the European Union can <b>move to another of its countries for free</b>.','And teams can’t limit how many players they use <b>from those countries</b>.']},
-  {cls:'green', art:J_BALLCHAIN('30%'), kicker:'The real story', lines:['Footballers all over the world have a word for it now. They “<b>leave on a Bosman</b>”.','Some players became very rich because of it. Bosman didn’t. He was 31, and <b>he stopped playing the next year</b>.']},
+  {cls:'cream', fx:'buzz', art:J_EURO('28%'), kicker:'Law word', lines:['Free to work.','<b>Free movement</b> is a rule in the European Union. If you’re from one of its countries, you can work in any of the others.','It’s for nurses, and for builders. So you ask: <b>what about footballers</b>?']},
+  {cls:'deep', fx:'thud', art:J_GAVEL2('30%'), kicker:'15 December 1995', lines:['You win.','When a contract ends, the court says, a player can <b>move to a club in another European Union country for free</b>.','And teams can’t limit how many players they use <b>from those countries</b>.']},
+  {cls:'green', art:J_BALLCHAIN('30%'), kicker:'The real story', lines:['“A Bosman.”','Footballers all over the world have a name for it now. They “<b>leave on a Bosman</b>”.','Some players got very rich because of it. Bosman didn’t. He was 31, and <b>he stopped playing the next year</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
