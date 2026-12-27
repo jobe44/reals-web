@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Passports',pre:'Every passport will be checked at the airport. To get real ones, you’d have to ask another government for a very big favour.',q:'Which passports do they use?',
-  o:[['fake','Fake Canadian ones. The CIA can make them itself.',0,'Fake Canadian ones'],['mix','Fake ones from a mix of European countries.',-1,'European ones'],['canada','Real Canadian ones, if Canada agrees.',1,'Real Canadian ones']],
-  vs:{fake:'You used fake Canadian ones. Mendez used real Canadian ones.',mix:'You used European ones. Mendez used real Canadian ones.',canada:'Same as Mendez: you used real Canadian ones.'},
-  E:{fake:'It’s quick, and it’s easy. But even a very good fake can be spotted.',mix:'They wouldn’t look like a group. But a guard may speak to them in their “own” language.',canada:'It’s a big thing to ask. But there’s nothing fake for a guard to find.'},
-  did:'Canada’s government issued them real Canadian passports.',bb:'canada', me:'You use the friends who can help you most.'},
- {when:'Cover',pre:'The guards will ask why they came.',q:'Who are they?',
-  o:[['engineers','Engineers checking a building project.',0,'Engineers'],['teachers','Teachers leaving an international school.',-1,'Teachers'],['film','A film crew scouting places for a movie.',1,'A film crew']],
+ {when:'1980',pre:'Every passport will be checked at the airport. The CIA can make fake ones. Real ones need another country to agree.',q:'Which passports do they use?',
+  o:[['fake','Fake Canadian ones, made by the CIA.',0,'Used fake ones'],['europe','Fake ones from different countries in Europe.',-1,'Used a mix'],['real','Real Canadian ones, if Canada agrees.',1,'Used real ones']],
+  vs:{fake:'You used fake ones. Mendez got real Canadian passports.',europe:'You used a mix. Mendez got real Canadian passports.',real:'Same as Mendez: you got real Canadian passports.'},
+  E:{fake:'You control everything. But one small mistake on a fake, and guards who check them every day will spot it.',europe:'Six people from six countries don’t look like a group. But that’s six stories and six accents to get right.',real:'You need Canada to take a big risk for you. But a real passport has nothing wrong to find.'},
+  did:'Canada’s government gave them real Canadian passports.',bb:'real', me:'You use the real thing when you can.'},
+ {when:'1980',pre:'The six have to look like they came to Iran for work, now, in the middle of a revolution.',q:'Who do the six pretend to be?',
+  o:[['engineers','Engineers checking a building project.',0,'Engineers'],['teachers','Teachers leaving an international school.',-1,'Teachers'],['film','A film crew, looking for places to film.',1,'A film crew']],
   vs:{engineers:'You made them engineers. Mendez made them a film crew.',teachers:'You made them teachers. Mendez made them a film crew.',film:'Same as Mendez: you made them a film crew.'},
-  E:{engineers:'Possible, but which project? Guards could check.',teachers:'A school’s staff list is easy to check.',film:'Film people go anywhere for a good shot.'},
-  did:'He made them the crew of a made-up science-fiction film called Argo.',bb:'film', me:'You pick a story that explains the strange.'},
- {when:'Film',pre:'The airport guards will be suspicious.',q:'How do you make the film look real?',
-  o:[['company','Set up a real film office in Hollywood.',1,'A real company'],['lives','Give each of the six a detailed life story.',0,'Life stories'],['simple','Keep it simple: fewer details, fewer mistakes.',-1,'Kept it simple']],
-  vs:{company:'Same as Mendez: you set up a real company.',lives:'You wrote life stories. Mendez set up a real company.',simple:'You kept it simple. Mendez set up a real company.'},
-  E:{company:'Whoever checks finds a real office, and a real phone answered.',lives:'Good for questions, but nothing backs it up if someone calls.',simple:'Fewer details, but nothing to show if anyone asks.'},
-  did:'With a Hollywood make-up expert, he set up Studio Six Productions, with an office, a script and ads in Variety.',bb:'company', me:'You back up your story with real proof.'}];
-const YRS=['Start','Passports','Cover','Film'];
+  E:{engineers:'Engineers travel a lot, so it fits. But a guard could ask which building, and somebody might check.',teachers:'Leaving makes sense in a revolution. But a school is easy to call, and nobody there would know them.',film:'It sounds crazy. But film people go to strange places, and nobody expects them to make sense.'},
+  did:'He made them the crew of a made-up science-fiction film, called Argo.',bb:'film', me:'You pick a story so strange that people believe it.'},
+ {when:'1980',pre:'The six are learning their new jobs. Now you have to make the story stronger, before anybody checks.',q:'How do you make the film look real?',
+  o:[['office','Set up a real film office in Hollywood.',1,'Set up an office'],['lives','Give each of the six a full life story.',0,'Wrote life stories'],['simple','Keep it simple, with fewer details.',-1,'Kept it simple']],
+  vs:{office:'Same as Mendez: you set up a real film office.',lives:'You wrote life stories. Mendez set up a real film office.',simple:'You kept it simple. Mendez set up a real film office.'},
+  E:{office:'It costs money and time, and it’s far from Iran. But if anybody checks, somebody answers the phone.',lives:'They could answer any question. But it’s a lot to learn, and nobody back home could prove any of it.',simple:'Fewer details means fewer mistakes. But a film with no details sounds fake.'},
+  did:'With a Hollywood make-up expert, he set up a film company, Studio Six Productions, with an office, a script and adverts in a film newspaper.',bb:'office', me:'You put real proof behind your story.'}];
+const YRS=['Start','1980','1980','1980'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mendez</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1979, <b>six Americans</b> slipped out of their embassy in Tehran.']},
-  {cls:'deep open', lines:['For three months, they hid in <b>friends’ homes</b>.']},
+  {cls:'deep open', lines:['Six Americans escape their embassy in <b>Iran</b>.']},
+  {cls:'deep open', lines:['For months, they hide in <b>friends’ homes</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Tony Mendez</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_PASSPORT('30%'), lines:['Six in Hiding'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Washington, late 1979', lines:['You’re Tony Mendez, the CIA’s expert in <b>disguise</b> and fake identities.','In Iran, protesters have taken over the American embassy, and are holding its staff.'], chips:['🎭 Master of disguise','🇮🇷 Six people in danger'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'The six', lines:['Six Americans <b>escaped</b> out of a back door. Canada’s diplomats are hiding them in their homes.','To get through the airport, they’ll need passports that hold up.']},
+  {cls:'cream', fx:'hum', art:E_KEY('28%'), kicker:'Washington, 1979', lines:['You’re Tony Mendez.','You work for the CIA, America’s spy service. You’re its expert in <b>disguises and fake names</b>.','In Iran, protesters have <b>taken over</b> the American embassy, and are holding its staff.'], chips:['🎭 A disguise expert','🏠 Six people in hiding'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_GATE('30%'), kicker:'Tehran', lines:['Six in hiding.','Six Americans got out of a <b>back door</b>. Canada’s diplomats are hiding them in their homes.','To leave, they must get through the airport, past <b>guards who check everything</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Spy word', lines:['A <b>cover story</b> is the fake reason you give for being somewhere.','It has to survive questions.']},
-  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'January 1980', lines:['Now they need a reason to be in Iran. A reason that makes sense to a <b>suspicious guard</b>.','The country is in the middle of a revolution.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Spy word', lines:['A good reason.','A <b>cover story</b> is the made-up reason you give for being somewhere.','It has to <b>hold up</b> when somebody asks questions.']},
+  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'Iran, 1980', lines:['Why are you here?','The guards will ask the six one question: <b>why did you come?</b>','The answer has to make sense to somebody who <b>trusts nobody</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_CLAPPER('28%'), kicker:'Hollywood', lines:['Your film is called <b>Argo</b>. The six will learn their new roles.','Now the story has to hold up if anyone checks.']},
+  {cls:'cream', fx:'buzz', art:F_CLAPPER('28%'), kicker:'Hollywood', lines:['A film that doesn’t exist.','Your film is called Argo. But there’s no film, and <b>nothing to find</b> if anybody checks.','And the guards in Tehran <b>might check</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'27 January 1980', lines:['Early morning at Tehran airport. Six “Canadians” hand over their passports. The guards <b>wave them through</b>.','Hours later, they land in Zurich. All six are free.']},
-  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['Canada gets the thanks. The CIA’s part stays <b>secret until 1997</b>.','Later, Mendez’s story becomes an Oscar-winning film.']},
+  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'27 January 1980', lines:['The airport.','Early morning. Six “Canadians” hand over their passports. The guards <b>wave them through</b>.','Hours later, they land in Zurich, in Switzerland. <b>All six are free.</b>']},
+  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['A secret for years.','Canada got the thanks. The CIA’s part stayed <b>secret until 1997</b>.','Later, the story became a film that won the <b>Oscar for best film</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'August 1941',pre:'One wrong answer at a checkpoint, and you’re caught.',q:'What’s your cover story?',
-  o:[['reporter','A reporter for an American newspaper.',1,'A reporter'],['french','A French woman, with French papers.',0,'A French woman'],['redcross','A Red Cross worker helping refugees.',-1,'Red Cross worker']],
-  vs:{reporter:'Same as Hall: you posed as a reporter.',french:'You posed as French. Hall posed as a reporter.',redcross:'You posed as a Red Cross worker. Hall posed as a reporter.'},
-  E:{reporter:'America isn’t at war yet, and asking questions is your job.',french:'Brave, but one wrong word gives you away.',redcross:'Kind, but it ties you to one place and one job.'},
-  did:'She posed as a reporter for the New York Post.',bb:'reporter', me:'You hide in plain sight.'},
- {when:'July 1942',pre:'A dozen of your fellow agents are locked up in Mauzac camp.',q:'What about Mauzac?',
-  o:[['away','Stay away, and protect your network.',-1,'Kept away'],['lawyer','Pay a lawyer to try to free them.',0,'Hired a lawyer'],['breakout','Help them break out of the camp.',1,'Planned a breakout']],
-  vs:{away:'You kept away. Hall planned a breakout.',lawyer:'You hired a lawyer. Hall planned a breakout.',breakout:'Same as Hall: you planned a breakout.'},
-  E:{away:'Safe for you, but your network stays broken.',lawyer:'Slow, and a court may never set them free.',breakout:'Risky, but it brings your whole team back.'},
-  did:'A prisoner’s wife smuggled tools in with food parcels. Hall set up hiding places, transport and helpers. On 15 July 1942, the men escaped.',bb:'breakout', me:'You go all in for your team.'},
- {when:'Border',pre:'German troops are about to take over all of France.',q:'What’s your plan as they arrive?',
-  o:[['lie','Hide in the countryside until it calms down.',0,'Lay low'],['leave','Leave now, over the mountains into Spain.',1,'Left at once'],['stayput','Stay in Lyon, and keep your network running.',-1,'Stayed']],
-  vs:{lie:'You lay low. Hall left at once.',leave:'Same as Hall: you left at once.',stayput:'You stayed. Hall left at once.'},
-  E:{lie:'Quiet, but every road will soon be watched.',leave:'A brutal walk, but you live to come back.',stayput:'Brave, but the Gestapo knows your face.'},
-  did:'She left at once, and crossed the snowy Pyrenees on foot.',bb:'leave', me:'You leave the moment staying stops helping.'}];
-const YRS=['Start','August 1941','July 1942','Border'];
+ {when:'1941',pre:'America isn’t in the war yet. At checkpoints, the police ask questions, and one wrong answer means you’re caught.',q:'What’s your cover story?',
+  o:[['reporter','A reporter for a US newspaper.',1,'Became a reporter'],['french','A French woman, with French papers.',0,'Became French'],['redcross','A Red Cross worker, helping families.',-1,'Joined the Red Cross']],
+  vs:{reporter:'Same as Hall: you became a reporter.',french:'You became French. Hall became a reporter.',redcross:'You joined the Red Cross. Hall became a reporter.'},
+  E:{reporter:'People watch reporters closely. But it explains why you ask questions, and why you travel so much.',french:'Nobody would look twice at a French woman. But the moment you speak, they’ll hear that you aren’t.',redcross:'People trust the Red Cross. But real Red Cross workers know each other, and they’d notice a stranger.'},
+  did:'She worked as a reporter for an American newspaper, the New York Post.',bb:'reporter', me:'You hide in a job that explains what you do.'},
+ {when:'July 1942',pre:'Your friends are still locked up in Mauzac. Anybody who helps them could lead the police straight to your team.',q:'What do you do about Mauzac?',
+  o:[['away','Stay away, and protect your team.',-1,'Stayed away'],['lawyer','Pay a lawyer to try to free them.',0,'Paid a lawyer'],['escape','Help them break out of the camp.',1,'Helped them escape']],
+  vs:{away:'You stayed away. Hall helped them escape.',lawyer:'You paid a lawyer. Hall helped them escape.',escape:'Same as Hall: you helped them escape.'},
+  E:{away:'Your team stays safe, for now. But these are your friends, and nobody else can help them.',lawyer:'It’s legal, and nobody gets hurt. But courts that work with Germany won’t let British spies go.',escape:'If it goes wrong, everybody is caught, you too. But it’s the only way that they get out.'},
+  did:'A prisoner’s wife brought in tools hidden in food parcels. Hall set up hiding places, transport and helpers. On 15 July 1942, the men escaped.',bb:'escape', me:'You take a big risk for the people on your side.'},
+ {when:'November 1942',pre:'Soon every border will be watched. The only way out is over the snowy Pyrenees mountains, into Spain, on foot.',q:'What’s your plan as they arrive?',
+  o:[['hide','Hide in the countryside for a while.',0,'Hid in the countryside'],['leave','Leave now, over the mountains.',1,'Left at once'],['stay','Stay in Lyon, and keep the team going.',-1,'Stayed in Lyon']],
+  vs:{hide:'You hid in the countryside. Hall left at once.',leave:'Same as Hall: you left at once.',stay:'You stayed in Lyon. Hall left at once.'},
+  E:{hide:'Farms are quiet, and you know people there. But every week the hunt gets closer, and the snow gets deeper.',leave:'It’s days of climbing in the cold, on one real leg. But the people hunting you are looking in Lyon.',stay:'Your team needs you. But if you’re caught, you could lead them to all of it.'},
+  did:'She left at once, and crossed the snowy Pyrenees on foot, into Spain.',bb:'leave', me:'You leave the moment staying stops helping.'}];
+const YRS=['Start','1941','Jul 1942','Nov 1942'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hall</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1941, Britain sent <b>an American woman</b> to spy in France.']},
-  {cls:'deep open', lines:['She walked on <b>an artificial leg</b>.']},
+  {cls:'deep open', lines:['Britain sends an American woman to <b>spy in France</b>.']},
+  {cls:'deep open', lines:['She walks on a <b>wooden leg</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Virginia Hall</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_RADIO('30%'), lines:['The Limping Lady'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_FLAG('28%'), kicker:'Lyon, August 1941', lines:['You’re Virginia Hall, 35, an American. You lost a leg in a hunting accident, and walk on a wooden one you call <b>“Cuthbert”</b>.','Britain’s secret service has sent you to France.'], chips:['🦿 A wooden leg','🇫🇷 Alone in France'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_MAP('30%'), kicker:'Cover', lines:['Germany rules the north of France. You need a cover story that <b>nobody questions</b>.','A reason to be here, and to move around, without anyone asking why.']},
+  {cls:'cream', fx:'hum', art:E_FLAG('28%'), kicker:'Lyon, France, 1941', lines:['You’re Virginia Hall.','You’re American. You lost a leg in a hunting accident, and walk on a <b>wooden one</b>.','Britain’s <b>secret service</b> has sent you to France, to build a team of secret helpers.'], chips:['🦿 A wooden leg','🇫🇷 France, under Germany'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:E_MAP('28%'), kicker:'Your cover', lines:['A reason to be here.','Germany rules the north of France. In the south, where you are, the police <b>work with Germany</b>.','You need a reason to be here, and to move around, that <b>nobody questions</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_CHAIN('30%'), kicker:'Spy word', lines:['A <b>network</b> is a team of secret helpers: couriers, safe houses, radio operators.','If one is caught, the others are in danger.']},
-  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'October 1941', lines:['A dozen British agents are caught and <b>locked up</b>.','You’re one of the few British agents still free, and the only one who can reach London. Getting close to them could expose you, and your whole network.']},
+  {cls:'cream', fx:'buzz', art:E_CHAIN('28%'), kicker:'Spy word', lines:['Your team.','A <b>network</b> is a team of secret helpers: messengers, safe houses, radio operators.','If one is caught, <b>the others are in danger</b>.']},
+  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'October 1941', lines:['Caught.','A dozen British agents, your friends, are caught. They end up in a prison camp called <b>Mauzac</b>.','You’re one of the few still free. Helping them could <b>expose your team</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_EYE('28%'), kicker:'November 1942', lines:['The Gestapo is hunting someone it calls <b>“the limping lady”</b>.','Soon every border will be watched. The only way out is over the snowy Pyrenees mountains, on foot.']},
+  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'November 1942', lines:['The limping lady.','Germany’s police are hunting a woman they call <b>“the limping lady”</b>.','And German soldiers are about to <b>take over all of France</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_MOUNTAIN('30%'), kicker:'The mountains', lines:['Days of climbing through the cold, on <b>one leg</b> and a wooden one.','You make it to Spain.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In 1944, you’re back in France in disguise, training <b>resistance fighters</b> before D-Day.','You’re the only civilian woman of the war given America’s Distinguished Service Cross.']},
+  {cls:'deep', fx:'hum', art:E_MOUNTAIN('30%'), kicker:'The Pyrenees', lines:['Over the mountains.','Days of climbing in the snow, on one real leg and a wooden one.','You <b>make it to Spain</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Back again.','In 1944, she went back to France <b>in disguise</b>, to train fighters against Germany.','She was the only civilian woman in the war given America’s <b>Distinguished Service Cross</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -664,7 +664,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">She stayed when she was needed, and left the moment staying stopped helping.</p>
     <div class="rule"><span>Your rule</span><b>Know when to stay and fight, and when to walk away.</b></div>
-    <div class="vals"><div><span>1941</span><b>Alone in France</b></div><i>→</i><div><span>1944</span><b>Hero of the Resistance</b></div></div>
+    <div class="vals"><div><span>1941</span><b>Alone in France</b></div><i>→</i><div><span>1944</span><b>Back to fight</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
     const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Hall: bold, loyal and quick.':strong.length===3?'You played it like Hall: the limping lady wins.':strong.length?CALLS[strong[0][1]].me:'Now you know: know when to walk away.';

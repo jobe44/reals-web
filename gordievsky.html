@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Watched',pre:'Men follow you everywhere. Your phone is tapped.',q:'What now?',
-  o:[['embassy','Go to the British embassy and ask for help.',-1,'Went to the embassy'],['normal','Stick to your routine, and wait.',1,'Kept his routine'],['desk','Call in sick, and stay home out of sight.',0,'Stayed home']],
-  vs:{embassy:'You went to the embassy. Gordievsky kept his routine.',normal:'Same as Gordievsky: you kept your routine.',desk:'You stayed home. Gordievsky kept his routine.'},
-  E:{embassy:'The watchers stop you, and now they have their proof.',normal:'No proof for them, and time for you.',desk:'Hiding away only makes them more suspicious.'},
-  did:'He played the loyal officer, went jogging every day, and waited for his chance.',bb:'normal', me:'You give your watchers nothing to see.'},
- {when:'Family',pre:'Your wife has no idea you work for Britain.',q:'What do you do?',
-  o:[['all4','Tell her, so all four of you can escape.',0,'Told her'],['stay','Call off the escape, and stay with them.',-1,'Stayed'],['quiet','Tell her nothing, and escape alone.',1,'Said nothing']],
-  vs:{all4:'You told her. Gordievsky said nothing.',stay:'You stayed. Gordievsky said nothing.',quiet:'Same as Gordievsky: you said nothing.'},
-  E:{all4:'Loving, but four people are much harder to hide than one.',stay:'Together for now, until the KGB finds its proof.',quiet:'Painful, but she can’t be blamed for what she didn’t know.'},
-  did:'He kept the plan secret, even from his wife.',bb:'quiet', me:'You protect people by keeping them out of danger.'},
- {when:'Escape',pre:'Your train leaves soon. The watchers can’t come with you.',q:'How do you lose them?',
-  o:[['jog','Go out for your usual run, like any day.',1,'Went for a run'],['drive','Drive to work as usual, and turn off on the way.',-1,'Turned off the road'],['shop','Go shopping as usual, and slip out the back.',0,'Slipped out the back']],
-  vs:{drive:'You turned off the road. Gordievsky went for a run.',shop:'You slipped out of a shop. Gordievsky went for a run.',jog:'Same as Gordievsky: you went for a run.'},
-  E:{drive:'A car is easy to follow, and a wrong turn is noticed.',shop:'Possible, but a back door is the first place they watch.',jog:'They’re used to it, so nobody panics.'},
-  did:'He went for his usual run, lost his watchers, and took the train north toward Finland.',bb:'jog', me:'You hide your big move inside your normal routine.'}];
-const YRS=['Start','Watched','Family','Escape'];
+ {when:'1985',pre:'Men follow you everywhere. Somebody listens to your phone. One wrong move gives them their proof.',q:'How do you spend your days?',
+  o:[['embassy','Go to the British embassy for help.',-1,'Went to the British'],['normal','Live a normal life, and wait.',1,'Lived a normal life'],['ill','Stay home, and say that you’re ill.',0,'Stayed home']],
+  vs:{embassy:'You went to the British. Gordievsky lived a normal life.',normal:'Same as Gordievsky: you lived a normal life.',ill:'You stayed home. Gordievsky lived a normal life.'},
+  E:{embassy:'The British would want to help. But the KGB watches the door, and walking in is the proof they need.',normal:'It’s slow, and every day is a risk. But a man with nothing to hide does nothing different.',ill:'At home, nobody can trick you into saying something. But hiding is exactly what a guilty man does.'},
+  did:'He acted like a loyal officer, went running every day, and waited for his chance.',bb:'normal', me:'When you’re watched, you act normal.'},
+ {when:'1985',pre:'Escape alone, and you leave them behind. Escape together, and four people must disappear without being seen.',q:'What do you do about your family?',
+  o:[['tell','Tell your wife, and all go together.',0,'Told his wife'],['stay','Stay, and call off the escape.',-1,'Stayed'],['alone','Tell her nothing, and go alone.',1,'Went alone']],
+  vs:{tell:'You told your wife. Gordievsky told her nothing, and went alone.',stay:'You stayed. Gordievsky told her nothing, and went alone.',alone:'Same as Gordievsky: you told her nothing, and went alone.'},
+  E:{tell:'You’d all be together. But she’d have to act normal while she knew, and four people are much harder to hide than one.',stay:'You keep your family. But the KGB is looking for proof, and sooner or later, it finds it.',alone:'It’s the hardest choice, and they won’t understand. But if they know nothing, nobody can blame them.'},
+  did:'He kept the plan secret, even from his wife. His family stayed behind.',bb:'alone', me:'You protect people by what you don’t tell them.'},
+ {when:'1985',pre:'Your train to the border leaves soon. If the men following you see you get on it, it’s over.',q:'How do you lose them?',
+  o:[['run','Go out for your usual run.',1,'Went for a run'],['drive','Drive to work, then turn off.',-1,'Drove off'],['shop','Go shopping, and slip out the back.',0,'Went shopping']],
+  vs:{run:'Same as Gordievsky: you went for your usual run.',drive:'You drove off. Gordievsky went for his usual run.',shop:'You went shopping. Gordievsky went for his usual run.'},
+  E:{run:'You can’t take anything with you. But they’ve seen you run every day, and they’re bored of following.',drive:'A car is fast. But a car that turns the wrong way is noticed at once.',shop:'Busy shops are easy to get lost in. But leaving by the back is exactly what a spy would do.'},
+  did:'He went out for his usual run, lost the men following him, and took a train north, toward Finland.',bb:'run', me:'You hide your move inside your normal day.'}];
+const YRS=['Start','1985','1985','1985'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -385,20 +385,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Gordievsky</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1985, a KGB colonel was <b>secretly working</b> for Britain.']},
-  {cls:'deep open', lines:['Then the KGB <b>called him home</b>.']},
+  {cls:'deep open', lines:['A KGB officer is <b>secretly working</b> for Britain.']},
+  {cls:'deep open', lines:['Then the KGB <b>calls him home</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Oleg Gordievsky</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_BAG('30%'), lines:['The Shopping Bag'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_TOWER('28%'), kicker:'London, May 1985', lines:['You’re Oleg Gordievsky, the KGB’s top man in London.','For 11 years, you’ve been <b>secretly passing</b> its secrets to Britain’s spy agency, MI6.'], chips:['🕵️ A double life','🇬🇧 Working for Britain'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Moscow', lines:['An urgent order calls you back. In a country house, they drug you and question you for hours. You <b>admit nothing</b>.','They let you go. They suspect you, but they have no proof. Yet.']},
+  {cls:'cream', fx:'hum', art:E_TOWER('28%'), kicker:'London, 1985', lines:['You’re Oleg Gordievsky.','You’re the top officer in London for the <b>KGB</b>, the Soviet Union’s spy service.','For 11 years, you’ve <b>secretly</b> given its secrets to Britain’s spy service, MI6.'], chips:['🕵️ A double life','🇬🇧 Britain’s secret friend'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_HOURGLASS('30%'), kicker:'Moscow, May 1985', lines:['Called home.','In a house outside Moscow, they <b>drug you</b> and question you for hours. You admit nothing.','They let you go. They think it’s you. But they have <b>no proof yet</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'Spy word', lines:['<b>Exfiltration</b> means secretly getting a spy out of an enemy country.','MI6 has a plan for you, code-named Pimlico.']},
-  {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'July 1985', lines:['Your wife and two daughters are about to leave Moscow for a <b>holiday</b>.','Escape alone, and you leave them behind. Escape together, and four people must vanish unseen.']},
+  {cls:'cream', fx:'buzz', art:E_COMPASS('28%'), kicker:'Spy word', lines:['Getting out.','<b>Exfiltration</b> means secretly getting a spy out of an enemy country.','MI6 has a plan for you, called <b>Pimlico</b>.']},
+  {cls:'deep', fx:'thud', art:E_SUN('30%'), kicker:'July 1985', lines:['Your family.','Your wife and two daughters are about to <b>leave Moscow</b> for a holiday.','And your wife <b>doesn’t know</b> that you work for Britain.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:Y_BAG('28%'), kicker:'The signal', lines:['Tuesday evening. You stand by a Moscow bakery holding a Safeway bag. A man walks past eating a <b>Mars bar</b>. Message received.','The escape is on. But KGB men still follow you everywhere.']},
+  {cls:'cream', fx:'buzz', art:Y_BAG('28%'), kicker:'A Moscow street', lines:['The signal.','You stand by a bakery holding a <b>British shopping bag</b>: the signal. A man walks past, eating a Mars bar.','That means: <b>the escape is on</b>. But the KGB men are still following you.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:Y_CAR('30%'), kicker:'The border', lines:['You lie in the boot of a British diplomat’s car. Guards lead <b>dogs</b> around it. The British wives feed them crisps and change a baby’s nappy on the boot.','The driver plays Finnish music. You’re free.']},
-  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Gordievsky becomes one of Britain’s <b>most valuable</b> Cold War spies.','In 1991, his family is allowed to join him in Britain.']},
+  {cls:'deep', fx:'thud', art:Y_CAR('30%'), kicker:'Near Finland', lines:['The border.','You hide in the <b>back of a British car</b>. Guards walk dogs around it.','Two British women give the dogs crisps, and change a baby’s nappy on the car. The guards <b>wave you through</b>.']},
+  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Together again.','Gordievsky became one of Britain’s <b>most valuable</b> spies.','In 1991, his family was <b>allowed to join him</b> in Britain.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

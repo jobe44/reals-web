@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'1952',pre:'Soviet workers redecorated your whole house before you arrived. A first check found nothing.',q:'What do you do about the house?',
-  o:[['move','Ask Moscow for a different house.',-1,'Asked to move'],['offices','Only talk about secrets somewhere else.',0,'Moved the talks'],['search','Have it searched again, by experts.',1,'Searched it again']],
-  vs:{move:'You asked to move. Kennan had it searched again.',offices:'You moved the talks. Kennan had it searched again.',search:'Same as Kennan: you had it searched again.'},
-  E:{move:'And who do you think would get the new house ready for you?',offices:'Safer talks. But whatever’s hidden stays hidden.',search:'It may be a waste of time. But a clean check only means that nobody found anything.'},
-  did:'He asked for expert searches of the house.',bb:'search', me:'You check, instead of hoping.'},
- {when:'September 1952',pre:'This time, you can’t afford to miss anything.',q:'How do you search?',
-  o:[['talk','Search while you talk in the study, as normal.',1,'Searched while talking'],['night','Search at night, when the house is quiet.',0,'Searched at night'],['wires','Pull out the wiring, room by room.',-1,'Pulled the wiring']],
-  vs:{talk:'Same as Kennan: you searched while you talked.',night:'You searched at night. Kennan searched while he talked.',wires:'You pulled the wiring. Kennan searched while he talked.'},
-  E:{talk:'Some bugs sleep until someone talks. Now it’s awake.',night:'Quiet, but a bug that sleeps stays asleep.',wires:'Slow and loud, and the watchers know you’re looking.'},
-  did:'By plan, Kennan read out an old message in his study while the expert, Joseph Bezjian, listened for a signal.',bb:'talk', me:'You test things the way they’re really used.'},
- {when:'1952',pre:'Nobody in the West has ever seen a device like this.',q:'What do you do with it?',
-  o:[['expose','Show it to the world, and shame the Soviets.',-1,'Told the world'],['remove','Quietly remove it, and say nothing.',0,'Removed it'],['study','Keep it secret, and study how it works.',1,'Studied it']],
-  vs:{expose:'You went public. America kept it secret and studied it.',remove:'You removed it. America kept it secret and studied it.',study:'Same as Kennan’s side: you kept it secret and studied it.'},
-  E:{expose:'A great headline, but the Soviets learn you’ve caught on.',remove:'Safe, but you learn nothing about how it works.',study:'You learn how it works, and they don’t know you know.'},
-  did:'America kept the discovery secret, and studied the device.',bb:'study', me:'You learn from your rival’s best trick.'}];
-const YRS=['Start','1952','September 1952','1952'];
+ {when:'1952',pre:'A first check of the house found nothing. But anybody who worked on it could have been told to hide something.',q:'What do you do about the house?',
+  o:[['move','Ask for a different house.',-1,'Asked to move'],['elsewhere','Talk about secrets somewhere else.',0,'Talked elsewhere'],['search','Have experts search it again.',1,'Searched again']],
+  vs:{move:'You asked to move. Kennan had it searched again.',elsewhere:'You talked somewhere else. Kennan had it searched again.',search:'Same as Kennan: you had it searched again.'},
+  E:{move:'It sounds safe. But the Soviets would get the new house ready too.',elsewhere:'Your secrets stay safe. But you’d never know what’s in your walls, or who’s hearing it.',search:'It takes time, and they might find nothing again. But if something’s there, you’ll know.'},
+  did:'He asked for experts to search the house properly.',bb:'search', me:'You check again, even after a clean result.'},
+ {when:'1952',pre:'This time, you can’t afford to miss it. The expert will listen for any secret radio signal.',q:'How do you search?',
+  o:[['talk','Search while you talk, as normal.',1,'Searched while talking'],['night','Search at night, when it’s quiet.',0,'Searched at night'],['wires','Pull out the wiring, room by room.',-1,'Pulled out the wiring']],
+  vs:{talk:'Same as Kennan: you searched while you talked.',night:'You searched at night. Kennan searched while he talked.',wires:'You pulled out the wiring. Kennan searched while he talked.'},
+  E:{talk:'It feels strange to chat while somebody searches. But a bug is there to hear talking, so give it something to hear.',night:'Quiet makes a signal easier to hear. But a bug might go quiet too.',wires:'You’d find any wire in the house. But it’s slow, it wrecks the house, and the Soviets would see you doing it.'},
+  did:'As planned, Kennan read out an old message in his study, while Bezjian listened for a signal.',bb:'talk', me:'You test things the way they really work.'},
+ {when:'1952',pre:'Nobody in the West has ever seen a device like this. It’s proof that the Soviets were listening to you.',q:'What do you do with the eagle?',
+  o:[['show','Show it to the whole world.',-1,'Showed the world'],['remove','Take it out, and say nothing.',0,'Took it out quietly'],['study','Keep it secret, and study it.',1,'Studied it']],
+  vs:{show:'You showed the world. America kept it secret, and studied it.',remove:'You took it out quietly. America kept it secret, and studied it.',study:'Same as Kennan’s side: you kept it secret, and studied it.'},
+  E:{show:'The world would be shocked. But the Soviets would know what you’ve found, and build a better one.',remove:'It’s quiet and safe. But you’d learn nothing about how it works.',study:'You can’t tell anybody, and that’s hard. But you’ll learn how to build one.'},
+  did:'America kept it secret, and studied how it worked.',bb:'study', me:'You learn from it before you show it.'}];
+const YRS=['Start','1952','1952','1952'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kennan</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1945, Soviet schoolchildren gave America a <b>beautiful gift</b>.']},
-  {cls:'deep open', lines:['For seven years, <b>nobody guessed</b> what it was hiding.']},
-  {cls:'deep open', lines:['This is the story of <b>The Thing</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Soviet children give America a <b>beautiful gift</b>.']},
+  {cls:'deep open', lines:['For seven years, nobody sees <b>what it hides</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a wooden eagle</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_EAGLE('30%'), lines:['The Gift on the Wall'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_CASTLE('28%'), kicker:'Moscow, May 1952', lines:['You’re George Kennan, the new <b>US ambassador</b>. Your home is Spaso House.','In your study hangs a carved wooden eagle: a gift from Soviet children in 1945.'], chips:['🏛️ A grand old house','🦅 A gift on the wall'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'The house', lines:['In Moscow, the secret police <b>watch every embassy</b>.','Anyone who works on your house could be told to hide something in it.']},
+  {cls:'cream', fx:'hum', art:E_CASTLE('28%'), kicker:'Moscow, 1952', lines:['You’re George Kennan.','You’re America’s new <b>ambassador</b> to the Soviet Union: its top person in Moscow.','In your study hangs a <b>wooden eagle</b>, a gift from Soviet children in 1945.'], chips:['🦅 A gift on the wall','👂 A city that listens'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_EYE('30%'), kicker:'Your house', lines:['Every wall listens.','In Moscow, the <b>secret police</b> watch every embassy.','Before you arrived, Soviet workers <b>redecorated your whole house</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'Spy word', lines:['A <b>bug</b> is a hidden microphone.','It secretly sends what you say to someone else.']},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'September 1952', lines:['An expert, Joseph Bezjian, moves in as a <b>house guest</b>.','Earlier searches found nothing. Either the house is clean, or the bug is very clever.']},
+  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'Spy word', lines:['A hidden ear.','A <b>bug</b> is a hidden microphone.','It secretly sends <b>what you say</b> to somebody else.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'September 1952', lines:['A house guest.','An expert, Joseph Bezjian, comes to stay as your <b>guest</b>.','Earlier searches found nothing. Either the house is clean, or the bug is <b>very clever</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:Y_BUG('30%'), kicker:'Found', lines:['The signal leads to the eagle. Inside is a tiny device with <b>no battery</b> and no wires.','A radio beam from outside wakes it up. It’s been listening for seven years.']},
+  {cls:'deep', fx:'thud', art:Y_BUG('30%'), kicker:'In the eagle', lines:['Found.','The signal leads to the eagle. Inside is a tiny device, with <b>no battery and no wires</b>.','A radio beam from outside wakes it up. It’s been listening for <b>seven years</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'The inventor', lines:['It was built by Leon Theremin, the Russian who invented a famous electronic instrument, the <b>theremin</b>.','Its design is years ahead of anything in the West.']},
-  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['In 1960, America finally shows the eagle at the <b>United Nations</b>.','British experts studied the device, and built their own version.']},
+  {cls:'cream', fx:'buzz', art:E_STAR('28%'), kicker:'Who made it', lines:['The inventor.','It was made by <b>Leon Theremin</b>, a Russian who invented an electric musical instrument.','Nobody in the West could build anything like it <b>for years</b>.']},
+  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Shown at last.','In 1960, America finally showed the eagle at the <b>United Nations</b>.','British experts studied the device, and <b>built their own</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
@@ -662,7 +662,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
   if(s.lesson){ film.innerHTML=`<div class="wrap hero">
     <div class="art">${E_SCALES('18%')}</div>
     <p class="kicker">What you’ll remember</p>
-    <p class="line hero-t">The bug only woke up when someone spoke, so Kennan searched while he spoke.</p>
+    <p class="line hero-t">Kennan searched while he talked, so the bug had something to send.</p>
     <div class="rule"><span>Your rule</span><b>If you can’t find the problem, test under real conditions.</b></div>
     <div class="vals"><div><span>May 1952</span><b>A gift on the wall</b></div><i>→</i><div><span>September 1952</span><b>The bug found</b></div></div>
   </div>`; return; }

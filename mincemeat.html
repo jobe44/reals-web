@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The plan',pre:'Germany is watching for any sign of where you’ll land.',q:'How do you get fake plans to the Germans?',
-  o:[['radio','Have a double agent send them. Germany trusts him.',0,'Double agent'],['body','Put them on a dead officer, as if his plane crashed at sea.',1,'A dead officer'],['train','Leave them in a briefcase on a train in a neutral country.',-1,'Left on a train']],
-  vs:{radio:'You used a double agent. Montagu used a dead officer.',body:'Same as Montagu: you used a dead officer.',train:'You left a briefcase. Montagu used a dead officer.'},
-  E:{radio:'He’s useful. But Germany knows that a spy can be fed a story.',body:'Nobody told them to look. They think that they got lucky.',train:'Officers do lose things. But top secret plans, on a train? It smells like a trick.'},
-  did:'He and Charles Cholmondeley chose a dead man, and named him “Major William Martin”.',bb:'body', me:'You let your rival find the secret.'},
- {when:'The body',pre:'Everything on him has to pass a close look.',q:'How do you make Major Martin believable?',
-  o:[['papers','Make his ID papers perfect, with fresh stamps.',-1,'Perfect papers'],['famous','Give him a famous family name the Germans can check.',0,'A famous name'],['life','Fill his pockets with the clutter of a normal life.',1,'A whole life']],
-  vs:{papers:'You gave him perfect papers. Montagu gave him a whole life.',famous:'You gave him a famous name. Montagu gave him a whole life.',life:'Same as Montagu: you gave him a whole life.'},
-  E:{papers:'Neat, but a real officer’s pockets are never this tidy.',famous:'Bold, but Germany could check up on him.',life:'Small, messy details make a stranger feel real.'},
-  did:'His pockets held love letters and a photo of “Pam”, a receipt for an engagement ring, and a letter from his bank about an overdraft.',bb:'life', me:'You make a story real with small details.'},
- {when:'Shore',pre:'Where it lands decides who reads the papers first.',q:'Where should the body wash ashore?',
-  o:[['huelva','Near Huelva, a fishing port in Spain.',1,'Huelva, Spain'],['france','On the coast of France, right by the Germans.',-1,'German-held France'],['lisbon','Near Lisbon, in Portugal, a city full of spies.',0,'Off Portugal']],
-  vs:{huelva:'Same as Montagu: you chose Huelva.',france:'You chose France. Montagu chose Huelva.',lisbon:'You chose Portugal. Montagu chose Huelva.'},
-  E:{huelva:'Spain’s neutral. But a German agent there has friends in the right places.',france:'They’d get it fast. But a gift on their own doorstep looks suspicious.',lisbon:'Spies from both sides. Germany may never see the papers.'},
-  did:'On 30 April, a Spanish fisherman found the body off Huelva.',bb:'huelva', me:'You plant your message where it will travel.'}];
-const YRS=['Start','The plan','The body','Shore'];
+ {when:'1943',pre:'You’ve written fake secret plans that point somewhere else. Now they have to reach Germany, and look real.',q:'How do the fake plans reach Germany?',
+  o:[['spy','Send them through a spy who works for you.',0,'Used a spy'],['body','Put them on a dead officer, found at sea.',1,'Used a dead officer'],['train','Leave them in a briefcase, on a train.',-1,'Left them on a train']],
+  vs:{spy:'You used a spy. Montagu used a dead officer.',body:'Same as Montagu: you used a dead officer.',train:'You left them on a train. Montagu used a dead officer.'},
+  E:{spy:'Germany trusts its spies, so it could work. But a spy who suddenly has the best secret of the war looks too lucky.',body:'It’s strange, and a lot could go wrong. But papers on a dead officer look like an accident, not a gift.',train:'It’s easy, and nobody gets hurt. But a briefcase left on a train looks exactly like a trick.'},
+  did:'He and his partner, Charles Cholmondeley, found a man who had just died, and gave him a new name: “Major William Martin”.',bb:'body', me:'You make the secret look like an accident.'},
+ {when:'1943',pre:'Germany’s spies will look at everything he carries. If anything feels wrong, they’ll know that it’s a trick.',q:'What goes in his pockets?',
+  o:[['papers','Perfect papers, with fresh stamps.',-1,'Perfect papers'],['family','Proof of a famous family name.',0,'A famous name'],['life','The little things of a normal life.',1,'A normal life']],
+  vs:{papers:'You gave him perfect papers. Montagu filled his pockets with a normal life.',family:'You gave him a famous name. Montagu filled his pockets with a normal life.',life:'Same as Montagu: you filled his pockets with a normal life.'},
+  E:{papers:'Nothing on them could be wrong. But real papers get old and bent, and new ones look made.',family:'The Germans could check it, and it would hold up. But checking means asking questions, and questions are dangerous.',life:'Every little thing is one more thing to get wrong. But a real man’s pockets are never tidy.'},
+  did:'His pockets held love letters and a photo of “Pam”, a receipt for an engagement ring, and a letter from his bank about money that he owed.',bb:'life', me:'You make a fake feel real with small things.'},
+ {when:'1943',pre:'France is held by Germany. Spain and Portugal are on nobody’s side, but Spain is friendly with Germany.',q:'Where should the body come to land?',
+  o:[['huelva','Spain’s coast, by a fishing town.',1,'Chose Spain'],['france','France’s coast, close to the Germans.',-1,'Chose France'],['lisbon','Portugal’s coast, near a city of spies.',0,'Chose Portugal']],
+  vs:{huelva:'Same as Montagu: you chose Spain.',france:'You chose France. Montagu chose Spain.',lisbon:'You chose Portugal. Montagu chose Spain.'},
+  E:{huelva:'Spain might just hand him back to Britain. But it’s friendly with Germany, so the papers could travel.',france:'The Germans would get it at once. But a gift left right at their door looks like a trick.',lisbon:'News spreads fast in a city of spies. But British spies there might find him first.'},
+  did:'On 30 April, a Spanish fisherman found the body near Huelva. Copies of the papers reached Germany.',bb:'huelva', me:'You let the enemy find it in its own way.'}];
+const YRS=['Start','1943','1943','1943'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Montagu</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1943, the Allies’ next target was <b>painfully obvious</b>.']},
-  {cls:'deep open', lines:['Britain needed Hitler to <b>look the wrong way</b>.']},
+  {cls:'deep open', lines:['Everybody can guess where the Allies <b>attack next</b>.']},
+  {cls:'deep open', lines:['Britain needs Hitler to <b>look the wrong way</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Operation Mincemeat</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_ATTACHE('30%'), lines:['The Briefcase'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_MAP('28%'), kicker:'London, early 1943', lines:['You’re Ewen Montagu, a British <b>naval intelligence</b> officer.','The Allies have won North Africa. Next stop: Sicily, the Italian island just across the sea, and the door into Europe. Anyone with a map can see it.'], chips:['🗺️ An obvious target','🕵️ A team of tricksters'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'The problem', lines:['If Germany guesses right, thousands of your soldiers land <b>into a trap</b>.','You need Germany to look the wrong way. But its spies are good at spotting a trick.']},
+  {cls:'cream', fx:'hum', art:E_MAP('28%'), kicker:'London, 1943', lines:['You’re Ewen Montagu.','You work in Britain’s navy, in a <b>secret team</b> that tricks the enemy.','The Allies have won North Africa. Next, they want <b>Sicily</b>, the Italian island across the sea.'], chips:['🗺️ An obvious target','🕵️ A team of tricksters'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_EYE('30%'), kicker:'The problem', lines:['Too easy to guess.','Anybody with a map can guess Sicily. If Germany waits there, thousands of soldiers walk <b>into a trap</b>.','You need Germany to look somewhere else. But its spies are <b>good at spotting tricks</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'April 1943', lines:['Major Martin is ready to go. But Germany’s spies will <b>search him</b>, item by item.','One wrong detail, and the whole plan is dead.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Major William Martin', lines:['He has to be real.','The fake plans go in a case <b>chained to his body</b>.','Germany’s spies will search everything he carries. One wrong detail, and <b>the trick is over</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:N_TICKET('30%'), kicker:'Spy word', lines:['<b>Pocket litter</b> is the everyday stuff in a spy’s pockets: tickets, letters, receipts.','It makes a fake person feel real.']},
-  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'The drop', lines:['A submarine will slip the body into the sea at night. The current will carry it <b>ashore</b>.','But whose shore? Spain and Portugal are neutral. France is held by Germany.']},
+  {cls:'cream', fx:'buzz', art:N_TICKET('28%'), kicker:'Spy word', lines:['Real-life clutter.','<b>Pocket litter</b> is the everyday stuff in a spy’s pockets: tickets, letters, receipts.','It makes a <b>fake person feel real</b>.']},
+  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'The drop', lines:['Into the sea.','A <b>submarine</b> will put the body in the sea at night. The water will carry it to land.','Somebody will find him. And <b>who finds him</b> matters most.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:D_CASE('30%'), kicker:'Berlin', lines:['The papers reach Hitler. The real attack, they say, is on <b>Greece</b>. Sicily is just a fake target.','Germany sends tanks and troops to Greece.']},
-  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['July 1943: the Allies land in Sicily. In 1998, Britain confirms Major Martin’s <b>real name</b>.','He was Glyndwr Michael, a homeless Welshman who died alone in London.']},
+  {cls:'deep', fx:'thud', art:D_CASE('30%'), kicker:'Berlin', lines:['Hitler believes it.','The papers say that the real attack is on <b>Greece</b>. Sicily is only a trick.','Germany sends troops <b>to Greece</b>.']},
+  {cls:'green', art:E_FLAG('30%'), kicker:'The real story', lines:['His real name.','In July 1943, the Allies <b>land in Sicily</b>.','In 1998, Britain named the dead man: <b>Glyndwr Michael</b>, a homeless Welshman who died alone in London.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
