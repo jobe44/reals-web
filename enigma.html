@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The sub',pre:'It’s right in front of you, and its crew is jumping into the sea. You’re racing towards it, ready to crash into it.',q:'What do you do?',
-  o:[['ram','Hit it, before it can dive again.',0,'Hit it'],['take','Stop, and try to get on board.',1,'Tried to board it'],['away','Turn away. It could blow up.',-1,'Turned away']],
-  vs:{ram:'You hit it. The captain tried to board it.',take:'Same as the captain: you tried to board it.',away:'You turned away. The captain tried to board it.'},
-  E:{ram:'One less submarine. And everything inside it goes down too.',take:'It’s a big risk. But think of what may be inside.',away:'You’d be safe. You’d also never get this chance again.'},
-  did:'He stopped just in time. In 1914, the Russians had found secret German codebooks on a captured ship. He wanted the same.',bb:'take', me:'You see a chance where others see a target.'},
- {when:'The crew',pre:'Dozens of German sailors are in the freezing water. Your men are about to row over to their submarine.',q:'What do you do with the Germans?',
-  o:[['later','Leave them there until you’ve searched it.',-1,'Left them there'],['deck','Pull them out, and guard them on deck.',0,'Kept them on deck'],['below','Pull them out, and rush them downstairs.',1,'Rushed them downstairs']],
-  vs:{later:'You left them there. The captain’s ships rushed them downstairs.',deck:'You kept them on deck. The captain’s ships rushed them downstairs.',below:'Same as the captain’s ships: you rushed them downstairs.'},
-  E:{later:'They’d freeze to death. You don’t do that, even to an enemy.',deck:'They’re safe. They’re also watching everything you do.',below:'They’re safe, and they can’t see what you’re up to.'},
-  did:'The Germans were sure that their submarine had sunk. Nobody told them anything else.',bb:'below', me:'You save them, and your secret.'},
- {when:'The news',pre:'You start to tow the submarine home. The next morning, it sinks. But you’ve got everything that was inside.',q:'Who gets to hear about it?',
-  o:[['part','Everyone. Just don’t say what you found inside.',-1,'Told half of it'],['allies','America’s president, and nobody else.',0,'Told a friend'],['none','Nobody. Not even your friends.',1,'Told nobody']],
-  vs:{part:'You told half of it. The British told nobody.',allies:'You told a friend. The British told nobody.',none:'Same as the British: you told nobody.'},
-  E:{part:'It sounds careful. But the Germans know what was inside.',allies:'He’s a friend. But every extra person is an extra risk.',none:'If the Germans don’t know, they won’t change their codes.'},
-  did:'Everyone who’d been there had to promise to stay silent. Even America’s president wasn’t told for months.',bb:'none', me:'You don’t show off a win you still need.'}];
-const YRS=['Start','The sub','The crew','The news'];
+ {when:'May 1941',pre:'Its crew is jumping into the sea. You’re racing toward it, close enough to crash into it.',q:'What do you do with the submarine?',
+  o:[['hit','Hit it, before it can dive again.',0,'Hit it'],['board','Stop, and try to get on board.',1,'Stopped to board'],['away','Turn away, in case it blows up.',-1,'Turned away']],
+  vs:{hit:'You hit it. Baker-Cresswell stopped to board it.',board:'Same as Baker-Cresswell: you stopped to board it.',away:'You turned away. Baker-Cresswell stopped to board it.'},
+  E:{hit:'It can’t escape. But anything useful inside sinks with it.',board:'It could dive, or blow up, with your men on it. But what’s inside might be priceless.',away:'Your ship stays safe. But it might get away, and you learn nothing.'},
+  did:'He stopped just in time. He remembered that in 1914, the Russians had found German codebooks on a captured ship.',bb:'board', me:'You stop to grab the prize, not just the win.'},
+ {when:'May 1941',pre:'Dozens of German sailors are in the freezing water. Your men are about to row across to their submarine.',q:'What do you do with the German sailors?',
+  o:[['leave','Leave them until you’ve searched it.',-1,'Left them'],['deck','Pull them out, and keep them on deck.',0,'Kept them on deck'],['below','Pull them out, and rush them below.',1,'Rushed them below']],
+  vs:{leave:'You left them. Baker-Cresswell rushed them below.',deck:'You kept them on deck. Baker-Cresswell rushed them below.',below:'Same as Baker-Cresswell: you rushed them below.'},
+  E:{leave:'Your men can search in peace. But men in freezing water die fast.',deck:'They’re safe, and easy to watch. But from the deck, they’d see your men on their submarine.',below:'They might feel badly treated. But they won’t see what happens to their submarine.'},
+  did:'They were taken below, and never saw the boarding. The Germans were sure that their submarine had sunk.',bb:'below', me:'You hide what you’re doing from the people who’d tell.'},
+ {when:'May 1941',pre:'You tow the submarine home, but the next morning it sinks. Still, you have everything that was inside.',q:'Who gets to hear about it?',
+  o:[['nobody','Nobody. Not even your friends.',1,'Nobody'],['everybody','Everybody, without saying what you found.',-1,'Everybody'],['president','Only America’s president.',0,'The president']],
+  vs:{nobody:'Same as Baker-Cresswell: you told nobody.',everybody:'You told everybody. Baker-Cresswell told nobody.',president:'You told the president. Baker-Cresswell told nobody.'},
+  E:{nobody:'Your crew deserve praise, and they won’t get it. But if Germany never knows, it never changes its codes.',everybody:'It’s great news for a tired country. But Germany would wonder what you found.',president:'He’s a friend. But every person who knows is one more who could talk.'},
+  did:'Everyone who was there had to promise to stay silent. Even America’s president wasn’t told for months.',bb:'nobody', me:'You keep a big win quiet, so it keeps working.'}];
+const YRS=['Start','May 1941','May 1941','May 1941'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the captain</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1941, German submarines were <b>sinking ship after ship</b>.']},
-  {cls:'deep open', lines:['Britain couldn’t read <b>their secret messages</b>.']},
-  {cls:'deep open', lines:['This is the story of one day in <b>the Atlantic</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['German submarines are sinking <b>ship after ship</b>.']},
+  {cls:'deep open', lines:['Britain can’t read their <b>secret messages</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>one day at sea</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_TYPE('30%'), lines:['The Strange Typewriter'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_LINER('28%'), kicker:'The Atlantic, 9 May 1941', lines:['You’re <b>Joe Baker-Cresswell</b>. Your ship, HMS Bulldog, protects a group of ships crossing the ocean.','A German submarine, U‑110, has just <b>attacked them</b>.'], chips:['⚓ Ship’s captain','🌊 Protecting the others'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'It comes up', lines:['Your ships drop bombs that explode <b>deep under the water</b>.','And then, suddenly, there it is. The submarine <b>comes up</b>, right in front of you.']},
+  {cls:'cream', fx:'hum', art:H_LINER('28%'), kicker:'The Atlantic, 1941', lines:['You’re Joe Baker-Cresswell.','You command <b>HMS Bulldog</b>, a British warship that guards ships crossing the ocean.','A German submarine, <b>U‑110</b>, has just attacked them.'], chips:['⚓ A British warship','🌊 The Atlantic'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_WAVE('30%'), kicker:'It comes up', lines:['Up from the deep.','Your ships drop bombs that explode <b>deep under the water</b>.','Then the submarine comes up, <b>right in front of you</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:S_LIFEBOAT('30%'), kicker:'A small boat', lines:['You send David Balme, who’s <b>20</b>, with a small team.','They’ll have to climb down inside. There could be a bomb, or a German <b>with a gun</b>.']},
+  {cls:'cream', fx:'buzz', art:S_LIFEBOAT('28%'), kicker:'A small boat', lines:['Going across.','You send <b>David Balme</b>, 20, with a small team in a rowing boat.','Inside, there could be <b>a bomb</b>, or a German with a gun.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'Down the ladder', lines:['Balme goes down. There’s <b>nobody there</b>. The Germans left in a hurry, and the bombs that should have sunk it never went off.','Then one of his men finds a <b>strange typewriter</b>. You press one letter, and a different one lights up.']},
+  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'Down the ladder', lines:['Empty.','Balme climbs down. Nobody’s there, and the bombs meant to sink it <b>never went off</b>.','His men find codebooks, and a strange <b>typewriter</b>: press one letter, and a different one lights up.']},
+  {cls:'cream', fx:'buzz', art:W_GEARS('28%'), kicker:'Spy word', lines:['Germany’s code machine.','The <b>Enigma</b> turned messages into nonsense, and changed the code with every letter.','To read them, you need the machine, and <b>that day’s settings</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:W_GEARS('30%'), kicker:'Spy word', lines:['The <b>Enigma</b> was Germany’s code machine. It turned messages into nonsense, and changed the code with every letter.','To read them, you needed the machine, and the <b>secret settings</b> for that day.']},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Bletchley Park', lines:['Now Britain’s codebreakers have a machine, and books with settings that work <b>until the end of June</b>.','They can read German navy messages, and steer ships <b>away from danger</b>.']},
-  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['The king called it the most important single event in <b>the whole war at sea</b>. The full story stayed secret for decades.','Fifteen of the submarine’s crew died that day, and its captain was one of them. Germany went on trusting Enigma <b>until the war was over</b>.']},
+  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Bletchley Park', lines:['Reading the enemy.','Britain’s codebreakers now have a machine, and settings that work <b>until the end of June</b>.','They read German navy messages, and steer ships <b>away from danger</b>.']},
+  {cls:'green', art:E_CROWN('30%'), kicker:'The real story', lines:['A secret for decades.','The king called it the most important single event of the war at sea. It stayed <b>secret for decades</b>.','Fifteen of the crew died that day, the captain too. Germany <b>trusted Enigma</b> until the end.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

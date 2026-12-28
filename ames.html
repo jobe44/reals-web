@@ -141,10 +141,10 @@ const CALLS=[
   vs:{most:'You checked who knew most. The team checked who worried them most.',worry:'Same as the team: you checked who worried you most.',all:'You checked everybody. The team checked who worried them most.'},
   E:{most:'It makes sense. But many people knew a lot, and most of them are loyal.',worry:'It feels unfair to suspect a friend. But your team knows these people well.',all:'It’s fair. But 190 checks take years, and helpers are being caught now.'},
   did:'Each of them wrote a list of names, and they added the lists up. One name came out on top: Rick Ames.',bb:'worry', me:'You trust what people who know them notice.'},
- {when:'1992',pre:'A rich family, two clean tests: he has an answer for everything. You have a strong feeling, and no proof.',q:'How do you find proof?',
-  o:[['dates','Write down where he was, day by day, for years.',1,'Wrote down the dates'],['family','Check if his wife’s family is really rich.',-1,'Checked the family'],['fbi','Have him followed, from now on.',0,'Had him followed']],
-  vs:{dates:'Same as Grimes: you wrote down where he was, day by day.',family:'You checked the family. Grimes wrote down where he was, day by day.',fbi:'You had him followed. Grimes wrote down where he was, day by day.'},
-  E:{dates:'It’s slow, boring work. But dates don’t lie, even when people do.',family:'If they aren’t rich, his story falls apart. But that’s hard to check from far away, and it may look fine.',fbi:'Watching him could catch him in the act. But he’s careful, and it could take years.'},
+ {when:'1992',pre:'His job includes meeting Soviet officials. A rich family, two clean tests: he has an answer for everything. You have no proof.',q:'How do you find proof?',
+  o:[['dates','Make a timeline of his past meetings.',1,'Made a timeline'],['family','Check if his wife’s family is really rich.',-1,'Checked the family'],['fbi','Have him followed, from now on.',0,'Had him followed']],
+  vs:{dates:'Same as Grimes: you made a timeline of his meetings.',family:'You checked the family. Grimes made a timeline of his meetings.',fbi:'You had him followed. Grimes made a timeline of his meetings.'},
+  E:{dates:'It’s slow, boring work. But the dates already exist, and dates don’t lie, even when people do.',family:'If they aren’t rich, his story falls apart. But that’s hard to check from far away, and it may look fine.',fbi:'It could catch him in the act. But he’s careful, and he may not slip while he’s being watched.'},
   did:'Then she put his bank records next to it. He met a Soviet official, and soon after, he paid in a lot of cash. It happened three times.',bb:'dates', me:'You line up the facts, not the excuses.'}];
 const YRS=['Start','1986','1991','1992'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The clothes',pre:'You’re all Norwegian. So are the people in the town next to the factory.',q:'What do you wear for the attack?',
-  o:[['ski','Normal ski clothes, like the locals.',0,'Ski clothes'],['german','German uniforms, to fool the guards.',-1,'German uniforms'],['brit','British uniforms.',1,'British uniforms']],
-  vs:{ski:'You wore ski clothes. Rønneberg’s team wore British uniforms.',german:'You wore German uniforms. Rønneberg’s team wore British uniforms.',brit:'Same as Rønneberg’s team: you wore British uniforms.'},
-  E:{ski:'You’d blend in. Then the Germans would blame the town.',german:'It could get you in. Then who gets blamed, if not the locals?',brit:'If it looks like the British army, the town may be safe.'},
-  did:'They wore British uniforms under their white snowsuits. They left a British gun behind too, so that the Germans would find it.',bb:'brit', me:'You think about who pays for it later.'},
- {when:'The way in',pre:'There’s one narrow bridge, with guards on it. All around, there are mines, and a deep, icy valley.',q:'How do you get to the factory?',
-  o:[['bridge','Over the bridge, before the guards can call for help.',0,'Over the bridge'],['work','In with the workers, in the morning.',-1,'With the workers'],['valley','Down into the valley, and up the other side.',1,'Through the valley']],
-  vs:{bridge:'You took the bridge. Rønneberg’s team took the valley.',work:'You went in with the workers. Rønneberg’s team took the valley.',valley:'Same as Rønneberg’s team: you took the valley.'},
-  E:{bridge:'It’s the quickest way. But one shot, and every soldier in the area wakes up.',work:'Nobody would look twice. But then you’d be setting off a bomb with the workers all around you.',valley:'You could fall, or freeze. But it’s so hard that the Germans hardly watch it.'},
-  did:'They voted. They climbed down, crossed the ice on the river, and climbed up to an old railway line. Hardly anyone was guarding it.',bb:'valley', me:'You take the road nobody’s watching.'},
- {when:'The glasses',pre:'Your match is ready. Then the night watchman stops you. He can’t find his glasses. In wartime, it’s very hard to get new ones.',q:'What do you do?',
-  o:[['light','Light it. There’s no time for glasses.',0,'Lit it'],['look','Help him look for them.',1,'Helped him look'],['own','Leave him to look on his own, and go.',-1,'Left him there']],
-  vs:{light:'You lit it. Rønneberg helped him look.',look:'Same as Rønneberg: you helped him look.',own:'You left him there. Rønneberg helped him look.'},
-  E:{light:'It’s what most people would do. But he’s on your side, and it’d take a moment.',look:'A few seconds for you. A big thing for him.',own:'He’d still be looking when it blows up.'},
-  did:'He found them, gave them to the watchman, and only then lit the fuse.',bb:'look', me:'You stay kind, even in a hurry.'}];
-const YRS=['Start','The clothes','The way in','The glasses'];
+ {when:'February 1943',pre:'You’re all Norwegian, like the people in the town by the factory. If anything goes wrong, the Germans will want somebody to blame.',q:'What do you wear for the attack?',
+  o:[['ski','Ski clothes, like the people from the town.',0,'Ski clothes'],['german','German uniforms, to fool the guards.',-1,'German uniforms'],['british','British uniforms, under white snowsuits.',1,'British uniforms']],
+  vs:{ski:'You wore ski clothes. Rønneberg’s team wore British uniforms.',german:'You wore German uniforms. Rønneberg’s team wore British uniforms.',british:'Same as Rønneberg’s team: you wore British uniforms.'},
+  E:{ski:'You’d blend in. But then the town looks guilty.',german:'The guards might let you get close. But soldiers caught in enemy uniforms can be shot as spies.',british:'The guards will know at once that you’re the enemy. But it shows that soldiers did it, not the town.'},
+  did:'They wore British uniforms under white snowsuits, and left a British gun behind for the Germans to find.',bb:'british', me:'You protect the people who can’t protect themselves.'},
+ {when:'February 1943',pre:'There’s one narrow bridge, with guards on it. All around are mines, and a deep, icy valley.',q:'How do you get to the factory?',
+  o:[['valley','Down into the valley, and up the other side.',1,'Through the valley'],['bridge','Over the bridge, before the guards can call for help.',0,'Over the bridge'],['workers','In with the workers, in the morning.',-1,'With the workers']],
+  vs:{valley:'Same as Rønneberg’s team: you went through the valley.',bridge:'You went over the bridge. Rønneberg’s team went through the valley.',workers:'You went in with the workers. Rønneberg’s team went through the valley.'},
+  E:{valley:'It’s a brutal climb in the dark and the ice. But nobody guards a way that looks impossible.',bridge:'It’s quick. But one shot, and the whole factory wakes up.',workers:'You’d walk in calmly. But the guards check passes, and nine strangers stand out.'},
+  did:'They voted. They climbed down, crossed the frozen river, and climbed up to an old railway line. Almost nobody was guarding it.',bb:'valley', me:'You take the hard way that nobody is watching.'},
+ {when:'February 1943',pre:'Your match is ready. Then the watchman says that he can’t find his glasses. In wartime, new ones are very hard to get.',q:'What do you do about the glasses?',
+  o:[['light','Light it. There’s no time for glasses.',0,'Lit it'],['help','Help him find them, then light it.',1,'Helped him'],['alone','Tell him to look alone, and go.',-1,'Left him to look']],
+  vs:{light:'You lit it. Rønneberg found the glasses first.',help:'Same as Rønneberg: you found the glasses first.',alone:'You left him to look. Rønneberg found the glasses first.'},
+  E:{light:'It’s safest for your team. But a man who can’t see can’t get out fast.',help:'Every second inside is dangerous. But it takes only a moment.',alone:'He isn’t your job. But leaving him near the explosives could get him hurt.'},
+  did:'Rønneberg found them, gave them to the watchman, and only then lit the fuse.',bb:'help', me:'You stay calm enough to be decent.'}];
+const YRS=['Start','Feb 1943','Feb 1943','Feb 1943'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Rønneberg</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1943, Hitler’s scientists needed something made in <b>one factory</b>.']},
-  {cls:'deep open', lines:['It stood on a cliff in Norway, deep in the snow, with <b>guards all around</b>.']},
+  {cls:'deep open', lines:['Hitler’s scientists need something from <b>one factory</b>.']},
+  {cls:'deep open', lines:['It sits on a cliff in Norway, <b>full of guards</b>.']},
   {cls:'deep open', lines:['This is the story of <b>nine men on skis</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_PLANT('30%'), lines:['The Factory in the Snow'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_FLAG('28%'), kicker:'Britain, winter 1942', lines:['You’re <b>Joachim Rønneberg</b>, 23. The Germans have taken your country, so you’ve trained as a soldier in Britain.','A factory at home, called Vemork, makes “heavy water”. The Germans want it badly. Nobody will tell you <b>why</b>.'], chips:['🇳🇴 From Norway','🎿 Team leader'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_BOLT('30%'), kicker:'The last team', lines:['British soldiers have already tried. Their gliders crashed, and the Germans <b>shot the survivors</b>.','Now there are more guards, more lights and more mines. And it’s <b>your turn</b>.']},
+  {cls:'cream', fx:'hum', art:E_FLAG('28%'), kicker:'Britain, 1942', lines:['You’re Joachim Rønneberg.','You’re 23. Germany has taken your country, Norway, so you’ve trained as a <b>soldier in Britain</b>.','A factory at home, <b>Vemork</b>, makes “heavy water”. Germany wants it badly.'], chips:['🇳🇴 From Norway','⛷️ A soldier on skis'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_BOLT('30%'), kicker:'The last team', lines:['They didn’t come back.','British soldiers tried first. Their gliders crashed, and the Germans <b>killed the survivors</b>.','Now there are more guards, more lights and more mines. <b>It’s your turn.</b>']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_MOUNTAIN('30%'), kicker:'February 1943', lines:['You jump out of a plane at night, and land in the snow. Then a <b>storm</b> hits, and it lasts for days.','You find four Norwegians who’ve been hiding up here <b>since October</b>. Now you can go.']},
+  {cls:'cream', fx:'buzz', art:E_CHAIN('28%'), kicker:'Spy word', lines:['Punishing the innocent.','A <b>reprisal</b> is when ordinary people are punished for what somebody else did.','That’s why <b>what you wear</b> matters.']},
+  {cls:'cream', fx:'buzz', art:E_MOUNTAIN('28%'), kicker:'Into the snow', lines:['Waiting.','You jump at night, and land in the snow. A storm hits, and <b>lasts for days</b>.','You meet four Norwegians hiding up here since October. <b>Now you go.</b>']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'Around midnight', lines:['Two of you crawl in through a <b>tunnel for cables</b>. There’s only one man inside, a Norwegian watchman.','You set the explosives. The fuses should take two minutes. You cut them down to <b>30 seconds</b>.']},
+  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'Around midnight', lines:['Inside.','Two of you crawl in through a <b>cable tunnel</b>. Inside is one man: a Norwegian <b>night watchman</b>.','You set the explosives, and cut the fuses from two minutes to <b>30 seconds</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:S_ICEAXE('30%'), kicker:'The way home', lines:['The bang is so small that the guards hardly notice. About <b>500 kilos</b> of heavy water run down the drain.','Around 3,000 soldiers go looking for you. Five of you ski about 400 kilometres, all the way to <b>Sweden</b>.']},
-  {cls:'deep', fx:'thud', art:E_CHAIN('30%'), kicker:'Spy word', lines:['A <b>reprisal</b> is when ordinary people are punished for what somebody else did.','The Germans were going to shoot ten people from the town. Then a German general said it was the work of British soldiers, and <b>let them go</b>.']},
-  {cls:'green', art:E_MOUNTAIN('30%'), kicker:'The real story', lines:['Nobody on the team was caught, and <b>nobody was killed</b>.','Heavy water could help to make an <b>atomic bomb</b>. The factory was working again within months, and historians still argue about how close Germany was. But it never built one.']},
+  {cls:'deep', fx:'thud', art:S_ICEAXE('30%'), kicker:'The way home', lines:['Gone.','The bang is small. But about <b>500 kilos</b> of heavy water runs down the drain.','About 3,000 soldiers hunt you. Five of you ski about <b>400 kilometres</b>, to Sweden.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Nobody caught.','Nobody on the team was caught or killed. A German general blamed British soldiers, and <b>spared the town</b>.','Heavy water could help to make an atomic bomb. Germany <b>never built one</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

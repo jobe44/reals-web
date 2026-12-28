@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The field',pre:'You’re in a dark field, with a bag of money. The Germans think you’re theirs. The British police want you for your old robberies.',q:'You’ve just landed. What’s your first move?',
-  o:[['hide','Take the money, and disappear.',-1,'Disappeared'],['police','Call the police, and tell them everything.',1,'Called the police'],['friend','Lie low with an old friend, and think.',0,'Went to a friend']],
-  vs:{hide:'You disappeared. Chapman went to the police.',police:'Same as Chapman: you went to the police.',friend:'You went to a friend. Chapman went to the police.'},
-  E:{hide:'Now both sides are looking for you.',police:'It’s scary. But if they catch you first, who’ll believe you?',friend:'Every hour you wait, you look more like a real German spy.'},
-  did:'He gave himself up soon after he landed, and offered to work for MI5, Britain’s spy catchers.',bb:'police', me:'You tell the truth before you’re caught.'},
- {when:'The bang',pre:'The Germans are waiting to hear from you. You’ve got the bomb, and you know the way in.',q:'What do you do about the factory?',
-  o:[['fail','Tell Germany that the guards nearly caught you.',-1,'Said you’d failed'],['paint','Don’t touch it. Make it look wrecked from the sky.',1,'Faked the damage'],['small','Blow up one small part of it, for real.',0,'Blew up a part']],
-  vs:{fail:'You said you’d failed. Chapman and MI5 faked the damage.',paint:'Same as Chapman and MI5: you faked the damage.',small:'You blew up a part. Chapman and MI5 faked the damage.'},
-  E:{fail:'It’s easy. But if you’re no use to Germany, you’re no use to Britain.',paint:'They’ll send a plane to check. Let their own photos do the lying for you.',small:'It’d look real, because it is. It’d also hurt the planes that Britain needs.'},
-  did:'One night in January 1943, they covered it with painted sheets and scattered rubble. A newspaper even printed a fake story about a factory explosion.',bb:'paint', me:'You show them, you don’t just tell them.'},
- {when:'The aim',pre:'The Germans are aiming at the middle of London. Most of the bombs fall short, in the south-east. Whatever you say, bombs will still fall on someone.',q:'What do you report back?',
-  o:[['late','The truth, but always a few days late.',-1,'The truth, but late'],['none','That you couldn’t find out.',0,'Said nothing'],['far','That they’re going too far.',1,'Said too far']],
-  vs:{late:'You told the truth, late. Chapman said they’re going too far.',none:'You said nothing. Chapman said they’re going too far.',far:'Same as Chapman: you said they’re going too far.'},
-  E:{late:'It feels safe, and they’d trust you. But their aim would still get better.',none:'It keeps your hands clean. But they’ll just ask another spy.',far:'They’ll aim even shorter. More bombs miss the crowded middle.'},
-  did:'With MI5, he reported lots of hits in the north and west, and only a few in the south and east.',bb:'far', me:'You think about what they’ll do next.'}];
-const YRS=['Start','The field','The bang','The aim'];
+ {when:'1942',pre:'Nobody in England knows that you’ve landed. What you do in the next few hours decides which side you’re on.',q:'What’s your first move?',
+  o:[['money','Take the money, and disappear.',-1,'Disappeared'],['police','Call the police, and tell them everything.',1,'Called the police'],['friend','Hide at an old friend’s, and think.',0,'Hid at a friend’s']],
+  vs:{money:'You disappeared. Chapman gave himself up.',police:'Same as Chapman: you gave yourself up.',friend:'You hid at a friend’s. Chapman gave himself up.'},
+  E:{money:'You’re free and rich, for now. But both countries would hunt you.',police:'They want you for old robberies. But you’d be handing Britain a German spy who works for it.',friend:'It buys time. But every day that you hide makes your story harder to believe.'},
+  did:'He gave himself up soon after he landed, and offered to work for MI5, Britain’s spy catchers.',bb:'police', me:'You pick your side before somebody picks it for you.'},
+ {when:'1943',pre:'Germany expects the factory to be destroyed, and it will check. Britain can’t lose a factory that builds planes.',q:'What do you do about the factory?',
+  o:[['guards','Say that the guards nearly caught you.',-1,'Made an excuse'],['small','Blow up one small part, for real.',0,'Blew up a small part'],['fake','Make it look wrecked, from the sky.',1,'Faked the damage']],
+  vs:{guards:'You made an excuse. MI5 faked the damage.',small:'You blew up a small part. MI5 faked the damage.',fake:'Same as MI5: you faked the damage.'},
+  E:{guards:'Nothing gets hurt. But Germany paid you for a bang, and a spy with excuses is soon dropped.',small:'Germany would see real damage. But it’s still real damage, to planes Britain needs.',fake:'It’s a lot of work, and it has to fool cameras. But nothing real is lost.'},
+  did:'One night in January 1943, they covered it with painted sheets and broken bricks. A newspaper even printed a story about an explosion.',bb:'fake', me:'You let them see it, not just hear it.'},
+ {when:'1944',pre:'They aim at the middle of London, but most bombs fall short, in the south-east. Whatever you say, bombs still fall on somebody.',q:'What do you report back?',
+  o:[['north','That they’re landing too far north.',1,'Too far north'],['dunno','That you couldn’t find out where.',0,'Couldn’t find out'],['late','The truth, but always a few days late.',-1,'The truth, late']],
+  vs:{north:'Same as Chapman: you said they were landing too far north.',dunno:'You said you couldn’t find out. Chapman said they were landing too far north.',late:'You told the truth, late. Chapman said they were landing too far north.'},
+  E:{north:'It’s a terrible choice, because bombs still fall. But if they aim shorter, more land outside the crowded middle.',dunno:'It’s safe for you. But they’d send somebody else, who might tell the truth.',late:'Old news is less useful. But it still teaches them how to aim.'},
+  did:'With MI5, he reported lots of hits in the north and west of London, and only a few in the south and east.',bb:'north', me:'You use their trust to move the danger.'}];
+const YRS=['Start','1942','1943','1944'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Chapman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1942, Germany sent a new spy to Britain: a <b>British criminal</b>.']},
-  {cls:'deep open', lines:['His job was to blow up a factory. He had <b>other ideas</b>.']},
+  {cls:'deep open', lines:['Germany sends a <b>British safecracker</b> to spy on Britain.']},
+  {cls:'deep open', lines:['His job is to <b>blow up a factory</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Eddie Chapman</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_SAFE('30%'), lines:['Agent Zigzag'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:F_PLANE('28%'), kicker:'December 1942', lines:['You’re <b>Eddie Chapman</b>, and you break into safes. You were in prison on the island of Jersey when the Germans took it over.','You offered to spy for them. They trained you, and tonight they drop you over England. Your job: blow up a <b>plane factory</b>.'], chips:['🔓 Safe-breaker','🪂 German spy, for now'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:F_PLANE('28%'), kicker:'Over England, 1942', lines:['You’re Eddie Chapman.','You <b>break into safes</b>. When Germany took the island of Jersey, you were in its prison.','You offered to spy for Germany. Now it drops you over England, to <b>blow up a plane factory</b>.'], chips:['🔓 A safecracker','🪂 Dropped at night'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_MOUNTAIN('30%'), kicker:'Landed', lines:['A dark field.','You’re alone in a field, with a bag of <b>German money</b>.','Germany thinks you’re its spy. Britain’s police want you for <b>old robberies</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_SHIELD('30%'), kicker:'MI5', lines:['They question you, and they decide to <b>use you</b>. They call you Agent Zigzag.','But Germany’s waiting for a big bang. And Britain needs that factory. It makes <b>planes</b>.']},
+  {cls:'deep', fx:'thud', art:E_SHIELD('30%'), kicker:'MI5', lines:['Agent Zigzag.','MI5 questions you for days, and decides to use you. Your code name: <b>Agent Zigzag</b>.','But Germany is waiting to hear about <b>the factory</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:S_HEADSET('30%'), kicker:'Spy word', lines:['A <b>handler</b> is the person who looks after a spy, and tells them what to do.','You’ve got two: Ronnie Reed in London, and Stephan von Gröning <b>in Germany</b>.']},
-  {cls:'deep', fx:'thud', art:Y_PASSPORT('30%'), kicker:'Back to the Germans', lines:['In 1943, you go back to them. They think you’re a <b>hero</b>.','They pay you a lot, and give you the <b>Iron Cross</b>, a German medal for bravery.']},
-  {cls:'cream', fx:'buzz', art:E_STORM('28%'), kicker:'June 1944', lines:['They drop you over England <b>again</b>.','This time, they’re firing flying bombs at <b>London</b>. They want you to tell them how good their aim is.']},
+  {cls:'cream', fx:'buzz', art:S_HEADSET('28%'), kicker:'Spy word', lines:['Two bosses.','A <b>handler</b> is the person who looks after a spy, and tells them what to do.','You now have two: one in London, and <b>one in Germany</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_PASSPORT('28%'), kicker:'Back to Germany', lines:['A German hero.','In 1943, you go back to the Germans. They think that you’re a <b>hero</b>.','They pay you a lot, and give you the <b>Iron Cross</b>, a German medal.']},
+  {cls:'deep', fx:'thud', art:E_STORM('30%'), kicker:'June 1944', lines:['Flying bombs.','Germany is firing <b>flying bombs</b> at London. It drops you over England again.','Your job: tell them <b>where their bombs land</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:M_CARDS('30%'), kicker:'November 1944', lines:['MI5 lets you go. It doesn’t like <b>your old friends</b>, and you never could stay away from them.','But it pays you, and nobody comes after you for the <b>old robberies</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Historians still argue about how much the bomb trick helped. The factory trick worked <b>perfectly</b>.','And the German medal? He gave it to Ronnie Reed, <b>his MI5 handler</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['His medal.','Historians still argue about how much the bomb trick helped. The factory trick <b>worked perfectly</b>.','And the Iron Cross? He gave it to his <b>British handler</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

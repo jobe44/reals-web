@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The stranger',pre:'He’s back, with another note. It has a few real-looking details about Soviet planes. Your bosses in America have already said no.',q:'What do you do about him?',
-  o:[['alone','Meet him tonight. Tell your bosses later.',-1,'Met him in secret'],['drop','Drop it. Your bosses have decided.',0,'Dropped it'],['push','Send them his note, and push for a yes.',1,'Pushed for a yes']],
-  vs:{alone:'You met him in secret. The Moscow team pushed for a yes.',drop:'You dropped it. The Moscow team pushed for a yes.',push:'Same as the Moscow team: you pushed for a yes.'},
-  E:{alone:'If it’s a trap, you’re in it, and nobody knows where you are.',drop:'You may be safe. You may also be losing the best spy you’ll ever meet.',push:'New facts are a good reason to ask again.'},
-  did:'Gus Hathaway, who ran the Moscow team, talked his nervous bosses into it.',bb:'push', me:'You ask again when you’ve got something new.'},
- {when:'The test',pre:'Now you can call him. But you still don’t know if he’s real. The KGB could be sitting right next to him.',q:'How do you check that he’s real?',
-  o:[['secret','Ask him for one really big secret.',-1,'Asked for a secret'],['ask','Hide a list of questions for him to answer.',1,'Sent questions'],['meet','Meet him, and talk for an hour.',0,'Met him']],
-  vs:{secret:'You asked for one big secret. The CIA sent him questions first.',ask:'Same as the CIA: you sent him questions first.',meet:'You met him. The CIA sent him questions first.'},
-  E:{secret:'The KGB might give up one real secret, just to catch you.',ask:'It’s slow. But lots of small answers are much harder to fake than one big one.',meet:'You’d learn a lot. But a good liar is good face to face, and it could be a trap.'},
-  did:'In August 1978, they hid a package for him near his home. It had questions in it, and a way to write back in secret.',bb:'ask', me:'You test the facts, not the face.'},
- {when:'The request',pre:'He’s giving you amazing secrets. Now he wants something for his teenage son: Western rock music. In Moscow, you can only get it illegally.',q:'What do you say about the music?',
-  o:[['how','“Maybe. How would you explain it?”',1,'Asked first'],['no','“Sorry, no. We need to keep you safe.”',0,'Said no'],['cash','“Here’s some money. Buy it yourself.”',-1,'Gave him money']],
-  vs:{how:'Same as the CIA: you asked him about it first.',no:'You said no. The CIA asked him about it first.',cash:'You gave him money. The CIA asked him about it first.'},
-  E:{how:'It could sound cold. But he knows his city better than you do.',no:'It’s careful. But he’s risking his life, and it’s the one thing his son wants.',cash:'It’s easy for you. But then he’s the one on the street, buying from strangers.'},
-  did:'He said that lots of people bought it on the black market. So they sent him seven cassettes.',bb:'how', me:'You ask before you say no.'}];
-const YRS=['Start','The stranger','The test','The request'];
+ {when:'1978',pre:'He’s back, with a note full of real-looking details about Soviet planes. Your bosses in America have already said no.',q:'What do you do about him?',
+  o:[['meet','Meet him tonight, and tell your bosses later.',-1,'Met him'],['drop','Drop it. Your bosses have decided.',0,'Dropped it'],['push','Send them his note, and push for a yes.',1,'Pushed for a yes']],
+  vs:{meet:'You met him. Hathaway pushed his bosses for a yes.',drop:'You dropped it. Hathaway pushed his bosses for a yes.',push:'Same as Hathaway: you pushed your bosses for a yes.'},
+  E:{meet:'You’d find out fast. But if it’s a trap, your officer is caught, and your bosses never agreed.',drop:'It’s safe, and it follows orders. But if he’s real, you lose him.',push:'They may say no again, and be annoyed. But they’d decide with real facts in front of them.'},
+  did:'Gus Hathaway, who ran the Moscow team, talked his nervous bosses into it.',bb:'push', me:'You don’t just accept a no. You bring proof.'},
+ {when:'1978',pre:'Now you can call him. But you still don’t know if he’s real. The KGB could be standing right next to him.',q:'How do you check that he’s real?',
+  o:[['list','Hide a list of questions for him to answer.',1,'Hid questions'],['big','Ask him for one really big secret.',-1,'Asked for a big secret'],['meet','Meet him, and talk for an hour.',0,'Met him']],
+  vs:{list:'Same as the CIA: you hid questions for him.',big:'You asked for a big secret. The CIA hid questions for him.',meet:'You met him. The CIA hid questions for him.'},
+  E:{list:'It’s slow. But nobody meets, so nobody gets caught, and his answers show what he knows.',big:'A real secret would prove a lot. But the KGB can give away one real secret to set a trap.',meet:'You’d see his face. But a meeting is exactly what a trap needs.'},
+  did:'In August 1978, they hid a package near his home, with questions and a secret way to write back.',bb:'list', me:'You test them in a way that can’t hurt you.'},
+ {when:'1980s',pre:'His secrets are amazing. Now he wants Western rock music for his teenage son. In Moscow, it’s sold only illegally.',q:'What do you say about the music?',
+  o:[['no','“Sorry, no. We need to keep you safe.”',0,'Said no'],['maybe','“Maybe. How would you explain it?”',1,'Said maybe'],['money','“Here’s money. Buy it yourself.”',-1,'Gave money']],
+  vs:{no:'You said no. The CIA asked how he’d explain it.',maybe:'Same as the CIA: you asked how he’d explain it.',money:'You gave money. The CIA asked how he’d explain it.'},
+  E:{no:'It’s the careful answer. But a spy who feels ignored may stop.',maybe:'Western music could be noticed. But if he has a good answer, you keep a happy spy.',money:'It’s easy. But buying it himself means more risk, and more people who see him.'},
+  did:'He said that many people in Moscow bought it on the black market, the illegal market. So they sent him seven cassettes.',bb:'maybe', me:'You test the risk before you say yes or no.'}];
+const YRS=['Start','1978','1978','1980s'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the CIA</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1977, a man in Moscow walked up to <b>a CIA officer’s car</b>.']},
-  {cls:'deep open', lines:['He had secrets to give away. The CIA said <b>no</b>.']},
-  {cls:'deep open', lines:['So he came back, <b>again and again</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A stranger walks up to a <b>CIA officer’s car</b>.']},
+  {cls:'deep open', lines:['He offers secrets. The CIA <b>says no</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a stubborn stranger</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_NOTE('30%'), lines:['The Man at the Car Window'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:Y_CAR('28%'), kicker:'Moscow, 1977', lines:['You run the CIA’s team here. The <b>KGB</b>, the Soviet secret police, follows you everywhere.','A man comes up to one of your cars at a petrol station, and leaves <b>a note</b>. He wants to talk. Then he does it again. And again.'], chips:['🕵️ CIA team','👀 Always watched'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_MASK('30%'), kicker:'Spy word', lines:['A <b>dangle</b> is a fake volunteer. The other side sends him, and waits for you to bite.','Your bosses think that’s what he is. So for a year, you’ve <b>ignored him</b>.']},
+  {cls:'cream', fx:'hum', art:Y_CAR('28%'), kicker:'Moscow, 1977', lines:['You run the CIA’s team in Moscow.','The <b>KGB</b>, the Soviet secret police, follows your people <b>everywhere</b>.','At a petrol station, a man walks up to one of your cars, and leaves a <b>note</b>. He wants to talk.'], chips:['🚗 A note at a car','👀 The KGB, watching'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:H_MASK('28%'), kicker:'Spy word', lines:['A fake volunteer.','A <b>dangle</b> is a fake volunteer, sent by the other side to trap you.','Your bosses think that’s what he is. So for a year, you <b>ignore him</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Two missing numbers', lines:['His note has his phone number, but the last two digits are missing. He’s <b>being careful</b>.','To get them, your wife drives past a bus stop. He’s standing there, holding two pieces of wood with <b>a number on each</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'Two missing numbers', lines:['A careful man.','His note gives his phone number, but the <b>last two numbers are missing</b>.','One of your people drives past a bus stop. He’s there, holding <b>two pieces of wood</b>, with a number on each.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'New Year’s Day, 1979', lines:['It’s freezing, and even the KGB is taking it easy. You finally <b>meet him</b>, and walk for 40 minutes.','His name’s Adolf Tolkachev. He’s an engineer, and he works on radars for Soviet planes. He’s got <b>91 pages</b> for you, all written by hand.']},
+  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'New Year’s Day, 1979', lines:['Face to face.','It’s freezing, and even the KGB is resting. You finally meet, and walk for 40 minutes.','He’s <b>Adolf Tolkachev</b>, an engineer who works on <b>radars for Soviet planes</b>. He brings 91 pages of secrets.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:C_CAMERA('30%'), kicker:'Six years', lines:['He takes photos of <b>thousands of secret pages</b>. Some of them, he does in the toilets at work.','America’s air force changes its own planes because of him. It says that he’s saved it about <b>$2 billion</b>.']},
-  {cls:'cream', fx:'buzz', art:E_STORM('28%'), kicker:'June 1985', lines:['The KGB <b>arrests him</b>. It didn’t catch him by itself.','The CIA strongly suspects a man it had fired: <b>Edward Lee Howard</b>. He knew about the spy in Moscow.']},
-  {cls:'green', art:H_FRAME('30%'), kicker:'The real story', lines:['Tolkachev was executed in 1986. Today, his picture hangs at <b>the CIA’s headquarters</b>.','For more than a year, they’d been too scared to <b>say hello</b>.']},
+  {cls:'deep', fx:'thud', art:C_CAMERA('30%'), kicker:'Six years', lines:['$2 billion.','He photographs <b>thousands</b> of secret pages, some in the toilets at work.','America’s air force says that he saved it about <b>$2 billion</b>.']},
+  {cls:'deep', fx:'thud', art:E_STORM('30%'), kicker:'June 1985', lines:['Arrested.','The KGB arrests him. It didn’t find him by itself.','The CIA strongly suspects a man it had fired, <b>Edward Lee Howard</b>, who knew about him.']},
+  {cls:'green', art:H_FRAME('30%'), kicker:'The real story', lines:['His picture.','Tolkachev was put to death in 1986. Today, <b>his picture</b> hangs at CIA headquarters.','For more than a year, the CIA had been <b>too scared to say hello</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
