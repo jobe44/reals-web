@@ -142,7 +142,7 @@ const CALLS=[
   E:{hand:'It could take months. But paper can’t warn anybody.',ask:'One of them may be him. But word spreads, and he could disappear.',raid:'It’s fast. But the ledger is years old, so the writer may not work there any more.'},
   did:'It matched a slip from a small bank, signed by Leslie Shumway. Wilson found him in Miami, and he agreed to speak in court.',bb:'hand', me:'You find proof that can’t be talked away.'},
  {when:'1931',pre:'You take the list to the judge. It matches his own, name for name. If even one bribed person sits on the jury, Capone could walk free.',q:'How do you keep the trial fair?',
-  o:[['drop','Remove the people on the gang’s list.',0,'Removed those names'],['guard','Put guards on the jury, day and night.',-1,'Guarded the jury'],['swap','Swap the whole jury on the first morning.',1,'Swapped the jury']],
+  o:[['drop','Remove the people on the gang’s list.',0,'Removed those names'],['guard','Put guards on the jury, day and night.',-1,'Guarded the jury'],['swap','Swap juries with another courtroom, on the first morning.',1,'Swapped the jury']],
   vs:{drop:'You removed those names. The judge swapped the whole jury.',guard:'You guarded the jury. The judge swapped the whole jury.',swap:'Same as the judge: you swapped the whole jury.'},
   E:{drop:'It’s a start. But are you sure the list has every name?',guard:'Guards can stop a visit. They can’t undo a bribe that’s already paid.',swap:'It’s a shock, and it must stay secret until then. But the gang has paid the wrong people.'},
   did:'Judge Wilkerson said nothing until the trial began. Then he swapped his whole jury for the one in another courtroom.',bb:'swap', me:'You keep the plan quiet until it counts.'}];
@@ -492,7 +492,7 @@ const S=[
   {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Chicago, 1930', lines:['You’re Frank Wilson.','You work for America’s <b>tax office</b>. You catch criminals with numbers.','Your target: <b>Al Capone</b>, the city’s most powerful gangster.'], chips:['🧮 A tax detective','🎩 Al Capone'], chipsLabel:'Your situation'},
   {cls:'deep', fx:'hum', art:H_FEDORA('30%'), kicker:'The problem', lines:['No witnesses.','Selling alcohol is banned in America, and Capone’s gang makes <b>a fortune</b> from it. Witnesses are terrified.','But the top court says even illegal money must be <b>taxed</b>. And Capone has never paid.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Late one night', lines:['A notebook.','In an old packet of papers that police took years ago, you find a <b>ledger</b>: a record of money in and out.','It lists the winnings of a <b>gambling house</b>. But there’s no name in it.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Late one night', lines:['A notebook.','In an old packet of papers that police took years ago, you find a <b>ledger</b>: a record of money in and out.','It lists the winnings of a <b>gambling house</b> run by Capone’s gang. But it doesn’t say who wrote it.']},
   {cls:'green', call:1},
   {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'Detective word', lines:['Ordinary people.','A <b>jury</b> is a group of ordinary people who decide if someone is guilty.','Pay them off, and you’ve <b>bought the verdict</b>.']},
   {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Before the trial', lines:['A list.','A secret helper brings you the names of the people who could be on Capone’s <b>jury</b>.','The gang already has it, he says. They’re handing out <b>$1,000 bills</b>.']},

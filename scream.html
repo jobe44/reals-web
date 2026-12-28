@@ -132,7 +132,7 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1994',pre:'You can’t find the thieves, so they must come to you. If they don’t believe who you are, they’ll vanish, with the painting.',q:'Who do you pretend to be?',
-  o:[['collector','A rich collector who wants it for himself.',0,'A secret collector'],['museum','A buyer from a rich, famous museum.',1,'A museum buyer'],['crook','A criminal who can sell it for them.',-1,'A fellow criminal']],
+  o:[['collector','A rich collector who wants it for himself.',0,'A secret collector'],['museum','A rich museum’s man, paying to get it back.',1,'A museum buyer'],['crook','A criminal who can sell it for them.',-1,'A fellow criminal']],
   vs:{collector:'You played a collector. Hill played a museum buyer.',museum:'Same as Hill: you played a museum buyer.',crook:'You played a criminal. Hill played a museum buyer.'},
   E:{collector:'They’d like the money. But nobody has heard of him, and nobody can check.',museum:'Everybody knows the name, and that it can pay. But if they call the museum, it must play along.',crook:'Thieves trust thieves. But criminals ask around, and nobody knows you.'},
   did:'He became “Chris Roberts”, from the Getty Museum in America, and offered £500,000. The Getty played along.',bb:'museum', me:'You choose a story people can believe.'},
@@ -498,7 +498,7 @@ const S=[
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:H_SHEET('30%'), kicker:'In your hands', lines:['Real or fake?','Up comes something flat, wrapped in a blue sheet. It looks like <b>The Scream</b>.','But so would a good copy. You’ve studied every inch of the real one, even some old drops of <b>candle wax</b>.']},
   {cls:'green', call:2},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Home.','It’s real. Police make arrests, and The Scream goes home <b>undamaged</b>.','In 1996, four men are convicted. On appeal, some <b>walk free</b>, because the British officers had entered Norway under false names.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Home.','It’s real. Police make arrests, and The Scream goes home <b>undamaged</b>.','In 1996, four men are convicted. On appeal, some <b>walk free</b>, because a court said the British officers broke Norway’s law by coming in under false names.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
