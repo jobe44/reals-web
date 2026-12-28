@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The bill',pre:'Your lab charges people for computer time. This month, the numbers don’t match, by 75 cents.',q:'How do you deal with the 75 cents?',
-  o:[['note','Write it down, and check next month’s bill.',-1,'Waited a month'],['who','Go through the records, user by user.',1,'Searched the records'],['bug','Look for a mistake in the billing program.',0,'Checked the program']],
-  vs:{note:'You waited a month. Stoll searched the records.',who:'Same as Stoll: you searched the records.',bug:'You checked the program. Stoll searched the records.'},
-  E:{note:'It’s fair enough, for 75 cents. But if something’s wrong, you’ve given it another month.',who:'It could take days, for 75 cents. But somebody used that time, and didn’t pay for it.',bug:'It’s the most likely answer, and Stoll checked it too. But the program wasn’t the problem.'},
-  did:'He found nine seconds of computer time that nobody had paid for. A stranger had been using the lab’s computer.',bb:'who', me:'You follow the small things all the way.'},
- {when:'The stranger',pre:'He’s in your system right now. And he’s given himself the power to go anywhere in it.',q:'How do you handle the intruder?',
-  o:[['lock','Lock him out, and change every password.',0,'Locked him out'],['warn','Send him a message: we can see you.',-1,'Warned him'],['watch','Let him in, and record all he does.',1,'Watched him']],
-  vs:{lock:'You locked him out. Stoll let him in, and watched.',warn:'You warned him. Stoll let him in, and watched.',watch:'Same as Stoll: you let him in, and watched.'},
-  E:{lock:'Your lab is safe today. But he’ll be back, and you’ll never know who he is.',warn:'Now he’ll hide better, or break things on his way out.',watch:'It’s a risk. But he’s the only one who can lead you to himself.'},
-  did:'He printed out every key the hacker pressed. He even slept at the lab, so he wouldn’t miss him.',bb:'watch', me:'You learn before you act.'},
- {when:'The clock',pre:'To trace a phone call, you need time. He never stays for more than a few minutes.',q:'How do you keep him on the line?',
-  o:[['slow','Make the computer run very slowly.',0,'Slowed it down'],['bait','Leave something he’ll want to read.',1,'Left bait'],['talk','Start a chat, and pretend to be a fan.',-1,'Chatted with him']],
-  vs:{slow:'You slowed it down. Stoll left some bait.',bait:'Same as Stoll: you left some bait.',talk:'You started a chat. Stoll left some bait.'},
-  E:{slow:'It buys you minutes. But a bored hacker simply hangs up.',bait:'Don’t hold him there. Give him a reason to stay.',talk:'Nobody’s supposed to know he’s there. He’d be gone in a second.'},
-  did:'He filled the computer with fake files about a secret army project. The hacker stayed for hours, and the call was traced to Hannover, in West Germany.',bb:'bait', me:'You think about what the other side wants.'}];
-const YRS=['Start','The bill','The stranger','The clock'];
+ {when:'1986',pre:'Your lab charges people for computer time. This month, the numbers don’t match, by 75 cents. Spend days on it, and your real work waits.',q:'How do you deal with the 75 cents?',
+  o:[['who','Check the records, user by user.',1,'Checked every user'],['bug','Look for a mistake in the billing program.',0,'Checked the program'],['note','Note it, and check next month’s bill.',-1,'Waited a month']],
+  vs:{who:'Same as Stoll: you checked every user.',bug:'You checked the program. Stoll checked every user.',note:'You waited a month. Stoll checked every user.'},
+  E:{who:'It could take days, for 75 cents. But if somebody used that time, you’ll find them.',bug:'It’s the most likely answer. But if the program is fine, you’ve learned nothing.',note:'It’s fair, for 75 cents. But if something is wrong, you’ve given it another month.'},
+  did:'He found a user called “Hunter”, with no address and no bill. A stranger had been using the lab’s computer.',bb:'who', me:'You follow the small things all the way.'},
+ {when:'1986',pre:'He’s in your system right now. Lock him out, and you may never learn who he is. Leave him in, and he could damage everything.',q:'How do you handle the stranger?',
+  o:[['lock','Lock him out, and change every password.',0,'Locked him out'],['warn','Send him a message: we can see you.',-1,'Warned him'],['watch','Leave him in, and record every key he presses.',1,'Watched him']],
+  vs:{lock:'You locked him out. Stoll watched him.',warn:'You warned him. Stoll watched him.',watch:'Same as Stoll: you watched him.'},
+  E:{lock:'Your lab is safe today. But he’ll try again somewhere, and nobody will know who he is.',warn:'He may leave. Or he may hide better, and break things on his way out.',watch:'He could do real damage while you watch. But he’s the only one who can lead you to himself.'},
+  did:'He hooked printers to the lab’s phone lines, and printed every key the hacker pressed. He even slept at the lab, so he wouldn’t miss him.',bb:'watch', me:'You learn before you act.'},
+ {when:'1987',pre:'You need him online for an hour or more. If he gets bored or suspicious, he hangs up, and the trace fails.',q:'How do you keep him online?',
+  o:[['slow','Make the computer run very slowly.',0,'Slowed it down'],['bait','Leave fake secret files for him to read.',1,'Left fake files'],['talk','Send him a friendly chat message.',-1,'Chatted to him']],
+  vs:{slow:'You slowed it down. Stoll left fake files.',bait:'Same as Stoll: you left fake files.',talk:'You chatted to him. Stoll left fake files.'},
+  E:{slow:'It buys you minutes. But a bored hacker simply hangs up.',bait:'He might see that they’re fake. But you give him a reason to stay.',talk:'Nobody is supposed to know he’s there. Once he knows, he’s gone.'},
+  did:'He filled the computer with fake files about a secret army project. The hacker stayed for over an hour, and the call was traced to Hannover, in West Germany.',bb:'bait', me:'You think about what the other side wants.'}];
+const YRS=['Start','1986','1986','1987'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Stoll</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1986, a computer bill was wrong by <b>75 cents</b>.']},
-  {cls:'deep open', lines:['Almost anyone else would have <b>let it go</b>.']},
-  {cls:'deep open', lines:['This is the story of the first great <b>hacker hunt</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A computer bill is wrong by <b>75 cents</b>.']},
+  {cls:'deep open', lines:['Almost anybody would <b>let it go</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>a hacker hunt</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_QUARTERS('30%'), lines:['Seventy-Five Cents'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_SCREEN('28%'), kicker:'Berkeley, California, 1986', lines:['You’re Cliff Stoll. You study the <b>stars</b>. But the money for that ran out, so now you help to look after the lab’s computers.','You’re new. Your boss gives you a small job.'], chips:['🔭 Star scientist','💻 New job'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:H_SCREEN('28%'), kicker:'Berkeley, California, 1986', lines:['You’re Cliff Stoll.','You study the stars. But the money ran out, so now you look after <b>a lab’s computers</b>.','You’re new. Your boss gives you <b>a small job</b>.'], chips:['💻 Computer helper','🔭 Star scientist'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Detective word', lines:['A <b>hacker</b> here is someone who breaks into computers that aren’t theirs.','In 1986, most people have never heard of one. There’s barely anyone to call.']},
-  {cls:'deep', fx:'thud', art:H_PAGER('30%'), kicker:'Any hour of the day', lines:['You rig up an alarm. When he logs in, the pager on your belt <b>beeps</b>.','It’s him. He’s back.']},
+  {cls:'cream', fx:'buzz', art:E_KEY('28%'), kicker:'Detective word', lines:['A stranger inside.','A <b>hacker</b> here is somebody who breaks into computers that aren’t theirs.','In 1986, few people have heard of one. There’s <b>barely anyone to call</b>.']},
+  {cls:'deep', fx:'hum', art:H_PAGER('30%'), kicker:'Any hour of the day', lines:['He’s back.','You set up an alarm. When the stranger logs in, the <b>pager</b> on your belt beeps, day or night.','He’s given himself the power to go <b>anywhere</b> in your system.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'On the printouts', lines:['He isn’t interested in your lab. He’s using it as a door to other computers, at <b>army bases</b> across America.','He searches for words like “nuclear”. You call the FBI. They ask how much you’ve lost. You say <b>75 cents</b>.']},
+  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'On the printouts', lines:['Army computers.','He isn’t after your lab. He uses it as a door into computers at <b>army bases</b> across America.','He searches for words like “nuclear”. You call the FBI. They ask how much you’ve lost. You say: <b>75 cents</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'The phone lines', lines:['Too far away.','His calls come from <b>across the ocean</b>, through phone lines in West Germany.','Tracing a call that far takes a long time. He <b>rarely stays</b> long enough.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'In the post', lines:['Months later, a letter comes to the lab. A stranger is asking about the secret project.','There <b>is no project</b>. Only the hacker has read those files. So who is he passing them to?']},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Hannover, West Germany', lines:['German police go to the address. The man is called <b>Markus Hess</b>.','He and his friends have been selling what they find to the <b>KGB</b>, the Soviet Union’s spies.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['In 1990, Hess is found guilty of spying. He gets a 20-month sentence, but he doesn’t have to go to <b>prison</b>.','Stoll wrote a bestseller about it. His trick with the fake files is now <b>used all over the world</b>.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'In the post', lines:['A letter.','Months later, a letter comes to the lab. A stranger asks about <b>the secret project</b>.','There is no project. Only the hacker read those files. So <b>who is he telling</b>?']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Spies.','In Hannover, police find <b>Markus Hess</b>. He and his friends sold what they found to the KGB, the Soviet spy service.','In 1990, Hess is found guilty of spying. Stoll’s trick with fake files is now <b>used all over the world</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

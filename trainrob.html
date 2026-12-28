@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The clue',pre:'There are no names, and no van. Just one odd thing: a robber told the train staff to wait half an hour before calling for help.',q:'Why do you think he said that?',
-  o:[['scare','To scare them. It doesn’t mean anything.',-1,'Just a threat'],['near','They’re hiding somewhere close by.',1,'Hiding close by'],['london','They need time to get back to London.',0,'Off to London']],
-  vs:{scare:'You thought it was just a threat. The police guessed that the hideout was close.',near:'Same as the police: you guessed that the hideout was close.',london:'You thought of London. The police guessed that the hideout was close.'},
-  E:{scare:'It could be. But it’s the only thing they gave away, so it’s worth a closer look.',near:'It’s only a guess. But if it’s right, you know how far to look.',london:'They may well come from there. But it’s a long way in half an hour, with a lorry full of cash.'},
-  did:'They guessed that the hideout was close. Five days later, a tip from a local man led them to an empty farm.',bb:'near', me:'You listen to what people give away.'},
- {when:'The photos',pre:'The prints give you names. But the men on your list have gone quiet.',q:'Do you put their photos in the papers?',
-  o:[['all','Yes. Millions of eyes will help.',0,'Printed the photos'],['some','Tell the papers you know, but give no names.',-1,'Dropped a hint'],['quiet','No. Don’t let them know you know.',1,'Kept it quiet']],
-  vs:{all:'You printed the photos. Butler wanted to keep it quiet.',some:'You dropped a hint. Butler wanted to keep it quiet.',quiet:'Same as Butler: you wanted to keep it quiet.'},
-  E:{all:'The public can help. But the first people to look will be the gang.',some:'Every man on your list will guess that it’s him.',quiet:'A man who feels safe sleeps in his own bed.'},
+ {when:'1963',pre:'No names, no van. But one robber told the train staff to wait half an hour before calling for help. Read it wrong, and you search the wrong places.',q:'What does the half hour tell you?',
+  o:[['scare','It was just to scare them.',-1,'Just a threat'],['london','They needed time to get back to London.',0,'Back to London'],['near','They needed time to hide nearby.',1,'A hideout nearby']],
+  vs:{scare:'You read it as a threat. Butler’s team read it as a hideout nearby.',london:'You read it as London. Butler’s team read it as a hideout nearby.',near:'Same as Butler’s team: a hideout nearby.'},
+  E:{scare:'It could be. But it’s the only thing they gave away, so it’s worth a closer look.',london:'Many of them may come from there. But it’s a long way in half an hour, with a lorry full of cash.',near:'It’s only a guess, and you could waste days. But if it’s right, you know how far to look.'},
+  did:'They guessed that the hideout was close, and asked people to report anything odd at farms nearby. Five days later, a tip from a local man led them to an empty farm.',bb:'near', me:'You listen to what people give away.'},
+ {when:'1963',pre:'The prints give you names, and the men don’t know it yet. Choose wrong, and they vanish with the money.',q:'What do you do with the names?',
+  o:[['quiet','Keep them secret, and watch for the men.',1,'Kept it quiet'],['papers','Put their photos in every newspaper.',0,'Photos in the papers'],['hint','Tell the papers you have names, but not whose.',-1,'Dropped a hint']],
+  vs:{quiet:'Same as Butler: you kept it quiet.',papers:'You printed the photos. Butler wanted to keep it quiet.',hint:'You dropped a hint. Butler wanted to keep it quiet.'},
+  E:{quiet:'Nobody can help you look. But a man who feels safe sleeps in his own bed.',papers:'Millions of eyes could help. But the first people to look will be the gang.',hint:'It sounds clever. But every man on your list will guess that it’s him.'},
   did:'His bosses overruled him, and printed the photos. Most of the wanted men went into hiding.',bb:'quiet', me:'You think about who else is reading.'},
- {when:'The hunt',pre:'It’s years later. Most of the gang has been caught, but not Bruce Reynolds, who helped to plan it all. And you’re due to retire.',q:'What do you do about retiring?',
-  o:[['hand','Go, and teach a younger team all you know.',0,'Handed it over'],['money','Go. He’ll be caught when his money runs out.',-1,'Left it to time'],['stay','Put it off, and keep looking for him.',1,'Stayed on']],
-  vs:{hand:'You handed it over. Butler put it off.',money:'You left it to time. Butler put it off.',stay:'Same as Butler: you put it off.'},
-  E:{hand:'It’s sensible, and it’s fair. But years of small details live in your head.',money:'It may well run out. But somebody has to be watching when it does.',stay:'You may never find him. But nobody knows this case like you do.'},
-  did:'He put off his retirement. In 1968, he found Reynolds in a seaside town, five years after the robbery.',bb:'stay', me:'You finish what you started.'}];
-const YRS=['Start','The clue','The photos','The hunt'];
+ {when:'1968',pre:'If you go, the hunt goes on without you. If you stay, you may never find him, and your own life keeps waiting.',q:'What do you do about retiring?',
+  o:[['hand','Retire, and teach the team all you know.',0,'Handed it over'],['stay','Stay on, and keep hunting him.',1,'Stayed on'],['money','Retire. When his money runs out, he’ll slip up.',-1,'Let the money run out']],
+  vs:{hand:'You handed it over. Butler stayed on.',stay:'Same as Butler: you stayed on.',money:'You waited for the money to run out. Butler stayed on.'},
+  E:{hand:'It’s sensible, and it’s fair. But five years of small details live in your head.',stay:'You may never find him. But nobody knows this case like you do.',money:'It may well run out. But somebody has to be watching when it does.'},
+  did:'He put off his retirement. In 1968, he found Reynolds in a seaside town in England.',bb:'stay', me:'You finish what you started.'}];
+const YRS=['Start','1963','1963','1968'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Butler</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['One summer night in 1963, a gang <b>stopped a train</b>.']},
-  {cls:'deep open', lines:['They drove off with <b>£2.6 million</b> in cash.']},
+  {cls:'deep open', lines:['A gang stops a train <b>in the night</b>.']},
+  {cls:'deep open', lines:['They drive off with <b>£2.6 million</b> in cash.']},
   {cls:'deep open', lines:['This is the story of <b>the Great Train Robbery</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_TRAIN('30%'), lines:['The Night Mail'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, August 1963', lines:['You’re Tommy Butler, head of Scotland Yard’s <b>Flying Squad</b>. They chase the country’s toughest robbers.','This is the biggest case you’ll ever have.'], chips:['🚓 Flying Squad','🚂 One robbed train'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_TRAIN('30%'), kicker:'Thursday, 8 August', lines:['It’s just after 3 in the morning. The gang rigs a signal to turn <b>red</b>, and the night mail train stops.','They hit the driver, Jack Mills, and hurt him badly. Then they unload <b>more than 100 sacks</b> of cash.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, August 1963', lines:['You’re Tommy Butler.','You lead Scotland Yard’s <b>Flying Squad</b>, the detectives who chase Britain’s toughest robbers.','Tonight, a gang pulls off <b>the biggest robbery</b> Britain has ever seen.'], chips:['🚓 Flying Squad','🚂 A robbed train'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_TRAIN('30%'), kicker:'Just after 3 in the morning', lines:['Red light.','The gang fixes a signal to show red. The night mail train <b>stops</b>, out in the countryside.','They hit the driver, Jack Mills, and hurt him badly. They take <b>£2.6 million</b> in cash, and vanish.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_COTTAGE('30%'), kicker:'Leatherslade Farm', lines:['The gang has gone. In a hurry, too: there are empty mail sacks, and a kitchen <b>full of food</b>.','The farm was meant to be burned down. <b>Nobody did it</b>.']},
-  {cls:'deep', fx:'thud', art:H_BOARD('30%'), kicker:'Something to pass the time', lines:['Hiding is boring. So the robbers played <b>Monopoly</b>.','They wiped the house down. But there are <b>fingerprints</b> on the game, and on a ketchup bottle.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Detective word', lines:['A quiet word.','A <b>tip-off</b> is when somebody secretly tells the police something.','This one is about a lonely farm. Something there <b>looks wrong</b>.']},
+  {cls:'deep', fx:'thud', art:H_COTTAGE('30%'), kicker:'Leatherslade Farm', lines:['Empty.','The gang has gone, in a hurry. There are <b>empty mail sacks</b>, and a kitchen full of food.','They wiped the house down. But they missed a <b>Monopoly</b> game, and a ketchup bottle. Both have fingerprints.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_PHOTO('30%'), kicker:'Detective word', lines:['To <b>go to ground</b> is to hide where nobody will look for you.','Once a wanted man knows he’s wanted, that’s what he does.']},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'1964', lines:['The first robbers go on trial. The judge gives some of them <b>30 years</b>.','But a few of the biggest names are still free, and spending the money <b>abroad</b>.']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'1964', lines:['30 years.','The first robbers go on trial. The judge gives some of them <b>30 years</b> in prison.','But <b>Bruce Reynolds</b>, who helped to plan it all, is still free. He’s somewhere abroad, spending the money.']},
+  {cls:'cream', fx:'buzz', art:H_PHOTO('28%'), kicker:'Five years later', lines:['Time to go?','Most of the gang has been caught. Not Reynolds. And you’re due to <b>retire</b>.','A younger team is ready to <b>take over</b>.']},
   {cls:'green', call:2},
-  {cls:'green', art:H_TRAIN('30%'), kicker:'The real story', lines:['“Hello, Bruce,” said Butler. “It’s been a long time.” Reynolds got <b>25 years</b>, and served 10.','Butler retired soon after. Most of the money has <b>never been found</b>.']},
+  {cls:'green', art:H_TRAIN('30%'), kicker:'The real story', lines:['“It’s been a long time.”','“Hello, Bruce,” said Butler. “It’s been a long time.” Reynolds got <b>25 years</b>, and served 10.','Butler retired soon after. Most of the money has <b>never been found</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

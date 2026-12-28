@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The demand',pre:'After two years of silence, a message arrives. He wants 10 million euros, or he’ll melt it down.',q:'What do you want from him first?',
-  o:[['meet','A meeting, so that you can catch him.',-1,'A meeting'],['time','More time, to find the money.',0,'More time'],['proof','Proof, even if it makes him angry.',1,'Proof']],
-  vs:{meet:'You wanted a meeting. Geiger’s team got proof.',time:'You wanted more time. Geiger’s team got proof.',proof:'Same as Geiger’s team: you got proof.'},
-  E:{meet:'It’d be over in a day. But he knows that too, so he won’t come.',time:'It keeps him talking. But you could be talking to a liar.',proof:'It’s a risk, when he’s talking about melting it. But anyone can write a letter.'},
-  did:'He told them where to look: behind a power box in a city park. In a plastic bag was the tiny golden fork from the salt pot.',bb:'proof', me:'You find out who you’re dealing with.'},
- {when:'The clue',pre:'The thief has gone quiet again. But he’s left a few things behind.',q:'What do you follow up first?',
-  o:[['note','The note from the last stop. It’s his writing.',-1,'The note'],['phone','The phone that he sent the texts from.',1,'The phone'],['fork','The little golden fork, for fingerprints.',0,'The golden fork']],
-  vs:{note:'You followed the note. Geiger’s team followed the phone.',phone:'Same as Geiger’s team: you followed the phone.',fork:'You followed the fork. Geiger’s team followed the phone.'},
-  E:{note:'It could prove that it’s him one day. But first you need somebody to compare it with.',phone:'There’s no name on it, so it may lead nowhere. But somebody had to buy it.',fork:'It’s always worth a try. But he’d left no trace on it.'},
-  did:'It was a prepaid phone, so there was no name. But the shop that sold it had a camera, and the camera had his face.',bb:'phone', me:'You follow the part he didn’t think about.'},
- {when:'The picture',pre:'You have a clear picture of a man. You have no idea who he is.',q:'How do you use the picture?',
-  o:[['staff','Show it to people who work at the museum.',0,'Showed the museum'],['public','Give it to the newspapers and TV.',1,'Showed everyone'],['secret','Keep it secret, so he doesn’t run.',-1,'Kept it secret']],
-  vs:{staff:'You showed the museum. Geiger’s team showed the whole country.',public:'Same as Geiger’s team: you showed the whole country.',secret:'You kept it secret. Geiger’s team showed the whole country.'},
-  E:{staff:'A good start. But what if he’s never worked there?',public:'Somebody out there knows that face.',secret:'He won’t run. But you won’t find him either.'},
-  did:'People he knew recognised him at once. The next day, he walked into a police station himself.',bb:'public', me:'You ask for help when you need it.'}];
-const YRS=['Start','The demand','The clue','The picture'];
+ {when:'2005',pre:'The thief texts the museum’s insurance company. He wants 10 million euros. If he isn’t paid, he’ll melt the gold down.',q:'What do you ask him for first?',
+  o:[['meet','A meeting, to talk face to face.',-1,'A meeting'],['proof','Proof that he really has it.',1,'Proof'],['time','More time, to find the money.',0,'More time']],
+  vs:{meet:'You asked for a meeting. Geiger’s team asked for proof.',proof:'Same as Geiger’s team: you asked for proof.',time:'You asked for more time. Geiger’s team asked for proof.'},
+  E:{meet:'If he comes, it’s over fast. But he knows that too, and he may just go quiet again.',proof:'He might get angry, and melt it. But anybody can send a text and ask for millions.',time:'It keeps him talking. But you could be bargaining with a liar who never had it.'},
+  did:'He told them where to look: behind a power box in a city park. In a plastic bag was Neptune’s tiny golden trident.',bb:'proof', me:'You find out who you’re dealing with.'},
+ {when:'2005',pre:'He’s gone quiet again, and the gold could be melted any day. You have his note, the trident, and the phone he texted from.',q:'Which clue do you follow first?',
+  o:[['note','The note. It’s in his writing.',-1,'The note'],['fork','The trident. He touched it.',0,'The trident'],['phone','The phone. Somebody bought it.',1,'The phone']],
+  vs:{note:'You followed the note. Geiger’s team followed the phone.',fork:'You followed the trident. Geiger’s team followed the phone.',phone:'Same as Geiger’s team: you followed the phone.'},
+  E:{note:'One day it could prove that it’s him. But first you need somebody to compare it with.',fork:'It’s worth a try. But a careful thief wears gloves.',phone:'There may be no name on it, so it could lead nowhere. But somebody walked into a shop to buy it.'},
+  did:'It was a prepaid phone, with no name. But the shop that sold it had a camera, and the camera had his face.',bb:'phone', me:'You follow the part he didn’t think about.'},
+ {when:'2006',pre:'You have a clear picture of the man. If he learns that you have it, the gold could be gone for good.',q:'Who do you show the picture to?',
+  o:[['public','Everybody, in newspapers and on TV.',1,'Everybody'],['staff','The museum’s guards and staff.',0,'Museum staff'],['police','Only police officers across Austria.',-1,'Only police']],
+  vs:{public:'Same as Geiger’s team: you showed everybody.',staff:'You showed the museum staff. Geiger’s team showed everybody.',police:'You showed only police. Geiger’s team showed everybody.'},
+  E:{public:'He’ll see it, and he could panic. But somebody out there knows that face.',staff:'It’s a good start, if he ever worked there. If he didn’t, nobody will know him.',police:'He stays calm. But your officers have never met him either.'},
+  did:'People who knew him recognised him at once. The next day, he walked into a police station himself.',bb:'public', me:'You ask for help when you need it.'}];
+const YRS=['Start','2005','2005','2006'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Geiger</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['It’s made of gold. It’s worth about <b>50 million euros</b>.']},
-  {cls:'deep open', lines:['And it was made to hold <b>salt</b>.']},
-  {cls:'deep open', lines:['This is the story of the <b>golden salt pot</b> of Vienna.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['It’s made of <b>gold</b>, and worth about 50 million euros.']},
+  {cls:'deep open', lines:['It was made to <b>hold salt</b>.']},
+  {cls:'deep open', lines:['This is the story of the <b>stolen salt pot</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_SALT('30%'), lines:['The Salt Thief'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Vienna, Austria, 2005', lines:['You’re Ernst Geiger, a <b>police chief</b> in Vienna.','Two years ago, a thief climbed up some scaffolding, got into the art museum, and left with one thing.'], chips:['🕵️ Police chief','🏛️ Museum theft'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_SALT('30%'), kicker:'The Saliera', lines:['It’s a salt pot, made for a <b>king of France</b> almost 500 years ago. The sea god Neptune sits on top, with a tiny golden fork.','The alarm did go off that night. The guards <b>switched it off</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Vienna, Austria, 2005', lines:['You’re Ernst Geiger.','A police chief in Vienna. Two years ago, a thief climbed <b>scaffolding</b> into the city’s art museum.','He took one thing: the <b>Saliera</b>, a golden salt pot made for a king of France almost 500 years ago.'], chips:['🚓 Police chief','🧂 A stolen salt pot'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_SALT('30%'), kicker:'The Saliera', lines:['Two years of silence.','On top sits the sea god Neptune, holding a tiny golden <b>trident</b>: a fork with three points.','For two years, nobody hears a word. Then a <b>text arrives</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Detective word', lines:['A <b>ransom</b> is money that a criminal demands to give something back.','Pay it too fast, and you may get nothing.']},
-  {cls:'deep', fx:'thud', art:H_CITY('30%'), kicker:'November 2005', lines:['It’s time to swap the money for the gold. He sends your officer all over Vienna, <b>text by text</b>, for a whole day.','At the last stop, there’s only a note. He’ll be <b>in touch soon</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'Detective word', lines:['Pay to get it back.','A <b>ransom</b> is money that a criminal demands to give something back.','Pay too fast, and you may get <b>nothing</b>.']},
+  {cls:'deep', fx:'thud', art:H_CITY('30%'), kicker:'November 2005', lines:['A day of texts.','It’s time to swap the money for the gold. He sends your officer all over Vienna, <b>text by text</b>, for a whole day.','At the last stop, there’s only a note. He’ll be in touch, it says. Then <b>silence</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_PHOTO('30%'), kicker:'One frame of film', lines:['It’s an ordinary man, in an ordinary shop. He looks like <b>anybody</b>.','Print his picture, and he’ll see it too. Don’t, and you’re stuck.']},
+  {cls:'deep', fx:'thud', art:H_PHOTO('30%'), kicker:'One frame of film', lines:['A face.','An ordinary man, in an ordinary shop. You have <b>no idea</b> who he is.','Show his face to the world, and <b>he’ll see it too</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:H_TREES('28%'), kicker:'21 January 2006', lines:['His name is Robert Mang. His job? He sells <b>alarm systems</b>.','First he says it wasn’t him. Then he leads you into a forest north of Vienna, and points at the ground.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['In a box, under the earth, is the <b>golden salt pot</b>. It’s back in the museum today.','Mang said it had started as a <b>drunken prank</b>. In the end, the court gave him five years.']},
+  {cls:'cream', fx:'buzz', art:H_TREES('28%'), kicker:'21 January 2006', lines:['A name.','His name is <b>Robert Mang</b>. His job? He sells alarm systems.','He leads you into a forest north of Vienna, and <b>points at the ground</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Under the earth.','In a box, under the earth, is the golden salt pot. It’s <b>back in the museum</b> today.','Mang said that it had started as a drunken joke. The court gave him <b>five years</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

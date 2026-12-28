@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The trail',pre:'There are nearly 120,000 stolen coins, and thousands of payments. You can’t follow them all.',q:'Which part of it do you follow?',
-  o:[['pile','The biggest pile. One day, it has to move.',-1,'The big pile'],['small','The little payments, here and there.',1,'The small amounts'],['first','The very first payment, right after the theft.',0,'The first payment']],
-  vs:{pile:'You watched the big pile. Janczewski’s team followed the small amounts.',small:'Same as Janczewski’s team: you followed the small amounts.',first:'You followed the first payment. Janczewski’s team followed the small amounts.'},
-  E:{pile:'It’s where the money is. But it could sit there for years, and it won’t tell you a name.',small:'There are so many of them. But sooner or later, thieves want to buy something.',first:'It shows you where the coins went. It doesn’t show you who has them.'},
-  did:'They followed the coins through thousands of moves, a secret online market, gold and gift cards. The trail led to a couple in New York.',bb:'small', me:'You follow what moves.'},
- {when:'The couple',pre:'You’re fairly sure it’s them. But a trail of payments isn’t the coins. For those, you need their secret keys.',q:'How do you go after the keys?',
-  o:[['copy','Ask a judge to let you copy their online files.',1,'Copied their files'],['knock','Search their flat now, before they hide anything.',-1,'Searched the flat'],['wait','Keep watching them, until they slip up.',0,'Kept watching']],
-  vs:{copy:'Same as Janczewski’s team: you copied their files.',knock:'You searched the flat first. Janczewski’s team copied their files.',wait:'You kept watching. Janczewski’s team copied their files.'},
-  E:{copy:'The keys may not be there. But people save everything online, and they won’t know you’ve looked.',knock:'If the keys aren’t there, you’ve just warned them. One click, and billions could disappear.',wait:'You’d learn more. But every coin they spend is one you don’t get back.'},
-  did:'In 2021, a judge said yes. One of the files was locked with a code. They couldn’t open it yet.',bb:'copy', me:'You look before you knock.'},
- {when:'The list',pre:'It’s 31 January 2022. The file opens. It’s a list of 2,000 bitcoin addresses, and the key to every one.',q:'What’s your very first move?',
-  o:[['arrest','Arrest the couple, before they run.',0,'Arrested them'],['check','Check every key first, so you make no mistakes.',-1,'Checked every key'],['move','Start moving the coins, right now.',1,'Moved the coins']],
-  vs:{arrest:'You arrested them first. Janczewski’s team moved the coins first.',check:'You checked every key first. Janczewski’s team moved the coins first.',move:'Same as Janczewski’s team: you moved the coins first.'},
-  E:{arrest:'It feels right. But a friend with a copy of that list could empty it while you do.',check:'With billions at stake, it sounds wise. But there are 2,000 of them, and the clock’s ticking.',move:'One slip could cost a fortune. But if you have the keys, so do they.'},
+ {when:'2021',pre:'The stolen coins have moved in thousands of payments. You can’t follow them all. Pick the wrong ones, and you lose years.',q:'Which payments do you follow?',
+  o:[['pile','The biggest pile, until it moves.',-1,'The big pile'],['small','The small amounts, spent here and there.',1,'The small amounts'],['first','The very first payments after the theft.',0,'The first payments']],
+  vs:{pile:'You watched the big pile. Janczewski’s team followed the small amounts.',small:'Same as Janczewski’s team: you followed the small amounts.',first:'You followed the first payments. Janczewski’s team followed the small amounts.'},
+  E:{pile:'It’s where the money is. But it could sit still for years, and it won’t tell you a name.',small:'There are so many of them. But sooner or later, thieves want to buy something.',first:'They show where the coins went. They don’t show who has them now.'},
+  did:'They followed small amounts through thousands of moves, a secret online market, and gift cards. The trail led to a couple in New York.',bb:'small', me:'You follow what moves.'},
+ {when:'2021',pre:'You’re fairly sure it’s them. Move too soon, and they could send billions away with one click. Wait, and they keep spending.',q:'How do you go after the keys?',
+  o:[['knock','Search their flat today.',-1,'Searched the flat'],['wait','Keep watching them, until they slip up.',0,'Kept watching'],['copy','Ask a judge to let you copy their online files.',1,'Copied their files']],
+  vs:{knock:'You searched their flat. Janczewski’s team copied their online files.',wait:'You kept watching. Janczewski’s team copied their online files.',copy:'Same as Janczewski’s team: you copied their online files.'},
+  E:{knock:'You might find them. If not, you’ve warned them, and billions could vanish.',wait:'You’d learn more. But every coin they spend is one you don’t get back.',copy:'The keys may not be there. But people save everything online, and they won’t know you’ve looked.'},
+  did:'A judge said yes. In their online files was one file, locked with a code. They couldn’t open it yet.',bb:'copy', me:'You look before you knock.'},
+ {when:'2022',pre:'If anybody else has a copy of this list, they can empty those accounts before you do.',q:'What’s your very first move?',
+  o:[['move','Move the coins to the government, now.',1,'Moved the coins'],['arrest','Arrest the couple, before they run.',0,'Arrested them'],['check','Check every key first, to avoid mistakes.',-1,'Checked every key']],
+  vs:{move:'Same as Janczewski’s team: you moved the coins.',arrest:'You arrested them. Janczewski’s team moved the coins.',check:'You checked every key. Janczewski’s team moved the coins.'},
+  E:{move:'One slip could cost a fortune. But if you have the keys, others may too.',arrest:'It feels right. But a friend with a copy could empty it while you do.',check:'With billions at stake, it sounds wise. But there are 2,000 keys, and the clock is ticking.'},
   did:'They moved about 94,000 bitcoin, worth $3.6 billion. The arrests came a week later.',bb:'move', me:'You protect the money first.'}];
-const YRS=['Start','The trail','The couple','The list'];
+const YRS=['Start','2021','2021','2022'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Janczewski</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2016, a hacker stole nearly <b>120,000 bitcoin</b>.']},
-  {cls:'deep open', lines:['Everyone could see where it was. <b>Nobody could touch it</b>.']},
+  {cls:'deep open', lines:['A hacker steals nearly <b>120,000 bitcoin</b>.']},
+  {cls:'deep open', lines:['Everyone can <b>see the coins</b>. Nobody can touch them.']},
   {cls:'deep open', lines:['This is the story of <b>the bitcoin couple</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_COIN('30%'), lines:['Follow the Coins'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Washington, D.C.', lines:['You’re Chris Janczewski, a special agent at the <b>tax office</b>. Your job is to find hidden money.','This time, it’s bitcoin, stolen from a company called <b>Bitfinex</b>.'], chips:['🧾 Tax agent','🪙 Billions missing'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_COIN('30%'), kicker:'Detective word', lines:['A <b>blockchain</b> is a public list of every bitcoin payment ever made. Anyone can read it.','It shows you the money. It doesn’t show you <b>a name</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Washington, D.C.', lines:['You’re Chris Janczewski.','A detective at America’s <b>tax office</b>. Your job is to find hidden money.','In 2016, a hacker stole nearly <b>120,000 bitcoin</b> from a company called Bitfinex. Nobody knows who.'], chips:['🧾 Tax detective','🪙 Stolen bitcoin'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_COIN('30%'), kicker:'The trail', lines:['Everyone can see.','Every bitcoin payment goes on a <b>public list</b>, the blockchain. Anyone can read it.','It shows where the coins go. It <b>never shows a name</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'The couple', lines:['Ilya Lichtenstein and Heather Morgan live on <b>Wall Street</b>. They work in tech.','She also makes rap videos, as <b>“Razzlekhan”</b>. She calls herself the Crocodile of Wall Street.']},
+  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'New York', lines:['Wall Street.','The couple are <b>Ilya Lichtenstein</b> and Heather Morgan. They live on Wall Street, and work in tech.','She also makes rap videos. But a trail of payments isn’t proof. You need <b>the coins</b>.']},
+  {cls:'cream', fx:'buzz', art:E_KEY('28%'), kicker:'Detective word', lines:['One code.','A <b>secret key</b> is a long code. Whoever has the key to a bitcoin can move it.','No key, no coins. Somewhere, <b>they have the keys</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:S_CAT('28%'), kicker:'5 January 2022', lines:['Now you search their flat. Morgan asks if she can fetch <b>the cat</b> from under the bed.','Prosecutors said she then grabbed her phone and tried to lock it. Agents had to <b>pull it from her hands</b>.']},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'What was in the flat', lines:['You find books with the pages <b>cut out</b> to make hiding places, and a bag marked “burner phone”.','But not the coins. For those, you still need <b>the locked file</b>.']},
+  {cls:'deep', fx:'thud', art:S_CAT('30%'), kicker:'January 2022', lines:['The cat.','Now you search their flat. Morgan asks if she can get <b>the cat</b> from under the bed.','Prosecutors said she grabbed her phone and tried to lock it. Agents <b>pulled it from her hands</b>.']},
+  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'The locked file', lines:['It opens.','In the flat, there are books with pages cut out, as <b>hiding places</b>. But no coins.','Then the locked file opens. It’s a list of <b>2,000 bitcoin accounts</b>, with the key to every one.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'In court', lines:['In 2023, they both plead <b>guilty</b> to hiding the money.','And Lichtenstein admits something else. The hacker everyone was looking for? <b>It was him</b>.']},
-  {cls:'green', art:H_COIN('30%'), kicker:'The real story', lines:['He got <b>five years</b> in prison. She got 18 months. Both were let out early.','At the time, it was the largest amount of money the US Justice Department had <b>ever seized</b>. Janczewski’s laptop went on show at the Smithsonian museum.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['It was him.','In 2023, they both <b>plead guilty</b>. Lichtenstein admits that the hacker everybody was looking for was him.','It was the biggest seizure in the history of America’s Justice Department. Janczewski’s laptop went on show at <b>the Smithsonian</b> museum.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The count',pre:'One barrel is empty. It could just be a mistake. There are thousands more, all sealed, all neatly stacked.',q:'What do you do about the empty barrel?',
-  o:[['some','Open a hundred others, picked at random.',0,'Tested a hundred'],['none','Look up where it came from, in the records.',-1,'Read the records'],['all','Keep checking, barrel by barrel.',1,'Kept checking']],
-  vs:{some:'You tested a hundred. The inspectors kept on checking.',none:'You read the records. The inspectors kept on checking.',all:'Same as the inspectors: you kept on checking.'},
-  E:{some:'It’s a smart test. You’d know that there’s a problem, but not how big it is.',none:'It makes sense. But on paper, everything’s perfect. That’s the problem.',all:'It’s slow, sticky work, and it may be just one bad barrel. But then you’ll know.'},
-  did:'Thousands of barrels were empty, or filled with water.',bb:'all', me:'You check it yourself, all of it.'},
- {when:'The thief',pre:'It would’ve taken many trips, over many months. And nobody noticed a thing.',q:'Who do you look at first?',
-  o:[['truck','Truck companies. Somebody had to drive it.',-1,'The truck drivers'],['keys','People with a good reason to be there.',1,'People with access'],['sell','Dealers who sell syrup without permission.',0,'The syrup sellers']],
-  vs:{truck:'You looked at the drivers. The police looked at people with access.',keys:'Same as the police: you looked at people with access.',sell:'You looked at the sellers. The police looked at people with access.'},
-  E:{truck:'Somebody did. But it’s Quebec, and the roads are full of trucks.',keys:'They’ll all have an excuse. But no lock was broken, so perhaps nobody needed to break one.',sell:'It’s good thinking, and some were involved. But how did they get in?'},
-  did:'They decided it was an inside job. One man, Avik Caron, was married to a co-owner of the building.',bb:'keys', me:'You ask who had the chance.'},
- {when:'The trail',pre:'The syrup is long gone. And once it’s in a new barrel, it all looks the same.',q:'How do you follow the missing syrup?',
-  o:[['buyers','Ask buyers who sold it to them.',1,'Asked the buyers'],['border','Stop and search trucks at the border.',0,'Searched trucks'],['taste','Test the syrup sold in supermarkets.',-1,'Tested the shops']],
-  vs:{buyers:'Same as the police: you asked the buyers.',border:'You searched trucks. Police went through the buyers.',taste:'You tested the shops. Police went through the buyers.'},
-  E:{buyers:'You can’t follow syrup. But you can follow a sale.',border:'You might catch the next load. Most of it left months ago.',taste:'Syrup has no name on it. You’d be testing forever.'},
+ {when:'2012',pre:'Thousands more barrels sit sealed. Checking each one takes weeks, and word gets out. Guess wrong, and the thieves keep stealing.',q:'How do you find out how much is gone?',
+  o:[['all','Open every barrel, one by one.',1,'Checked every barrel'],['some','Open a hundred, picked at random.',0,'Checked a hundred'],['watch','Seal the warehouse, and watch who comes back.',-1,'Watched the door']],
+  vs:{all:'Same as the police: you checked every barrel.',some:'You checked a hundred. The police checked every barrel.',watch:'You watched the door. The police checked every barrel.'},
+  E:{all:'It takes weeks, and the thieves may hear. But then you know exactly what’s missing.',some:'It’s quick, and it shows there’s a problem. But not how big it is, or where it stops.',watch:'You might catch them. But if they’ve finished, nobody comes, and you still don’t know what’s gone.'},
+  did:'Barrel by barrel, they checked. Thousands were empty, or filled with water.',bb:'all', me:'You find out how big it is.'},
+ {when:'2012',pre:'Moving that much syrup took many trips, over many months. Question the wrong people, and the real thieves hear that you’re coming.',q:'Who do you look at first?',
+  o:[['truck','Truck firms. Somebody drove it all away.',-1,'Truck firms'],['sell','Dealers who sell syrup cheaply.',0,'Cheap dealers'],['inside','People allowed into the warehouse.',1,'People inside']],
+  vs:{truck:'You looked at truck firms. The police looked at people inside.',sell:'You looked at dealers. The police looked at people inside.',inside:'Same as the police: you looked at people inside.'},
+  E:{truck:'Somebody did drive it. But Quebec’s roads are full of trucks, and every firm will say no.',sell:'Somebody sold it. But dealers buy from many places, and they won’t say where.',inside:'Each of them will have a reason to be there. But for months, nobody saw a stranger.'},
+  did:'They decided it was an inside job. One man, Avik Caron, was married to a co-owner of the warehouse building.',bb:'inside', me:'You ask who had the chance.'},
+ {when:'2012',pre:'Syrup has no name on it. If you can’t prove where it came from, nobody goes to prison.',q:'How do you follow the missing syrup?',
+  o:[['test','Test the syrup sold in supermarkets.',-1,'Tested shop syrup'],['buyers','Ask dealers who they bought it from.',1,'Asked the buyers'],['border','Search trucks at the border.',0,'Searched trucks']],
+  vs:{test:'You tested shop syrup. The police asked the buyers.',buyers:'Same as the police: you asked the buyers.',border:'You searched trucks. The police asked the buyers.'},
+  E:{test:'Syrup all looks the same. You’d be testing forever, and prove nothing.',buyers:'Dealers may lie to protect themselves. But every sale has a seller, and a seller has a name.',border:'You might catch the next load. But most of it left months ago.'},
   did:'They spoke to about 300 people in the syrup trade, and seized syrup from a dealer in the next province. He told them who had sold it to him.',bb:'buyers', me:'You follow the sale, one buyer at a time.'}];
-const YRS=['Start','The count','The thief','The trail'];
+const YRS=['Start','2012','2012','2012'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the police</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Canada keeps a <b>huge reserve</b>. It isn’t oil, and it isn’t gold.']},
-  {cls:'deep open', lines:['In 2012, millions of dollars’ worth of it <b>disappeared</b>.']},
-  {cls:'deep open', lines:['This is the story of the <b>maple syrup heist</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Canada keeps a <b>huge reserve</b>. It isn’t oil or gold.']},
+  {cls:'deep open', lines:['Then a fortune of it <b>disappears</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the maple syrup heist</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_BARREL('30%'), lines:['Liquid Gold'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Quebec, Canada, 2012', lines:['You’re the police in <b>Quebec</b>. Most of the world’s maple syrup is made here, from the sap of maple trees.','A barrel of it can cost far more than a barrel of <b>oil</b>.'], chips:['🍁 Maple country','🛢️ Costly barrels'], chipsLabel:'Your situation'},
-  {cls:'cream', fx:'buzz', art:H_LEAF('28%'), kicker:'The reserve', lines:['In good years, the farmers’ federation puts syrup away for the <b>bad years</b>.','It’s run out of room. So it rents an extra warehouse in a small town. There are no cameras, and no alarms.']},
-  {cls:'deep', fx:'thud', art:H_BARREL('30%'), kicker:'July 2012', lines:['Once a year, an inspector comes to count. He climbs the stack, and a barrel <b>wobbles</b>.','That’s impossible. A full one weighs about 270 kilos. He looks inside. It’s <b>empty</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Quebec, Canada, 2012', lines:['You’re a detective.','You work for Quebec’s police. Most of the world’s <b>maple syrup</b> is made here, from the sap of maple trees.','The farmers store thousands of barrels, for bad years. A barrel can cost <b>more than oil</b>.'], chips:['🚓 Quebec police','🍁 Maple syrup country'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_BARREL('30%'), kicker:'July 2012', lines:['It’s empty.','Once a year, an inspector climbs the stack to count the barrels. One <b>wobbles</b>. A full one weighs about 270 kilos.','He looks inside. <b>Nothing.</b> The farmers call you.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_CASE('30%'), kicker:'The scale of it', lines:['Around 3,000 tonnes are missing. That’s <b>$18 million</b> of syrup.','Nobody carries off that much in <b>one night</b>.']},
+  {cls:'deep', fx:'thud', art:D_CASE('30%'), kicker:'The count', lines:['$18 million.','Around <b>3,000 tonnes</b> of syrup are gone. That’s about $18 million.','Nobody carries that off in one night. And nobody <b>saw a thing</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Detective word', lines:['An <b>inside job</b> is a crime that’s helped by someone who belongs there.','They know the doors, and they know the quiet hours.']},
+  {cls:'cream', fx:'buzz', art:E_KEY('28%'), kicker:'Detective word', lines:['Somebody who belongs.','An <b>inside job</b> is a crime helped by somebody who belongs there.','They know the doors, the keys, and <b>the quiet hours</b>.']},
+  {cls:'cream', fx:'buzz', art:H_LEAF('28%'), kicker:'Months later', lines:['Gone.','Most of the syrup was sold long ago, to other parts of Canada, or <b>across the border</b> into America.','In a new barrel, <b>it all looks the same</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'The arrests', lines:['In December, the arrests begin. More than <b>20 people</b> are picked up in the end.','At the centre is a syrup dealer called Richard Vallières. He bought the stolen syrup, and sold it on.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Vallières gets nearly <b>eight years</b> in prison, and is told to pay back over $9 million.','It’s one of the biggest thefts in Canada’s history. And it came out because one barrel <b>felt too light</b>.']},
+  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'December 2012', lines:['The arrests.','More than 20 people are picked up. At the centre is a syrup dealer, <b>Richard Vallières</b>.','He bought the stolen syrup, and <b>sold it on</b>. Now he goes on trial.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['One light barrel.','Vallières gets nearly <b>eight years</b> in prison, and must pay back over $9 million.','It’s one of the biggest thefts in Canada’s history. It came out because <b>one barrel felt too light</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
