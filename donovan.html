@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The judge',pre:'Your client’s been found guilty. He could be sentenced to death, and plenty of people would cheer.',q:'What do you tell the judge?',
-  o:[['search','“The search of his room broke the law.”',-1,'Said the search was wrong'],['mercy','“He did what our own spies do.”',0,'Asked for mercy'],['useful','“One day, we may need him.”',1,'Said he’d be useful']],
-  vs:{search:'You said the search was wrong. Donovan said that we may need him.',mercy:'You asked for mercy. Donovan said that we may need him.',useful:'Same as Donovan: you said that we may need him.'},
-  E:{search:'Donovan did fight that, all the way to the top court, and just lost. But today’s about the sentence.',mercy:'It’s true. But nobody in this room feels sorry for him.',useful:'It’s not about being kind. It’s about what’s good for America.'},
-  did:'He said that one day, the Soviets might catch an American, and the two could be traded. The judge gave Abel 30 years.',bb:'useful', me:'You show people what’s in it for them.'},
- {when:'The offer',pre:'You’ve got one spy to trade. They offer you the student. Then they change their minds, and offer someone else. It’s always one man, never two.',q:'Which man do you take?',
-  o:[['pilot','The pilot. He’s the one you came for.',0,'Took the pilot'],['any','Whoever they’ll give you, before they change their minds.',-1,'Took anyone'],['both','The pilot and the student, or no deal.',1,'Asked for both']],
-  vs:{pilot:'You took the pilot. Donovan asked for both.',any:'You took anyone. Donovan asked for both.',both:'Same as Donovan: you asked for both.'},
-  E:{pilot:'You’d have done your job. And the student would stay in his cell.',any:'They’d see that you’re in a hurry. The price only goes up.',both:'It’s a gamble. But they want their man back very badly.'},
-  did:'It took days of talks. In the end, they agreed: the student would go free at another crossing, just before the swap.',bb:'both', me:'You ask for what you really want.'},
- {when:'The bridge',pre:'You’re on one side with Abel. The pilot’s on the other, a short walk away. But there’s no word yet about the student.',q:'What do you do on the bridge?',
-  o:[['half','Send Abel halfway, to show that you mean it.',-1,'Sent Abel halfway'],['wait','Wait, even if it puts the pilot at risk.',1,'Waited'],['go','Swap now, and ask for the student later.',0,'Swapped at once']],
-  vs:{half:'You sent Abel halfway. Donovan waited.',wait:'Same as Donovan: you waited.',go:'You swapped at once. Donovan waited.'},
-  E:{half:'It’s a friendly sign. But once he’s halfway, you may not get him back.',wait:'Once Abel’s gone, you’ve got nothing left to trade.',go:'You’d get the pilot. But why would they free the student then?'},
-  did:'They stood in the cold, and waited. Then word came from across the city: the student was free.',bb:'wait', me:'You don’t pay until you’ve got the goods.'}];
-const YRS=['Start','The judge','The offer','The bridge'];
+ {when:'1957',pre:'Before the judge decides, you get one chance to speak. Most people in the room want Abel dead.',q:'What do you tell the judge?',
+  o:[['same','“He did what our own spies do.”',0,'Our spies do it too'],['need','“One day, we may need him alive.”',1,'We may need him'],['jury','“The jury got it wrong.”',-1,'The jury was wrong']],
+  vs:{same:'You said our spies do it too. Donovan said we may need him.',need:'Same as Donovan: you said we may need him alive.',jury:'You said the jury was wrong. Donovan said we may need him.'},
+  E:{same:'It’s true, and fair. But it sounds like you’re on his side.',need:'It sounds cold. But it gives the judge a reason that helps America.',jury:'You can ask a higher court later. But telling the judge that he’s wrong now makes him less likely to listen.'},
+  did:'He said that one day, the Soviets might catch an American, and the two could be swapped. The judge gave Abel 30 years.',bb:'need', me:'You give them a reason that helps them.'},
+ {when:'February 1962',pre:'You have one spy to trade. They offer the student. Then they offer the pilot instead. Always one man, never two.',q:'Which man do you take?',
+  o:[['pilot','The pilot. He’s the one you came for.',0,'The pilot'],['whoever','Whoever they give you, before they change their minds.',-1,'Whoever they gave'],['both','Both of them, or no deal.',1,'Both']],
+  vs:{pilot:'You took the pilot. Donovan asked for both.',whoever:'You took whoever they gave. Donovan asked for both.',both:'Same as Donovan: you asked for both.'},
+  E:{pilot:'It’s what your government wants most. But the student goes home with nothing.',whoever:'A deal today is a deal done. But you might leave the pilot behind.',both:'They could walk away, and you get nobody. But they want Abel back badly too.'},
+  did:'Days of talks followed. In the end, they agreed: the student would go free at another crossing, just before the swap.',bb:'both', me:'You ask for more when they want it badly too.'},
+ {when:'February 1962',pre:'Both men are ready, a short walk apart. But there’s no word yet that the student is free.',q:'What do you do on the bridge?',
+  o:[['wait','Wait, even if it puts the pilot at risk.',1,'Waited'],['half','Send Abel halfway, to show that you mean it.',-1,'Sent Abel halfway'],['now','Swap now, and ask about the student later.',0,'Swapped now']],
+  vs:{wait:'Same as Donovan: you waited.',half:'You sent Abel halfway. Donovan waited.',now:'You swapped now. Donovan waited.'},
+  E:{wait:'They might get angry, and call it off. But once Abel crosses, you have nothing left to trade.',half:'It looks friendly. But it hands them control, before you know about the student.',now:'You get the pilot for sure. But the student could be forgotten.'},
+  did:'They stood in the cold, and waited. Then word came from across the city: the student was free.',bb:'wait', me:'You don’t hand over your side until you get theirs.'}];
+const YRS=['Start','1957','Feb 1962','Feb 1962'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Donovan</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1957, America caught <b>a Soviet spy</b>. Almost everyone hated him.']},
-  {cls:'deep open', lines:['He needed a lawyer. <b>One man said yes</b>.']},
+  {cls:'deep open', lines:['America catches a Soviet spy, and <b>everybody hates him</b>.']},
+  {cls:'deep open', lines:['He needs a lawyer. <b>One man</b> says yes.']},
   {cls:'deep open', lines:['This is the story of <b>James Donovan</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_SPAN('30%'), lines:['The Man on the Bridge'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_SCALES('28%'), kicker:'New York, 1957', lines:['You’re James Donovan, a lawyer. Your client is <b>Rudolf Abel</b>, the Soviet spy.','You don’t like what he did. But you think that everyone deserves <b>a fair trial</b>.'], chips:['⚖️ Lawyer','😠 Hated client'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_SCALES('28%'), kicker:'New York, 1957', lines:['You’re James Donovan.','You’re a <b>lawyer</b>. Your client is Rudolf Abel, a <b>Soviet spy</b>.','You don’t like what he did. But you believe that everybody deserves a <b>fair trial</b>.'], chips:['⚖️ A lawyer','🕵️ A hated client'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_GATE('30%'), kicker:'The trial', lines:['Guilty.','The jury finds Abel <b>guilty</b>. Now the judge decides his punishment.','He could get <b>death</b>, and many people would cheer.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'1960', lines:['An American spy plane is <b>shot down</b> over the Soviet Union. The pilot, Gary Powers, is caught alive.','Now both sides have got someone that the other one <b>wants</b>.']},
-  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'February 1962', lines:['You’re sent to East Berlin, behind the <b>brand-new wall</b>. You’re not a diplomat. You’re on your own.','There’s another prisoner here too: an American student, <b>Frederic Pryor</b>.']},
+  {cls:'deep', fx:'thud', art:F_PLANE('30%'), kicker:'1960', lines:['A plane falls.','An American spy plane is <b>shot down</b> over the Soviet Union.','Its pilot, <b>Gary Powers</b>, is caught alive. Now each side holds a man the other wants.']},
+  {cls:'cream', fx:'buzz', art:E_WALL('28%'), kicker:'East Berlin, 1962', lines:['Alone behind the Wall.','You’re sent to East Berlin, behind the new <b>Berlin Wall</b>, to make a swap. You’re on your own.','They also hold an American student, <b>Frederic Pryor</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Spy word', lines:['A <b>spy swap</b> is when two countries trade prisoners.','It’s nearly always done at the same moment. Neither side <b>trusts</b> the other to go second.']},
-  {cls:'deep', fx:'thud', art:E_BRIDGE('30%'), kicker:'10 February 1962, dawn', lines:['The <b>Glienicke Bridge</b> joins West Berlin to the East. There’s a white line painted across the middle.','West on one side, East on the other, and <b>nobody trusts anybody</b>.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Spy word', lines:['A trade.','A <b>spy swap</b> is when two countries trade prisoners.','It’s done at the same moment, because <b>neither side trusts</b> the other to go second.']},
+  {cls:'deep', fx:'thud', art:E_BRIDGE('30%'), kicker:'10 February 1962', lines:['The bridge.','The <b>Glienicke Bridge</b> joins West Berlin to the East. A white line is painted across the middle.','You stand on one side with Abel. Powers waits <b>on the other</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'8:52 in the morning', lines:['Powers and Abel walk past each other, over <b>the white line</b>.','You came for one man. You’re leaving with <b>two</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Five years earlier, he’d told a judge that this could happen. It <b>did</b>, almost exactly.','Later that year, he went to Cuba, and helped to free <b>more than 1,000</b> prisoners there.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Two men home.','At 8:52 in the morning, Powers and Abel walked past each other. The student was <b>already free</b>.','Later that year, Donovan helped free more than <b>1,000 prisoners</b> in Cuba.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

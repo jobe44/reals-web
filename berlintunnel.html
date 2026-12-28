@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The site',pre:'The tunnel has to start right by the border. Guards on the other side will be watching you through binoculars.',q:'What do they see you build?',
-  o:[['night','Nothing. Work only at night.',-1,'Worked at night'],['farm','A quiet little farmhouse.',0,'Built a farmhouse'],['radar','A radar station.',1,'Built a radar station']],
-  vs:{night:'You worked at night. Harvey’s team built a radar station.',farm:'You built a farmhouse. Harvey’s team built a radar station.',radar:'Same as Harvey’s team: you built a radar station.'},
-  E:{night:'Noises in the dark? They’d be over with torches in an hour.',farm:'It’s sweet. But why does a farm have soldiers, trucks and power cables?',radar:'Let them think that you’re spying. Just not how.'},
-  did:'It even had an aerial on the roof. The team moved it now and then, to give the guards something to look at.',bb:'radar', me:'You give them a secret to find.'},
- {when:'The dirt',pre:'A tunnel that long means about 3,000 tons of earth. It has to go somewhere, and the guards are always watching.',q:'Where do you put all that dirt?',
-  o:[['bags','In sandbags, stacked around your base.',-1,'In sandbags'],['truck','In food and supply trucks, a little every day.',0,'In trucks'],['base','Under your own building, in a giant basement.',1,'In the basement']],
-  vs:{bags:'You used sandbags. Harvey’s team hid it in the basement.',truck:'You used trucks. Harvey’s team hid it in the basement.',base:'Same as Harvey’s team: you hid it in the basement.'},
-  E:{bags:'Soldiers do use sandbags. But 3,000 tons of them, getting higher every day?',truck:'That’s hundreds of heavy trucks. Someone will start to count.',base:'You’d have to dig a huge hole first. But then it never leaves the building.'},
-  did:'They’d built a warehouse with a very big, very deep basement. It was made to be filled with dirt.',bb:'base', me:'You solve the problem before it starts.'},
- {when:'The snow',pre:'It’s the first snow of the year. Your machines have made the tunnel warm. Up above, a long, straight line of snow is melting.',q:'What do you do about the snow?',
-  o:[['cool','Bring in cooling machines, and keep listening.',1,'Cooled it down'],['off','Switch it all off until the snow’s gone.',0,'Turned it off'],['pipe','Leave it. It looks just like a water pipe.',-1,'Left it alone']],
-  vs:{cool:'Same as Harvey’s team: you cooled it down.',off:'You turned it off. Harvey’s team cooled it down.',pipe:'You left it alone. Harvey’s team cooled it down.'},
-  E:{cool:'It’s a race. But take away the heat, and the line goes away too.',off:'The line would fade. So would every phone call that you’re waiting for.',pipe:'It might. But this pipe goes straight from your building to their phone cables.'},
-  did:'Engineers rushed in with cooling machines. Luckily, it kept snowing, and the line disappeared.',bb:'cool', me:'You fix the cause, not the mark it leaves.'}];
-const YRS=['Start','The site','The dirt','The snow'];
+ {when:'1954',pre:'Something has to stand over the start of the tunnel. The guards will watch it go up.',q:'What do they see you build?',
+  o:[['farm','A quiet little farmhouse.',0,'A farmhouse'],['radar','A radar station.',1,'A radar station'],['nothing','Nothing at all, by working at night.',-1,'Nothing']],
+  vs:{farm:'You built a farmhouse. Harvey built a radar station.',radar:'Same as Harvey: you built a radar station.',nothing:'You built nothing. Harvey built a radar station.'},
+  E:{farm:'It looks harmless. But a farmhouse with trucks coming and going all day looks strange.',radar:'It looks military, so guards will watch it. But soldiers and machines are exactly what they expect to see there.',nothing:'The dark hides a lot. But guards have lights, and a building that appears overnight is even stranger.'},
+  did:'It even had an aerial on the roof. The team moved it now and then, to give the guards something to look at.',bb:'radar', me:'You hide it inside something they expect.'},
+ {when:'1954',pre:'A tunnel that long means about 3,000 tons of earth. It has to go somewhere, and the guards never stop watching.',q:'Where do you put all that dirt?',
+  o:[['bags','In sandbags, around your base.',-1,'In sandbags'],['trucks','In trucks, a little every day.',0,'In trucks'],['basement','In a giant basement, under your own building.',1,'In a basement']],
+  vs:{bags:'You used sandbags. Harvey used a giant basement.',trucks:'You used trucks. Harvey used a giant basement.',basement:'Same as Harvey: you used a giant basement.'},
+  E:{bags:'Bases have sandbags anyway. But 3,000 tons is a mountain of them.',trucks:'Trucks come and go anyway. But hundreds of heavy trucks would be counted.',basement:'You have to plan it before you build. But the dirt never leaves the building.'},
+  did:'They had built a warehouse with a very big, very deep basement, made to be filled with dirt.',bb:'basement', me:'You plan the mess before you make it.'},
+ {when:'1955',pre:'It’s the first snow. Your machines have warmed the tunnel. Above it, a long, straight line of snow is melting.',q:'What do you do about the snow?',
+  o:[['cool','Bring in cooling machines, and keep listening.',1,'Cooled the tunnel'],['off','Switch everything off until the snow’s gone.',0,'Switched off'],['pipe','Do nothing, and hope that it looks like a pipe.',-1,'Did nothing']],
+  vs:{cool:'Same as Harvey’s team: you cooled the tunnel.',off:'You switched off. Harvey’s team cooled the tunnel.',pipe:'You did nothing. Harvey’s team cooled the tunnel.'},
+  E:{cool:'It takes time, and the line is already there. But you keep listening.',off:'The line would fade. But you’d lose weeks of calls, and it might not fade fast.',pipe:'Pipes do melt snow. But a straight line toward the border looks exactly like a tunnel.'},
+  did:'Engineers rushed in cooling machines. It kept snowing, and the line disappeared.',bb:'cool', me:'You fix the problem, and keep going.'}];
+const YRS=['Start','1954','1954','1955'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Harvey</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In the 1950s, the Soviet army in Germany ran on <b>phone calls</b>.']},
-  {cls:'deep open', lines:['The cables were buried in East Berlin. The CIA wanted <b>to listen</b>.']},
+  {cls:'deep open', lines:['The Soviet army in Germany talks <b>by phone</b>.']},
+  {cls:'deep open', lines:['Its cables run under <b>East Berlin</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Berlin Tunnel</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_DIG('30%'), lines:['Under the Border'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_WALL('28%'), kicker:'West Berlin, 1954', lines:['You’re <b>Bill Harvey</b>. You run the CIA’s base in Berlin.','You and the British have a wild plan: a tunnel about <b>450 metres</b> long, under the border, to the Soviet phone cables.'], chips:['🕳️ Big digger','🤝 British partners'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:E_WALL('28%'), kicker:'West Berlin, 1954', lines:['You’re Bill Harvey.','You run the <b>CIA’s base</b> in Berlin, a city split between East and West.','With the British, you plan a <b>tunnel</b>, about 450 metres long, under the border to the Soviet phone cables.'], chips:['🕳️ A secret tunnel','📞 Soviet phone lines'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_EYE('30%'), kicker:'Watched', lines:['Eyes on you.','The tunnel must start <b>right by the border</b>.','On the other side, guards watch you through <b>binoculars</b>, all day.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:S_DRILL('30%'), kicker:'Going down', lines:['Your men dig a little at a time. They have to be <b>very quiet</b>.','Each time a guard walks by <b>right above them</b>, everyone stops.']},
+  {cls:'cream', fx:'buzz', art:S_DRILL('28%'), kicker:'Going down', lines:['Quietly.','Your men dig a little at a time, <b>very quietly</b>.','When a guard walks right above them, <b>everybody stops</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:S_HEADSET('30%'), kicker:'Spy word', lines:['A <b>wiretap</b> is a secret connection to someone’s phone line.','In May 1955, yours goes live. You can hear the <b>Soviet army</b> talking.']},
+  {cls:'cream', fx:'buzz', art:S_HEADSET('28%'), kicker:'Spy word', lines:['Listening in.','A <b>wiretap</b> is a secret connection to somebody’s phone line.','In May 1955, yours starts working. You can hear <b>the Soviet army</b> talking.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'11 months', lines:['Around <b>440,000</b> phone calls. It takes years to work through them all.','It’s one of the best spy tricks of the Cold War. As far as you can tell, the other side <b>has no idea</b>.']},
-  {cls:'cream', fx:'buzz', art:E_STORM('28%'), kicker:'April 1956', lines:['After heavy rain, a Soviet repair team digs up a cable, and finds <b>your tunnel</b>.','They show it to the world’s newspapers. Lots of them are <b>impressed</b>.']},
-  {cls:'deep', fx:'thud', art:E_EYE('30%'), kicker:'What you didn’t know', lines:['It wasn’t bad luck. Moscow had known about the tunnel since <b>before you started digging</b>.','A British spy, <b>George Blake</b>, had been in on the plan. He worked for the Soviets.']},
-  {cls:'green', art:E_CHAIN('30%'), kicker:'The real story', lines:['So why did they let you listen for almost a year? To <b>protect him</b>. If they’d stopped you, you’d have asked who talked.','The guards, the dirt, the snow: his team thought of everything. Except <b>who was in the room</b>.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'11 months', lines:['440,000 calls.','In 11 months, you record about <b>440,000 phone calls</b>.','It’s one of the best spy tricks ever. As far as you know, the other side <b>has no idea</b>.']},
+  {cls:'deep', fx:'thud', art:E_STORM('30%'), kicker:'April 1956', lines:['They knew.','A Soviet team <b>finds the tunnel</b>. It wasn’t luck: Moscow knew from the start.','<b>George Blake</b>, a British spy in the plan, secretly worked for the Soviets.']},
+  {cls:'green', art:E_CHAIN('30%'), kicker:'The real story', lines:['Why they let you listen.','Moscow let you listen for almost a year to <b>protect Blake</b>. Stopping you would have made you ask who talked.','Your team thought of everything, <b>except who was in the room</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

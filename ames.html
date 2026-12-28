@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The leak',pre:'You’ve still got a few agents left, and they could be next. It could be a traitor, a hidden microphone, or a broken code.',q:'How do you protect the agents you’ve got left?',
-  o:[['stop','Stop all contact until you know what’s wrong.',0,'Stopped all contact'],['few','Shut nearly everyone out, even your friends.',1,'Shut people out'],['codes','Change every code, and check every room.',-1,'Changed the codes']],
-  vs:{stop:'You stopped all contact. Grimes’s group shut people out.',few:'Same as Grimes’s group: you shut people out.',codes:'You changed the codes. Grimes’s group shut people out.'},
-  E:{stop:'It’s safe for a while. But they’re on their own, and you learn nothing.',few:'It hurts. But nobody can leak what they’ve never been told.',codes:'That fixes a code, or a microphone. It doesn’t fix a person.'},
-  did:'A tiny group worked from a back room, with its own secret rules. Hardly anyone else was let in.',bb:'few', me:'You keep the circle small.'},
- {when:'The list',pre:'About 190 people knew about the agents you lost. Many of them are your friends. One of them may be a traitor.',q:'Which of your friends do you check first?',
-  o:[['know','Whoever knew the most about the lost agents.',0,'Who knew the most'],['az','Everyone, one by one, so that it’s fair.',-1,'Went one by one'],['vote','Whoever worries you most, even with no proof.',1,'Who worried them']],
-  vs:{know:'You checked who knew the most. Grimes’s team voted.',az:'You went one by one. Grimes’s team voted.',vote:'Same as Grimes’s team: you went with your worries.'},
-  E:{know:'It makes sense. But plenty of honest people knew just as much.',az:'It’s fair. But with 190 names, it could take years.',vote:'It feels unfair. But a worry isn’t proof. It’s just a place to start.'},
-  did:'Each of them wrote a list, and they added it all up. One name came out on top: Rick Ames.',bb:'vote', me:'You start with what you’ve noticed.'},
- {when:'The money',pre:'Rich family, clean tests: he’s got an answer for everything. You’ve got a strong feeling, and no proof.',q:'What do you do about Rick Ames?',
-  o:[['dates','Write down where he was, day by day, for years.',1,'Wrote it all down'],['family','Find out if his wife’s family is really rich.',-1,'Checked the family'],['fbi','Ask the FBI to follow him, starting now.',0,'Had him followed']],
-  vs:{dates:'Same as Grimes: you wrote down his days.',family:'You checked the family. Grimes wrote down his days.',fbi:'You had him followed. Grimes wrote down his days.'},
-  E:{dates:'It’s slow. But anyone can explain one day. Nobody can explain a pattern.',family:'The CIA did ask. The answer that came back seemed to clear him.',fbi:'It’ll come to that. But so far, all you’ve got is a feeling.'},
-  did:'Then she put his bank records next to it. He met a Soviet diplomat, and soon after, he paid in a lot of cash. It happened three times.',bb:'dates', me:'You put the facts side by side.'}];
-const YRS=['Start','The leak','The list','The money'];
+ {when:'1986',pre:'You still have a few helpers left, and they could be next. You don’t know yet what’s wrong.',q:'How do you protect the ones you have left?',
+  o:[['stop','Stop all contact until you know.',0,'Stopped all contact'],['codes','Change every code, and check every room.',-1,'Changed the codes'],['shut','Shut almost everybody out, even friends.',1,'Shut people out']],
+  vs:{stop:'You stopped all contact. Grimes’s group shut almost everybody out.',codes:'You changed the codes. Grimes’s group shut almost everybody out.',shut:'Same as Grimes’s group: you shut almost everybody out.'},
+  E:{stop:'Nobody gets caught talking to you. But they’re on their own, and you learn nothing.',codes:'If it’s a microphone or a code, this fixes it. But if it’s a person, they’ll still know.',shut:'Friends will feel hurt. But if it’s a person, fewer people means fewer leaks.'},
+  did:'A tiny group worked from a back room, with its own rules. Almost nobody else was let in.',bb:'shut', me:'You shrink the circle when something leaks.'},
+ {when:'1991',pre:'About 190 people knew about the helpers who were caught. Many are your friends. One may be a traitor.',q:'Which of them do you check first?',
+  o:[['most','Whoever knew the most about them.',0,'Who knew most'],['worry','Whoever worries your team most, even without proof.',1,'Who worried them most'],['all','Everybody, one by one, to be fair.',-1,'Everybody']],
+  vs:{most:'You checked who knew most. The team checked who worried them most.',worry:'Same as the team: you checked who worried you most.',all:'You checked everybody. The team checked who worried them most.'},
+  E:{most:'It makes sense. But many people knew a lot, and most of them are loyal.',worry:'It feels unfair to suspect a friend. But your team knows these people well.',all:'It’s fair. But 190 checks take years, and helpers are being caught now.'},
+  did:'Each of them wrote a list of names, and they added the lists up. One name came out on top: Rick Ames.',bb:'worry', me:'You trust what people who know them notice.'},
+ {when:'1992',pre:'A rich family, two clean tests: he has an answer for everything. You have a strong feeling, and no proof.',q:'How do you find proof?',
+  o:[['dates','Write down where he was, day by day, for years.',1,'Wrote down the dates'],['family','Check if his wife’s family is really rich.',-1,'Checked the family'],['fbi','Have him followed, from now on.',0,'Had him followed']],
+  vs:{dates:'Same as Grimes: you wrote down where he was, day by day.',family:'You checked the family. Grimes wrote down where he was, day by day.',fbi:'You had him followed. Grimes wrote down where he was, day by day.'},
+  E:{dates:'It’s slow, boring work. But dates don’t lie, even when people do.',family:'If they aren’t rich, his story falls apart. But that’s hard to check from far away, and it may look fine.',fbi:'Watching him could catch him in the act. But he’s careful, and it could take years.'},
+  did:'Then she put his bank records next to it. He met a Soviet official, and soon after, he paid in a lot of cash. It happened three times.',bb:'dates', me:'You line up the facts, not the excuses.'}];
+const YRS=['Start','1986','1991','1992'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Grimes</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1985, the CIA’s secret agents in Moscow began <b>to vanish</b>.']},
-  {cls:'deep open', lines:['One after another. And nobody at the CIA <b>knew why</b>.']},
+  {cls:'deep open', lines:['The CIA’s secret helpers in Moscow <b>start to vanish</b>.']},
+  {cls:'deep open', lines:['One after another, and <b>nobody knows why</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Sandy Grimes</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_ODDONE('30%'), lines:['One of Us'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_REPORT('28%'), kicker:'CIA headquarters, 1986', lines:['You’re Sandy Grimes. You’ve worked against the Soviets for <b>most of your career</b>.','These agents risked everything to help you. Now they’re <b>gone</b>.'], chips:['🗂️ CIA officer','💔 Losing agents'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:C_REPORT('28%'), kicker:'CIA headquarters, 1986', lines:['You’re Sandy Grimes.','You work for the <b>CIA</b>, America’s spy service, against the Soviet Union.','Russians who <b>secretly help you</b> are being caught, one by one.'], chips:['🇺🇸 The CIA','🕯️ Helpers in danger'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_GATE('30%'), kicker:'Gone', lines:['Caught.','They risked everything to help you. Now they’re <b>arrested in Moscow</b>, and some are put to death.','Is it a <b>traitor</b>, a hidden microphone, or a broken code? Nobody knows.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'1991: the hunt', lines:['Years go by, and nobody has found the answer. So Jeanne Vertefeuille, who’s almost ready to retire, puts together <b>a tiny team</b>.','You were about to leave the CIA. You <b>stay</b>.']},
+  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'1991', lines:['The hunt.','Five years pass. Still no answer. <b>Jeanne Vertefeuille</b>, close to retiring, builds a tiny team to find out.','You were about to leave the CIA. You <b>stay</b> to join her.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_MANSION('30%'), kicker:'Rick Ames', lines:['He works at the CIA, like you. He’s got a big house, paid for <b>in cash</b>, and a Jaguar.','He says that his wife’s family is <b>rich</b>.']},
-  {cls:'deep', fx:'thud', art:C_ROUTE('30%'), kicker:'Spy word', lines:['A <b>polygraph</b> is a lie detector. It measures things like your breathing and your heartbeat.','The CIA uses it on its own people. Ames took two, and he was <b>cleared both times</b>.']},
+  {cls:'cream', fx:'buzz', art:F_MANSION('28%'), kicker:'Rick Ames', lines:['Rich, suddenly.','Ames works at the CIA, like you. He has a big house, paid in cash, and a <b>Jaguar</b>, an expensive car.','He says that his wife’s family <b>is rich</b>.']},
+  {cls:'cream', fx:'buzz', art:C_ROUTE('28%'), kicker:'Spy word', lines:['The lie detector.','A <b>polygraph</b> is a lie detector. It measures things like your breathing and heartbeat.','Ames took two tests, and was <b>cleared both times</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_EYE('28%'), kicker:'Ten months of watching', lines:['Now the FBI takes over. It follows him for months, and searches <b>his home</b>.','In February 1994, he’s about to fly to <b>Moscow</b> for work. They can’t let him go.']},
-  {cls:'deep', fx:'thud', art:Y_CAR('30%'), kicker:'21 February 1994', lines:['He gets into his Jaguar, and drives off. He doesn’t get far.','He’s been selling secrets for <b>nearly nine years</b>.']},
-  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['At least nine of the people he gave away were <b>executed</b>. He got life in prison, and died there in 2026.','Grimes and Vertefeuille wrote a book about it, for the <b>agents they’d lost</b>.']},
+  {cls:'deep', fx:'thud', art:Y_CAR('30%'), kicker:'21 February 1994', lines:['Arrested.','The FBI watches him for months. Just before he can fly to Moscow, it <b>arrests him</b> in his car.','He had sold secrets for <b>nearly nine years</b>.']},
+  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['For the ones they lost.','At least nine people he gave away were <b>put to death</b>. He got life in prison.','Grimes and Vertefeuille wrote a book, <b>for the helpers</b> they had lost.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The secret',pre:'This could bring America into the war. But if Germany finds out that you can read its code, it’ll change it. Then you’ll be blind.',q:'What do you do with the message?',
-  o:[['now','Show it to America tonight.',-1,'Showed it at once'],['gov','Pass it to your government to deal with.',0,'Passed it on'],['hold','Lock it away until you’ve got a plan.',1,'Locked it away']],
-  vs:{now:'You showed it at once. Hall locked it away.',gov:'You passed it on. Hall locked it away.',hold:'Same as Hall: you locked it away.'},
-  E:{now:'You’d win a friend, and lose your best weapon.',gov:'It’s the proper thing to do. But every extra person is a risk.',hold:'It’s hard to sit on good news. But you only get to use it once.'},
-  did:'He told almost nobody for more than two weeks. His team used the time to fill in the missing words.',bb:'hold', me:'You don’t rush a big secret.'},
- {when:'The excuse',pre:'There’s worse. You read it on a line that America was letting Germany use. So you’ve been listening to your friend’s phone, more or less.',q:'How do you explain where you got it?',
-  o:[['spy','Say that a spy in Berlin stole it.',0,'Invented a spy'],['quiet','Say that you can’t tell them.',-1,'Said nothing'],['copy','Try to find the same message somewhere else.',1,'Found another copy']],
-  vs:{spy:'You invented a spy. Hall found another copy.',quiet:'You said nothing. Hall found another copy.',copy:'Same as Hall: you found another copy.'},
-  E:{spy:'It’s a fine story. But you’d have nothing to back it up.',quiet:'They’d understand. Then they’d start to guess, and they might guess right.',copy:'It could take weeks. But then nobody will ask about the first one.'},
-  did:'The message had been sent on to Mexico by telegraph. He got hold of the copy there. Now it looked as if it’d been taken in Mexico.',bb:'copy', me:'You find a cover that’s true.'},
- {when:'The doubt',pre:'You show it to a man from the American embassy in London. He thinks that it’s a fake. It’s just too good to be true.',q:'How do you prove that it’s real?',
-  o:[['self','Give up part of your secret, and let him decode it.',1,'Let them decode it'],['press','Print it, and see if Germany says it’s fake.',-1,'Printed it'],['word','Bring in your top experts to explain it.',0,'Brought in experts']],
-  vs:{self:'Same as Hall: you let the Americans decode it.',press:'You printed it. Hall let the Americans decode it.',word:'You brought in experts. Hall let the Americans decode it.'},
-  E:{self:'It hurts to share it. But it’s hard to call it a fake when you’ve worked it out on your own.',press:'You’d be hoping that Germany tells the truth. Later on, strangely, it did.',word:'They’re very good. But they’re British too, and he knows what Britain wants.'},
-  did:'An American at the embassy worked it out, using Britain’s key to the code. So America could honestly say that its own people had read it.',bb:'self', me:'You let people see for themselves.'}];
-const YRS=['Start','The secret','The excuse','The doubt'];
+ {when:'January 1917',pre:'This could bring America into the war. But if Germany learns that you read its code, it changes it, and you’re blind.',q:'What do you do with the message?',
+  o:[['tonight','Show it to America tonight.',-1,'Showed America'],['lock','Lock it away until you have a plan.',1,'Locked it away'],['govt','Pass it to your government to decide.',0,'Passed it on']],
+  vs:{tonight:'You showed America. Hall locked it away until he had a plan.',lock:'Same as Hall: you locked it away until you had a plan.',govt:'You passed it on. Hall locked it away until he had a plan.'},
+  E:{tonight:'America needs to know. But once it’s in the news, Germany knows that you read its code.',lock:'Every day matters in a war. But a secret used badly is used only once.',govt:'It’s their decision. But they might rush it, and lose your codebreakers their best trick.'},
+  did:'He told almost nobody for more than two weeks. His team used the time to fill in the missing words.',bb:'lock', me:'You plan before you play your best card.'},
+ {when:'February 1917',pre:'America can’t know that you read its cable. But it will ask how you got the message.',q:'How do you explain where you got it?',
+  o:[['spy','Say that a spy in Germany stole it.',0,'Said a spy stole it'],['cant','Say that you can’t tell them how.',-1,'Said nothing'],['mexico','Get the copy sent to Mexico, and show that.',1,'Got the Mexico copy']],
+  vs:{spy:'You said a spy stole it. Hall got the copy sent to Mexico.',cant:'You said nothing. Hall got the copy sent to Mexico.',mexico:'Same as Hall: you got the copy sent to Mexico.'},
+  E:{spy:'It sounds believable. But America could ask for the spy’s name, and there isn’t one.',cant:'It’s honest. But a secret with no source looks like a fake.',mexico:'It takes time, and somebody in Mexico has to help. But then it looks as if it was found there.'},
+  did:'The message had been sent on to Mexico by telegraph. He got hold of the copy there. Now it looked as if it was taken in Mexico.',bb:'mexico', me:'You hide how you know, with a true story.'},
+ {when:'February 1917',pre:'If America thinks that it’s a British trick, it’s useless. You need it believed, without giving away Room 40.',q:'How do you prove that it’s real?',
+  o:[['key','Let an American decode it, with your code book.',1,'Let him decode it'],['print','Print it, and see if Germany says it’s fake.',-1,'Printed it'],['experts','Bring in your top experts to explain it.',0,'Brought in experts']],
+  vs:{key:'Same as Hall: you let an American decode it.',print:'You printed it. Hall let an American decode it.',experts:'You brought in experts. Hall let an American decode it.'},
+  E:{key:'You give away part of your secret. But then America has read it with its own eyes.',print:'Germany might say that it’s fake. Then it’s your word against theirs.',experts:'They know their work. But they’re British, and he already doubts the British.'},
+  did:'An American at the embassy decoded it himself, using Britain’s key to the code. Now America could say that its own people had read it.',bb:'key', me:'You let them check it themselves.'}];
+const YRS=['Start','Jan 1917','Feb 1917','Feb 1917'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -460,6 +460,7 @@ const Y_TALK=w=>EG(w,`<path d="M14 24 H98 V74 H50 L34 90 V74 H14 Z" fill="#FFFBF
 const Y_ROAD=w=>EG(w,`<path d="M50 176 L74 64 H88 L112 176 Z" fill="#8A9099"/><path d="M81 74 V88 M81 100 V118 M81 132 V156" stroke="#FFFBF2" stroke-width="5"/><path d="M4 64 Q30 34 58 58 Q84 30 108 56 Q130 38 156 64 Z" fill="#7FD49B"/><path d="M22 176 V112 M138 176 V112" stroke-width="7"/><rect x="14" y="108" width="132" height="18" rx="3" fill="#FFFBF2"/><path d="M34 108 L24 126 H44 L54 108 Z M74 108 L64 126 H84 L94 108 Z M114 108 L104 126 H124 L134 108 Z" fill="#B8405E" stroke-width="3"/><path d="M118 104 V82 H150 V104" fill="#2E4A6B"/><circle cx="134" cy="70" r="9" fill="#F3A48F"/><path d="M122 66 Q134 50 146 66 Z" fill="#2E4A40" stroke-width="3"/>`);
 const Y_STEAM=w=>EG(w,`<circle cx="128" cy="34" r="14" fill="#FFFBF2"/><path d="M20 132 H136 L124 160 H32 Z" fill="#B8405E"/><rect x="36" y="104" width="84" height="28" fill="#FFFBF2"/><rect x="50" y="82" width="44" height="22" fill="#D9D5C8"/><path d="M46 112 H54 V122 H46 Z M64 112 H72 V122 H64 Z" fill="#13302A" stroke-width="2"/><path d="M62 82 V44 H78 V82 Z" fill="#2E4A40"/><path d="M58 44 H82"/><path d="M70 36 Q56 28 68 20 Q86 16 82 6" stroke="#D9D5C8" stroke-width="7"/><circle cx="102" cy="130" r="23" fill="#8A5A3B"/><path d="M102 107 V153 M79 130 H125 M86 114 L118 146 M118 114 L86 146" stroke-width="3"/><path d="M6 164 Q24 154 42 164 T78 164 T114 164 T154 162" stroke="#7FB8C9" stroke-width="7"/>`);
 const Y_LIST=w=>EG(w,`<rect x="24" y="30" width="88" height="140" rx="5" fill="#FFFBF2"/><rect x="50" y="20" width="36" height="18" rx="4" fill="#8A9099"/><g stroke="#2E4A6B" stroke-width="4"><path d="M58 62 H98 M58 88 H94 M58 114 H88 M58 140 H78"/></g><path d="M34 60 L40 67 L50 54 M34 86 L40 93 L50 80" stroke="#B8405E" stroke-width="5"/><path d="M34 108 H48 V121 H34 Z M34 134 H48 V147 H34 Z" stroke-width="3"/><rect x="94" y="112" width="48" height="48" rx="4" fill="#2E4A40"/><path d="M104 112 V102 M118 112 V102 M132 112 V102 M104 160 V170 M118 160 V170 M132 160 V170 M142 122 H152 M142 136 H152 M142 150 H152" stroke-width="4"/><path d="M106 124 H130 V148 H106 Z" fill="#7FD49B" stroke-width="3"/>`);
+const J_TELEGRAMS=w=>EG(w,`<path d="M50 30 L142 44 L132 110 L40 96 Z" fill="#E9D3A4"/><path d="M18 62 L112 54 L118 122 L24 130 Z" fill="#F2B33D"/><path d="M34 92 L128 92 V162 H34 Z" fill="#FFFBF2"/><path d="M34 92 H128 V108 H34 Z" fill="#B8405E" stroke-width="3"/><path d="M46 122 H60 M68 122 H72 M80 122 H98 M106 122 H110 M46 136 H50 M58 136 H76 M84 136 H88 M96 136 H114 M46 150 H80" stroke="#7FB8C9" stroke-width="5"/>`);
 const RV=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2];
 const BEST=CALLS.map(c=>c.o.reduce((a,b)=>b[2]>a[2]?b:a)[0]), REAL=CALLS.map(c=>c.bb);
 function roadPts(p,n){ let v=0; const out=[0]; for(let k=0;k<n;k++){ v+=RV(k,p[k]); out.push(v); } return out; }
@@ -484,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hall</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['January 1917. Britain is losing men, money and time in <b>the First World War</b>.']},
-  {cls:'deep open', lines:['It needs America to join in. Then a <b>secret message</b> lands on a desk in London.']},
+  {cls:'deep open', lines:['Britain needs America to <b>join the war</b>.']},
+  {cls:'deep open', lines:['Then a <b>secret message</b> lands on a desk.']},
   {cls:'deep open', lines:['This is the story of <b>the Zimmermann Telegram</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_WIRE('30%'), lines:['Read This, Tell No One'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_CAP('28%'), kicker:'London, 1917', lines:['You’re Admiral Reginald Hall. You run <b>Room 40</b>, a secret team of codebreakers.','Germany has no idea that you’re reading <b>its messages</b>.'], chips:['⚓ Navy admiral','🤫 Secret room'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'The message', lines:['It’s from Germany’s foreign minister, <b>Zimmermann</b>. It’s for Mexico.','If America joins the war, help us fight it. You’ll get back <b>Texas, New Mexico and Arizona</b>.']},
+  {cls:'cream', fx:'hum', art:C_CAP('28%'), kicker:'London, 1917', lines:['You’re Admiral Reginald Hall.','You run <b>Room 40</b>, Britain’s secret team of codebreakers, in the First World War.','Germany has <b>no idea</b> that you can read its messages.'], chips:['🔐 Room 40','🇩🇪 Germany’s messages'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_LETTER('30%'), kicker:'The message', lines:['Read it twice.','It’s from Germany’s foreign minister, <b>Zimmermann</b>, to Mexico.','If America joins the war, help us fight it, it says. You’ll get back <b>Texas, New Mexico and Arizona</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_SHIELD('30%'), kicker:'Spy word', lines:['Protecting your <b>source</b> means hiding how you know something.','A secret can be used once. A good source can be used <b>again and again</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SHIELD('28%'), kicker:'Spy word', lines:['Hiding how you know.','<b>Protecting your source</b> means hiding how you found something out.','A secret can be used once. A good source can be <b>used again and again</b>.']},
+  {cls:'deep', fx:'thud', art:J_TELEGRAMS('30%'), kicker:'The problem', lines:['A borrowed line.','You read it on a <b>telegraph cable</b>, a line for messages, that America let Germany use.','So in a way, you’ve been reading <b>your friend’s messages</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'19 February 1917', lines:['You’ve got the message, and you’ve got your story. It’s time to show <b>America</b>.','It all depends on one thing: will they <b>believe it</b>?']},
+  {cls:'deep', fx:'thud', art:E_FLAG('30%'), kicker:'The American embassy, London', lines:['Too good to be true.','You show the message to a man from the <b>American embassy</b>.','He thinks that it’s <b>a fake</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'1 March', lines:['It’s on the front page of newspapers all over America. People are <b>furious</b>.','But some of them still say that it’s <b>a British trick</b>.']},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'3 March', lines:['In Berlin, a reporter gives Zimmermann the perfect chance to say that it’s a fake.','He says that it’s <b>true</b>.']},
-  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Five weeks later, America <b>joined the war</b>. The telegram wasn’t the only reason, but it was a big one.','The cover story held. For years, few people knew how Britain had <b>really</b> got it.']},
+  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'March 1917', lines:['Front pages.','It’s in newspapers <b>all over America</b>. But some say that it’s a British trick.','Then, in Berlin, Zimmermann himself says that it’s <b>true</b>.']},
+  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['America joins.','Five weeks later, <b>America joined the war</b>. The telegram was one big reason.','The cover story held. For years, few people knew how Britain <b>really got it</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

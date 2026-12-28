@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The coin',pre:'It’s a tiny photo of rows and rows of numbers. Nobody can read it yet. You’ve got a few clues, but you can’t chase them all at once.',q:'What do you put your best people on?',
-  o:[['code','The code. It’s the message that matters.',-1,'Worked on the code'],['maker','The coin. Find out who could’ve made it.',1,'Looked for the maker'],['cust','The boy’s customers. One of them gave him the coin.',0,'Asked the customers']],
-  vs:{code:'You put them on the code. The FBI looked for the maker too.',maker:'Same as the FBI: you looked for the maker.',cust:'You put them on the customers. The FBI looked for the maker too.'},
-  E:{code:'It’s the big prize. But without the key, you could stare at it for years.',maker:'Lots of people have touched it. Only a few could’ve made it.',cust:'The FBI did ask them. They’d never even heard of a hollow coin.'},
-  did:'Agents showed it to people who sold trick coins. None of them had ever seen one quite like it. It wasn’t a toy.',bb:'maker', me:'You work on the part that you can.'},
- {when:'The stranger',pre:'May 1957, Paris. A man walks into the American embassy. He seems drunk. He says he’s a Soviet spy from New York, and he’s been ordered back to Moscow.',q:'What should the embassy do with him?',
-  o:[['hide','Hide him today, before the Soviets miss him.',0,'Hid him at once'],['back','Let him go to Moscow, and spy for you there.',-1,'Sent him to Moscow'],['proof','Check his story first, even if he walks out.',1,'Checked first']],
-  vs:{hide:'You hid him at once. The Americans checked first.',back:'You sent him to Moscow. The Americans checked first.',proof:'Same as the Americans: you checked first.'},
-  E:{hide:'It’s quick. But if it’s a trick, you’ve just let him in.',back:'A spy inside Moscow sounds great. But he drinks, and you’d have no way to help him.',proof:'You could lose him. But now you’ll know what you’ve got.'},
-  did:'He handed over a coin from Finland. It was hollow, with a tiny film inside. Now they listened.',bb:'proof', me:'You test a story before you judge it.'},
- {when:'The room',pre:'He won’t tell you a thing. He’s led away with his bags. The hotel lets you look round his room, and you need something that proves he’s a spy.',q:'Where do you look first?',
-  o:[['bags','In his bags. He chose what to take.',0,'His bags'],['bin','In the waste bin. It’s full of his rubbish.',1,'The waste bin'],['floor','Under the floor, and behind the pictures.',-1,'Under the floor']],
-  vs:{bags:'You looked in his bags. The FBI’s big find was in the bin.',bin:'Same as the FBI: you looked in the bin.',floor:'You looked under the floor. The FBI’s big find was in the bin.'},
-  E:{bags:'They’re worth a look. But he packed them with people watching.',bin:'People hide what they want to keep. They bin what they want gone.',floor:'Good hiding places. But it’s a hotel, and he had to get rid of things in a hurry.'},
-  did:'They found a pencil and a block of wood. The pencil was hollow, with film inside. The wood hid a tiny book of codes.',bb:'bin', me:'You look where nobody else would.'}];
-const YRS=['Start','The coin','The stranger','The room'];
+ {when:'1953',pre:'You have three leads, but not enough people to chase them all. Somebody, somewhere, lost this coin.',q:'What do you put your best people on?',
+  o:[['code','The numbers. Break the code.',-1,'Chose the code'],['coin','The coin. Find who could make it.',1,'Chose the coin'],['customers','Jimmy’s customers. One paid with it.',0,'Chose the customers']],
+  vs:{code:'You chose the code. The FBI chose the coin.',coin:'Same as the FBI: you chose the coin.',customers:'You chose the customers. The FBI chose the coin.'},
+  E:{code:'The message is what matters. But nobody knows the code, and it could take years.',coin:'It’s only a coin. But hollow coins are rare, and whoever made it may be easy to find.',customers:'One of them paid with it. But a coin passes through many hands first.'},
+  did:'Agents showed it to people who sell trick coins. None of them had ever seen one like it. It wasn’t a toy.',bb:'coin', me:'You follow the rarest clue.'},
+ {when:'May 1957',pre:'He walks into the American embassy, seems drunk, and says that he’s a Soviet spy from New York, called back to Moscow.',q:'What should the embassy do with him?',
+  o:[['hide','Hide him today, before Moscow misses him.',0,'Hid him'],['send','Send him to Moscow, to spy for you there.',-1,'Sent him back'],['check','Check his story first, even if he leaves.',1,'Checked his story']],
+  vs:{hide:'You hid him. The Americans in Paris checked his story first.',send:'You sent him back. The Americans in Paris checked his story first.',check:'Same as the Americans in Paris: you checked his story first.'},
+  E:{hide:'If he’s real, he’s safe. But if he’s lying, you’ve hidden a stranger.',send:'A spy in Moscow would be great. But you don’t know yet if you can trust him.',check:'He might walk out, and never come back. But a man who says he’s a spy has to prove it.'},
+  did:'He handed over a coin from Finland. It was hollow, with tiny film inside. Now they listened.',bb:'check', me:'You ask for proof before you trust.'},
+ {when:'June 1957',pre:'He says nothing, and he’s led away with his bags. The hotel lets you search his room. You need proof.',q:'Where do you look first?',
+  o:[['bin','In the waste bin, full of his rubbish.',1,'The bin'],['floor','Under the floor, and behind the pictures.',-1,'Under the floor'],['bags','In his bags, which he packed himself.',0,'His bags']],
+  vs:{bin:'Same as the FBI: you looked in the bin.',floor:'You looked under the floor. The FBI looked in the bin.',bags:'You looked in his bags. The FBI looked in the bin.'},
+  E:{bin:'It sounds silly. But he packed in a hurry, and people throw away things that they shouldn’t.',floor:'Spies do hide things. But he only lives in a hotel room, and that takes tools and time.',bags:'He chose what to take. But he also had time to choose what to leave out.'},
+  did:'In the bin, they found a pencil and a block of wood. The pencil was hollow, with film inside. The wood hid a tiny book of codes.',bb:'bin', me:'You look where people stop being careful.'}];
+const YRS=['Start','1953','May 1957','Jun 1957'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the FBI</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1953, a boy in New York <b>dropped a coin</b>.']},
-  {cls:'deep open', lines:['It broke in two. There was <b>something inside</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the hollow nickel</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A boy drops a coin, and it <b>splits in two</b>.']},
+  {cls:'deep open', lines:['Inside is a <b>tiny photo</b> of numbers.']},
+  {cls:'deep open', lines:['This is the story of <b>the hollow coin</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_SPLIT('30%'), lines:['Five Cents'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'New York, 1953', lines:['You work for the FBI. You <b>catch spies</b>.','Most days it’s paperwork. Today, someone puts a coin on your desk.'], chips:['🔍 FBI agent','🪙 One odd coin'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The boy', lines:['Jimmy Bozart is <b>14</b>. He delivers newspapers in Brooklyn.','He drops his change, and a five-cent coin <b>splits open</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'New York, 1953', lines:['You work for the FBI.','The <b>FBI</b> is America’s police for big crimes. You catch <b>spies</b>.','Most days, it’s paperwork. Today, somebody puts a <b>five-cent coin</b> on your desk.'], chips:['🪙 A strange coin','🕵️ A spy catcher'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:M_NEWS('30%'), kicker:'The boy', lines:['It splits open.','Jimmy, 14, delivers newspapers in Brooklyn. He drops some change, and a coin <b>splits open</b>.','Inside is a tiny photo: rows of <b>numbers</b>. Nobody can read them.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Four years', lines:['You ask all over the country. You try to break the code, again and again. <b>Nothing</b>.','Then, on the other side of the ocean, <b>your luck changes</b>.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Four years', lines:['Nothing.','You ask all over the country. You try the code again and again. <b>Nothing</b>.','Then, across the ocean, in Paris, <b>a man walks in</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'The numbers, at last', lines:['With the man’s help, you can finally read the message. After four years, it says: <b>welcome</b>.','It was meant for him, when he’d just arrived. He <b>never got it</b>.']},
-  {cls:'deep', fx:'thud', art:H_TREES('30%'), kicker:'Spy word', lines:['A <b>dead drop</b> is a hiding place where one spy leaves something for another.','They never have to meet. So if one’s caught, he <b>can’t point</b> at the other.']},
-  {cls:'deep', fx:'thud', art:C_PALETTE('30%'), kicker:'The painter', lines:['The man says his boss is a quiet artist, with a studio in Brooklyn. You watch it, and follow him to <b>a hotel</b>.','On 21 June 1957, you <b>arrest him</b>.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'The numbers, at last', lines:['Welcome.','With his help, you can read the message at last. It says: <b>welcome</b>.','It was meant for him, when he arrived in New York. He <b>never got it</b>.']},
+  {cls:'cream', fx:'buzz', art:H_TREES('28%'), kicker:'Spy word', lines:['A secret hiding place.','A <b>dead drop</b> is a hiding place where one spy leaves something for another.','They never meet. If one is caught, he <b>can’t name</b> the other.']},
+  {cls:'deep', fx:'thud', art:C_PALETTE('30%'), kicker:'The painter', lines:['The boss.','The man says that his boss is a quiet <b>painter</b>, with a studio in Brooklyn.','You follow the painter to a hotel, and <b>arrest him</b>.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['He called himself Rudolf Abel. Even that wasn’t his <b>real name</b>. He was sentenced to 30 years in prison.','He never gave up a secret. But five years later, he <b>walked free</b>, across a bridge.']},
+  {cls:'green', art:E_GLOBE('30%'), kicker:'The real story', lines:['Not his real name.','He called himself <b>Rudolf Abel</b>. Even that wasn’t his real name. He got 30 years in prison.','He never gave away a secret. Five years later, he <b>walked free</b>, across a bridge.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
