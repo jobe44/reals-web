@@ -141,10 +141,10 @@ const CALLS=[
   vs:{talk:'Same as Kennan: you searched while you talked.',night:'You searched at night. Kennan searched while he talked.',wires:'You pulled out the wiring. Kennan searched while he talked.'},
   E:{talk:'It feels strange to chat while somebody searches. But a bug is there to hear talking, so give it something to hear.',night:'Quiet makes a signal easier to hear. But a bug might go quiet too.',wires:'You’d find any wire in the house. But it’s slow, it wrecks the house, and the Soviets would see you doing it.'},
   did:'As planned, Kennan read out an old message in his study, while Bezjian listened for a signal.',bb:'talk', me:'You test things the way they really work.'},
- {when:'1952',pre:'Nobody in the West has ever seen a device like this. It’s proof that the Soviets were listening to you.',q:'What do you do with the eagle?',
-  o:[['show','Show it to the whole world.',-1,'Showed the world'],['remove','Take it out, and say nothing.',0,'Took it out quietly'],['study','Keep it secret, and study it.',1,'Studied it']],
-  vs:{show:'You showed the world. America kept it secret, and studied it.',remove:'You took it out quietly. America kept it secret, and studied it.',study:'Same as Kennan’s side: you kept it secret, and studied it.'},
-  E:{show:'The world would be shocked. But the Soviets would know what you’ve found, and build a better one.',remove:'It’s quiet and safe. But you’d learn nothing about how it works.',study:'You can’t tell anybody, and that’s hard. But you’ll learn how to build one.'},
+ {when:'1952',pre:'Nobody in the West has ever seen a device like this. If the Soviets learn that you found it, they’ll build a better one.',q:'What do you do with the eagle?',
+  o:[['show','Show it to the whole world.',-1,'Showed the world'],['remove','Leave it in the wall, and feed it fake talk.',0,'Fed it fake talk'],['study','Keep it secret, and study it.',1,'Studied it']],
+  vs:{show:'You showed the world. America kept it secret, and studied it.',remove:'You fed it fake talk. America kept it secret, and studied it.',study:'Same as Kennan’s side: you kept it secret, and studied it.'},
+  E:{show:'The world would be shocked. But the Soviets would know what you’ve found, and build a better one.',remove:'You could trick them for a while. But they’d soon notice that nothing useful comes through.',study:'You can’t tell anybody, and that’s hard. But you’ll learn how to build one.'},
   did:'America kept it secret, and studied how it worked.',bb:'study', me:'You learn from it before you show it.'}];
 const YRS=['Start','1952','1952','1952'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;

@@ -142,9 +142,9 @@ const CALLS=[
   E:{mining:'They might not believe you, and they’re watching. But it’s what your ship is supposed to be doing.',leave:'Nobody gets hurt. But you’d leave the submarine behind, maybe for good.',navy:'Your navy would protect you. But warships rushing here would tell them exactly what’s down there.'},
   did:'The crew said that they were testing mining gear. The Soviets watched for about two weeks. Then they sailed away.',bb:'mining', me:'You stick to your story, even when they’re watching.'},
  {when:'August 1974',pre:'Halfway up, part of the claw breaks. Most of the submarine falls back to the sea floor. You still hold one piece.',q:'What do you do with the broken claw?',
-  o:[['back','Go back down for the rest, now.',-1,'Went back down'],['fix','Stop, and try to fix it down there.',0,'Tried to fix it'],['keep','Keep lifting the piece that you still have.',1,'Kept lifting']],
-  vs:{back:'You went back down. The CIA kept lifting.',fix:'You tried to fix it. The CIA kept lifting.',keep:'Same as the CIA: you kept lifting.'},
-  E:{back:'The rest is right there. But a broken claw could drop everything.',fix:'Fixing it might save more. But nobody can work five kilometres down.',keep:'You lose most of it. But a piece in your hands is real, and the rest can wait.'},
+  o:[['back','Go back down for the rest, now.',-1,'Went back down'],['fix','Lower it to the sea floor, and come back with a new claw.',0,'Came back later'],['keep','Keep lifting the piece that you still have.',1,'Kept lifting']],
+  vs:{back:'You went back down. The CIA kept lifting.',fix:'You came back later. The CIA kept lifting.',keep:'Same as the CIA: you kept lifting.'},
+  E:{back:'The rest is right there. But a broken claw could drop everything.',fix:'The submarine would be safe in one place. But a new claw takes months, and the Soviets may be watching by then.',keep:'You lose most of it. But a piece in your hands is real, and the rest can wait.'},
   did:'They kept lifting, brought up what they still had, and began to plan a second trip.',bb:'keep', me:'You keep what you have, and plan for the rest.'}];
 const YRS=['Start','1970','Jul 1974','Aug 1974'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The clue',pre:'The gang had days to get away. Nobody has given you a name.',q:'Where do you look for your first clue?',
-  o:[['cams','Hours of film from the streets nearby.',1,'The street cameras'],['sale','Shops where the jewels might be sold.',-1,'The jewel shops'],['known','The city’s best-known vault robbers.',0,'Known robbers']],
-  vs:{cams:'Same as Turner’s team: you searched the street cameras.',sale:'You watched the shops. Turner’s team searched the street cameras.',known:'You went to known robbers. Turner’s team searched the street cameras.'},
-  E:{cams:'It’s slow work. But a gang with that much kit had to drive there.',sale:'Clever thieves can wait months before they sell a thing.',known:'A fair guess. But question them now, and the gang knows you’re close.'},
+ {when:'2015',pre:'The gang had days to get away, and nobody has given you a name. Look in the wrong place, and the trail goes cold.',q:'Where do you look for your first clue?',
+  o:[['cams','In hours of film from street cameras.',1,'The street cameras'],['sale','In shops where jewels might be sold.',-1,'The jewel shops'],['known','Among London’s best-known vault robbers.',0,'Known robbers']],
+  vs:{cams:'Same as Turner’s team: you watched the street cameras.',sale:'You watched the jewel shops. Turner’s team watched the street cameras.',known:'You went after known robbers. Turner’s team watched the street cameras.'},
+  E:{cams:'It’s slow, boring work. But a gang with that much kit had to drive there.',sale:'It could catch them selling. But clever thieves can wait months before they sell a thing.',known:'It’s a fair guess. But question them now, and the gang knows that you’re coming.'},
   did:'They went through film from hundreds of cameras, and spotted one car that didn’t fit: a white Mercedes.',bb:'cams', me:'You do the slow work that others skip.'},
- {when:'The driver',pre:'The car leads to a man called Kenny Collins. But a car near a street proves very little.',q:'What’s your next move with Collins?',
+ {when:'2015',pre:'A car near a street proves very little. If Collins learns that you’re watching, he’ll warn the others, and the jewels will vanish.',q:'What’s your next move with Collins?',
   o:[['arrest','Arrest him today, and question him.',-1,'Arrested him'],['search','Search his home for the jewels.',0,'Searched his home'],['listen','Hide a microphone in his car.',1,'A hidden microphone']],
-  vs:{arrest:'You arrested him. Turner’s team hid a microphone in his car.',search:'You searched his home. Turner’s team hid a microphone in his car.',listen:'Same as Turner’s team: you hid a microphone in his car.'},
-  E:{arrest:'He can stay silent, and the rest of the gang will run.',search:'You might find something. But the others will hear about it within hours.',listen:'He doesn’t know you’re there. Let him do the talking.'},
-  did:'They hid microphones in his car and in a second man’s car. Then they listened.',bb:'listen', me:'You stay quiet until you know more.'},
- {when:'The arrests',pre:'You’ve got names, and you’ve got tapes. But you still don’t know where all the jewels are.',q:'How do you finish the job?',
-  o:[['steps','Pick one man up quietly, and get him to talk.',-1,'Took one man'],['listen','Keep listening until they say where it all is.',0,'Kept listening'],['all','Raid every address at the same time.',1,'All at once']],
-  vs:{steps:'You took one man first. Turner’s team went everywhere at once.',listen:'You kept listening. Turner’s team went everywhere at once.',all:'Same as Turner’s team: you went everywhere at once.'},
-  E:{steps:'He might tell you. But his friends will miss him by teatime, and then the jewels will move.',listen:'You’d know more. But every day, there’s a chance to sell some more of it.',all:'You need hundreds of officers, and you may not find it all. But nobody has time to warn a friend.'},
+  vs:{arrest:'You arrested him. Turner’s team hid a microphone.',search:'You searched his home. Turner’s team hid a microphone.',listen:'Same as Turner’s team: you hid a microphone.'},
+  E:{arrest:'You have him. But he can stay silent, and then you have one old man and no jewels.',search:'You might find something. If the jewels aren’t there, he knows you’re onto him, for nothing.',listen:'It takes weeks, and he may say nothing useful. But he doesn’t know that you’re there.'},
+  did:'They hid microphones in his car, and in a second man’s car. Then they listened.',bb:'listen', me:'You stay quiet until you know more.'},
+ {when:'2015',pre:'You have names and tapes. Every day, more jewels could be sold. Pick up one man, and the others will hear by evening.',q:'How do you finish the job?',
+  o:[['steps','Pick up one man quietly, and get him to talk.',-1,'Took one man'],['all','Raid every address at the same time.',1,'All at once'],['listen','Keep listening until they say where it all is.',0,'Kept listening']],
+  vs:{steps:'You picked up one man. Turner’s team raided everyone at once.',all:'Same as Turner’s team: you raided everyone at once.',listen:'You kept listening. Turner’s team raided everyone at once.'},
+  E:{steps:'He might talk. But his friends will miss him by evening, and the jewels will move.',all:'You need hundreds of officers, and you may not find it all. But nobody has time to warn a friend.',listen:'You’d learn more. But every extra day, more jewels could be sold.'},
   did:'On 19 May, more than 200 officers raided 12 addresses, and arrested nine men. They found bags of jewels.',bb:'all', me:'You wait, then move all at once.'}];
-const YRS=['Start','The clue','The driver','The arrests'];
+const YRS=['Start','2015','2015','2015'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Turner</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Easter 2015. London shuts down for a <b>long weekend</b>.']},
-  {cls:'deep open', lines:['Under one quiet street, somebody is <b>drilling</b>.']},
+  {cls:'deep open', lines:['London shuts down for a <b>long weekend</b>.']},
+  {cls:'deep open', lines:['Under one quiet street, <b>somebody is drilling</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Hatton Garden heist</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_HOLES('30%'), lines:['The Long Weekend'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, April 2015', lines:['You’re Craig Turner, head of the <b>Flying Squad</b>, the London detectives who hunt armed robbers and big-time thieves.','Hatton Garden is the city’s jewellery street. Its traders keep their stones in one underground vault.'], chips:['🚔 Flying Squad','💍 Jewellery street'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_HOLES('30%'), kicker:'Tuesday, 7 April', lines:['Easter is over. Staff open up, and find a <b>hole drilled</b> through the thick concrete wall of the vault.','Dozens of boxes are empty. Worse, the alarm did go off on Friday, and the police <b>didn’t come</b>. Now the whole country is watching you.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, 2015', lines:['You’re Craig Turner.','You lead the <b>Flying Squad</b>, London’s detectives who hunt armed robbers and big thieves.','Hatton Garden is the city’s jewellery street. Its traders keep their jewels in <b>one underground vault</b>.'], chips:['🚨 The Flying Squad','💍 A jewellery street'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_HOLES('30%'), kicker:'After Easter', lines:['A hole in the wall.','Staff open up after the long weekend, and find a <b>hole drilled through</b> the thick concrete wall of the vault.','Dozens of boxes are empty. The alarm went off, and the police didn’t come. Now <b>the whole country</b> is watching you.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:Y_CAR('30%'), kicker:'A white Mercedes', lines:['It went to Hatton Garden, and it came back again. You check who owns it.','He’s in his <b>70s</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_CAR('28%'), kicker:'A white Mercedes', lines:['Who’s driving?','It drove to Hatton Garden, and back again. You check who owns it: <b>Kenny Collins</b>.','He’s in his <b>70s</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:Y_BUG('30%'), kicker:'Detective word', lines:['A <b>bug</b> is a tiny hidden microphone. In Britain, police need special permission to use one.','For the next few weeks, yours are always on.']},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'On the tape', lines:['They talk about the drill. They argue over who gets what. They can’t help <b>showing off</b>.','And they’re not young. Most of the main gang are in their <b>60s and 70s</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_BUG('28%'), kicker:'Detective word', lines:['Always on.','A <b>bug</b> is a tiny hidden microphone. In Britain, police need special permission to use one.','For weeks, yours are <b>always on</b>.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'On the tape', lines:['They can’t stop talking.','They talk about the drill. They argue over <b>who gets what</b>. They show off.','Most of the gang are in their 60s and 70s. But you still don’t know <b>where the jewels are</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:H_CCTV('28%'), kicker:'One is missing', lines:['On film from the heist, there’s a man in a red wig. The gang call him <b>“Basil”</b>.','He isn’t at any of the 12 addresses. The search goes on.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['The gang go to prison, and in 2018, after three years, police find <b>Basil</b> too.','About £14 million was taken, and most of it has never been found. But the men who took it <b>told the story themselves</b>.']},
+  {cls:'deep', fx:'thud', art:H_CCTV('30%'), kicker:'One is missing', lines:['Basil.','On film from the heist, there’s a man in a <b>red wig</b>. The gang call him “Basil”.','He isn’t at any of the 12 addresses. <b>The search goes on.</b>']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['In their own words.','The gang go to prison. In 2018, police <b>find Basil</b> too.','About <b>£14 million</b> was taken, and most of it has never been found. But the gang <b>told the story themselves</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

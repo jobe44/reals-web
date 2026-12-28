@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The letter',pre:'A stranger who signs himself “Leonardo” says he has the Mona Lisa. He wants to sell her.',q:'How do you answer the letter?',
-  o:[['price','Make him an offer, before he asks someone else.',-1,'Made an offer'],['police','Don’t. Give it straight to the police.',0,'Told the police'],['ask','Say you’re interested, and ask to see her.',1,'Asked to see her']],
-  vs:{price:'You made an offer. Geri wrote back, and asked to see her.',police:'You gave it to the police. Geri wrote back, and asked to see her.',ask:'Same as Geri: you wrote back, and asked to see her.'},
-  E:{price:'It might keep him keen. But you’d be naming a price for something you’ve never seen.',police:'It’s sensible. But if he only trusts you, he may never write again.',ask:'You could be talking to a thief, or to a joker. But now he has to prove it.'},
-  did:'He showed the letter to the head of the city’s top museum, who thought it’d be a copy at best. But writing back cost nothing, so Geri did.',bb:'ask', me:'You ask for proof before you decide.'},
- {when:'The meeting',pre:'“Leonardo” is in town. He’ll show you the painting in his hotel room.',q:'Who do you take with you?',
-  o:[['expert','The head of the city’s top museum.',1,'The museum director'],['alone','Nobody. He might get scared.',-1,'Nobody'],['cop','A policeman, dressed as your assistant.',0,'A hidden policeman']],
+ {when:'1913',pre:'It could be a thief, a liar or a joker. Answer badly, and he may sell her to somebody else, or vanish for good.',q:'How do you answer the letter?',
+  o:[['price','Make him an offer, before anyone else does.',-1,'Made an offer'],['ask','Say you’re interested, and ask to see her.',1,'Asked to see her'],['police','Hand the letter straight to the police.',0,'Told the police']],
+  vs:{price:'You made an offer. Geri asked to see her.',ask:'Same as Geri: you asked to see her.',police:'You went to the police. Geri asked to see her.'},
+  E:{price:'It keeps him keen. But you’d name a price for something that you’ve never seen.',ask:'You could waste weeks on a joker. But now he has to prove it.',police:'It’s the safe thing to do. But if he only trusts you, he may never write again.'},
+  did:'He showed the letter to the head of Florence’s top museum, who thought it’d be a copy at best. But writing back cost nothing, so Geri did.',bb:'ask', me:'You ask for proof before you decide.'},
+ {when:'1913',pre:'“Leonardo” will show you the painting in his hotel room. If it’s a good copy, you could pay a fortune for nothing.',q:'Who do you take with you?',
+  o:[['expert','The head of Florence’s top museum.',1,'The museum director'],['alone','Nobody, so that he doesn’t get scared.',-1,'Nobody'],['cop','A policeman, dressed as your assistant.',0,'A hidden policeman']],
   vs:{expert:'Same as Geri: you took the museum director.',alone:'You went alone. Geri took the museum director.',cop:'You took a policeman. Geri took the museum director.'},
-  E:{expert:'You need eyes that can’t be fooled, and a witness.',alone:'If it’s a good copy, who’ll tell you? And nobody knows where you are.',cop:'You’d be safer. But neither of you can say if she’s real.'},
+  E:{expert:'A stranger might scare him off. But this one can tell a copy from the real thing.',alone:'He’ll feel safe. But if it’s a copy, who’ll tell you? And nobody knows where you are.',cop:'You’d be safer. But neither of you can tell if she’s real.'},
   did:'He took Giovanni Poggi, director of the Uffizi, Florence’s most famous museum.',bb:'expert', me:'You bring someone who knows more than you.'},
- {when:'The room',pre:'She looks real. But she’s in his room, and he’s waiting for his money.',q:'How do you get her out of there?',
-  o:[['pay','Pay him some of the money now.',-1,'Paid him a part'],['call','Slip out, and bring the police to his room.',0,'Brought the police'],['check','Say the museum has to test her first.',1,'A museum test']],
-  vs:{pay:'You paid him a part. Geri said the museum had to test her.',call:'You brought the police. Geri said the museum had to test her.',check:'Same as Geri: you said the museum had to test her.'},
-  E:{pay:'Now he has your money and the painting.',call:'They’d catch him. But if he panics, she’s the one who gets hurt.',check:'It’s true, it sounds normal, and she leaves the room safely.'},
-  did:'He said the painting had to be checked at the Uffizi. “Leonardo” agreed, and let them take her.',bb:'check', me:'You find a reason he can say yes to.'}];
-const YRS=['Start','The letter','The meeting','The room'];
+ {when:'1913',pre:'She looks real, but only tests can prove it. He’s waiting for his money. If he panics, she could be damaged.',q:'How do you get her out of there?',
+  o:[['pay','Pay him part of the money now.',-1,'Paid him a part'],['call','Slip out, and bring the police back.',0,'Brought the police'],['check','Tell him the museum must test her first.',1,'A museum test']],
+  vs:{pay:'You paid him part. Geri and Poggi said she needed a test.',call:'You went for the police. Geri and Poggi said she needed a test.',check:'Same as Geri and Poggi: you said she needed a test.'},
+  E:{pay:'He’d relax. But then he has your money and the painting.',call:'They’d catch him. But if he panics before they come, she’s the one who gets hurt.',check:'He may say no. But it’s true, and it sounds normal.'},
+  did:'They told him the painting had to be checked at the Uffizi. “Leonardo” agreed, and let them take her.',bb:'check', me:'You find a reason he can say yes to.'}];
+const YRS=['Start','1913','1913','1913'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Geri</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1911, somebody walked out of a Paris museum with <b>the Mona Lisa</b>.']},
-  {cls:'deep open', lines:['For two years, there was <b>no trace</b> of her.']},
+  {cls:'deep open', lines:['Somebody walks out of a Paris museum with <b>the Mona Lisa</b>.']},
+  {cls:'deep open', lines:['For two years, there’s <b>no trace</b> of her.']},
   {cls:'deep open', lines:['This is the story of <b>one strange letter</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_ENVELOPE('30%'), lines:['The Letter'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_SHOPSIGN('28%'), kicker:'Florence, Italy, 1913', lines:['You’re Alfredo Geri. You buy and sell <b>art and antiques</b>.','Two years ago, the Mona Lisa vanished from the Louvre, the great museum in Paris. Police across Europe have found nothing.'], chips:['🖼️ Art dealer','✉️ Strange letter'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:H_SHOPSIGN('28%'), kicker:'Florence, Italy, 1913', lines:['You’re Alfredo Geri.','You buy and sell <b>art and antiques</b> in Florence.','Two years ago, the Mona Lisa vanished from the Louvre, the great museum in Paris. <b>Nobody has found her.</b>'], chips:['🖼️ An art dealer','🇮🇹 Florence, Italy'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_ENVELOPE('30%'), kicker:'A letter', lines:['Signed “Leonardo”.','A stranger writes to you. He says he has <b>the Mona Lisa</b>, and he wants to sell her.','He signs himself “Leonardo”, like the man who painted her, <b>Leonardo da Vinci</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_ENVELOPE('30%'), kicker:'December 1913', lines:['He answers. He’ll bring her to Florence <b>by train</b>.','His price is <b>500,000 lire</b>, a fortune. And he says he wants her to stay in Italy, where Leonardo da Vinci painted her.']},
+  {cls:'cream', fx:'buzz', art:H_TRAIN('28%'), kicker:'He’s coming', lines:['A fortune.','He writes back. He’ll bring her to Florence <b>by train</b>.','His price is <b>500,000 lire</b>, a fortune. He says that she belongs in Italy, where she was painted.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_CHEST('30%'), kicker:'His hotel room', lines:['He drags out a wooden trunk. Out come broken shoes, a squashed hat and a <b>mandolin</b>, a small guitar.','Then he lifts the bottom of the trunk. There’s a second one <b>underneath</b>.']},
-  {cls:'cream', fx:'buzz', art:H_FRAME('28%'), kicker:'Under the false bottom', lines:['And there she is, <b>smiling</b> back at you.','Even now, you can’t be sure. The world is full of copies.']},
+  {cls:'deep', fx:'thud', art:H_CHEST('30%'), kicker:'His hotel room', lines:['A second bottom.','He drags out a wooden trunk. Out come broken shoes, a squashed hat and a <b>mandolin</b>, a small guitar.','Then he lifts the bottom of the trunk. Underneath, <b>there she is</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:W_LOUPE('30%'), kicker:'Detective word', lines:['To <b>authenticate</b> something is to prove that it’s genuine.','At the museum, the experts take their time. She’s <b>the real one</b>.']},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'December 1913', lines:['Now police arrest “Leonardo” at his hotel. His real name is <b>Vincenzo Peruggia</b>, and he used to work at the Louvre.','He says he only wanted to bring her home to Italy. He spends about seven months in prison.']},
-  {cls:'green', art:E_LAUREL('30%'), kicker:'The real story', lines:['Crowds come to see her in Italy. In January 1914, she’s <b>back in Paris</b>.','The theft put her face in newspapers all over the world. It helped make her the <b>most famous painting</b> of all.']},
+  {cls:'cream', fx:'buzz', art:W_LOUPE('28%'), kicker:'Detective word', lines:['Is she real?','To <b>authenticate</b> something is to prove that it’s real.','At the museum, the experts take their time. <b>She’s the real one.</b>']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'At his hotel', lines:['Arrested.','Police arrest “Leonardo” at his hotel. His real name is <b>Vincenzo Peruggia</b>. He used to work at the Louvre.','He says he only wanted to bring her <b>home to Italy</b>. He spends about seven months in prison.']},
+  {cls:'green', art:E_LAUREL('30%'), kicker:'The real story', lines:['The most famous painting.','Crowds come to see her in Italy. In January 1914, she’s <b>back in Paris</b>.','The theft put her face in newspapers everywhere. It helped make her <b>the most famous painting</b> of all.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The call',pre:'A man phones the police. There’s rubbish dumped in his woods, and some of the envelopes say “Diamond Center”. You’re still busy in the vault.',q:'How do you handle his call?',
-  o:[['one','Send one officer to see if it matters.',0,'One officer'],['vault','Finish the vault first. The best clues are there.',-1,'Finished the vault'],['team','Send a team to collect every scrap.',1,'Sent a team']],
-  vs:{one:'You sent one officer. Peys’s squad sent a whole team.',vault:'You finished the vault first. Peys’s squad sent a whole team.',team:'Same as Peys’s squad: you sent a whole team.'},
-  E:{one:'It sounds fair. But wind and rain won’t wait for him to call back.',vault:'There’s plenty to find. But the vault isn’t going anywhere, and litter can blow away.',team:'You’d lose people from the vault, and it may be only litter. But you can’t collect it twice.'},
-  did:'Detectives combed the woods, and gathered it all, piece by piece.',bb:'team', me:'You take the small clue seriously.'},
- {when:'The rubbish',pre:'It’s all laid out on the table. You can’t do everything at once.',q:'Which clue do you follow first?',
-  o:[['food','The sandwich. Somebody’s bitten it.',0,'The sandwich'],['names','The envelopes. They’re from the vault.',-1,'The envelopes'],['paper','The torn paper. Somebody ripped it up.',1,'The torn-up paper']],
-  vs:{food:'You followed the sandwich. Peys’s squad followed the torn paper.',names:'You followed the envelopes. Peys’s squad followed the torn paper.',paper:'Same as Peys’s squad: you followed the torn paper.'},
-  E:{food:'A lab can match the bite. But first you need someone to match it with.',names:'They are. But they’ll tell you who was robbed, and not who did it.',paper:'It’s a slow puzzle, and it may be a shopping list. But a piece of paper can have a name on it.'},
+ {when:'2003',pre:'A man phones. There’s rubbish in his woods, and some envelopes say “Diamond Center”. Rain and wind could ruin it. Your team is busy in the vault.',q:'Who goes to the woods?',
+  o:[['one','One officer, to see if it matters.',0,'One officer'],['vault','Nobody yet. The vault comes first.',-1,'Finished the vault'],['team','A team, to collect every scrap.',1,'Sent a team']],
+  vs:{one:'You sent one officer. Peys’s squad sent a team.',vault:'You stayed in the vault. Peys’s squad sent a team.',team:'Same as Peys’s squad: you sent a team.'},
+  E:{one:'It saves people. But one officer may miss what matters, or leave it behind.',vault:'The vault is full of clues. But it isn’t going anywhere. The rubbish could be ruined by tonight.',team:'You’d pull people from the vault, and it may be only litter. But you only get one chance to collect it.'},
+  did:'Detectives searched the woods, and gathered it all, piece by piece.',bb:'team', me:'You take the small clue seriously.'},
+ {when:'2003',pre:'You can’t test everything at once. Every day, the thieves get further away. You need a name.',q:'Which clue do you follow first?',
+  o:[['paper','The torn paper. Somebody ripped it up.',1,'The torn-up paper'],['food','The sandwich. Somebody bit it.',0,'The sandwich'],['names','The envelopes. They’re from the vault.',-1,'The envelopes']],
+  vs:{paper:'Same as Peys’s squad: you started with the torn paper.',food:'You started with the sandwich. Peys’s squad started with the torn paper.',names:'You started with the envelopes. Peys’s squad started with the torn paper.'},
+  E:{paper:'It’s a slow puzzle, and it may be a shopping list. But paper can have a name on it.',food:'A lab can match the bite. But only once you have somebody to match it with.',names:'They prove it’s the thieves’ rubbish. But they show who was robbed, not who robbed them.'},
   did:'Pieced together, it was a bill for a security camera system. On it was a name: Leonardo Notarbartolo.',bb:'paper', me:'You start with the clue that can give you a name.'},
- {when:'The search',pre:'He has three addresses. Word of his arrest could spread fast.',q:'Where do you search first?',
-  o:[['office','His office, upstairs in the Diamond Center.',-1,'His office'],['flat','His flat, here in Antwerp.',1,'His Antwerp flat'],['home','His family home, in Turin, Italy.',0,'His home in Italy']],
-  vs:{office:'You searched the office. Peys’s squad went to the flat.',flat:'Same as Peys’s squad: you went to the flat.',home:'You searched the home in Italy. Peys’s squad went to the flat.'},
-  E:{office:'It’s closest. But it’s in the building he robbed, and it isn’t going anywhere.',flat:'If anyone is clearing up after the heist, it’s happening here.',home:'Well worth a search. But it’s a country away, and you need Italy’s police.'},
-  did:'They got there as people were leaving, with bags and a rolled-up carpet. Italy’s police searched the Turin home too, and found 17 diamonds.',bb:'flat', me:'You go where the clues could vanish first.'}];
-const YRS=['Start','The call','The rubbish','The search'];
+ {when:'2003',pre:'Word of his arrest will spread fast. If his friends hear, they’ll hide the diamonds, and any proof with them.',q:'Where do you search first?',
+  o:[['office','His office, upstairs in the Diamond Center.',-1,'His office'],['flat','His flat, here in Antwerp.',1,'His Antwerp flat'],['home','His family home, in Italy.',0,'His home in Italy']],
+  vs:{office:'You searched his office. Peys’s squad searched his flat.',flat:'Same as Peys’s squad: you searched his flat.',home:'You searched his home in Italy. Peys’s squad searched his flat.'},
+  E:{office:'It’s the closest. But it’s in a building full of police, so nobody would hide anything there now.',flat:'It may be empty, and you lose time on the others. But if anybody is clearing up, it’s happening close by.',home:'It’s where a man keeps his treasures. But it’s a country away, and you need Italy’s police.'},
+  did:'They got there as people were leaving, with bags and a rolled-up carpet. Italy’s police searched his home there too, and found 17 diamonds.',bb:'flat', me:'You go where the proof could vanish first.'}];
+const YRS=['Start','2003','2003','2003'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Peys</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2003, thieves emptied one of the <b>safest vaults</b> on Earth.']},
-  {cls:'deep open', lines:['They got past the locks, the cameras and <b>every alarm</b>.']},
+  {cls:'deep open', lines:['Thieves empty one of the <b>safest vaults</b> on Earth.']},
+  {cls:'deep open', lines:['They beat every lock, camera and <b>alarm</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Antwerp diamonds</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_GEM('30%'), lines:['The Empty Vault'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Antwerp, Belgium, 2003', lines:['You’re Patrick Peys, a detective in a police squad that works only on <b>diamonds</b>.','Antwerp is the diamond capital of the world. Its dealers lock their stones in a vault two floors underground.'], chips:['💎 Diamond squad','🔎 One huge case'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:N_VAULT('30%'), kicker:'Monday, 17 February', lines:['The vault door is <b>wide open</b>. More than 100 safe boxes have been smashed, and the floor is covered in what the thieves left behind.','The loot could be worth over <b>$100 million</b>. And no alarm went off.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Antwerp, Belgium, 2003', lines:['You’re Patrick Peys.','A detective in a police team that works only on <b>diamonds</b>.','Antwerp is the diamond capital of the world. Dealers lock their stones in a vault <b>two floors underground</b>.'], chips:['💎 Diamond police','🏦 A vault underground'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:N_VAULT('30%'), kicker:'Monday morning', lines:['Wide open.','The vault door is open. More than <b>100 boxes</b> are smashed, and the floor is covered in what the thieves left.','The diamonds could be worth <b>over $100 million</b>. No alarm went off.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_BIN('30%'), kicker:'On your table', lines:['There are diamond envelopes, torn-up paper, tiny gemstones and a <b>half-eaten sandwich</b>.','It looks like any other rubbish. But the thieves may have <b>touched all of it</b>.']},
+  {cls:'deep', fx:'thud', art:H_BIN('30%'), kicker:'On your table', lines:['Just rubbish?','Diamond envelopes, torn-up paper, tiny gemstones and a <b>half-eaten sandwich</b>.','It looks like any rubbish. But the thieves may have <b>touched all of it</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_KEY('30%'), kicker:'Detective word', lines:['An <b>inside man</b> is someone who belongs in the place that gets robbed.','Notarbartolo rents an office in the Diamond Center itself. He even has a box in the vault.']},
-  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'Friday, 21 February', lines:['Five days after the heist, he <b>walks back in</b>, like any other day.','The staff call the police, and you arrest him. Now you need proof.']},
+  {cls:'cream', fx:'buzz', art:E_KEY('28%'), kicker:'Detective word', lines:['Somebody inside.','An <b>inside man</b> is someone who belongs in the place that gets robbed.','Notarbartolo rents an office in the Diamond Center. He even has <b>a box in the vault</b>.']},
+  {cls:'deep', fx:'thud', art:E_GATE('30%'), kicker:'Five days later', lines:['He walks back in.','Notarbartolo walks into the Diamond Center, like any other day. Staff call the police, and you <b>arrest him</b>.','Now you need proof. He has three addresses: his office upstairs, a <b>flat in Antwerp</b>, and a family home in Italy.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_CARPET('30%'), kicker:'The flat', lines:['In the carpet, there’s a <b>small diamond</b>. In the kitchen, salami that matches a shop receipt from the woods.','And the bite in the sandwich? It’s <b>his</b>.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Notarbartolo gets <b>10 years</b> in prison, and three of his gang are convicted too.','They beat one of the safest vaults on Earth. A bag of litter gave them away. Most of the diamonds are <b>still missing</b>.']},
+  {cls:'cream', fx:'buzz', art:H_CARPET('28%'), kicker:'The flat', lines:['It’s him.','In the carpet, there’s a small diamond. In the kitchen, <b>salami</b> that matches a receipt from the woods.','And the bite in the sandwich? It’s <b>his</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['A bag of litter.','Notarbartolo gets <b>10 years</b> in prison, and three of his gang are convicted too.','They beat one of the safest vaults on Earth. <b>A bag of litter</b> gave them away. Most of the diamonds are still missing.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

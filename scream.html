@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The plan',pre:'You can’t find the thieves. So you need them to come to you.',q:'Who do you pretend to be?',
-  o:[['collector','A rich collector who wants it for himself.',0,'A secret collector'],['museum','A buyer from a rich, famous museum.',1,'A museum buyer'],['crook','A fellow criminal who can sell it for them.',-1,'A fellow criminal']],
-  vs:{collector:'You were a collector. Hill was a museum buyer.',museum:'Same as Hill: you were a museum buyer.',crook:'You were a criminal. Hill was a museum buyer.'},
-  E:{collector:'They’d like the money. But who is he, and who knows him?',museum:'Everyone knows the name, and everyone knows it can pay.',crook:'Criminals ask around. If nobody knows you, it’s over.'},
+ {when:'1994',pre:'You can’t find the thieves, so they must come to you. If they don’t believe who you are, they’ll vanish, with the painting.',q:'Who do you pretend to be?',
+  o:[['collector','A rich collector who wants it for himself.',0,'A secret collector'],['museum','A buyer from a rich, famous museum.',1,'A museum buyer'],['crook','A criminal who can sell it for them.',-1,'A fellow criminal']],
+  vs:{collector:'You played a collector. Hill played a museum buyer.',museum:'Same as Hill: you played a museum buyer.',crook:'You played a criminal. Hill played a museum buyer.'},
+  E:{collector:'They’d like the money. But nobody has heard of him, and nobody can check.',museum:'Everybody knows the name, and that it can pay. But if they call the museum, it must play along.',crook:'Thieves trust thieves. But criminals ask around, and nobody knows you.'},
   did:'He became “Chris Roberts”, from the Getty Museum in America, and offered £500,000. The Getty played along.',bb:'museum', me:'You choose a story people can believe.'},
- {when:'The trapdoor',pre:'The painting’s down there, he says. He’s waiting for you to go first.',q:'How do you get to the painting?',
-  o:[['wait','Say no. He can bring it up to you.',1,'Stayed upstairs'],['down','Go down. A real buyer would want to see it.',-1,'Went down first'],['follow','Send him first, then follow him down.',0,'Followed him down']],
-  vs:{down:'You went down first. Hill stayed upstairs.',wait:'Same as Hill: you stayed upstairs.',follow:'You followed him down. Hill stayed upstairs.'},
-  E:{down:'He would. But once you’re in the cellar, someone else is standing by the door.',wait:'He might start to wonder about you. But you keep your way out.',follow:'It’s better than going first. But if it’s a trap, you’re still in it.'},
+ {when:'1994',pre:'The painting’s down there, he says. He’s waiting for you to go first. If it’s a trap, the cellar has only one way out.',q:'How do you get to the painting?',
+  o:[['wait','Stay up here, and have it brought up.',1,'Stayed upstairs'],['down','Go down first, like a keen buyer would.',-1,'Went down first'],['follow','Send him down first, and follow him.',0,'Followed him down']],
+  vs:{wait:'Same as Hill: you stayed upstairs.',down:'You went down first. Hill stayed upstairs.',follow:'You followed him down. Hill stayed upstairs.'},
+  E:{wait:'He might start to wonder about you. But you keep your way out.',down:'It looks keen. But once you’re down there, somebody else could stand at the door.',follow:'It’s safer than going first. But if it’s a trap, you’re still in it.'},
   did:'He refused to go down, and waited upstairs while the painting was fetched.',bb:'wait', me:'You keep a way out.'},
- {when:'The test',pre:'Pay for a copy, and the real one could be gone for good.',q:'What do you check first?',
-  o:[['sign','The artist’s signature.',0,'The signature'],['look','The famous orange sky.',-1,'The sky'],['wax','A few old drops of candle wax.',1,'The wax']],
-  vs:{sign:'You checked the signature. Hill checked the wax.',wax:'Same as Hill: you checked the wax.',look:'You checked the sky. Hill checked the wax.'},
-  E:{sign:'It’s worth a look. But it’s the first thing a forger copies.',wax:'It looks like dirt. But a splash is an accident, and that’s very hard to copy.',look:'It’s what everyone knows best. So it’s what a good forger works on hardest.'},
-  did:'He looked for the wax, left when Munch blew out a candle by the picture. The pattern matched the one he’d memorised.',bb:'wax', me:'You check what’s hard to fake.'}];
-const YRS=['Start','The plan','The trapdoor','The test'];
+ {when:'1994',pre:'Pay for a copy, and the real one could be gone for good. A good forger knows what buyers check.',q:'What do you check first?',
+  o:[['sign','The artist’s signature.',0,'The signature'],['look','The famous orange sky.',-1,'The sky'],['wax','The old drops of candle wax.',1,'The wax']],
+  vs:{sign:'You checked the signature. Hill checked the wax.',look:'You checked the sky. Hill checked the wax.',wax:'Same as Hill: you checked the wax.'},
+  E:{sign:'It’s worth a look. But it’s the first thing that a forger copies.',look:'It’s what everybody knows best. So it’s what a forger works on hardest.',wax:'It looks like dirt. But a splash is an accident, and that’s very hard to copy.'},
+  did:'He looked for the drops of wax. The pattern matched the one he’d memorised.',bb:'wax', me:'You check what’s hard to fake.'}];
+const YRS=['Start','1994','1994','1994'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hill</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1994, one of the world’s most famous paintings vanished in <b>50 seconds</b>.']},
-  {cls:'deep open', lines:['To get it back, one detective had to <b>become someone else</b>.']},
+  {cls:'deep open', lines:['One of the world’s most famous paintings <b>vanishes</b>.']},
+  {cls:'deep open', lines:['To get it back, a detective must <b>become someone else</b>.']},
   {cls:'deep open', lines:['This is the story of <b>The Scream</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_FRAME('30%'), lines:['Fifty Seconds'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, 1994', lines:['You’re Charley Hill, a detective at <b>Scotland Yard</b>, London’s police headquarters.','Your job: go undercover, and bring stolen art home.'], chips:['🕵️ Undercover','🖼️ Stolen art'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_LADDER('30%'), kicker:'Oslo, 12 February 1994', lines:['The Winter Olympics open in Norway today. Two thieves climb a <b>ladder</b> to a gallery window.','Seconds later, The Scream, Edvard Munch’s masterpiece, is gone. The thieves’ note says thanks for the poor security.','A ransom demand follows: $1 million. The gallery refuses. Norway’s police <b>call in Britain</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, 1994', lines:['You’re Charley Hill.','A detective at <b>Scotland Yard</b>, London’s police headquarters.','Your job: go <b>undercover</b>, and bring stolen art home.'], chips:['🕵️ Undercover','🖼️ Stolen art'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_LADDER('30%'), kicker:'Oslo, Norway', lines:['50 seconds.','Two thieves climb a ladder to a gallery window. In <b>50 seconds</b>, The Scream, by Edvard Munch, is gone.','They want <b>$1 million</b>. The gallery won’t pay. Norway’s police ask Britain for help.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:D_CASE('30%'), kicker:'Detective word', lines:['A <b>sting</b> is a trap: police pretend to be part of a crime, to catch the people behind it.','It only works while everyone believes you.']},
-  {cls:'deep', fx:'thud', art:Y_PASSPORT('30%'), kicker:'Oslo, May 1994', lines:['You meet the thieves’ contacts at a big hotel. From now on, you’re <b>Chris Roberts</b>.','New name, new accent, new job. One wrong word, and your cover is gone.']},
-  {cls:'cream', fx:'buzz', art:H_COTTAGE('28%'), kicker:'7 May 1994', lines:['Your cover holds. One of them drives you to a <b>summer house</b> by the sea.','In the kitchen, he pulls back the carpet. Under it is a <b>trapdoor</b>.']},
+  {cls:'cream', fx:'buzz', art:D_CASE('28%'), kicker:'Detective word', lines:['A trap.','A <b>sting</b> is a trap: police pretend to be part of a crime, to catch the people behind it.','It only works while <b>everybody believes you</b>.']},
+  {cls:'deep', fx:'thud', art:Y_PASSPORT('30%'), kicker:'Oslo, May 1994', lines:['A new name.','You meet the thieves’ contacts at a big hotel. You’re <b>Chris Roberts</b> now.','New name, new accent, new job. <b>One wrong word</b>, and it’s over.']},
+  {cls:'cream', fx:'buzz', art:H_COTTAGE('28%'), kicker:'A house by the sea', lines:['A trapdoor.','One of them drives you to a summer house by the sea. In the kitchen, he pulls back the carpet.','Underneath, there’s <b>a trapdoor</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_SHEET('30%'), kicker:'In your hands', lines:['Up comes something flat, wrapped in a <b>blue sheet</b>. You unwrap it. It looks like The Scream.','But so would a good copy. Luckily, you’ve studied <b>every inch</b> of the real one.']},
+  {cls:'deep', fx:'thud', art:H_SHEET('30%'), kicker:'In your hands', lines:['Real or fake?','Up comes something flat, wrapped in a blue sheet. It looks like <b>The Scream</b>.','But so would a good copy. You’ve studied every inch of the real one, even some old drops of <b>candle wax</b>.']},
   {cls:'green', call:2},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['It’s real. Police make arrests, and The Scream goes home <b>undamaged</b>.','In 1996, four men are convicted. On appeal, some of them walk free, because the British officers had entered Norway under <b>false names</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Home.','It’s real. Police make arrests, and The Scream goes home <b>undamaged</b>.','In 1996, four men are convicted. On appeal, some <b>walk free</b>, because the British officers had entered Norway under false names.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

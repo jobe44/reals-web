@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The money',pre:'Capone doesn’t send in tax forms, and there’s no bank account in his name.',q:'How do you show that he’s rich?',
-  o:[['hidden','Hunt for the place where he hides his cash.',0,'Hunted for the cash'],['spend','Add up everything he spends.',1,'Added up his spending'],['men','Ask the men who work for him.',-1,'Asked his men']],
-  vs:{hidden:'You hunted for the cash. Wilson’s team added up his spending.',spend:'Same as Wilson’s team: you added up his spending.',men:'You asked his men. Wilson’s team added up his spending.'},
-  E:{hidden:'If you find it, you win. But his name won’t be on it.',spend:'Shops keep receipts, and a man with no income can’t shop like a king.',men:'They’re paid to lie, or too scared to talk.'},
+ {when:'1930',pre:'To prove that he owes tax, you must prove that he’s rich. But there’s no bank account in his name. Get it wrong, and he walks free.',q:'How do you show that he’s rich?',
+  o:[['hidden','Hunt for the place where he hides his cash.',0,'Hunted for the cash'],['spend','Add up everything that he spends.',1,'Added up his spending'],['men','Get the men who work for him to talk.',-1,'Asked his men']],
+  vs:{hidden:'You hunted for his cash. Wilson added up his spending.',spend:'Same as Wilson: you added up his spending.',men:'You went after his men. Wilson added up his spending.'},
+  E:{hidden:'Find it, and you’d have a pile of money. But his name won’t be on it.',spend:'It’s months of slow work. But shops keep receipts, and a man with no income can’t shop like a king.',men:'They know everything. But they’re paid to lie, or too scared to talk.'},
   did:'His team went to shops and hotels. At the trial, the jury heard of about $116,000 spent on things like clothes, furniture and gifts.',bb:'spend', me:'You look at what people do, not what they say.'},
- {when:'The ledger',pre:'It lists the winnings of a gambling house. Whoever wrote it knows where the money went. But there’s no name in it.',q:'How do you find the person who wrote it?',
-  o:[['raid','Raid the place, and see who does the books now.',-1,'Raided the place'],['hand','Search bank papers for the same handwriting.',1,'Matched the writing'],['ask','Question the gang’s money men, one by one.',0,'Asked the money men']],
-  vs:{raid:'You raided the place. Wilson matched the handwriting.',hand:'Same as Wilson: you matched the handwriting.',ask:'You questioned the money men. Wilson matched the handwriting.'},
-  E:{raid:'It’s quick. But this ledger’s years old. The writer could be long gone, and now they’re all warned.',hand:'It could take you months. But paper can’t warn anybody.',ask:'One of them may well be him. But he’ll hear about it before you get there.'},
+ {when:'1930',pre:'Whoever wrote it could show where Capone’s money went. If the gang hears that you’re looking for him, he could disappear.',q:'How do you find the person who wrote it?',
+  o:[['hand','Search bank papers for the same handwriting.',1,'Matched the writing'],['ask','Question the gang’s money men, one by one.',0,'Asked the money men'],['raid','Raid the gambling house, and see who keeps the books.',-1,'Raided the place']],
+  vs:{hand:'Same as Wilson: you matched the handwriting.',ask:'You questioned the money men. Wilson matched the handwriting.',raid:'You raided the gambling house. Wilson matched the handwriting.'},
+  E:{hand:'It could take months. But paper can’t warn anybody.',ask:'One of them may be him. But word spreads, and he could disappear.',raid:'It’s fast. But the ledger is years old, so the writer may not work there any more.'},
   did:'It matched a slip from a small bank, signed by Leslie Shumway. Wilson found him in Miami, and he agreed to speak in court.',bb:'hand', me:'You find proof that can’t be talked away.'},
- {when:'The jury',pre:'You take the list to the judge. It matches his own, name for name.',q:'How do you keep the trial fair?',
-  o:[['drop','Remove the people on the gang’s list.',0,'Removed those names'],['guard','Warn the jury, and put guards on them.',-1,'Guarded the jury'],['swap','Swap the whole jury on the first morning.',1,'Swapped the jury']],
-  vs:{drop:'You removed some names. The judge swapped the whole jury.',guard:'You guarded the jury. The judge swapped the whole jury.',swap:'Same as Wilson’s judge: you swapped the whole jury.'},
-  E:{drop:'It’s a start. But are you sure the list is complete?',guard:'Guards can stop a visit. They can’t undo a bribe.',swap:'The gang has paid for the wrong people, and it’s too late to pay again.'},
-  did:'Judge Wilkerson said nothing until the trial began. Then he traded his whole jury for the one in another courtroom.',bb:'swap', me:'You keep the plan quiet until it counts.'}];
-const YRS=['Start','The money','The ledger','The jury'];
+ {when:'1931',pre:'You take the list to the judge. It matches his own, name for name. If even one bribed person sits on the jury, Capone could walk free.',q:'How do you keep the trial fair?',
+  o:[['drop','Remove the people on the gang’s list.',0,'Removed those names'],['guard','Put guards on the jury, day and night.',-1,'Guarded the jury'],['swap','Swap the whole jury on the first morning.',1,'Swapped the jury']],
+  vs:{drop:'You removed those names. The judge swapped the whole jury.',guard:'You guarded the jury. The judge swapped the whole jury.',swap:'Same as the judge: you swapped the whole jury.'},
+  E:{drop:'It’s a start. But are you sure the list has every name?',guard:'Guards can stop a visit. They can’t undo a bribe that’s already paid.',swap:'It’s a shock, and it must stay secret until then. But the gang has paid the wrong people.'},
+  did:'Judge Wilkerson said nothing until the trial began. Then he swapped his whole jury for the one in another courtroom.',bb:'swap', me:'You keep the plan quiet until it counts.'}];
+const YRS=['Start','1930','1930','1931'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Wilson</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1930, everyone knew <b>who ran Chicago’s crime</b>.']},
-  {cls:'deep open', lines:['But nobody could <b>pin it on him</b>.']},
+  {cls:'deep open', lines:['Everybody knows who <b>runs crime</b> in Chicago.']},
+  {cls:'deep open', lines:['But <b>nobody can prove it</b>.']},
   {cls:'deep open', lines:['This is the story of the man who went after <b>Al Capone</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_FEDORA('30%'), lines:['Public Enemy'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Chicago, 1930', lines:['You’re Frank Wilson, an investigator for <b>America’s tax office</b>. You catch criminals with numbers.','Your target is Al Capone, the city’s most powerful gangster.'], chips:['🧾 Tax office','🎯 Al Capone'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_FEDORA('30%'), kicker:'The problem', lines:['Selling alcohol is banned in America, and Capone’s gang makes a <b>fortune</b> from it.','But witnesses are terrified, and he puts his name on nothing. You have one way in: the top court says even <b>illegal money</b> has to be taxed.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Chicago, 1930', lines:['You’re Frank Wilson.','You work for America’s <b>tax office</b>. You catch criminals with numbers.','Your target: <b>Al Capone</b>, the city’s most powerful gangster.'], chips:['🧮 A tax detective','🎩 Al Capone'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_FEDORA('30%'), kicker:'The problem', lines:['No witnesses.','Selling alcohol is banned in America, and Capone’s gang makes <b>a fortune</b> from it. Witnesses are terrified.','But the top court says even illegal money must be <b>taxed</b>. And Capone has never paid.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'Late one night', lines:['You’ve read thousands of papers. Then, in an old packet that police seized years ago, you find a <b>notebook</b>.','It’s a ledger: a record of money coming in and going out.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Late one night', lines:['A notebook.','In an old packet of papers that police took years ago, you find a <b>ledger</b>: a record of money in and out.','It lists the winnings of a <b>gambling house</b>. But there’s no name in it.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'Detective word', lines:['A <b>jury</b> is a group of ordinary people who decide if someone is guilty.','Bribe the jury, and you’ve bought the verdict.']},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Two weeks before the trial', lines:['A secret helper brings you a list. It’s the names of the people who could be on Capone’s jury.','The gang <b>already has it</b>, he says, and is handing out $1,000 bills.']},
+  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'Detective word', lines:['Ordinary people.','A <b>jury</b> is a group of ordinary people who decide if someone is guilty.','Pay them off, and you’ve <b>bought the verdict</b>.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Before the trial', lines:['A list.','A secret helper brings you the names of the people who could be on Capone’s <b>jury</b>.','The gang already has it, he says. They’re handing out <b>$1,000 bills</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:H_CLOCK('28%'), kicker:'October 1931', lines:['Capone watches a room full of <b>strangers</b> sit down. For days, they hear about the shops, the hotels and the ledger.','Then they go out to decide.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Guilty. Capone gets <b>11 years</b>, the longest prison sentence for tax crime America had ever seen.','It wasn’t a shoot-out that stopped him. It was <b>arithmetic</b>.']},
+  {cls:'deep', fx:'thud', art:H_CLOCK('30%'), kicker:'October 1931', lines:['Strangers.','Capone watches a room full of strangers sit down. For days, they hear about the shops, the hotels and <b>the ledger</b>.','Then they go out <b>to decide</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Guilty.','Capone gets <b>11 years</b>, the longest sentence for tax crime America had ever seen.','It wasn’t a shoot-out that stopped him. <b>It was arithmetic.</b>']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
