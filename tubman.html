@@ -136,10 +136,10 @@ const CALLS=[
   vs:{save:'You saved it. Tubman started a laundry.',laundry:'Same as Tubman: you started a laundry.',share:'You shared it out. Tubman started a laundry.'},
   E:{save:'It’s sensible. But people trust what you do, not what you keep.',laundry:'You keep none of it. But women who earn every week remember who helped.',share:'Everybody gets something. But a few coins are gone in a day.'},
   did:'She set up a wash-house, where women washed clothes for the soldiers. She sold pies and root beer to earn her own money.',bb:'laundry', me:'You earn trust before you need it.'},
- {when:'1863',pre:'One wrong turn, and a boat full of soldiers is blown up. Somebody near the river must know where the bombs are.',q:'Who do you ask about the bombs?',
-  o:[['fields','People who work in the fields by the river.',1,'The field workers'],['prisoners','Captured enemy soldiers.',0,'Prisoners'],['officers','Your own officers, with their maps.',-1,'The officers']],
-  vs:{fields:'Same as Tubman: you asked the field workers.',prisoners:'You asked prisoners. Tubman asked the field workers.',officers:'You asked the officers. Tubman asked the field workers.'},
-  E:{fields:'They might be afraid to talk. But they saw the bombs go in.',prisoners:'They might know. But they might lie, to sink you.',officers:'Maps are tidy. But they don’t show bombs hidden after they were drawn.'},
+ {when:'1863',pre:'One wrong turn, and a boat full of soldiers is blown up. You need to know where every bomb is.',q:'Who do you ask about the bombs?',
+  o:[['fields','People who work in the fields by the river.',1,'The field workers'],['prisoners','Captured enemy soldiers.',0,'Prisoners'],['officers','Send your scouts to search the water at night.',-1,'Scouts searched']],
+  vs:{fields:'Same as Tubman: you asked the field workers.',prisoners:'You asked prisoners. Tubman asked the field workers.',officers:'You sent the scouts to search. Tubman asked the field workers.'},
+  E:{fields:'They might be afraid to talk. But they saw the bombs go in.',prisoners:'They might know. But they might lie, to sink you.',officers:'They know the river. But the bombs are under water, and searching in the dark is slow and dangerous.'},
   did:'She and her scouts learned it from people who lived and worked along the river. They guided the boats around every bomb.',bb:'fields', me:'You ask the people nobody asks.'},
  {when:'1863',pre:'Hundreds run to the river. The rowing boats are full, but people won’t let go. If the boats tip, people could drown.',q:'How do you calm everyone down?',
   o:[['soldiers','Have soldiers hold the crowd back.',-1,'Used soldiers'],['promise','Promise that the boats will come back.',0,'Made a promise'],['sing','Stand up, and sing to them.',1,'Sang']],
@@ -521,7 +521,7 @@ function render(){ const s=S[i]; prog.style.width=Math.round(i/(S.length-1)*100)
     <p class="kicker">What you’ll remember</p>
     <p class="line hero-t">The best information came from people nobody else asked.</p>
     <div class="rule"><span>Your rule</span><b>Want to know what’s really going on? Ask the people nobody asks.</b></div>
-    <div class="vals"><div><span>The army’s maps</span><b>No bombs on them</b></div><i>→</i><div><span>The people there</span><b>Safe all the way</b></div></div>
+    <div class="vals"><div><span>On your own</span><b>Bombs anywhere</b></div><i>→</i><div><span>The people there</span><b>Safe all the way</b></div></div>
   </div>`; return; }
   if(s.recap){ const R_=(k,o)=>CALLS[k].o.find(x=>x[0]===o)[2]; const strong=P.map((p,k)=>[p,k]).filter(([p,k])=>R_(k,p)>0);
     const head=P.every((p,k)=>p===CALLS[k].bb)?'Same calls as Tubman: brave, with a big heart.':strong.length===3?'You played it like Tubman: you got them all home.':strong.length?CALLS[strong[0][1]].me:'Now you know: ask the people nobody asks.';

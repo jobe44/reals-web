@@ -132,11 +132,11 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1981',pre:'You know every thief, and every item on their list. Stop them, and Moscow learns that its list leaked.',q:'What do you do about the thieves?',
-  o:[['out','Throw them all out of the country.',0,'Threw them out'],['steal','Let them stay, and let them steal.',1,'Let them steal'],['lock','Lock everything away, so they can’t get it.',-1,'Locked it away']],
+  o:[['out','Throw them all out of the country.',0,'Threw them out'],['steal','Let them steal, but change what they take first.',1,'Let them steal'],['lock','Lock everything away, so they can’t get it.',-1,'Locked it away']],
   vs:{out:'You threw them out. Weiss let them steal.',steal:'Same as Weiss: you let them steal.',lock:'You locked it away. Weiss let them steal.'},
-  E:{out:'It stops them today. But Moscow sends new spies that you don’t know.',steal:'It sounds crazy to let thieves steal. But you control what they take.',lock:'It feels safe. But they’d notice, and look somewhere else.'},
+  E:{out:'It stops them today. But Moscow sends new spies that you don’t know.',steal:'It’s slow, and it’s risky. But you control what they take.',lock:'It feels safe. But you’d have to lock up thousands of companies. It can’t be done.'},
   did:'He took an idea to the head of the CIA: let them steal what’s on the list, but change it first.',bb:'steal', me:'When you know what they want, don’t rush.'},
- {when:'1982',pre:'You can hide faults in what they steal: chips, engine parts, factory plans. If a fault shows too soon, they’ll know.',q:'When should the faults show up?',
+ {when:'1982',pre:'You can hide faults in what they steal: chips, engine parts, factory plans. If they spot a fault, they’ll know the list leaked.',q:'When should the faults show up?',
   o:[['now','Right away, so it never helps them.',-1,'Right away'],['never','Never. Just make it worse than yours.',0,'Never'],['later','Later, after they’ve trusted it.',1,'Later']],
   vs:{now:'You made them show right away. Weiss made them show later.',never:'You made them never show. Weiss made them show later.',later:'Same as Weiss: you made them show later.'},
   E:{now:'They’d get nothing useful. But they’d spot the trick at once.',never:'It’s safe. But a slightly worse copy still helps them.',later:'You can’t control exactly when. But by then, they’ve built it into their own machines.'},
