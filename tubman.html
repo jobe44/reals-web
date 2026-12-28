@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The pay',pre:'The army gives you $200. It’s the only pay you’ll get for a long time. The town’s full of women who’ve just been freed, and have no work.',q:'What do you do with the $200?',
-  o:[['save','Save it. You may need it one day.',0,'Saved it'],['wash','Open a laundry, so that the women can earn.',1,'Opened a laundry'],['give','Share it out, a few coins for everyone.',-1,'Shared it out']],
-  vs:{save:'You saved it. Tubman opened a laundry.',wash:'Same as Tubman: you opened a laundry.',give:'You shared it out. Tubman opened a laundry.'},
-  E:{save:'Nobody would blame you. But it won’t change anything here.',wash:'The coins run out. A way to earn doesn’t.',give:'It’s kind. By next week, it’s gone.'},
-  did:'She set up a wash-house, and the women washed clothes for the soldiers. She sold pies and root beer to earn her own money.',bb:'wash', me:'You help people help themselves.'},
- {when:'The river',pre:'The army wants to go up the Combahee River at night. The enemy has hidden bombs in the water. Nobody’s told you where.',q:'Who do you ask about the bombs?',
-  o:[['people','People who work in the fields by the river.',1,'The people there'],['caught','Captured enemy soldiers.',0,'Captured soldiers'],['maps','Your own officers. They’ve got maps.',-1,'The officers']],
-  vs:{people:'Same as Tubman: you asked the people there.',caught:'You asked captured soldiers. Tubman asked the people there.',maps:'You asked the officers. Tubman asked the people there.'},
-  E:{people:'They’re enslaved, and nobody thinks to ask them. But they see everything.',caught:'They may know. They may also send you straight onto one.',maps:'Maps show the river. They don’t show what was hidden in it last month.'},
-  did:'She and her scouts got the information from people who lived and worked along the river. Then they guided the boats around the bombs.',bb:'people', me:'You ask the people others ignore.'},
- {when:'The crowd',pre:'Hundreds of people run to the river. The small boats are full, but nobody will let go of them. They’re afraid that you won’t come back.',q:'How do you calm everyone down?',
-  o:[['hold','Have the soldiers hold the crowd back.',-1,'Used the soldiers'],['promise','Promise that the boats will come back.',0,'Made a promise'],['sing','Start to sing.',1,'Sang']],
-  vs:{hold:'You used the soldiers. Tubman sang.',promise:'You made a promise. Tubman sang.',sing:'Same as Tubman: you sang.'},
-  E:{hold:'It’d keep the boats safe. But men with guns have pushed them around all their lives.',promise:'It’s true. But they’ve been lied to before, and hardly anyone could hear you.',sing:'It sounds strange. But a song reaches everyone, and it makes them feel safe.'},
-  did:'She stood up and sang, and the crowd calmed down. People remember different songs.',bb:'sing', me:'You calm the fear first.'}];
-const YRS=['Start','The pay','The river','The crowd'];
+ {when:'1862',pre:'Soon you’ll need these people to tell you secrets. The army has given you $200, your only pay for a long time.',q:'What do you do with the $200?',
+  o:[['save','Save it. You may need it later.',0,'Saved it'],['laundry','Start a laundry, so women can earn.',1,'Started a laundry'],['share','Share it out, a few coins for everyone.',-1,'Shared it out']],
+  vs:{save:'You saved it. Tubman started a laundry.',laundry:'Same as Tubman: you started a laundry.',share:'You shared it out. Tubman started a laundry.'},
+  E:{save:'It’s sensible. But people trust what you do, not what you keep.',laundry:'You keep none of it. But women who earn every week remember who helped.',share:'Everybody gets something. But a few coins are gone in a day.'},
+  did:'She set up a wash-house, where women washed clothes for the soldiers. She sold pies and root beer to earn her own money.',bb:'laundry', me:'You earn trust before you need it.'},
+ {when:'1863',pre:'One wrong turn, and a boat full of soldiers is blown up. Somebody near the river must know where the bombs are.',q:'Who do you ask about the bombs?',
+  o:[['fields','People who work in the fields by the river.',1,'The field workers'],['prisoners','Captured enemy soldiers.',0,'Prisoners'],['officers','Your own officers, with their maps.',-1,'The officers']],
+  vs:{fields:'Same as Tubman: you asked the field workers.',prisoners:'You asked prisoners. Tubman asked the field workers.',officers:'You asked the officers. Tubman asked the field workers.'},
+  E:{fields:'They might be afraid to talk. But they saw the bombs go in.',prisoners:'They might know. But they might lie, to sink you.',officers:'Maps are tidy. But they don’t show bombs hidden after they were drawn.'},
+  did:'She and her scouts learned it from people who lived and worked along the river. They guided the boats around every bomb.',bb:'fields', me:'You ask the people nobody asks.'},
+ {when:'1863',pre:'Hundreds run to the river. The rowing boats are full, but people won’t let go. If the boats tip, people could drown.',q:'How do you calm everyone down?',
+  o:[['soldiers','Have soldiers hold the crowd back.',-1,'Used soldiers'],['promise','Promise that the boats will come back.',0,'Made a promise'],['sing','Stand up, and sing to them.',1,'Sang']],
+  vs:{soldiers:'You used soldiers. Tubman sang.',promise:'You made a promise. Tubman sang.',sing:'Same as Tubman: you sang.'},
+  E:{soldiers:'It’s fast. But soldiers with guns pushing people back will make them panic more.',promise:'It’s true. But scared people in a crowd can’t hear a promise.',sing:'It sounds strange. But one voice singing can reach a whole crowd at once.'},
+  did:'She stood up and sang, and the crowd calmed down. People remember different songs.',bb:'sing', me:'You calm a crowd with something they can all hear.'}];
+const YRS=['Start','1862','1863','1863'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Tubman</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Harriet Tubman escaped from slavery, and went back <b>again and again</b> to free others.']},
-  {cls:'deep open', lines:['Most people know that part. Not many know that she was also <b>a spy</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>one night in 1863</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Harriet Tubman escaped slavery, and <b>freed others</b>.']},
+  {cls:'deep open', lines:['Not many know that she was also <b>a spy</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>one night on a river</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_STEAM('30%'), lines:['The River Raid'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_COTTAGE('28%'), kicker:'South Carolina, 1862', lines:['You’re <b>Harriet Tubman</b>. America’s at war with itself, and the army of the North has asked for your help.','You came here as a nurse. You’re also very good at moving through the dark <b>without being seen</b>.'], chips:['🌙 Led people to freedom','🩺 Nurse, and spy'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:N_SHOP('30%'), kicker:'Beaufort', lines:['The North has taken this town. Thousands of people here were enslaved <b>until a few months ago</b>.','They’re free now, but they’ve got <b>nothing</b>. And they don’t know you yet.']},
+  {cls:'cream', fx:'hum', art:H_COTTAGE('28%'), kicker:'South Carolina, 1862', lines:['You’re Harriet Tubman.','America is at war with itself. The army of the North has asked for <b>your help</b>.','You know how to move through the dark <b>without being seen</b>.'], chips:['🌙 At home in the dark','🤝 Asked to help'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:N_SHOP('30%'), kicker:'Beaufort', lines:['Free, with nothing.','The North holds this town. Thousands here were <b>enslaved until months ago</b>.','They’re free, but they have nothing. And they <b>don’t know you</b> yet.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_TORCH('30%'), kicker:'Spy word', lines:['A <b>scout</b> goes ahead in secret, and finds out what’s there.','You’ve got a small team of scouts. They’re local men, and they know <b>every bend in the river</b>.']},
+  {cls:'cream', fx:'buzz', art:E_TORCH('28%'), kicker:'Spy word', lines:['Eyes ahead.','A <b>scout</b> goes ahead in secret, and finds out what’s there.','You lead a small team of scouts, local men who know <b>every bend in the river</b>.']},
+  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'The plan', lines:['Bombs in the water.','The army wants to sail up the <b>Combahee River</b> at night, to free people on the farms.','The enemy has hidden <b>bombs in the water</b>. Nobody knows where.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_RIVER('28%'), kicker:'The night of 1 June 1863', lines:['Three army boats go up the river, with about <b>300 Black soldiers</b>. You’re on the first one.','The sun comes up. In the fields, people look up from their work, and see <b>the boats</b>.']},
+  {cls:'deep', fx:'thud', art:E_RIVER('30%'), kicker:'1 June 1863', lines:['Up the river.','Three army boats go up the river, with about <b>300 Black soldiers</b>. You’re on the first one.','At sunrise, people in the fields look up, and <b>see the boats</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:S_LIFEBOAT('30%'), kicker:'On board', lines:['Mothers with babies. Old people. Someone’s even brought <b>a pot of rice</b>, still hot.','By the end of the morning, more than <b>700 people</b> are free.']},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'In the newspapers', lines:['A newspaper in the North writes about the raid, and about the <b>Black woman</b> who helped to lead it.','It says that the raid struck terror <b>into the South</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['After the war, it took her more than <b>30 years</b> to get a proper pension.','In 2024, more than a century after she died, she was made <b>a general</b>.']},
+  {cls:'cream', fx:'buzz', art:S_LIFEBOAT('28%'), kicker:'On board', lines:['Free.','Mothers with babies. Old people. Somebody brings a <b>pot of rice</b>, still hot.','By the end of the morning, more than <b>700 people</b> are free.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['A general at last.','After the war, it took her <b>more than 30 years</b> to get a proper pension.','In 2024, more than a century after she died, she was made <b>a general</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

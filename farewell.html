@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The thieves',pre:'You’ve got the names of about 250 spies. You’ve also got a list of what they’ve been told to steal next.',q:'What do you do about the thieves?',
-  o:[['out','Throw them all out of the country.',0,'Threw them out'],['shop','Let them stay, and let them steal.',1,'Let them steal'],['lock','Lock everything away, so they can’t get it.',-1,'Locked it all away']],
-  vs:{out:'You threw them out. Weiss let them steal.',shop:'Same as Weiss: you let them steal.',lock:'You locked it all away. Weiss let them steal.'},
-  E:{out:'It feels great. Then Moscow sends 250 new ones, and you don’t know their names.',shop:'You know what they want. So you can choose what they get.',lock:'You can’t lock up a whole country. And now they know that you know.'},
-  did:'He took his idea to the head of the CIA: let the spies take what’s on their list, but fix it first.',bb:'shop', me:'You use what you know.'},
- {when:'The gift',pre:'You can put a fault in the things that they steal.',q:'When should the fault show up?',
-  o:[['later','Later on, even if you can’t say when.',1,'Later'],['now','Right away, so that it never helps them.',-1,'Right away'],['slow','Never. Just make it worse than yours.',0,'Never']],
-  vs:{later:'Same as Weiss’s plan: you chose later.',now:'You chose right away. Weiss’s plan was for it to break later.',slow:'You just made it worse. Weiss’s plan was for it to break later.'},
-  E:{later:'You lose control of it. But it’s passed all their tests, and they’ve built it into something that matters.',now:'They’d test it, throw it in the bin, and steal a better one.',slow:'It’s hard to spot. But second best is still a lot better than what they had.'},
-  did:'Weiss wrote that they sent faulty computer chips, bad engine parts and wrong factory plans. American companies helped.',bb:'later', me:'You think past the first test.'},
- {when:'The end',pre:'Some of the stolen things are going wrong. Sooner or later, Moscow will work out why. You still know who the spies are.',q:'What do you do with the 250 names now?',
-  o:[['turn','Ask some of them to work for you.',-1,'Tried to hire them'],['home','Send the spies home, and give up the trick.',1,'Sent them home'],['more','Keep the trick going for as long as you can.',0,'Kept going']],
-  vs:{turn:'You tried to hire them. The West sent them home.',home:'Same as the West: you sent them home.',more:'You kept going. The West sent them home.'},
-  E:{turn:'It’s every spy boss’s dream. But if one says no, he’ll tell Moscow everything.',home:'It’s hard to stop when it’s working. But now Moscow has no spies, and no idea what it can trust.',more:'It’s tempting. But every good trick runs out.'},
-  did:'America and its friends sent home nearly 150 spies.',bb:'home', me:'You stop while you’re ahead.'}];
-const YRS=['Start','The thieves','The gift','The end'];
+ {when:'1981',pre:'You know every thief, and every item on their list. Stop them, and Moscow learns that its list leaked.',q:'What do you do about the thieves?',
+  o:[['out','Throw them all out of the country.',0,'Threw them out'],['steal','Let them stay, and let them steal.',1,'Let them steal'],['lock','Lock everything away, so they can’t get it.',-1,'Locked it away']],
+  vs:{out:'You threw them out. Weiss let them steal.',steal:'Same as Weiss: you let them steal.',lock:'You locked it away. Weiss let them steal.'},
+  E:{out:'It stops them today. But Moscow sends new spies that you don’t know.',steal:'It sounds crazy to let thieves steal. But you control what they take.',lock:'It feels safe. But they’d notice, and look somewhere else.'},
+  did:'He took an idea to the head of the CIA: let them steal what’s on the list, but change it first.',bb:'steal', me:'When you know what they want, don’t rush.'},
+ {when:'1982',pre:'You can hide faults in what they steal: chips, engine parts, factory plans. If a fault shows too soon, they’ll know.',q:'When should the faults show up?',
+  o:[['now','Right away, so it never helps them.',-1,'Right away'],['never','Never. Just make it worse than yours.',0,'Never'],['later','Later, after they’ve trusted it.',1,'Later']],
+  vs:{now:'You made them show right away. Weiss made them show later.',never:'You made them never show. Weiss made them show later.',later:'Same as Weiss: you made them show later.'},
+  E:{now:'They’d get nothing useful. But they’d spot the trick at once.',never:'It’s safe. But a slightly worse copy still helps them.',later:'You can’t control exactly when. But by then, they’ve built it into their own machines.'},
+  did:'Weiss wrote that they sent faulty computer chips, bad engine parts and wrong factory plans. American companies helped.',bb:'later', me:'Let them trust it first.'},
+ {when:'1983',pre:'Sooner or later, Moscow will work out why. You still know all 250 spies by name.',q:'What do you do with the 250 names now?',
+  o:[['home','Send the spies home, and end the trick.',1,'Sent them home'],['keep','Keep the trick going, as long as you can.',0,'Kept it going'],['turn','Ask some of them to work for you.',-1,'Asked them to switch']],
+  vs:{home:'Same as America and its friends: you sent the spies home.',keep:'You kept it going. America and its friends sent the spies home.',turn:'You asked them to switch. America and its friends sent the spies home.'},
+  E:{home:'The trick ends. But you end it before Moscow does, and its spy network is gone.',keep:'Each day means more faulty parts. But once Moscow knows, it can feed you lies back.',turn:'Spies on your side would be priceless. But any one you ask could warn Moscow.'},
+  did:'America and its friends sent home nearly 150 Soviet spies.',bb:'home', me:'You end the trick before they end it for you.'}];
+const YRS=['Start','1981','1982','1983'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -495,20 +495,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Weiss</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In the 1970s, Moscow’s spies were <b>stealing America’s inventions</b>.']},
-  {cls:'deep open', lines:['Computers, plane parts, factory plans. Nobody knew <b>how much was gone</b>.']},
-  {cls:'deep open', lines:['Then somebody sent the Americans <b>a list</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Moscow’s spies are stealing <b>America’s inventions</b>.']},
+  {cls:'deep open', lines:['Then somebody sends the Americans <b>a list</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the Farewell Dossier</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_LIST('30%'), lines:['The Shopping List'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:M_MONITOR('28%'), kicker:'Washington, 1981', lines:['You’re <b>Gus Weiss</b>. You work at the White House, and you know a lot about technology.','You’ve been worried for years. New Soviet machines keep looking <b>a lot like yours</b>.'], chips:['🏛️ White House adviser','💡 Loves machines'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'A gift from France', lines:['A KGB man in Moscow, Vladimir Vetrov, is secretly helping <b>the French</b>. Their code name for him is “Farewell”.','He gives them about <b>4,000 pages</b>. France’s president shares the secret with America’s.']},
+  {cls:'cream', fx:'hum', art:M_MONITOR('28%'), kicker:'Washington, 1981', lines:['You’re Gus Weiss.','You work at the White House, and you know a lot about <b>technology</b>.','New Soviet machines keep looking <b>a lot like America’s</b>.'], chips:['💻 A tech expert','🏛️ The White House'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_LETTER('30%'), kicker:'A gift from France', lines:['The list.','A man in the <b>KGB</b>, the Soviet spy service, secretly gives France about 4,000 pages. France shares them with America.','Inside: about <b>250 Soviet spies</b>, and what they’ve been told to steal next.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_HORSE('30%'), kicker:'Spy word', lines:['A <b>Trojan horse</b> is a gift with a nasty surprise inside.','It comes from an old Greek story. Now you’re going to <b>make your own</b>.']},
+  {cls:'cream', fx:'buzz', art:E_HORSE('28%'), kicker:'Spy word', lines:['A gift with a trick.','A <b>Trojan horse</b> is a gift with a nasty surprise inside.','It comes from an old Greek story. Now you’ll make <b>your own</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:N_CHIP('30%'), kicker:'Special delivery', lines:['The spies carry on “shopping”. They’re <b>very pleased</b> with themselves.','And in Moscow, engineers start to <b>build things</b> with what they’ve sent.']},
+  {cls:'cream', fx:'buzz', art:N_CHIP('28%'), kicker:'Special delivery', lines:['Happy shoppers.','The spies keep <b>“shopping”</b>, very pleased with themselves.','In Moscow, engineers start to <b>build with what they’ve sent</b>.']},
+  {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'In Moscow', lines:['Something’s wrong.','Some of the stolen parts <b>start to fail</b>.','Engineers begin to ask <b>why</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:H_CANDLE('28%'), kicker:'What happened to Vetrov', lines:['In 1982, he went to prison for <b>another crime</b>. While he was there, the KGB found out about the spying.','He was <b>executed</b> for helping the French.']},
-  {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'Did a pipeline blow up?', lines:['Years later, an American official wrote that faulty software had caused <b>a giant explosion</b> in Siberia.','It’s a famous story. But other experts <b>don’t believe it</b>, and nobody’s proved it.']},
-  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Much of what we know comes from <b>Weiss himself</b>. The CIA printed his account in 1996.','Moscow’s real problem wasn’t one bad chip. After that, how could it trust <b>anything it had stolen</b>?']},
+  {cls:'deep', fx:'thud', art:H_CANDLE('30%'), kicker:'The man who sent the list', lines:['Caught.','The KGB man, <b>Vladimir Vetrov</b>, went to prison for another crime. Then the KGB found out about his spying.','He was <b>put to death</b> for helping the French.']},
+  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Nothing to trust.','Much of what we know comes from <b>Weiss himself</b>. The CIA printed his account in 1996.','Moscow’s real problem: after that, how could it <b>trust anything</b> it had stolen?']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

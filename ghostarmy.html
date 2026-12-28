@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The tanks',pre:'German planes will fly over, and take photos. Your tanks are really just big balloons.',q:'Where do you put your fake tanks?',
-  o:[['open','In an open field, where they’re easy to see.',0,'Out in the open'],['nets','Under nets, but not hidden very well.',1,'Badly hidden'],['woods','Deep in the woods, hidden perfectly.',-1,'Perfectly hidden']],
-  vs:{open:'You put them in the open. The Ghost Army hid them badly.',nets:'Same as the Ghost Army: you hid them badly.',woods:'You hid them perfectly. The Ghost Army hid them badly.'},
-  E:{open:'They’ll see them. They’ll also wonder why you want them to.',nets:'People trust what they think they’ve found on their own.',woods:'Great hiding. But you need them to be found.'},
-  did:'They covered them with nets, like real tanks, and left just enough showing.',bb:'nets', me:'You let them feel clever.'},
- {when:'The town',pre:'You’re pretending to be a big tank division. The towns nearby are full of people, and some of them talk to the Germans.',q:'What do your men do in the evening?',
-  o:[['camp','Stay in camp, and speak to nobody.',0,'Stayed in camp'],['mayor','Tell the mayor that a big army’s coming.',-1,'Told the mayor'],['cafe','Put on fake badges, and chat in the cafés.',1,'Went to the cafés']],
-  vs:{camp:'You stayed in camp. The Ghost Army went to the cafés.',mayor:'You told the mayor. The Ghost Army went to the cafés.',cafe:'Same as the Ghost Army: you went to the cafés.'},
-  E:{camp:'It’s safe. But thousands of soldiers, and nobody’s seen one?',mayor:'Real armies don’t announce it. It smells like a trick.',cafe:'A secret sounds true when you overhear it.'},
-  did:'They sewed on the badges of the real division, and let people hear them talk about it.',bb:'cafe', me:'You let the rumour spread itself.'},
- {when:'The wait',pre:'You were only meant to pretend for about 60 hours. The real soldiers are late. German troops are right across from you.',q:'How long do you keep pretending?',
-  o:[['quiet','Stay, but go quiet, so that nobody looks too closely.',-1,'Went quiet'],['leave','Stop on time. No trick lasts forever.',0,'Left on time'],['stay','Keep the show going until someone comes.',1,'Stayed']],
-  vs:{quiet:'You went quiet. The Ghost Army kept the show going.',leave:'You left on time. The Ghost Army kept the show going.',stay:'Same as the Ghost Army: you kept the show going.'},
-  E:{quiet:'A whole tank division suddenly goes silent? That’d make them look.',leave:'You’d be safe. But the Germans could walk through the gap.',stay:'It gets more dangerous every day. But you’re all there is in this gap.'},
-  did:'They kept it up for seven days. Then the real soldiers came, and filled the gap.',bb:'stay', me:'You stay until the job’s done.'}];
-const YRS=['Start','The tanks','The town','The wait'];
+ {when:'1944',pre:'German planes will take photos. Your tanks are rubber balloons. Hidden too well, nobody sees them. Hidden too badly, they look fake.',q:'Where do you put your fake tanks?',
+  o:[['field','In an open field, easy to see.',0,'In the open'],['nets','Under nets, with a little showing.',1,'Under nets'],['woods','Deep in the woods, hidden perfectly.',-1,'Deep in the woods']],
+  vs:{field:'You put them in the open. The Ghost Army put them under nets.',nets:'Same as the Ghost Army: you put them under nets.',woods:'You hid them in the woods. The Ghost Army put them under nets.'},
+  E:{field:'The planes will see them. But real tanks never sit in the open, so it looks fake.',nets:'Some might look too easy to spot. But it’s exactly how real tanks look from the sky.',woods:'Up close, they’d look real. But if nobody sees them, the trick does nothing.'},
+  did:'They covered them with nets, like real tanks, and left just enough showing.',bb:'nets', me:'You let them find it, not see it handed over.'},
+ {when:'1944',pre:'You’re pretending to be a big tank army. Some people in the nearby towns talk to the Germans. What they hear, the Germans hear.',q:'What do your men do in the evenings?',
+  o:[['camp','Stay in camp, and speak to nobody.',0,'Stayed in camp'],['mayor','Tell the mayor that a big army is coming.',-1,'Told the mayor'],['cafe','Wear fake badges, and chat in the cafés.',1,'Chatted in cafés']],
+  vs:{camp:'You stayed in camp. The Ghost Army chatted in the cafés.',mayor:'You told the mayor. The Ghost Army chatted in the cafés.',cafe:'Same as the Ghost Army: you chatted in the cafés.'},
+  E:{camp:'Nothing slips out by mistake. But nothing reaches the Germans either.',mayor:'The news would spread fast. But real armies never announce themselves, so it smells like a trick.',cafe:'One careless word could give you away. But soldiers chatting over a drink sound real.'},
+  did:'They sewed on the badges of the real tank army, and let people overhear them.',bb:'cafe', me:'You let people overhear it.'},
+ {when:'1944',pre:'You were meant to pretend for about 60 hours. The real soldiers are late. If the Germans find the gap empty, they’ll attack through it.',q:'How long do you keep pretending?',
+  o:[['until','Until help comes, however long it takes.',1,'Until help came'],['stop','Stop on time, and pull out.',0,'Stopped on time'],['quiet','Stay, but go quiet.',-1,'Went quiet']],
+  vs:{until:'Same as the Ghost Army: you kept going until help came.',stop:'You stopped on time. The Ghost Army kept going until help came.',quiet:'You went quiet. The Ghost Army kept going until help came.'},
+  E:{until:'Every extra day, a mistake could give you away. But leaving opens the gap.',stop:'You keep to the plan. But the gap is empty, and the Germans could walk through.',quiet:'Fewer chances to slip. But a quiet army looks like no army.'},
+  did:'They kept it up for seven days. Then the real soldiers came, and filled the gap.',bb:'until', me:'You hold the line until the real help comes.'}];
+const YRS=['Start','1944','1944','1944'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the Ghost Army</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1944, America sent a secret team of artists to <b>the war</b>.']},
-  {cls:'deep open', lines:['They had tanks that <b>two men could carry</b>.']},
+  {cls:'deep open', lines:['America sends a secret team of <b>artists</b> to war.']},
+  {cls:'deep open', lines:['Their tanks can be <b>carried by two men</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Ghost Army</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_BLOWUP('30%'), lines:['The Army That Wasn’t There'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:B_EASEL('28%'), kicker:'Europe, 1944', lines:['You lead about <b>1,100 men</b>. Lots of them are artists, and some are sound engineers.','You hardly have any real weapons. Your job is to look like <b>thousands</b> of soldiers, so that the Germans look the wrong way.'], chips:['🎨 Artists','🤫 Top secret'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:S_BIKE('30%'), kicker:'Two men on bikes', lines:['Two Frenchmen ride by, and see four soldiers <b>pick up a tank</b>.','They stare. One of your men has to say something. “The Americans,” he says, “are <b>very strong</b>.”']},
+  {cls:'cream', fx:'hum', art:B_EASEL('28%'), kicker:'Europe, 1944', lines:['You lead the Ghost Army.','About <b>1,100 men</b>, many of them artists and sound engineers, with hardly any real weapons.','Your job: look like <b>thousands of soldiers</b>, so the Germans look the wrong way.'], chips:['🎨 An army of artists','🎈 Tanks full of air'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:S_BIKE('28%'), kicker:'Two men on bikes', lines:['Very strong.','Two Frenchmen ride by, and see four soldiers <b>pick up a tank</b>.','One of your men has to say something: “The Americans are <b>very strong</b>.”']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_MASK('30%'), kicker:'Spy word', lines:['A <b>decoy</b> is a fake that makes someone look in the wrong place.','Now you need a big one. It’s September, and there’s a <b>dangerous gap</b> in the American line. You’re going to fill it.']},
+  {cls:'cream', fx:'buzz', art:H_MASK('28%'), kicker:'Spy word', lines:['Look over here.','A <b>decoy</b> is a fake that makes somebody look in the wrong place.','In September, there’s a <b>dangerous gap</b> in the American line. You’ll be the decoy that fills it.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:K_SPEAKER('30%'), kicker:'Loud nights', lines:['After dark, your trucks drive around with <b>huge loudspeakers</b>.','They play recordings of tanks and trucks, all night long. From far away, it sounds like <b>a whole army</b>.']},
+  {cls:'deep', fx:'thud', art:K_SPEAKER('30%'), kicker:'Loud nights', lines:['The sound of an army.','After dark, trucks drive around with huge <b>loudspeakers</b>.','They play recordings of tanks, all night. From far away, it sounds like <b>a whole army</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_RIVER('28%'), kicker:'March 1945', lines:['Now the biggest trick of all. The Americans need to cross the <b>Rhine</b>, a huge river in Germany.','You pretend to be about 40,000 men, getting ready to cross <b>in the wrong place</b>.']},
-  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'It works', lines:['The Germans watch you. The real army crosses about 15 kilometres away, and loses <b>far fewer men</b> than it had feared.','A general sends you <b>a thank-you letter</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['It’s thought that they saved <b>thousands of lives</b>. But their story stayed secret for about 50 years.','In 2024, they got one of America’s highest honours. Only seven of them <b>were still alive</b>.']},
+  {cls:'deep', fx:'thud', art:E_RIVER('30%'), kicker:'March 1945', lines:['The biggest trick.','The Americans must cross the <b>Rhine</b>, a huge river in Germany.','You pretend to be about <b>40,000 men</b>, getting ready to cross in the wrong place.']},
+  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'It works', lines:['Looking the wrong way.','The real army crosses about 15 kilometres away, and loses <b>far fewer men</b> than feared.','A general sends you a <b>thank-you letter</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Secret for 50 years.','They’re thought to have saved <b>thousands of lives</b>. Their story stayed secret for about 50 years.','In 2024, they got one of America’s highest honours. Only <b>seven</b> were still alive.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

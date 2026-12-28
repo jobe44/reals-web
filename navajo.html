@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The word',pre:'You have to talk about submarines. Your language comes from the desert, and it has no word for them.',q:'What do you call a submarine?',
-  o:[['new','Invent a brand-new word for it.',0,'Invented a word'],['fish','Name it after an animal.',1,'Named an animal'],['long','Describe it: “a ship that goes under water”.',-1,'Described it']],
-  vs:{new:'You invented a word. The team named an animal.',fish:'Same as the team: you named an animal.',long:'You described it. The team named an animal.'},
-  E:{new:'It’s very secret. But hundreds of made-up words are very hard to learn.',fish:'It’s short, and you can picture it. That makes it easy to remember.',long:'It’s clear. It’s also long, and in a battle, every second counts.'},
-  did:'A submarine was “iron fish”. A fighter plane was “hummingbird”.',bb:'fish', me:'You keep it short and easy to picture.'},
- {when:'The name',pre:'You can’t have a code word for everything. Now you have to send the name of a tiny island, and it isn’t on your list.',q:'How do you send the name of the island?',
-  o:[['num','Give each letter a number, and send those.',0,'Used numbers'],['more','Make up a new code word for every island.',-1,'Made more words'],['ant','Spell it with Navajo words: “ant” for A.',1,'Spelled it in Navajo']],
-  vs:{num:'You used numbers. The team spelled it in Navajo.',more:'You made more words. The team spelled it in Navajo.',ant:'Same as the team: you spelled it in Navajo.'},
-  E:{num:'It’s quick. But in all that noise, one wrong number means the wrong island.',more:'There are thousands of islands. You’d never learn them all.',ant:'Now you can send any name in the world, one letter at a time.'},
-  did:'The island of Tarawa was “turkey, ant, rabbit, ant, weasel, ant”, all in Navajo. Later, they added more words for each letter.',bb:'ant', me:'You make it work for anything.'},
- {when:'The book',pre:'The code’s ready. It has hundreds of words, and one mistake in a battle could cost lives.',q:'Who gets a copy of the code?',
-  o:[['none','Nobody. You’ll have to trust your memory.',1,'Learned by heart'],['each','Every man, with orders to burn it if he’s caught.',-1,'One for each man'],['one','One man in each team, under guard.',0,'One for each team']],
-  vs:{none:'Same as the team: you learned it by heart.',each:'You gave everyone a copy. The team learned it by heart.',one:'You gave each team a copy. The team learned it by heart.'},
-  E:{none:'It’s a lot to learn. But nobody can steal a book that isn’t there.',each:'If just one man’s too slow, the whole code’s gone.',one:'That’s fewer books. But it only takes one.'},
-  did:'They learned every word in training. No code talker carried it into battle.',bb:'none', me:'You leave nothing to steal.'}];
-const YRS=['Start','The word','The name','The book'];
+ {when:'1942',pre:'Messages are about ships, planes and submarines. Navajo has no word for a submarine. Any new word must be easy to remember in a battle.',q:'What do you call a submarine?',
+  o:[['new','A brand-new, made-up word.',0,'A made-up word'],['animal','A Navajo animal that it looks like.',1,'An animal'],['long','A long description of what it does.',-1,'A description']],
+  vs:{new:'You made up a word. The team named it after an animal.',animal:'Same as the team: you named it after an animal.',long:'You described it. The team named it after an animal.'},
+  E:{new:'Nobody could guess it. But a made-up word is easy to forget in a battle.',animal:'The enemy might guess the idea one day. But a picture in your head is fast to remember.',long:'It’s clear. But long messages are slow, and slow can cost lives.'},
+  did:'A submarine became “iron fish”. A fighter plane became “hummingbird”.',bb:'animal', me:'You build on what people already know.'},
+ {when:'1942',pre:'You can’t have a code word for everything. Sometimes you must send a place that isn’t on your list, letter by letter.',q:'How do you spell out a name?',
+  o:[['number','Give each letter a number.',0,'Numbers'],['place','Make up a new code word for each place.',-1,'A word for each place'],['navajo','Use a Navajo word for each letter.',1,'A Navajo word per letter']],
+  vs:{number:'You used numbers. The team used a Navajo word for each letter.',place:'You made up a word for each place. The team used a Navajo word for each letter.',navajo:'Same as the team: you used a Navajo word for each letter.'},
+  E:{number:'It’s simple. But number codes are exactly what the enemy is good at breaking.',place:'Nobody could guess them. But you can’t make up words for places you’ve never heard of.',navajo:'It’s a lot to learn. But only Navajo speakers could ever hear the letters.'},
+  did:'“Ant” in Navajo meant A. The island of Tarawa became “turkey, ant, rabbit, ant, weasel, ant”. Later, they added more words for each letter.',bb:'navajo', me:'You make the code from what only you know.'},
+ {when:'1942',pre:'The code is ready: hundreds of words. If the enemy ever captures a written copy, the whole code is broken.',q:'Who gets a written copy of the code?',
+  o:[['nobody','Nobody. It all stays in your heads.',1,'Nobody'],['every','Every man, with orders to burn it.',-1,'Every man'],['one','One man in each team, under guard.',0,'One man per team']],
+  vs:{nobody:'Same as the team: nobody got a copy.',every:'You gave every man a copy. The team gave nobody one.',one:'You gave one man a copy. The team gave nobody one.'},
+  E:{nobody:'One memory slip in a battle could cost lives. But there’s nothing to capture.',every:'Nobody forgets a word. But one man too slow to burn it, and it’s over.',one:'Fewer copies, well guarded. But guards can be killed, and copies taken.'},
+  did:'They learned every word in training. No code talker carried the code into battle.',bb:'nobody', me:'Keep the secret where nobody can steal it.'}];
+const YRS=['Start','1942','1942','1942'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the team</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1942, America was at war with Japan, and its secret codes <b>kept getting broken</b>.']},
-  {cls:'deep open', lines:['Then somebody had an idea. It wasn’t <b>a machine</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>29 young Navajo men</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['America’s secret codes <b>keep getting broken</b>.']},
+  {cls:'deep open', lines:['Then somebody has an idea. <b>It isn’t a machine.</b>']},
+  {cls:'deep open', lines:['This is the story of <b>29 Navajo Marines</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_TALK('30%'), lines:['The Unbroken Code'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_DESERT('28%'), kicker:'California, 1942', lines:['You’re one of <b>29 Navajo</b> who’ve just joined the Marines.','They give you a room, and a job: turn your language into <b>a secret code</b>. Hardly anyone outside your people can speak it.'], chips:['🪶 Navajo','🎖️ New Marine'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:C_PAD('30%'), kicker:'At school', lines:['Many of you were sent away to school as children. There, you were <b>punished</b> for speaking Navajo.','Some of you had your mouths washed out <b>with soap</b>. Now your country needs that same language.']},
+  {cls:'cream', fx:'hum', art:E_DESERT('28%'), kicker:'California, 1942', lines:['You’re one of 29 Navajo Marines.','America is at war with <b>Japan</b>, and Japan keeps breaking its codes.','Your job: turn your language, <b>Navajo</b>, into a secret code. Hardly anybody outside your people speaks it.'], chips:['🗣️ A rare language','🔐 A new code'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:C_PAD('30%'), kicker:'At school', lines:['The same language.','As children, many of you were sent away to school, and <b>punished for speaking Navajo</b>.','Now your country <b>needs that language</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'Spy word', lines:['A <b>code talker</b> sends secret messages by voice, in his own language.','One of you talks. One of you listens, and writes it down <b>in English</b>.']},
+  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'Spy word', lines:['Talking in code.','A <b>code talker</b> sends secret messages by voice, in his own language.','One talks. One listens, and <b>writes it down in English</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'Faster than a machine', lines:['A code machine takes <b>30 minutes</b> to send three lines, and turn them back into English.','You do it in <b>20 seconds</b>.']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'Faster than a machine', lines:['20 seconds.','A code machine takes <b>30 minutes</b> to send three lines, and turn them back into English.','You do it in <b>20 seconds</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:S_ISLE('28%'), kicker:'Iwo Jima, 1945', lines:['It’s one of the hardest battles of the war. Six of you send more than <b>800 messages</b>, without a single mistake.','A Marine officer says that without the Navajo, they’d <b>never have taken the island</b>.']},
-  {cls:'deep', fx:'thud', art:E_CHAIN('30%'), kicker:'The prisoner', lines:['The enemy really had caught <b>a Navajo soldier</b>, Joe Kieyoomia. They made him listen, and they hurt him.','He understood some of the words. They made <b>no sense</b> to him. He came home alive.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The Japanese never broke <b>the code</b>. By the end, there were about 400 code talkers.','The secret came out in 1968. In 2001, the first 29 were given <b>gold medals</b>. Only five of them had lived to see it.']},
+  {cls:'deep', fx:'thud', art:S_ISLE('30%'), kicker:'Iwo Jima, 1945', lines:['800 messages.','In one of the hardest battles of the war, six of you send <b>more than 800 messages</b>, without a mistake.','An officer says that without the Navajo, they’d <b>never have taken the island</b>.']},
+  {cls:'deep', fx:'thud', art:E_CHAIN('30%'), kicker:'The prisoner', lines:['Never broken.','Japan had captured a Navajo soldier, <b>Joe Kieyoomia</b>, and made him listen to the messages.','He knew some words, but they <b>made no sense</b> to him. He came home alive.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Gold medals.','By the end, there were about <b>400</b> code talkers. The secret came out in 1968.','In 2001, the first 29 got gold medals. Only <b>five</b> had lived to see it.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -141,11 +141,11 @@ const CALLS=[
   vs:{list:'Same as the CIA: you hid questions for him.',big:'You asked for a big secret. The CIA hid questions for him.',meet:'You met him. The CIA hid questions for him.'},
   E:{list:'It’s slow. But nobody meets, so nobody gets caught, and his answers show what he knows.',big:'A real secret would prove a lot. But the KGB can give away one real secret to set a trap.',meet:'You’d see his face. But a meeting is exactly what a trap needs.'},
   did:'In August 1978, they hid a package near his home, with questions and a secret way to write back.',bb:'list', me:'You test them in a way that can’t hurt you.'},
- {when:'1980s',pre:'His secrets are amazing. Now he wants Western rock music for his teenage son. In Moscow, it’s sold only illegally.',q:'What do you say about the music?',
-  o:[['no','“Sorry, no. We need to keep you safe.”',0,'Said no'],['maybe','“Maybe. How would you explain it?”',1,'Said maybe'],['money','“Here’s money. Buy it yourself.”',-1,'Gave money']],
-  vs:{no:'You said no. The CIA asked how he’d explain it.',maybe:'Same as the CIA: you asked how he’d explain it.',money:'You gave money. The CIA asked how he’d explain it.'},
-  E:{no:'It’s the careful answer. But a spy who feels ignored may stop.',maybe:'Western music could be noticed. But if he has a good answer, you keep a happy spy.',money:'It’s easy. But buying it himself means more risk, and more people who see him.'},
-  did:'He said that many people in Moscow bought it on the black market, the illegal market. So they sent him seven cassettes.',bb:'maybe', me:'You test the risk before you say yes or no.'}];
+ {when:'1980s',pre:'His secrets are amazing. Now he wants Western rock music for his teenage son. If anybody asks where the boy got it, it could lead back to him.',q:'What do you do about the music?',
+  o:[['no','Say no. It’s too dangerous.',0,'Said no'],['maybe','Say yes, if he has a safe story for it.',1,'Yes, with a safe story'],['money','Say yes, and send whatever he asks for.',-1,'Sent everything']],
+  vs:{no:'You said no. The CIA said yes, if he had a safe story.',maybe:'Same as the CIA: you said yes, if he had a safe story.',money:'You sent whatever he asked for. The CIA said yes, if he had a safe story.'},
+  E:{no:'It’s the careful answer. But a spy who feels nobody cares about him may stop.',maybe:'It takes time to check his story. But if it holds, you keep him safe and happy.',money:'It keeps him happy. But a boy with lots of Western music gets noticed.'},
+  did:'His story: many people in Moscow bought it on the black market, the illegal market. So they sent him seven cassettes.',bb:'maybe', me:'You test the risk before you say yes or no.'}];
 const YRS=['Start','1978','1978','1980s'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);

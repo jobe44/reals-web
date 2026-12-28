@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The link',pre:'Without a radio, London can’t send you guns or money. The nearest one is hundreds of kilometres away, and there are Germans on all the roads.',q:'How do you get a message to London?',
-  o:[['chain','Pass it along, from village to village.',-1,'Passed it along'],['bike','Ride there yourself, on a bike.',1,'Went by bike'],['car','Send two of your best men, by car.',0,'Sent a car']],
-  vs:{chain:'You passed it along. Wake went by bike.',bike:'Same as Wake: you went by bike.',car:'You sent a car. Wake went by bike.'},
-  E:{chain:'You’d be safe. But each new person is one more who could be caught with it.',bike:'It’s a very long way. But the Germans see a hundred women on bikes a day.',car:'It’s much quicker. But young men in a car get stopped at every checkpoint.'},
-  did:'She borrowed a bike. She thought that a woman had a much better chance than a man.',bb:'bike', me:'You do the hard part yourself.'},
- {when:'The look',pre:'It’s days of riding, and there are soldiers at the checkpoints.',q:'How should you look on the road?',
-  o:[['rough','In old work clothes, so nobody looks twice.',0,'In work clothes'],['nurse','Like a nurse. People trust nurses.',-1,'Like a nurse'],['neat','Neat and tidy, every day, all the way.',1,'Neat and tidy']],
-  vs:{rough:'You wore old work clothes. Wake kept neat and tidy.',nurse:'You dressed as a nurse. Wake kept neat and tidy.',neat:'Same as Wake: you kept neat and tidy.'},
-  E:{rough:'It’s a good idea. But after a day, sweat and dust say that you’ve come a long way.',nurse:'They do. But one phone call to the hospital, and it’s over.',neat:'It’s hard work. But you look like a housewife from the next village.'},
-  did:'She made sure that her clothes were always tidy, so that it looked like a short trip to the shops.',bb:'neat', me:'You fix the small clue that gives you away.'},
- {when:'The soldier',pre:'A German soldier puts his hand up. You’ve got no good reason to be here.',q:'How do you get past him?',
-  o:[['turn','Turn around, and find another road.',-1,'Turned around'],['quiet','Show your papers, and say nothing.',0,'Said nothing'],['chat','Smile, and chat with him.',1,'Smiled and chatted']],
-  vs:{turn:'You turned around. Wake smiled and chatted.',quiet:'You said nothing. Wake smiled and chatted.',chat:'Same as Wake: you smiled and chatted.'},
-  E:{turn:'Nothing says “stop me” like turning around.',quiet:'It may work. But now he’s got time to look at them closely.',chat:'He’s bored. And people with secrets don’t usually stop to chat.'},
-  did:'She said that she flirted with the soldiers, and that they let her go without searching her.',bb:'chat', me:'You stay calm when it counts.'}];
-const YRS=['Start','The link','The look','The soldier'];
+ {when:'1944',pre:'With no radio, no guns or money come. The nearest radio is hundreds of kilometres away, and German soldiers watch the roads.',q:'How do you get a message to London?',
+  o:[['village','Pass it from village to village.',-1,'Village to village'],['bike','Ride there yourself, on a bike.',1,'Rode there'],['car','Send two of your best men, by car.',0,'Sent two men']],
+  vs:{village:'You passed it from village to village. Wake rode there herself.',bike:'Same as Wake: you rode there yourself.',car:'You sent two men. Wake rode there herself.'},
+  E:{village:'Nobody makes a long trip. But it’s slow, and every extra person could talk.',bike:'It’s days alone on the road. But a woman on a bike looks harmless.',car:'It’s fast. But soldiers stop young men, and search cars.'},
+  did:'She borrowed a bike. She believed that a woman had a much better chance than a man.',bb:'bike', me:'You go where you look harmless.'},
+ {when:'1944',pre:'You’ll pass soldiers every day. Anybody who looks out of place gets questioned and searched.',q:'How should you look on the road?',
+  o:[['tidy','Neat and tidy, every day of the trip.',1,'Neat and tidy'],['work','In old work clothes, like a farm woman.',0,'Work clothes'],['nurse','Like a nurse, since people trust nurses.',-1,'Like a nurse']],
+  vs:{tidy:'Same as Wake: you stayed neat and tidy.',work:'You wore work clothes. Wake stayed neat and tidy.',nurse:'You dressed as a nurse. Wake stayed neat and tidy.'},
+  E:{tidy:'It’s hard after days of riding. But a tidy woman looks like she’s only popped out.',work:'Nobody looks twice. But a farm woman far from any farm makes no sense.',nurse:'People trust nurses. But a nurse gets asked where she’s going, and to help.'},
+  did:'She kept her clothes neat every day, so that it looked like a short trip to the shops.',bb:'tidy', me:'You look like you belong.'},
+ {when:'1944',pre:'If he searches you, or asks too many questions, it’s over. Your fighters are waiting for your message.',q:'How do you get past him?',
+  o:[['turn','Turn around, and find another road.',-1,'Turned around'],['papers','Show your papers, and say nothing.',0,'Said nothing'],['smile','Smile, and chat with him.',1,'Chatted']],
+  vs:{turn:'You turned around. Wake smiled and chatted.',papers:'You said nothing. Wake smiled and chatted.',smile:'Same as Wake: you smiled and chatted.'},
+  E:{turn:'No questions now. But turning away from a soldier looks guilty, and he may follow.',papers:'It’s correct. But silence makes a soldier curious.',smile:'It feels risky to talk. But a relaxed woman doesn’t look like a spy.'},
+  did:'She said that she flirted with the soldiers, and that they let her go without searching her.',bb:'smile', me:'When you’re nervous, act relaxed.'}];
+const YRS=['Start','1944','1944','1944'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -484,20 +484,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Wake</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1944, Nancy Wake jumped out of a plane, into <b>German-held France</b>.']},
-  {cls:'deep open', lines:['A few weeks later, her team lost its only link <b>to London</b>.']},
-  {cls:'deep open', lines:['What she did next took <b>three days</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A secret agent <b>parachutes into France</b>.']},
+  {cls:'deep open', lines:['Then her team loses its <b>only radio</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>Nancy Wake</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:Y_ROAD('30%'), lines:['No Word From London'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_TREES('28%'), kicker:'France, spring 1944', lines:['You’re <b>Nancy Wake</b>. You work for Britain, and you’re in the hills with thousands of French fighters.','London sends the guns and the money. You make sure that they reach <b>the right people</b>.'], chips:['🪂 Secret agent','📻 Link to London'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_FIRE('30%'), kicker:'June 1944', lines:['The Germans <b>attack</b>. You all have to run.','Denis Rake, your radio man, is afraid that he’ll be caught. So he does the right thing: he <b>destroys his codes</b>. Now nobody can reach London.']},
+  {cls:'cream', fx:'hum', art:H_TREES('28%'), kicker:'France, 1944', lines:['You’re Nancy Wake.','You work for <b>Britain</b>, in the hills with thousands of French fighters.','When you ask London by radio, it sends <b>guns and money</b>. You make sure they reach the right people.'], chips:['🇬🇧 A British agent','⛰️ Hiding in the hills'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:E_MOUNTAIN('28%'), kicker:'Spy word', lines:['Fighters in the hills.','The <b>Maquis</b> were French fighters who hid in the hills and woods.','Many were young men who <b>refused to work</b> in Germany.']},
+  {cls:'deep', fx:'hum', art:E_FIRE('30%'), kicker:'June 1944', lines:['The radio is gone.','The Germans attack, and you all run. Your radio man does what he was trained to do: he <b>destroys his codes</b>.','Now nobody can <b>reach London</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_MOUNTAIN('30%'), kicker:'Spy word', lines:['The <b>Maquis</b> were French fighters who hid in the hills and woods.','Many were young men who wouldn’t go to <b>work in Germany</b>.']},
+  {cls:'deep', fx:'thud', art:E_WHEEL('30%'), kicker:'The road', lines:['Days of riding.','You ride past German trucks, and through towns. Your legs hurt.','Every soldier you pass could <b>stop you</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'The checkpoints', lines:['You ride past German trucks and through towns. You <b>can’t look nervous</b>.','Your legs hurt, and you’ve got a long way to go. Then, up ahead, you see <b>a checkpoint</b>.']},
+  {cls:'deep', fx:'thud', art:E_WALL('30%'), kicker:'A checkpoint', lines:['Hand up.','Up ahead, a German soldier <b>puts his hand up</b>.','You have <b>no good reason</b> to be here.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:Y_RADIO('30%'), kicker:'Châteauroux', lines:['You find a radio operator near the town, and your message goes <b>to London</b>.','Then you turn around, and ride <b>all the way back</b>.']},
-  {cls:'cream', fx:'buzz', art:H_CANDLE('28%'), kicker:'When France is free', lines:['You’d been away from your husband, <b>Henri</b>, for a long time.','The Gestapo had caught him. He wouldn’t tell them where you were, and they’d <b>killed him</b>.']},
-  {cls:'green', art:E_WHEEL('30%'), kicker:'The real story', lines:['She said that she rode about <b>500 kilometres in 72 hours</b>. We know most of it from her own story.','Britain, France and America all gave her medals. She lived <b>to 98</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_RADIO('28%'), kicker:'Châteauroux', lines:['Message sent.','You find a radio operator near the town of Châteauroux. Your message <b>reaches London</b>.','Then you turn around, and <b>ride all the way back</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['500 kilometres.','She said that she rode about <b>500 kilometres in 72 hours</b>. We know most of it from her own story.','Britain, France and America all gave her <b>medals</b>. She lived to 98.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
