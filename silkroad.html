@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Day one',pre:'You’re new to this case. Other teams have had two years, with better computers and undercover agents. You’ve got a laptop, and your weekend.',q:'Where do you start digging?',
-  o:[['money','In the payments. Money’s what you know best.',-1,'Followed the money'],['inside','On the site. Join it, and get close to the boss.',0,'Went undercover'],['old','In old web posts, from when it all began.',1,'Read old posts']],
-  vs:{money:'You followed the money. Alford looked for the oldest posts.',inside:'You went undercover. Alford looked for the oldest posts.',old:'Same as Alford: you looked for the oldest posts.'},
-  E:{money:'It works on most criminals. But these payments are built to be hard to trace, and it could take years.',inside:'He might tell you something. But other agents are in there already, and he’s very careful now.',old:'It’s so simple that somebody’s surely tried it. But he may not have been careful at the start.'},
-  did:'He used Google, and looked for the first time anyone ever mentioned the site.',bb:'old', me:'You go back to the beginning.'},
- {when:'The name',pre:'The name’s Ross Ulbricht. He’s 29, and he went to a good university. He’s got no record. All you’ve got is one nickname, and one email address.',q:'What do you do with the name?',
-  o:[['table','Tell the other teams now, even if it’s not much.',1,'Shared it early'],['build','Keep it to yourself until the case is solid.',0,'Built the case first'],['visit','Go and see him, and ask a few questions.',-1,'Went to see him']],
-  vs:{table:'Same as Alford: you told the other teams.',build:'You built the case first. Alford told the other teams.',visit:'You went to see him. Alford told the other teams.'},
-  E:{table:'They may laugh, or take the credit. But they might have the piece that you’re missing.',build:'You’d look much better in the meeting. But you can’t see what the others know.',visit:'You’d learn a lot from his face. But one worried man with a laptop can delete everything.'},
-  did:'He told them. They had other suspects, and they weren’t very interested.',bb:'table', me:'You share what you’ve got.'},
- {when:'Stuck',pre:'It’s been weeks. The others are chasing somebody else. You still think you’re right, but you’ve got nothing new.',q:'How do you get them to look again?',
-  o:[['boss','Go over their heads, to a bigger boss.',0,'Went to a bigger boss'],['again','Go through everything again, from page one.',1,'Checked it all again'],['join','Help them with their man, to win them over.',-1,'Helped with their man']],
-  vs:{boss:'You went to a bigger boss. Alford checked everything again.',again:'Same as Alford: you checked everything again.',join:'You helped with their man. Alford checked everything again.'},
-  E:{boss:'It’d get their attention. But you’d make enemies, and your proof would be just as thin.',again:'It’s slow and boring, and you’ve read it all before. But that’s how you spot what you missed.',join:'They’d like you more. But if you’re right, you’re all spending time on the wrong man.'},
-  did:'He read all his notes again, and asked a colleague to search for the name once more. This time, something came up.',bb:'again', me:'You look again, even when you’re tired.'}];
-const YRS=['Start','Day one','The name','Stuck'];
+ {when:'2013',pre:'Other teams have had two years, better computers, and agents inside the site. You have a laptop and a weekend. Waste it, and the case moves on without you.',q:'Where do you start digging?',
+  o:[['money','In the payments. Money is what you know best.',-1,'The payments'],['inside','On the site. Join it, and get close to the boss.',0,'Inside the site'],['old','In old web posts, from when the site began.',1,'Old web posts']],
+  vs:{money:'You started with the payments. Alford started with old web posts.',inside:'You joined the site. Alford started with old web posts.',old:'Same as Alford: you started with old web posts.'},
+  E:{money:'It works on most criminals. But these payments are built to be hard to follow, and it could take years.',inside:'He might tell you something. But other agents are in there already, and he’s very careful now.',old:'It’s so simple that somebody has surely tried it. But he may not have been careful at the start.'},
+  did:'He used Google, and searched for the first time that anybody ever mentioned the site.',bb:'old', me:'You go back to the beginning.'},
+ {when:'2013',pre:'Ulbricht is 29, with no criminal record. All you have is one nickname and one email address. If he hears that you’re looking, he can wipe everything.',q:'What do you do with the name?',
+  o:[['table','Tell the other teams now, though it’s thin.',1,'Told the teams'],['build','Keep it to yourself until it’s solid.',0,'Kept it quiet'],['visit','Go and see him, and ask a few questions.',-1,'Visited him']],
+  vs:{table:'Same as Alford: you told the other teams.',build:'You kept it quiet. Alford told the other teams.',visit:'You visited him. Alford told the other teams.'},
+  E:{table:'They may laugh, or take the credit. But they might have the piece that you’re missing.',build:'You’d look better in the meeting. But you can’t see what the others know.',visit:'You’d learn a lot from his face. But one worried man with a laptop can delete everything.'},
+  did:'He told them. They had other suspects, and they weren’t very interested.',bb:'table', me:'You share what you have.'},
+ {when:'2013',pre:'Weeks pass. The others are chasing somebody else. You still think you’re right, but you have nothing new. Give up, and the boss stays free.',q:'How do you get them to look again?',
+  o:[['boss','Go over their heads, to a bigger boss.',0,'Went over their heads'],['again','Go through all your notes again, from page one.',1,'Read it all again'],['join','Help them with their man, to win them over.',-1,'Helped them']],
+  vs:{boss:'You went over their heads. Alford read it all again.',again:'Same as Alford: you read it all again.',join:'You helped them with their man. Alford read it all again.'},
+  E:{boss:'It would get their attention. But you’d make enemies, and your proof would be just as thin.',again:'It’s slow and boring, and you’ve read it all before. But that’s how you spot what you missed.',join:'They’d like you more. But if you’re right, you’re all wasting time on the wrong man.'},
+  did:'He read all his notes again, and asked a colleague to search for the name once more. This time, something came up.',bb:'again', me:'You check your own work again.'}];
+const YRS=['Start','2013','2013','2013'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -520,20 +520,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Alford</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2011, a secret website began to <b>sell drugs to the world</b>.']},
-  {cls:'deep open', lines:['The best hunters in America were after its boss. The one who found his name <b>worked on tax</b>.']},
+  {cls:'deep open', lines:['A secret website sells <b>drugs</b> to the world.']},
+  {cls:'deep open', lines:['America’s best hunters can’t find <b>its boss</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Silk Road</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_LOCKTOP('30%'), lines:['The Secret Shop'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'New York, 2013', lines:['You’re <b>Gary Alford</b>. You work for the tax office, and you hunt for hidden money.','Now they’ve lent you to a team that’s after <b>the boss of Silk Road</b>.'], chips:['🧾 Tax investigator','💻 No computer genius'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_SCREEN('30%'), kicker:'Detective word', lines:['The <b>dark web</b> is a hidden part of the internet. You need special software to get in, and it hides who you are.','Silk Road’s boss uses a name from a film: <b>Dread Pirate Roberts</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'New York, 2013', lines:['You’re Gary Alford.','You work for America’s <b>tax office</b>, hunting hidden money.','Now you join a team chasing the boss of <b>Silk Road</b>, a secret website that sells drugs.'], chips:['🧾 Tax detective','💻 Not a computer expert'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:H_SCREEN('28%'), kicker:'Detective word', lines:['Hidden.','The <b>dark web</b> is a hidden part of the internet. Special software gets you in, and hides who you are.','Silk Road’s boss uses a name from a film: <b>Dread Pirate Roberts</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'“altoid”', lines:['Days after the site opened, someone called <b>altoid</b> asked online if anyone had tried it. Like an advert.','Months later, the same person wanted to hire a programmer, and left an email address. It had <b>his full name</b> in it.']},
+  {cls:'deep', fx:'hum', art:E_LETTER('30%'), kicker:'“altoid”', lines:['A careless start.','Days after the site opened, somebody called <b>“altoid”</b> praised it online, like an advert.','Months later, “altoid” wanted to hire a programmer, and left an email address. It held a full name: <b>Ross Ulbricht</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:Y_ODDONE('28%'), kicker:'The other suspects', lines:['One team’s sure that it’s a man who runs a bitcoin company in Japan. Another team’s <b>chasing computers</b>.','Your name goes on a list. <b>Nobody checks it</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_ODDONE('28%'), kicker:'The other suspects', lines:['On a list.','One team is sure that it’s a man who runs a bitcoin company in Japan. Others chase computers.','Ulbricht’s name goes on a list. <b>Nobody checks it</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:Y_PASSPORT('30%'), kicker:'A parcel at the border', lines:['That summer, border officers had opened a packet of <b>fake IDs</b>. All of them had the same man’s photo: Ross Ulbricht’s.','They were going to San Francisco. The FBI had just traced the boss to <b>a café near there</b>.']},
-  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'1 October 2013', lines:['He’s in a public library, with his laptop open. Two agents behind him <b>pretend to have a fight</b>.','He turns to look. A hand slides the laptop away, <b>still switched on</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['In 2015, he was sent to prison <b>for life</b>. Ten years later, President Trump pardoned him.','And the case that beat the experts began with a man at home, <b>using Google</b>.']},
+  {cls:'deep', fx:'thud', art:Y_PASSPORT('30%'), kicker:'A parcel at the border', lines:['Fake IDs.','Months earlier, border officers had opened a packet of <b>fake IDs</b>. Every one had Ross Ulbricht’s photo.','They were going to San Francisco, where the boss had just been traced to <b>a café</b>.']},
+  {cls:'deep', fx:'thud', art:E_BOOK('30%'), kicker:'1 October 2013', lines:['The library.','Ulbricht is in a public library, laptop open. Two agents behind him <b>pretend to fight</b>.','He turns to look. A hand slides the laptop away, <b>still switched on</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['A simple search.','In 2015, Ulbricht was sent to prison <b>for life</b>. In 2025, he was pardoned, and freed.','The case that beat the experts began with a man at home, <b>using Google</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

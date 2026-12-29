@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The pair',pre:'Behind a lifeboat, you see Mr Robinson holding hands with his son. The boy looks a lot like a young woman.',q:'How do you find out who they are?',
-  o:[['ask','Ask him straight out.',-1,'Asked him'],['table','Invite them to eat at your table.',1,'Invited them'],['search','Lock them up, and search their things.',0,'Locked them up']],
-  vs:{ask:'You asked him. Kendall invited them to his table.',table:'Same as Kendall: you invited them to your table.',search:'You locked them up. Kendall invited them to his table.'},
-  E:{ask:'He’ll say no. And now he knows that you’re wondering.',table:'It’s an honour. And you get to look at his face all through dinner.',search:'You’re the captain, so you can. But what if he’s just Mr Robinson?'},
-  did:'He sat them at his table, and watched. He’d seen the wanted pair’s pictures in the newspaper. They matched.',bb:'table', me:'You get close without scaring anyone.'},
- {when:'The radio',pre:'You’re fairly sure, but not certain. If you’re wrong, you’ve called an innocent man a murderer.',q:'What do you do about Mr Robinson?',
-  o:[['wait','Watch him for a few more days, to be certain.',0,'Watched him longer'],['send','Radio the police now, and say you’re not certain.',1,'Sent a message'],['land','Tell the police as soon as you reach Canada.',-1,'Told them in Canada']],
-  vs:{wait:'You watched him longer. Kendall sent the message.',send:'Same as Kendall: you sent the message.',land:'You waited for Canada. Kendall sent the message.'},
-  E:{wait:'It’s fair to the man. But by then, you’ll be too far from land for your radio.',send:'You could look foolish. But you don’t have to be certain. You just have to be honest about it.',land:'You’d have more to tell them. But he could walk off the ship before they get there.'},
-  did:'He sent word that he had “strong suspicions” about two passengers. It reached Scotland Yard.',bb:'send', me:'You say what you know, and how sure you are.'},
- {when:'The secret',pre:'There’s more than a week to go. You may have a murderer on board, with other passengers all around him.',q:'What do you tell the people on board?',
-  o:[['warn','The truth. They’ve got a right to know.',-1,'Warned everyone'],['guard','That he’s ill. Then guard his cabin.',0,'Guarded his cabin'],['nobody','Nothing. Carry on as normal.',1,'Told nobody']],
-  vs:{warn:'You warned everyone. Kendall carried on as normal.',guard:'You guarded his cabin. Kendall carried on as normal.',nobody:'Same as Kendall: you carried on as normal.'},
-  E:{warn:'They have. But a secret on a ship lasts until lunch, and then he knows too.',guard:'He’d be easy to watch. But he’d know that something was wrong.',nobody:'If he hurts somebody, it’s on you. But he can’t get off, and he’s calm while he feels safe.'},
-  did:'He kept a close eye on them, and made sure that nobody gave it away.',bb:'nobody', me:'You stay calm, and keep a secret.'}];
-const YRS=['Start','The pair','The radio','The secret'];
+ {when:'1910',pre:'Behind a lifeboat, Mr Robinson is holding hands with his son. The boy looks a lot like a young woman. Get it wrong, and you shame an innocent passenger.',q:'How do you find out who they are?',
+  o:[['ask','Ask him straight out who he is.',-1,'Asked him'],['table','Invite them to eat at your table.',1,'Invited them to dinner'],['search','Search their cabin while they’re out.',0,'Searched the cabin']],
+  vs:{ask:'You asked him. Kendall invited them to dinner.',table:'Same as Kendall: you invited them to dinner.',search:'You searched the cabin. Kendall invited them to dinner.'},
+  E:{ask:'It’s quick. But he’ll say no, and now he knows that you’re wondering.',table:'It takes hours of small talk. But you get to study his face all through dinner.',search:'You might find proof. But if they catch you, you’ve shamed them, and warned him.'},
+  did:'He sat them at his table, and watched. He’d seen the wanted pair’s pictures in the newspaper. They matched.',bb:'table', me:'You look closely, without a fuss.'},
+ {when:'1910',pre:'You’re fairly sure, but not certain. Every day, the ship sails further out of radio reach. If you’re wrong, you’ve called an innocent man a murderer.',q:'What do you do about Mr Robinson?',
+  o:[['wait','Watch him for a few more days.',0,'Watched him longer'],['land','Tell the police when you reach Canada.',-1,'Waited for Canada'],['send','Radio the police now, and say you’re not sure.',1,'Radioed now']],
+  vs:{wait:'You watched him longer. Kendall radioed now.',land:'You waited for Canada. Kendall radioed now.',send:'Same as Kendall: you radioed now.'},
+  E:{wait:'It’s fair to the man. But by then, your radio may not reach land.',land:'You’d have more to tell them. But he could walk off the ship before they arrive.',send:'You could look foolish. But you don’t have to be certain. You just have to say how sure you are.'},
+  did:'He sent word that he had “strong suspicions” about two passengers. It reached Scotland Yard, London’s police.',bb:'send', me:'You speak up, and say how sure you are.'},
+ {when:'1910',pre:'You may have a murderer on board, with families all around him. If he learns that he’s been found, he could panic.',q:'What do you tell the people on board?',
+  o:[['nobody','Nothing. Carry on as normal.',1,'Told nobody'],['warn','The truth. They have a right to know.',-1,'Told everyone'],['guard','That he’s ill. Then guard his cabin.',0,'Guarded his cabin']],
+  vs:{nobody:'Same as Kendall: you told nobody.',warn:'You told everyone. Kendall told nobody.',guard:'You guarded his cabin. Kendall told nobody.'},
+  E:{nobody:'If he hurts somebody, it’s on you. But he can’t get off, and he’s calm while he feels safe.',warn:'They do have a right. But a secret on a ship lasts until lunch, and then he knows too.',guard:'He’d be easy to watch. But he’d know that something was wrong.'},
+  did:'He kept a close eye on them, and made sure that nobody gave it away.',bb:'nobody', me:'You keep calm, so he stays calm.'}];
+const YRS=['Start','1910','1910','1910'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kendall</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1910, all of Britain was hunting <b>one man</b>.']},
-  {cls:'deep open', lines:['He was on a ship, in the middle of <b>the ocean</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the chase across the Atlantic</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['All of Britain is <b>hunting one man</b>.']},
+  {cls:'deep open', lines:['He’s on a ship, <b>far out at sea</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the chase across the ocean</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_LINER('30%'), lines:['The Man on Deck'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_LINER('28%'), kicker:'At sea, July 1910', lines:['You’re Henry Kendall, captain of the <b>Montrose</b>. You’re sailing from Belgium to Canada.','You notice people. And you’ve noticed <b>Mr Robinson</b>, who’s travelling with his son.'], chips:['⚓ Ship’s captain','👀 Two odd passengers'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'In your newspaper', lines:['The police want <b>Dr Crippen</b> for the murder of his wife. He’s run away from London with a young woman, Ethel Le Neve.','He used to have a <b>moustache</b>. Mr Robinson has only just shaved his off.']},
+  {cls:'cream', fx:'hum', art:H_LINER('28%'), kicker:'At sea, July 1910', lines:['You’re Henry Kendall.','Captain of the <b>Montrose</b>, a ship sailing from Belgium to Canada.','You notice people. And you’ve noticed <b>Mr Robinson</b>, who travels with his teenage son.'], chips:['⚓ Ship’s captain','👀 Two odd passengers'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:M_NEWS('30%'), kicker:'In your newspaper', lines:['Wanted.','London’s police want <b>Dr Crippen</b>, for the murder of his wife. He ran away with a young woman, Ethel Le Neve.','Crippen had a moustache. Mr Robinson has only just <b>shaved his off</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:Y_RADIO('30%'), kicker:'Detective word', lines:['The <b>wireless</b> is a radio that sends messages in dots and dashes.','Few ships have one. Yours does, but it <b>can’t reach very far</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_RADIO('28%'), kicker:'Detective word', lines:['Dots and dashes.','The <b>wireless</b> is a radio that sends messages in dots and dashes.','Few ships have one. Yours does, but it <b>can’t reach very far</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'The race', lines:['In London, Inspector Walter Dew gets the news. You’re already far ahead.','So he jumps on a <b>faster ship</b>, the Laurentic. If all goes well, he’ll get to Canada <b>first</b>.']},
-  {cls:'deep', fx:'thud', art:E_WAVE('30%'), kicker:'Somewhere in the middle', lines:['Every day, millions of people read about the chase.','The only ones who don’t know are <b>on your ship</b>.']},
+  {cls:'deep', fx:'thud', art:E_COMPASS('30%'), kicker:'The race', lines:['A faster ship.','In London, Inspector <b>Walter Dew</b> reads your message. Your ship is far ahead.','He jumps on a faster ship. If all goes well, he’ll reach Canada <b>first</b>.']},
+  {cls:'cream', fx:'buzz', art:E_WAVE('28%'), kicker:'Somewhere in the middle', lines:['Everyone knows.','Every day, millions read about the chase. Only the people on <b>your ship</b> don’t know.','There’s <b>more than a week</b> to go.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_HAT('30%'), kicker:'Sunday, 31 July', lines:['Near the coast of Canada, a small boat brings the <b>pilots</b> who’ll guide you in.','One of them isn’t a pilot. It’s <b>Inspector Dew</b>. He walks up to Mr Robinson, and calls him Dr Crippen.']},
-  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['A jury found Crippen <b>guilty</b>, and he was put to death. Le Neve was found not guilty.','In 2007, DNA tests raised <b>new doubts</b> about the case. Experts still disagree. But the radio had changed how people get caught.']},
+  {cls:'deep', fx:'thud', art:F_HAT('30%'), kicker:'Sunday, 31 July', lines:['A pilot?','Near Canada, a small boat brings the pilots who guide ships into port.','One of them isn’t a pilot. It’s <b>Inspector Dew</b>. He walks up to Mr Robinson, and calls him Dr Crippen.']},
+  {cls:'green', art:E_SCALES('30%'), kicker:'The real story', lines:['Caught by radio.','A jury found Crippen <b>guilty</b>, and he was put to death. Le Neve was found not guilty.','In 2007, DNA tests raised new doubts, and experts still disagree. But <b>radio</b> had changed how people get caught.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

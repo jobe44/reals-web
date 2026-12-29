@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The doubt',pre:'Some of the lines sound just like Ted. But lots of angry people write like that, and it’s only a feeling. Ted’s your big brother. You’ve looked up to him all your life.',q:'What do you do with that feeling?',
-  o:[['ask','Write to Ted, and ask him straight out.',-1,'Asked his brother'],['compare','Get out his old letters, and compare them.',1,'Compared the letters'],['ring','Ring the FBI tonight, and let them check.',0,'Rang the FBI']],
-  vs:{ask:'You asked your brother. David compared the letters first.',compare:'Same as David: you compared the letters.',ring:'You rang the FBI. David compared the letters first.'},
+ {when:'1995',pre:'Some lines sound just like Ted. But it’s only a feeling. If it’s him, one wrong move warns him. If not, you’ve accused your own brother.',q:'What do you do with that feeling?',
+  o:[['ask','Write to Ted, and ask him.',-1,'Asked Ted'],['compare','Compare it with his old letters.',1,'Compared the letters'],['ring','Call the FBI tonight, and let them check.',0,'Called the FBI']],
+  vs:{ask:'You wrote to Ted. David compared the letters.',compare:'Same as David: you compared the letters.',ring:'You called the FBI. David compared the letters.'},
   E:{ask:'It’s what a brother would want. But if it is him, you’ve just warned him.',compare:'It takes weeks, and another bomb could be on its way. But you’d have something real to show.',ring:'It’s the quickest. But they’ve had thousands of tips, and a feeling is easy to ignore.'},
   did:'He and his wife, Linda, went through Ted’s old letters. A detective they knew had experts compare them, without saying whose they were.',bb:'compare', me:'You turn a feeling into facts.'},
- {when:'The answer',pre:'The experts say that it’s probably the same writer. Probably. Nobody else in your family knows. If Ted’s guilty, he could be put to death.',q:'Who do you tell now?',
-  o:[['mum','Mum, before anyone else. She has a right to know.',0,'Told Mum first'],['sure','Nobody yet. You need to be sure.',-1,'Told nobody yet'],['lawyer','A lawyer, who can talk to the FBI for you.',1,'Went to a lawyer']],
-  vs:{mum:'You told Mum first. David went to a lawyer.',sure:'You told nobody yet. David went to a lawyer.',lawyer:'Same as David: you went to a lawyer.'},
-  E:{mum:'It’s kind, and it’s honest. But she might ask you not to do it.',sure:'You’d be more certain. But you may never be sure, and somebody else could die while you wait.',lawyer:'It could cost your brother his life. But it gets the facts to the right people, and you keep some control.'},
-  did:'A lawyer took it to the FBI. At first, he didn’t tell them the family’s name.',bb:'lawyer', me:'You tell someone who can help you do it right.'},
- {when:'The deal',pre:'The FBI wants everything: every letter, and the way to Ted’s cabin. He’s alone out there, and he may have bombs.',q:'What do you want from them in return?',
-  o:[['safe','Take him alive, and keep my name out of it.',1,'Asked for care'],['first','Let me talk to him first. He might give up.',-1,'Asked to go first'],['life','No death penalty. Or you don’t get the letters.',0,'Asked for a deal']],
-  vs:{safe:'Same as David: you asked them to be careful.',first:'You asked to go first. David asked them to be careful.',life:'You asked for a deal. David asked them to be careful.'},
+ {when:'1996',pre:'The experts say it’s probably the same writer. Only you and Linda know, not even your mother. If it’s Ted, he could be put to death.',q:'Who do you tell now?',
+  o:[['mum','Your mother, before anyone else.',0,'Told Mum'],['sure','Nobody yet, until you’re sure.',-1,'Waited'],['lawyer','A lawyer, who can talk to the FBI for you.',1,'Told a lawyer']],
+  vs:{mum:'You told your mother first. David went to a lawyer.',sure:'You waited. David went to a lawyer.',lawyer:'Same as David: you went to a lawyer.'},
+  E:{mum:'It’s kind, and it’s honest. But she might ask you not to do it.',sure:'You’d feel more certain. But you may never be sure, and somebody else could die while you wait.',lawyer:'It could cost your brother his life. But it gets the facts to the right people, and you keep some control.'},
+  did:'A lawyer took it to the FBI. At first, he didn’t tell them the family’s name.',bb:'lawyer', me:'You get help to do the hard thing.'},
+ {when:'1996',pre:'The FBI wants every letter, and the way to Ted’s cabin. He’s alone out there, and he may have bombs. Once you hand it over, it’s out of your hands.',q:'What do you ask the FBI for?',
+  o:[['safe','Take him alive, and keep my name secret.',1,'Take him safely'],['first','Let me talk to him first.',-1,'Talk to him first'],['life','Promise no death penalty, or get no letters.',0,'No death penalty']],
+  vs:{safe:'Same as David: you asked them to take him safely.',first:'You asked to talk to him first. David asked them to take him safely.',life:'You asked for no death penalty. David asked them to take him safely.'},
   E:{safe:'They can break a promise like that. But you’ve helped, and nobody else gets hurt.',first:'You know him best. But he could run, or hurt you, or hurt himself.',life:'You’d be protecting him. But it isn’t the FBI’s choice, and you’d be holding back while people are in danger.'},
-  did:'He gave them the letters. He asked them to take Ted safely, and to keep the family’s name secret.',bb:'safe', me:'You do the right thing, and ask for care.'}];
-const YRS=['Start','The doubt','The answer','The deal'];
+  did:'He gave them the letters. He asked them to take Ted safely, and to keep the family’s name secret.',bb:'safe', me:'You help, and ask for what matters.'}];
+const YRS=['Start','1995','1996','1996'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>David</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['For 17 years, someone in America sent <b>bombs to strangers</b>.']},
-  {cls:'deep open', lines:['Then a man read the bomber’s words in a newspaper, and thought of <b>his own brother</b>.']},
+  {cls:'deep open', lines:['For 17 years, somebody sends <b>bombs to strangers</b>.']},
+  {cls:'deep open', lines:['Then a man reads the bomber’s words, and thinks: <b>my brother</b>.']},
   {cls:'deep open', lines:['This is the story of <b>David Kaczynski</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_PAPERCABIN('30%'), lines:['My Brother’s Words'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_PAPERCABIN('28%'), kicker:'New York State, autumn 1995', lines:['You’re <b>David Kaczynski</b>. You help young people who’ve run away from home.','Your brother <b>Ted</b> was a maths genius. Now he lives alone in a cabin in Montana, and he’s stopped talking to you.'], chips:['👨‍👦 A quiet family','🏔️ A brother far away'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The newspaper', lines:['The bomber has killed three people and hurt 23. He said he’d stop if a big newspaper printed his <b>35,000 words</b>.','So they did. Your wife, Linda, has <b>a horrible thought</b>, and asks you to read them.']},
+  {cls:'cream', fx:'hum', art:H_PAPERCABIN('28%'), kicker:'New York State, 1995', lines:['You’re David Kaczynski.','You help young people who have <b>run away</b> from home.','Your big brother, <b>Ted</b>, was a maths genius. Now he lives alone in a cabin in Montana, and won’t talk to you.'], chips:['👨‍👦 A brother far away','🏠 You help runaways'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:M_NEWS('30%'), kicker:'The newspaper', lines:['35,000 words.','A bomber has killed <b>three people</b>. The FBI, America’s national police, has hunted him for 17 years.','He says that he’ll stop if a big newspaper prints his 35,000 words. They do. Your wife, Linda, reads it, and has <b>a terrible thought</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_PEN('30%'), kicker:'Detective word', lines:['Your <b>writing style</b> is like a fingerprint: the words you like, the way you spell, how you argue.','Experts can compare two texts, and say <b>how likely</b> it is that one person wrote both.']},
+  {cls:'cream', fx:'buzz', art:E_PEN('28%'), kicker:'Detective word', lines:['Words like fingerprints.','Your <b>writing style</b> is the words you like, the way you spell, and how you argue.','Experts can compare two texts, and say how likely it is that <b>one person</b> wrote both.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Your mother', lines:['In the end, you have to tell her. She’s 79.','She tells you that she knows you <b>love your brother</b>, and that you’d only do this if you had to.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Your mother', lines:['She knows.','In the end, you tell your mother. She’s 79.','She tells you that she knows you love your brother, and that you’d only do this <b>if you had to</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_CABIN('30%'), kicker:'Montana, 3 April 1996', lines:['For weeks, the FBI watches a tiny wooden cabin with no electricity. Then they knock, with a story to get him <b>to the door</b>.','Nobody’s hurt. Inside, there’s <b>one more bomb</b>, ready to post.']},
-  {cls:'deep', fx:'thud', art:C_CAMERA('30%'), kicker:'That night', lines:['Your name’s <b>all over the news</b>. The secret’s already out.','Now you’ve got a new fight: to stop them from <b>putting Ted to death</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Ted pleaded guilty, and spent <b>the rest of his life</b> in prison. Apart from two angry letters, David never heard from him again.','David got a $1 million reward. After legal bills, he gave most of it to <b>the victims’ families</b>.']},
+  {cls:'deep', fx:'thud', art:H_CABIN('30%'), kicker:'Montana, 3 April 1996', lines:['One more bomb.','For weeks, the FBI watches a wooden cabin with <b>no electricity</b>. Then agents knock, with a story to get him to the door.','Nobody is hurt. Inside, there’s <b>one more bomb</b>, ready to post.']},
+  {cls:'deep', fx:'thud', art:C_CAMERA('30%'), kicker:'That night', lines:['Your name.','Your name is all over the news. <b>The secret is out</b>.','Now you have a new fight: to stop them putting Ted <b>to death</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Life in prison.','Ted pleaded guilty, and spent the rest of his life <b>in prison</b>. Apart from two angry letters, David never heard from him again.','David got a $1 million reward. After legal bills, he gave most of it <b>to the victims’ families</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The news',pre:'You look up the sale. It’s in three days, and the price could reach $1 million.',q:'Who do you turn to first?',
-  o:[['museum','A museum rich enough to buy it.',-1,'A rich museum'],['press','A newspaper that’ll print your side.',0,'A newspaper'],['friend','A friend in Mongolia’s government.',1,'A friend at home']],
-  vs:{museum:'You asked a museum to buy it. Bolor called a friend in government.',press:'You went to a newspaper. Bolor called a friend in government.',friend:'Same as Bolor: you called a friend in government.'},
-  E:{museum:'You’d save the bones. But you’d be paying for something that was taken.',press:'People would read it. But a story doesn’t stop a sale.',friend:'You’re one scientist. A whole country is harder to ignore.'},
-  did:'Her friend told Mongolia’s president. He spoke out against the sale, and asked Bolor to help stop it.',bb:'friend', me:'You find someone with the power to act.'},
- {when:'The answer',pre:'The auction house writes back. The sale is going ahead.',q:'How do you try to stop it now?',
-  o:[['experts','Get top dinosaur experts to sign a letter.',0,'Asked the experts'],['buyers','Warn the people who might buy it.',-1,'Warned the buyers'],['judge','Look for a judge who’ll order a stop.',1,'Went to a judge']],
-  vs:{experts:'You asked the experts. Mongolia’s team went to a judge.',buyers:'You warned the buyers. Mongolia’s team went to a judge.',judge:'Same as Mongolia’s team: you went to a judge.'},
-  E:{experts:'It’ll help later on. But the auction house can read it, and carry on.',buyers:'Some would walk away. But it only takes one who doesn’t.',judge:'There’s hardly any time. But a judge is harder to ignore than a letter.'},
-  did:'A lawyer called Robert Painter offered to help. The day before the sale, a judge in Texas signed an order to block it.',bb:'judge', me:'You use the right kind of help.'},
- {when:'The proof',pre:'The government can only take it if it’s stolen. The import papers say it came from Great Britain.',q:'How do you show that it’s from Mongolia?',
-  o:[['papers','Follow the papers back to the first seller.',0,'Followed the papers'],['bones','Ask experts to study the bones.',1,'Studied the bones'],['dig','Ask Mongolia which dinosaur is missing.',-1,'Asked Mongolia']],
-  vs:{papers:'You followed the papers. Bolor and the experts studied the bones.',bones:'Same as Bolor and the experts: you studied the bones.',dig:'You asked Mongolia. Bolor and the experts studied the bones.'},
-  E:{papers:'It’s good detective work. But if one paper’s false, the trail stops there.',bones:'People may say it’s just an opinion. But bones take their colour from the ground they lay in.',dig:'They’d love to tell you. But nobody knew it was there, until somebody dug it up.'},
-  did:'The experts agreed. It came from the Gobi Desert, in Mongolia, and was dug up between 1995 and 2005.',bb:'bones', me:'You trust the evidence more than the papers.'}];
-const YRS=['Start','The news','The answer','The proof'];
+ {when:'2012',pre:'It goes on sale in three days, maybe for $1 million. Once it’s sold, it could vanish into a private home. You have a friend in Mongolia’s government.',q:'Who do you turn to first?',
+  o:[['friend','Your friend in Mongolia’s government.',1,'Her friend'],['press','A newspaper that will print your side.',0,'A newspaper'],['museum','A museum rich enough to buy it.',-1,'A rich museum']],
+  vs:{friend:'Same as Bolor: you called your friend.',press:'You went to a newspaper. Bolor called her friend.',museum:'You went to a museum. Bolor called her friend.'},
+  E:{friend:'It’s slow, and governments are busy. But you’re one scientist. A whole country is harder to ignore.',press:'People would read it. But a story in the paper doesn’t stop a sale.',museum:'You’d save the bones. But you’d pay the people who took them, and the next one gets dug up too.'},
+  did:'Her friend told Mongolia’s president. He spoke out against the sale, and asked Bolor to help stop it.',bb:'friend', me:'You find somebody who can act.'},
+ {when:'2012',pre:'The auction house writes back: the sale goes ahead. You have one day left. Once the hammer falls, the buyer takes it home.',q:'How do you try to stop the sale?',
+  o:[['experts','Get top dinosaur experts to sign a letter.',0,'A letter from experts'],['buyers','Warn the people who might buy it.',-1,'Warned the buyers'],['judge','Find a lawyer, and ask a judge to stop it.',1,'Went to a judge']],
+  vs:{experts:'You got a letter signed. Bolor’s side went to a judge.',buyers:'You warned the buyers. Bolor’s side went to a judge.',judge:'Same as Bolor’s side: you went to a judge.'},
+  E:{experts:'It will help later on. But the auction house can read it, and carry on.',buyers:'Some would walk away. But it only takes one who doesn’t.',judge:'There’s hardly any time, and a judge may say no. But an order is harder to ignore than a letter.'},
+  did:'A lawyer called Robert Painter offered to help. The day before the sale, a judge in Texas signed an order to block it.',bb:'judge', me:'You use the rules, not just words.'},
+ {when:'2012',pre:'If you can’t prove that it’s from Mongolia, the buyer keeps it. You have the skeleton, and the seller’s papers.',q:'How do you show that it’s from Mongolia?',
+  o:[['papers','Follow the papers back, seller by seller.',0,'Followed the papers'],['bones','Ask experts to study the bones and the rock on them.',1,'Studied the bones'],['diggers','Find the people who dug it up.',-1,'Found the diggers']],
+  vs:{papers:'You followed the papers. The experts studied the bones.',bones:'Same as Bolor’s side: experts studied the bones.',diggers:'You hunted for the diggers. The experts studied the bones.'},
+  E:{papers:'It’s good detective work. But if one paper is false, the trail stops there.',bones:'People may call it just an opinion. But the rock on old bones is hard to fake.',diggers:'They’d know for sure. But they broke the law, and they won’t say a word.'},
+  did:'The experts agreed. It came from the Gobi Desert, in Mongolia, and was dug up between 1995 and 2005.',bb:'bones', me:'You let the thing itself tell the truth.'}];
+const YRS=['Start','2012','2012','2012'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bolor</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2012, a <b>huge dinosaur</b> went up for sale in New York.']},
-  {cls:'deep open', lines:['One woman saw it on TV, and thought: <b>that’s ours</b>.']},
+  {cls:'deep open', lines:['A huge dinosaur goes on sale <b>in New York</b>.']},
+  {cls:'deep open', lines:['One woman sees it on TV, and thinks: <b>that’s ours</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the stolen dinosaur</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_DINO('30%'), lines:['Dinosaur for Sale'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_DINO('28%'), kicker:'New York, May 2012', lines:['You’re Bolortsetseg Minjin. Friends call you <b>Bolor</b>. You grew up in Mongolia, and you study dinosaurs.','You see a skeleton on the TV news. The sound is off, but you <b>stop and stare</b>.'], chips:['🦴 Dinosaur scientist','⏳ Three days'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_DESERT('30%'), kicker:'Tarbosaurus bataar', lines:['It’s a cousin of <b>T. rex</b>, about 70 million years old. Good skeletons like this come from one place: the <b>Gobi Desert</b>.','And in Mongolia, dinosaur bones belong to the country. You <b>can’t sell them</b>.']},
+  {cls:'cream', fx:'hum', art:H_DINO('28%'), kicker:'New York, 2012', lines:['You’re Bolortsetseg Minjin.','Friends call you <b>Bolor</b>. You grew up in Mongolia, and now you study <b>dinosaurs</b> in America.','One evening, a skeleton appears on the TV news. You <b>stop and stare</b>.'], chips:['🦴 Dinosaur scientist','🌏 From Mongolia'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_DESERT('30%'), kicker:'Tarbosaurus', lines:['70 million years.','It’s a cousin of T. rex. Skeletons like this come from one place: <b>Mongolia’s Gobi Desert</b>.','In Mongolia, dinosaur bones belong to the country. It’s against the law to <b>take them out</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Two days to go', lines:['Now a whole country is asking questions about one skeleton.','You write to the auction house yourself. You tell them what it is, and <b>where it’s from</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'Two days to go', lines:['A whole country.','Now Mongolia’s president is asking questions. You write to the <b>auction house</b>, the company selling it.','You tell them what it is, and where it’s from. Then you <b>wait for an answer</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:D_PADDLE('28%'), kicker:'Sunday, 20 May', lines:['The bidding is about to start. Painter stands up in the room, with <b>the judge’s order</b>.','They hold the sale anyway. It goes for more than <b>$1 million</b>. But the buyer has to wait for a court to agree.']},
-  {cls:'deep', fx:'thud', art:E_MAP('30%'), kicker:'Detective word', lines:['<b>Provenance</b> is the story of where something came from, and who has owned it.','When that story has a hole in it, start asking questions.']},
+  {cls:'deep', fx:'thud', art:D_PADDLE('30%'), kicker:'Sunday, 20 May', lines:['Sold?','The bidding is about to start. Robert Painter stands up in the room, with <b>the judge’s order</b>.','They hold the sale anyway. It goes for <b>over $1 million</b>. But the buyer must wait for a court to agree.']},
+  {cls:'cream', fx:'buzz', art:E_MAP('28%'), kicker:'Detective word', lines:['Where it came from.','<b>Provenance</b> is the story of where something came from, and who has owned it.','When that story has a hole in it, <b>start asking questions</b>.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'The papers', lines:['Great Britain?','America’s government can take the skeleton, but only if it was <b>smuggled</b> in.','The seller’s papers say it came from <b>Great Britain</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'See you in court', lines:['The US government takes the case. In court, it’s called <b>United States v. One Tyrannosaurus Bataar Skeleton</b>.','The seller, Eric Prokopi, pleads <b>guilty</b> to smuggling, and gives up the dinosaur.']},
-  {cls:'green', art:H_DINO('30%'), kicker:'The real story', lines:['In May 2013, the dinosaur <b>went home</b>. It was put on show in the main square of Mongolia’s capital.','Prokopi got three months in prison. And other stolen dinosaurs have been <b>sent back</b> since.']},
+  {cls:'green', art:H_DINO('30%'), kicker:'The real story', lines:['Going home.','The seller, Eric Prokopi, pleads guilty to smuggling. In 2013, the dinosaur <b>goes home</b>.','It’s put on show in the main square of Mongolia’s capital. Other stolen dinosaurs <b>have followed it</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

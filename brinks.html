@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The names',pre:'They wore masks and gloves. Nobody saw a face. And they had keys to the doors.',q:'Who do you look at hardest?',
-  o:[['staff','The people who work at Brink’s.',0,'The staff'],['thieves','The best thieves in the city.',1,'The top thieves'],['spend','Anyone in Boston with new money.',-1,'Big spenders']],
-  vs:{staff:'You looked at the staff. The FBI looked hardest at the city’s best thieves.',thieves:'Same as the FBI: you looked hardest at the city’s best thieves.',spend:'You looked at big spenders. The FBI looked hardest at the city’s best thieves.'},
-  E:{staff:'They had keys, so it makes sense. The police asked too. But nobody inside was in on it.',thieves:'They’ll all have a story ready. But only a few people could do a job like this.',spend:'It’s often how thieves get caught. But a gang this careful won’t buy new cars next week.'},
-  did:'Several of them had the same kind of story: they were out somewhere else at 7 o’clock. The FBI had good guesses, but no proof.',bb:'thieves', me:'You start with who could do it.'},
- {when:'The jail',pre:'Specs O’Keefe is in jail for something else. He’s furious with the gang. But he tells you that he knows nothing.',q:'How do you deal with him?',
-  o:[['back','Go away, and keep coming back.',1,'Kept coming back'],['push','Tell him you can already prove it.',-1,'Bluffed'],['drop','Leave him, and work on the others.',0,'Tried the others']],
-  vs:{back:'Same as the FBI: you kept coming back.',push:'You bluffed. The FBI kept coming back.',drop:'You tried the others. The FBI kept coming back.'},
-  E:{back:'He isn’t ready today. Anger like that doesn’t go away.',push:'He was there. He knows exactly what you can’t prove.',drop:'The others are happy and rich. He’s the only one with a reason to talk.'},
-  did:'They visited him again, two days after Christmas in 1955. Ten days later, he was ready.',bb:'back', me:'You wait for the right moment.'},
- {when:'The clock',pre:'O’Keefe tells you everything, and names ten others. But he’s a thief, and it’s his word against theirs.',q:'When do you make the arrests?',
-  o:[['all','Right now, as many as you can find.',1,'Moved at once'],['proof','When you’ve found proof that he’s telling the truth.',-1,'Looked for proof'],['wait','In a day or two, when you’ve found all ten.',0,'Waited for all ten']],
-  vs:{all:'Same as the FBI: you arrested six men in one day.',proof:'You looked for proof first. The FBI arrested six men in one day.',wait:'You waited for all ten. The FBI arrested six men in one day.'},
-  E:{all:'Some of them will slip away for now. But most of them won’t get a warning.',proof:'A good lawyer would agree. But you won’t find in five days what you couldn’t find in six years.',wait:'You could get everyone. But if one of them hears that he’s talked, they’ll all run.'},
-  did:'On 12 January 1956, they arrested six of the gang. There were five days left.',bb:'all', me:'You know when to be quick.'}];
-const YRS=['Start','The names','The jail','The clock'];
+ {when:'1950',pre:'They wore masks and gloves. Nobody saw a face. Chase the wrong people, and the gang has years to hide the money.',q:'Who do you look at hardest?',
+  o:[['spend','Anybody in Boston with new money.',-1,'New money'],['staff','The people who work at Brink’s.',0,'The staff'],['thieves','Boston’s best-known thieves.',1,'Known thieves']],
+  vs:{spend:'You watched for new money. The FBI looked at known thieves.',staff:'You looked at the staff. The FBI looked at known thieves.',thieves:'Same as the FBI: you looked at known thieves.'},
+  E:{spend:'It’s often how thieves get caught. But a gang this careful won’t buy new cars next week.',staff:'They had keys, so it makes sense. But you could spend months on people who did nothing.',thieves:'They’ll all have a story ready. But only a few people could pull off a job like this.'},
+  did:'Several of them had the same kind of story: they were somewhere else at 7 o’clock. One was a small-time thief, Joseph “Specs” O’Keefe. The FBI had good guesses, but no proof.',bb:'thieves', me:'You start with who could do it.'},
+ {when:'1955',pre:'O’Keefe is in jail for another crime. He’s furious with the gang, but he tells you that he knows nothing. Push too hard, and he may never speak.',q:'How do you deal with O’Keefe?',
+  o:[['back','Leave, and keep coming back.',1,'Kept coming back'],['push','Tell him that you can already prove it.',-1,'Bluffed him'],['drop','Leave him, and work on the others.',0,'Tried the others']],
+  vs:{back:'Same as the FBI: you kept coming back.',push:'You bluffed him. The FBI kept coming back.',drop:'You tried the others. The FBI kept coming back.'},
+  E:{back:'It’s slow, and the clock is running. But anger like his doesn’t go away.',push:'It could scare him. But he was there, so he knows exactly what you can’t prove.',drop:'The others are happy and rich. He’s the only one with a reason to talk.'},
+  did:'They kept visiting him. Two days after Christmas in 1955, they came again. Ten days later, he was ready.',bb:'back', me:'You wait for the right moment.'},
+ {when:'1956',pre:'O’Keefe names ten others. But he’s a thief, and it’s his word against theirs. Once the clock runs out, nobody can be charged.',q:'When do you make the arrests?',
+  o:[['wait','In a few days, once you’ve found all ten.',0,'Waited for all ten'],['all','Right now, as many as you can find.',1,'Right now'],['proof','Once you can prove that he’s telling the truth.',-1,'Waited for proof']],
+  vs:{wait:'You waited for all ten. The FBI moved right away.',all:'Same as the FBI: you moved right away.',proof:'You waited for proof. The FBI moved right away.'},
+  E:{wait:'You could get everyone. But if one of them hears that he’s talked, they’ll all run.',all:'Some will slip away for now. But most of them won’t get a warning.',proof:'A good lawyer would agree. But you couldn’t find proof in six years, and there are only days left.'},
+  did:'On 12 January 1956, they arrested six of the gang. There were five days left.',bb:'all', me:'When the clock is short, you move.'}];
+const YRS=['Start','1950','1955','1956'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>the FBI</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1950, seven masked men robbed <b>a money company</b> in Boston.']},
-  {cls:'deep open', lines:['If they could keep quiet for <b>six years</b>, they’d be free.']},
+  {cls:'deep open', lines:['Masked men rob a money company in <b>Boston</b>.']},
+  {cls:'deep open', lines:['If they stay quiet <b>for six years</b>, they go free.']},
   {cls:'deep open', lines:['This is the story of <b>the Brink’s robbery</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_MASK('30%'), lines:['Five Days Left'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Boston, January 1950', lines:['You lead the <b>FBI’s hunt</b> for the biggest cash robbery that America has ever seen.','The newspapers are calling it the crime of the century.'], chips:['🕵️ FBI, Boston','⏳ The clock is on'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_MASK('30%'), kicker:'17 January, just after 7 p.m.', lines:['The gang walks in through <b>locked doors</b>. They have their own keys. They tie up the staff, and fill their bags.','In about half an hour, <b>$2.7 million</b> in cash and cheques is gone.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Boston, January 1950', lines:['You lead the hunt.','You’re the <b>FBI</b> in Boston, chasing the biggest cash robbery America has ever seen.','<b>Brink’s</b> moves banks’ cash in armoured trucks. Tonight, its own office was robbed.'], chips:['🕵️ FBI, Boston','💵 A money company robbed'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_MASK('30%'), kicker:'17 January, after 7 p.m.', lines:['Their own keys.','Masked men walk in through <b>locked doors</b>, with their own keys. They tie up the staff.','In about half an hour, <b>$2.7 million</b> in cash and cheques is gone.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_CLOCK('30%'), kicker:'Detective word', lines:['An <b>alibi</b> is proof that you were somewhere else when a crime happened.','Most people can’t remember what they did last Tuesday. Be curious about anyone with a <b>perfect answer</b>.']},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The gang falls out', lines:['O’Keefe says a friend was looking after his share, and <b>never gave it back</b>. He wants his money.','The gang is scared that he’ll talk. In 1954, they send a man to <b>shoot him</b>. He lives.']},
+  {cls:'cream', fx:'buzz', art:H_CLOCK('28%'), kicker:'Detective word', lines:['Somewhere else.','An <b>alibi</b> is proof that you were somewhere else when a crime happened.','Most people can’t remember last Tuesday. Be curious about <b>a perfect answer</b>.']},
+  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The time limit', lines:['Six years.','In Massachusetts, you have <b>six years</b> to charge anybody with this robbery.','After 17 January 1956, the gang could tell the world, and <b>you couldn’t touch them</b>.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The gang falls out', lines:['A bullet.','Years pass. Then <b>Specs O’Keefe</b>, one of the thieves on your list, gets angry. He says that a friend in the gang kept his share of the money.','The gang fears that he’ll talk to you. In 1954, they send a man to shoot him. <b>He lives</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'The time limit', lines:['In Massachusetts, you have <b>six years</b> to charge someone with a robbery like this.','After 17 January 1956, they could tell the whole world they did it, and you <b>couldn’t touch them</b>.']},
-  {cls:'deep', fx:'thud', art:H_CHEST('30%'), kicker:'6 January 1956', lines:['You sit down with O’Keefe again. This time, it’s different.','<b>“All right,”</b> he says. “What do you want to know?”']},
+  {cls:'cream', fx:'buzz', art:H_CHEST('28%'), kicker:'6 January 1956', lines:['“All right.”','You sit down with O’Keefe again. This time, it’s different.','“All right,” he says. “What do you want to know?” There are <b>11 days</b> left.']},
   {cls:'green', call:2},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Eight of the gang got <b>life in prison</b>. O’Keefe pleaded guilty, and told the jury everything.','Only about $60,000 was ever found. The rest of the money is still <b>a mystery</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Five days to spare.','Eight of the gang got <b>life in prison</b>. O’Keefe pleaded guilty, and told the jury everything.','Only about $60,000 was ever found. The rest of the money is <b>still a mystery</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
