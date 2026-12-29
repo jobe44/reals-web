@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The news',pre:'Reporters are ringing. The thieves may not know what they’ve got. If they find out, they might ask for money. Or they might panic, and burn it.',q:'What do you tell people?',
-  o:[['all','Everything: what it is, and what it’s worth.',1,'Told them everything'],['part','That a violin was stolen, but not how special it is.',-1,'Told them a part'],['none','Nothing for now. Keep the thieves relaxed.',0,'Kept it quiet']],
-  vs:{all:'Same as Flynn: you told people everything.',part:'You told them a part. Flynn told people everything.',none:'You kept it quiet. Flynn told people everything.'},
-  E:{all:'You could scare the thieves. But after this, nobody on Earth can sell it, and everyone’s looking.',part:'It’s honest, more or less. But the news will find out, and nobody rings in about an ordinary violin.',none:'They might make a mistake. But every hour in the cold could crack it, and nobody would be helping you.'},
-  did:'He told the whole world. Somebody offered a $100,000 reward, and people began to ring in.',bb:'all', me:'You ask everyone for help.'},
- {when:'The leads',pre:'The case has turned up, empty, a few miles away. You’ve got a list of violin dealers, a list of people who knew when the concert ended, and some tiny bits of paper from the stun gun.',q:'Where do you put your best people?',
-  o:[['dealers','On the dealers. Somebody has to sell it.',0,'Watched the dealers'],['staff','On the concert hall. Somebody told the thieves.',-1,'Checked the hall'],['gun','On the stun gun. Find out who bought it.',1,'Traced the stun gun']],
-  vs:{dealers:'You watched the dealers. The police traced the stun gun.',staff:'You checked the hall. The police traced the stun gun.',gun:'Same as Flynn’s team: you traced the stun gun.'},
-  E:{dealers:'It’s how lots of stolen art is found. But that can take years, and this violin hasn’t got years.',staff:'They did know when to strike. But concert times are printed on every poster.',gun:'It could be stolen, or years old. But it’s the only thing that the thieves left behind.'},
-  did:'The little papers had a number on them. The company that made the stun gun knew who’d bought it. A tip from the public pointed the same way.',bb:'gun', me:'You follow what the thief left behind.'},
- {when:'No violin',pre:'You’ve got three people locked up. Nobody’s saying where the violin is. It could be under a bed, or in a freezing garage.',q:'How do you get it back in one piece?',
-  o:[['raid','Search every place they know, all tonight.',0,'Searched everywhere'],['talk','Get one of them to help you, and talk it over.',1,'Got one to help'],['more','Offer more money, with no questions asked.',-1,'Offered more money']],
-  vs:{raid:'You searched everywhere. Flynn’s team got one of them to help.',talk:'Same as Flynn’s team: you got one of them to help.',more:'You offered more money. Flynn’s team got one of them to help.'},
-  E:{raid:'You might get lucky. But if a friend’s got it, a crowd of police could make him panic.',talk:'He’ll want something for it, and he is a thief. But he’s the only one who knows.',more:'Somebody might bring it in. But you’d be telling every thief that stealing violins pays.'},
-  did:'One of the three took them to a house. The man who lived there didn’t know what was in his attic.',bb:'talk', me:'You give someone a reason to help.'}];
-const YRS=['Start','The news','The leads','No violin'];
+ {when:'2014',pre:'Reporters are calling. The thieves may not know what they have. If they find out, they might ask for money, or panic and destroy it.',q:'What do you tell people?',
+  o:[['all','Everything: what it is, and what it’s worth.',1,'Told everything'],['part','That a violin was stolen, but not how special.',-1,'Told part of it'],['none','Nothing yet, so the thieves stay calm.',0,'Said nothing']],
+  vs:{all:'Same as Flynn: you told everything.',part:'You told part of it. Flynn told everything.',none:'You said nothing. Flynn told everything.'},
+  E:{all:'You could scare the thieves. But after this, nobody on Earth can sell it, and everybody is looking.',part:'It’s almost honest. But the news will find out, and nobody calls in about an ordinary violin.',none:'They might make a mistake. But every hour in the cold could crack it, and nobody is helping you.'},
+  did:'He told the whole world. Somebody offered a $100,000 reward, and people began to call in.',bb:'all', me:'You ask everybody to look.'},
+ {when:'2014',pre:'You have a list of violin dealers, the people who knew when the concert ended, and tiny paper dots that the stun gun fired. The cold won’t wait.',q:'Where do you put your best people?',
+  o:[['dealers','On the dealers. Somebody has to sell it.',0,'The dealers'],['staff','On the concert crowd. Somebody told the thieves.',-1,'The concert crowd'],['gun','On the stun gun. Find out who bought it.',1,'The stun gun']],
+  vs:{dealers:'You chose the dealers. Flynn chose the stun gun.',staff:'You chose the concert crowd. Flynn chose the stun gun.',gun:'Same as Flynn: you chose the stun gun.'},
+  E:{dealers:'It’s how a lot of stolen art is found. But that can take years, and this violin doesn’t have years.',staff:'The thieves did know when to strike. But concert times are printed on every poster.',gun:'It could be stolen, or years old. But it’s the only thing that the thieves left behind.'},
+  did:'The little papers had a number on them. The company that made the stun gun knew who had bought it. A tip from the public pointed the same way.',bb:'gun', me:'You follow what the thieves left behind.'},
+ {when:'2014',pre:'Nobody is saying where the violin is. It could be under a bed, or in a freezing garage. Scare the wrong person, and it could be destroyed.',q:'How do you get it back in one piece?',
+  o:[['more','Offer more money, no questions asked.',-1,'More money'],['talk','Make a deal with one of the three.',1,'A deal'],['raid','Search every place they know, tonight.',0,'Searched tonight']],
+  vs:{more:'You offered more money. Flynn made a deal.',talk:'Same as Flynn: you made a deal.',raid:'You searched every place. Flynn made a deal.'},
+  E:{more:'Somebody might bring it in. But you’d be telling every thief that stealing violins pays.',talk:'He’ll want something for it, and he is a thief. But he’s one of the few who know.',raid:'You might get lucky. But if a friend has it, a crowd of police could make him panic.'},
+  did:'One of the three took them to a house. The man who lived there didn’t know what was in his attic.',bb:'talk', me:'You talk to the one who knows.'}];
+const YRS=['Start','2014','2014','2014'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -531,20 +531,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Flynn</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['One winter night in 2014, a man walked to his car with <b>a violin</b>.']},
-  {cls:'deep open', lines:['It was worth <b>$5 million</b>. Seconds later, it was gone.']},
+  {cls:'deep open', lines:['A musician walks to his car <b>with a violin</b>.']},
+  {cls:'deep open', lines:['It’s worth <b>$5 million</b>. Seconds later, it’s gone.']},
   {cls:'deep open', lines:['This is the story of <b>the stolen Stradivarius</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_VIOLIN('30%'), lines:['The Stolen Violin'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Milwaukee, January 2014', lines:['You’re <b>Edward Flynn</b>, the chief of police in a big, cold city in the north of America.','Tonight, you’ve got a crime that you’ve <b>never seen before</b>.'], chips:['👮 Chief of police','🥶 A freezing night'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_VAN('30%'), kicker:'The car park', lines:['Frank Almond has just played a concert. As he gets to his car, someone fires <b>a stun gun</b> at him.','He falls, and drops the violin. The thieves grab it, and <b>drive away</b>.']},
-  {cls:'deep', fx:'thud', art:H_VIOLIN('30%'), kicker:'Detective word', lines:['A <b>Stradivarius</b> is a violin made by Antonio Stradivari, in Italy, about 300 years ago. Only a few hundred are left.','Many players say that nothing else sounds like them. The wood’s old, and <b>cold can crack it</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Milwaukee, January 2014', lines:['You’re Edward Flynn.','The <b>chief of police</b> in Milwaukee, a big, cold city in America.','Tonight, you have a crime you’ve <b>never seen before</b>.'], chips:['👮 Chief of police','🥶 A freezing night'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_VAN('30%'), kicker:'The car park', lines:['A stun gun.','Frank Almond has just played a concert. At his car, somebody fires a <b>stun gun</b> at him.','He falls, and drops the violin. The thieves grab it, and <b>drive away</b>.']},
+  {cls:'cream', fx:'buzz', art:H_VIOLIN('28%'), kicker:'Detective word', lines:['300 years old.','A <b>Stradivarius</b> is a violin made by Antonio Stradivari in Italy, 300 years ago. Only a few hundred are left.','The wood is old, and <b>cold can crack it</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'The next day', lines:['The story’s <b>on the news everywhere</b>. Musicians all over the world are upset.','The FBI sends in <b>its art experts</b>.']},
+  {cls:'deep', fx:'thud', art:E_GLOBE('30%'), kicker:'The next day', lines:['Everywhere.','Musicians all over the world are upset. The FBI sends its <b>art experts</b>.','Then the violin’s case turns up, <b>empty</b>, a few miles away.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:Y_BARS('28%'), kicker:'A week later', lines:['You arrest <b>three people</b>. One of them has stolen art before.','You stand in front of the cameras, and tell the truth: <b>you still don’t have the violin</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_BARS('28%'), kicker:'A week later', lines:['Three arrests.','You arrest three people. One has <b>stolen art</b> before.','You tell reporters the truth: you still <b>don’t have the violin</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:Y_ATTACHE('30%'), kicker:'In the attic', lines:['There’s an old suitcase. Inside, wrapped up, is <b>the violin</b>.','An expert checks every inch of it. It’s <b>fine</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The man who planned it got <b>seven years</b> in prison.','And Frank Almond took it back on stage, and <b>played it again</b>.']},
+  {cls:'deep', fx:'thud', art:Y_ATTACHE('30%'), kicker:'In the attic', lines:['A suitcase.','In the attic is an old suitcase. Inside, wrapped up, is <b>the violin</b>.','An expert checks every inch. It’s <b>fine</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Back on stage.','The man who planned it got <b>seven years</b> in prison.','And Frank Almond took the violin back on stage, and <b>played it again</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

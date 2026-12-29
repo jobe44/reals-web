@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The town',pre:'Mrs Maroney’s clever, and she’s nervous. She’s staying in a small town, where people notice strangers. You need her to trust you.',q:'Who are you going to be?',
-  o:[['maid','Her new maid. You’d see and hear everything.',0,'A maid'],['rich','A rich lady with a crooked husband.',1,'A crook’s rich wife'],['widow','A quiet widow, who only wants some company.',-1,'A quiet widow']],
-  vs:{maid:'You played a maid. Warne played a crook’s rich wife.',rich:'Same as Warne: you played a crook’s rich wife.',widow:'You played a quiet widow. Warne played a crook’s rich wife.'},
-  E:{maid:'You’d be in every room. But people hide things from their maid.',rich:'She might not want that kind of friend. But if she does, she won’t feel judged.',widow:'She’d like you, and she’d feel sorry for you. But she’d never tell you that her husband’s a thief.'},
-  did:'She became “Madam Imbert”, a rich lady whose husband was in trouble for faking papers.',bb:'rich', me:'You find something in common.'},
- {when:'The secret',pre:'You go for walks together every day now. This afternoon, she stops, and says that she’s got a big worry. Then she goes quiet.',q:'What do you say to her?',
-  o:[['ask','“You can tell me. What is it?”',0,'Asked her'],['leave','“Let’s not talk about sad things.”',-1,'Changed the subject'],['own','“I’ve got one too. It’s about my husband.”',1,'Told her own secret']],
-  vs:{ask:'You asked her. Warne told a secret of her own.',leave:'You changed the subject. Warne told a secret of her own.',own:'Same as Warne: you told a secret of your own.'},
+ {when:'1858',pre:'Maroney’s wife may know where the money is. She’s clever and nervous, in a small town where people notice strangers. Get close the wrong way, and she’ll never trust you.',q:'Who are you going to be?',
+  o:[['maid','Her new maid, who sees every room.',0,'Her maid'],['rich','A rich lady whose husband is in trouble with the law.',1,'A rich lady'],['widow','A quiet widow who wants company.',-1,'A widow']],
+  vs:{maid:'You became her maid. Warne became a rich lady.',rich:'Same as Warne: you became a rich lady.',widow:'You became a widow. Warne became a rich lady.'},
+  E:{maid:'You’d be in every room. But people hide things from their maid.',rich:'She might not want that kind of friend. But if she does, she won’t feel judged.',widow:'She’d like you, and feel sorry for you. But she’d never tell you that her husband is a thief.'},
+  did:'She became “Madam Imbert”, a rich lady whose husband was in trouble for faking papers.',bb:'rich', me:'You become somebody she can talk to.'},
+ {when:'1858',pre:'On a walk, Mrs Maroney stops. She says she has a big worry. Then she goes quiet. Push, and she may wonder why you care so much.',q:'What do you say to her?',
+  o:[['ask','“You can tell me. What is it?”',0,'Asked her'],['leave','“Let’s not talk about sad things.”',-1,'Changed the subject'],['own','“I have one too. It’s about my husband.”',1,'Shared your own']],
+  vs:{ask:'You asked her. Warne shared her own worry.',leave:'You changed the subject. Warne shared her own worry.',own:'Same as Warne: you shared your own worry.'},
   E:{ask:'It’s kind, and most people would say it. But a nervous person may wonder why you want to know.',leave:'She won’t feel pushed. But she was about to talk, and she may not try again.',own:'If she repeats it, your story could fall apart. But now you’ve trusted her first.'},
-  did:'She talked about her own “husband”. Bit by bit, Mrs Maroney began to talk about hers.',bb:'own', me:'You give a little trust to get some.'},
- {when:'The letter',pre:'Her husband’s written from prison. He wants her to give all the money to a man called White. She doesn’t know him, and she’s scared. She asks you what to do.',q:'What’s your advice?',
-  o:[['hold','“Give it to me. I’ll keep it safe for you.”',0,'Offered to hold it'],['trust','“Your husband knows best. Do what he says.”',1,'Told her to do it'],['wait','“Wait. Go and ask him yourself first.”',-1,'Told her to wait']],
-  vs:{hold:'You offered to hold it. Warne told her to do what he said.',trust:'Same as Warne: you told her to do what he said.',wait:'You told her to wait. Warne told her to do what he said.'},
-  E:{hold:'It’d be over in a minute. But it’s just what a thief would say, or a detective.',trust:'She may say no, and run with it. But it’s his idea, not yours, so she won’t suspect you.',wait:'You’d sound like a true friend. But one talk with him could ruin the whole plan.'},
-  did:'The two women dug up the money, and Mrs Maroney gave it to White. He was a detective too.',bb:'trust', me:'You let people reach their own decision.'}];
-const YRS=['Start','The town','The secret','The letter'];
+  did:'She talked about her own “husband”. Bit by bit, Mrs Maroney began to talk about hers.',bb:'own', me:'You go first.'},
+ {when:'1858',pre:'Maroney writes from prison: give all the money to White. She’s never met White, and she’s scared. She asks your advice. Say the wrong thing, and she runs.',q:'What’s your advice?',
+  o:[['trust','“Your husband knows best. Do what he says.”',1,'Trust your husband'],['hold','“Give it to me. I’ll keep it safe.”',0,'Give it to me'],['wait','“Wait. Go and ask him first.”',-1,'Ask him first']],
+  vs:{trust:'Same as Warne: “Your husband knows best.”',hold:'You offered to keep it. Warne said, “Your husband knows best.”',wait:'You told her to ask him. Warne said, “Your husband knows best.”'},
+  E:{trust:'She may say no, and run with it. But it’s his idea, not yours, so she won’t suspect you.',hold:'It would be over in a minute. But it’s exactly what a thief would say, or a detective.',wait:'You’d sound like a true friend. But one talk with him could ruin the whole plan.'},
+  did:'The two women dug up the money, and Mrs Maroney gave it to White. He was a detective too.',bb:'trust', me:'You let her husband’s words do the work.'}];
+const YRS=['Start','1858','1858','1858'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Warne</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1856, a woman asked for a job as <b>a detective</b>.']},
-  {cls:'deep open', lines:['America had never had one. Two years later, she was <b>on a huge case</b>.']},
+  {cls:'deep open', lines:['A woman asks for a job <b>as a detective</b>.']},
+  {cls:'deep open', lines:['America has never had one. Soon, she’s on <b>a huge case</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Kate Warne</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_LADIES('30%'), lines:['The New Friend'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:Y_BOSS('28%'), kicker:'Chicago, 1858', lines:['You’re <b>Kate Warne</b>. When you came to ask for a job, Mr Pinkerton thought that you wanted to be a secretary.','You told him that a woman can go <b>where no man can</b>.'], chips:['🔎 Pinkerton detective','👒 The only woman'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_CHEST('30%'), kicker:'Montgomery, Alabama', lines:['<b>$40,000</b> has gone from a delivery company. That’s more than a million dollars today.','The police have locked up the manager, Nathan Maroney. But there’s <b>no proof, and no money</b>.']},
-  {cls:'deep', fx:'thud', art:F_CURTAIN('30%'), kicker:'Detective word', lines:['A <b>cover</b> is the person that a detective pretends to be: the name, the clothes, the past.','You use one to get close to <b>Maroney’s wife</b>.']},
+  {cls:'cream', fx:'hum', art:Y_BOSS('28%'), kicker:'Chicago, 1858', lines:['You’re Kate Warne.','You work for <b>Allan Pinkerton</b>, who runs a private detective agency.','You told him that a woman can go <b>where no man can</b>. Now he needs you.'], chips:['🔎 Pinkerton detective','👒 The only woman'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_CHEST('30%'), kicker:'Montgomery, Alabama', lines:['$40,000 gone.','Money has vanished from a delivery company: more than a million dollars today.','Police have locked up the manager, <b>Nathan Maroney</b>. But there’s no proof, and <b>no money</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:H_LADIES('28%'), kicker:'A small town', lines:['She doesn’t trust anyone here. But she likes your dresses, and your stories. Soon, she comes to see you <b>every day</b>.','But she never mentions <b>the money</b>.']},
+  {cls:'cream', fx:'buzz', art:F_CURTAIN('28%'), kicker:'Detective word', lines:['A new person.','A <b>cover</b> is the person a detective pretends to be: the name, the clothes, the past.','Yours is a rich lady with <b>a husband in trouble</b>. One slip, and it’s over.']},
+  {cls:'cream', fx:'buzz', art:H_LADIES('28%'), kicker:'A small town', lines:['Friends.','Mrs Maroney trusts nobody here. But she likes your dresses, and your stories. Soon, she visits <b>every day</b>.','But she never mentions <b>the money</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:Y_BARS('30%'), kicker:'Meanwhile, in prison', lines:['Maroney’s made a friend as well: his cellmate, <b>John White</b>. White says that with enough money, he can get him out.','White works <b>with you</b>.']},
+  {cls:'deep', fx:'thud', art:Y_BARS('30%'), kicker:'Meanwhile, in prison', lines:['A cellmate.','Maroney has a new friend in prison: his cellmate, <b>John White</b>. White says that with enough money, he can get Maroney out.','What Maroney doesn’t know: White <b>works with you</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The bag', lines:['They count it. Nearly <b>all of the $40,000</b> is there.','Maroney still thinks he’s going to walk free. Then, in court, <b>John White</b> stands up to speak.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Maroney got <b>ten years</b>. Pinkerton put Warne in charge of a whole team of women detectives.','In 1861, she helped to get <b>Abraham Lincoln</b> safely to Washington, when people were planning to kill him.']},
+  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The bag', lines:['Nearly all of it.','The money is counted. Nearly all of the <b>$40,000</b> is there.','Maroney still thinks he’ll walk free. Then, in court, <b>John White</b> stands up to speak.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Lincoln.','Maroney got <b>ten years</b>. Pinkerton put Warne in charge of a team of women detectives.','In 1861, she helped to get <b>Abraham Lincoln</b> safely to Washington, past people who planned to kill him.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

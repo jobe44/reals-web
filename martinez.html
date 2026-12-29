@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The offer',pre:'A man you used to work with comes to your door. He looks ashamed. Escobar will pay you $6 million if you stop, or just pretend to look. If you don’t, he knows where your family is.',q:'What do you do about the offer?',
-  o:[['leave','Resign, and take your family abroad.',0,'Took his family away'],['trap','Say yes, and use it to set a trap for him.',-1,'Set a trap'],['no','Say no, report it, and carry on.',1,'Said no']],
-  vs:{leave:'You took your family away. Martínez said no, and carried on.',trap:'You set a trap. Martínez said no, and carried on.',no:'Same as Martínez: you said no, and carried on.'},
-  E:{leave:'Nobody could blame you. But he’d make the next man the same offer, and he’d know that it works.',trap:'You might get close to him. But if one person hears about it, everyone will think he’s bought you.',no:'You’re putting the people you love in danger. But he’ll know that you can’t be bought.'},
+ {when:'1992',pre:'An old colleague comes to your door. Escobar will pay you $6 million to stop, or just pretend to look. If you refuse, he knows where your family lives.',q:'What do you do about the offer?',
+  o:[['leave','Resign, and take your family abroad.',0,'Resigned'],['no','Say no, report it, and carry on.',1,'Said no'],['trap','Say yes, and use it to set a trap.',-1,'Set a trap']],
+  vs:{leave:'You resigned. Martínez said no.',no:'Same as Martínez: you said no.',trap:'You set a trap. Martínez said no.'},
+  E:{leave:'Nobody could blame you. But he’d make the next man the same offer, and he’d know that it works.',no:'You put the people you love in danger. But he’ll know that you can’t be bought.',trap:'You might get close to him. But if one person hears, everyone will think he’s bought you.'},
   did:'He turned it down, and told his bosses. Then he went back to work.',bb:'no', me:'You can’t be bought.'},
- {when:'Your son',pre:'Your son Hugo’s a young officer. His small team follows phone signals from a van. They’ve sent your men to the wrong place again and again, and people are laughing at them.',q:'What do you do with his team?',
-  o:[['swap','Send them home, and use foreign experts.',0,'Used foreign experts'],['train','Keep them, and let them practise.',1,'Let them practise'],['desk','Keep the team, but move your son to a desk.',-1,'Moved his son']],
-  vs:{swap:'You used foreign experts. Martínez let his son’s team practise.',train:'Same as Martínez: you let them practise.',desk:'You moved your son. Martínez let his team practise.'},
-  E:{swap:'They’ve got better machines, and nobody would say it’s a favour. But they’ve been trying for months too.',train:'If it goes wrong again, people will say it’s because he’s your son. But they get better every time.',desk:'He’d be safer, and it would look fair. But he knows those machines better than anyone.'},
-  did:'He let them carry on. They practised on smaller criminals, until they could find the right street, and then the right house.',bb:'train', me:'You give people time to get good.'},
- {when:'The window',pre:'Your son’s on the radio. He’s looking at a man in a window, with a phone in his hand. It’s Escobar. There are only a few officers there. The others are minutes away.',q:'What’s your order?',
-  o:[['wait','“Watch both doors. Wait for the others.”',1,'Waited for help'],['go','“Go in now, before he puts the phone down.”',0,'Went straight in'],['sure','“Keep listening. We have to be certain.”',-1,'Kept listening']],
-  vs:{wait:'Same as Martínez: you waited for help.',go:'You sent them straight in. Martínez waited for help.',sure:'You kept listening. Martínez waited for help.'},
-  E:{wait:'He could walk out at any second. But with every way out covered, he’s got nowhere to go.',go:'He’s got away so many times. But a few men can’t cover the front, the back and the roof.',sure:'You’ve been wrong before. But your son’s looking right at him.'},
-  did:'He told his son to stay where he was, and sent everyone he had. Then they broke down the door.',bb:'wait', me:'You stay calm when it matters most.'}];
-const YRS=['Start','The offer','Your son','The window'];
+ {when:'1993',pre:'Your men are tired of raiding empty houses. Every mistake gives Escobar more time to hide.',q:'What do you do with your son’s team?',
+  o:[['swap','Send them home, and use foreign experts.',0,'Foreign experts'],['desk','Keep the team, but move your son to a desk.',-1,'Son to a desk'],['train','Keep them, and let them practise.',1,'Let them practise']],
+  vs:{swap:'You brought in foreign experts. Martínez let his son’s team practise.',desk:'You moved your son to a desk. Martínez let his son’s team practise.',train:'Same as Martínez: you let them practise.'},
+  E:{swap:'They have better machines, and nobody would call it a favour. But they’d be starting from nothing.',desk:'He’d be safer, and it would look fair. But he knows those machines better than anyone.',train:'If it goes wrong again, people will say it’s because he’s your son. But they get better every time.'},
+  did:'He let them carry on. They practised on smaller criminals, until they could find the right street, and then the right house.',bb:'train', me:'You give people the chance to get better.'},
+ {when:'1993',pre:'Your son radios in: Escobar is in a window, on the phone. Only a few officers are there. The rest are minutes away. Move wrong, and he escapes again.',q:'What’s your order?',
+  o:[['wait','“Watch every door. Wait for the others.”',1,'Waited for the others'],['go','“Go in now, before he hangs up.”',0,'Went in now'],['sure','“Keep listening. Make sure it’s him.”',-1,'Kept listening']],
+  vs:{wait:'Same as Martínez: you waited for the others.',go:'You went in at once. Martínez waited for the others.',sure:'You kept listening. Martínez waited for the others.'},
+  E:{wait:'He could walk out at any second. But with every way out covered, he has nowhere to go.',go:'He’s got away so many times. But a few men can’t cover the front, the back and the roof.',sure:'You’ve been wrong before. But your son is looking right at him.'},
+  did:'He told his son to stay where he was, and sent everyone he had. Then they broke down the door.',bb:'wait', me:'You get ready, then move.'}];
+const YRS=['Start','1992','1993','1993'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -520,20 +520,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Martínez</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1992, one of the richest criminals in the world <b>walked out of prison</b>.']},
-  {cls:'deep open', lines:['For 16 months, <b>nobody could find him</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the hunt for Pablo Escobar</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['One of the world’s richest criminals <b>walks out of prison</b>.']},
+  {cls:'deep open', lines:['For 16 months, <b>nobody can find him</b>.']},
+  {cls:'deep open', lines:['This is the story of the hunt for <b>Pablo Escobar</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_HILLPHONE('30%'), lines:['The Phone Call'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Medellín, Colombia', lines:['You’re <b>Colonel Hugo Martínez</b>. You lead a special police team called the Search Bloc.','You’ve hunted Escobar before. Now that he’s escaped, they’ve <b>asked you back</b>.'], chips:['🚔 600 officers','🏙️ Escobar’s home city'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_COINS('30%'), kicker:'The man you’re after', lines:['He got rich by selling drugs. His bombs and gunmen have killed <b>thousands of people</b>: police, judges, reporters and families.','But he’s also built houses for the poor. In this city, <b>lots of people protect him</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Medellín, Colombia, 1992', lines:['You’re Colonel Hugo Martínez.','You lead the <b>Search Bloc</b>, a special police team of 600 officers.','Your job: catch <b>Pablo Escobar</b>, who has just escaped from prison.'], chips:['🚔 Police colonel','🏙️ Escobar’s home city'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_COINS('30%'), kicker:'The man you’re after', lines:['Feared.','He got rich selling drugs. His bombs and gunmen have killed <b>thousands</b>: police, judges, reporters, families.','But he also built houses for the poor. In this city, many people <b>protect him</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_VAN('30%'), kicker:'Detective word', lines:['<b>Direction finding</b> is a way to find a phone or a radio by its signal. You drive around, and it gets stronger as you get closer.','Escobar knows about it. So he keeps moving, and he <b>keeps his calls short</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'Detective word', lines:['Follow the signal.','<b>Direction finding</b> tracks a phone by its signal. Drive around, and it gets stronger as you get closer.','Escobar knows. So he keeps moving, and keeps his calls <b>short</b>.']},
+  {cls:'cream', fx:'buzz', art:H_VAN('28%'), kicker:'Your son', lines:['A van and a radio.','Your son <b>Hugo</b> is a young officer. His small team follows phone signals from a van.','Again and again, they send your men to the wrong place. People start <b>laughing</b> at them.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'His family', lines:['His wife and children try to leave the country, but they’re sent back. They’re stuck in a hotel in Bogotá, <b>with police all around</b>.','He’s worried about them. His calls start to <b>get longer</b>.']},
+  {cls:'deep', fx:'thud', art:H_HILLPHONE('30%'), kicker:'His family', lines:['Longer calls.','Escobar’s wife and children try to leave Colombia, but they’re sent back. Police guard their hotel in Bogotá.','He worries about them. His phone calls start to get <b>longer</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_CITY('30%'), kicker:'2 December 1993', lines:['He runs out of the back, onto <b>the roof</b>. There are officers there too. There’s shooting, and he’s killed.','It’s the day after <b>his 44th birthday</b>.']},
-  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'The next day', lines:['Many Colombians celebrate in the streets. In Medellín, thousands of others <b>go to his funeral</b>.','Your son was <b>the one who found him</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Martínez became <b>a general</b>. Escobar’s gang fell apart.','It didn’t end the drug trade. Others took his place. But the bombs that had scared a whole country <b>stopped</b>.']},
+  {cls:'deep', fx:'thud', art:H_CITY('30%'), kicker:'2 December 1993', lines:['The roof.','Escobar runs out of the back, onto the roof. Officers are there too. There’s shooting, and <b>he’s killed</b>.','Many Colombians celebrate in the streets. In Medellín, thousands go to <b>his funeral</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The bombs stop.','Martínez became a <b>general</b>. Escobar’s gang fell apart.','Others took over the drug trade. But the bombs that had <b>scared a whole country</b> stopped.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

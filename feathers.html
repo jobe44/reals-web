@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'Day one',pre:'The museum says that 299 birds have gone. It could have happened in one night, or over ten years. The staff all have keys. A window was broken last month, but at the time, nothing seemed to be missing.',q:'What do you look into first?',
-  o:[['staff','The staff. They’ve got the keys.',0,'The staff'],['visitors','The visitors. Somebody chose those birds.',-1,'The visitors'],['window','The window, even though it’s old news.',1,'The broken window']],
-  vs:{staff:'You looked at the staff. Hopkin looked at the window.',visitors:'You looked at the visitors. Hopkin looked at the window.',window:'Same as Hopkin: you looked at the window.'},
-  E:{staff:'Most people would start there, and so did she, for a moment. But who could carry out 299 birds without being seen?',visitors:'You’d be closer than you think: he had been there. But it’s a long list, and he’d told them a good story.',window:'It’s a month old, and it’s been cleaned up. But it’s the one night when you know that something happened.'},
-  did:'She wondered about the staff, but soon ruled them out. Near the window, there was a glass cutter, and a piece of a glove.',bb:'window', me:'You start with what you know.'},
- {when:'The tip',pre:'It’s been a year. Then a man rings. He makes fishing flies, and he thinks that he knows who’s selling the feathers. All he’s got is a nickname from a shopping website.',q:'What do you do with the nickname?',
-  o:[['buy','Buy some feathers from him, as a test.',0,'Bought some feathers'],['site','Ask the website who he really is.',1,'Asked the website'],['ask','Ask other fly makers if they know him.',-1,'Asked other fly makers']],
-  vs:{buy:'You bought some feathers. Hopkin asked the website.',site:'Same as Hopkin: you asked the website.',ask:'You asked other fly makers. Hopkin asked the website.'},
-  E:{buy:'You’d have a feather to test. But that takes weeks, and he may smell a trap.',site:'It’s slow, and there are forms to fill in. But he’ll never know that you asked.',ask:'Someone’s sure to know him. But it’s a small world, and some of them are his customers.'},
-  did:'She asked the website for the name and address. He was a 22-year-old music student in London.',bb:'site', me:'You ask quietly, in the right place.'},
- {when:'Summer',pre:'He’s got no record. He’s a talented flute player. He’s gone home to America for the summer, and he should be back for his next term.',q:'When do you go after him?',
-  o:[['now','Now. Ask the American police to arrest him.',0,'Went after him now'],['letter','Now. Ring him, and ask him to explain.',-1,'Rang him'],['back','When he’s back. Until then, tell nobody.',1,'Waited for him']],
-  vs:{now:'You went after him now. Hopkin waited for him.',letter:'You rang him. Hopkin waited for him.',back:'Same as Hopkin: you waited for him.'},
-  E:{now:'He couldn’t get away. But it could take years to bring him back, and the birds may be in London.',letter:'He’s young, and he might just tell you. Or he might throw the birds away.',back:'Every week, he could sell some more. But if he comes back, you get him and the birds together.'},
-  did:'She waited. When term began, she found his new address, and got permission to search it.',bb:'back', me:'You wait for the right moment.'}];
-const YRS=['Start','Day one','The tip','Summer'];
+ {when:'2009',pre:'The birds could have gone in one night, or over years. The staff have keys. Last month, a window was broken. Guess wrong, and the birds get sold off.',q:'What do you look into first?',
+  o:[['staff','The staff. They have keys.',0,'The staff'],['window','The broken window, though it’s old news.',1,'The window'],['visitors','The visitors. Somebody chose those birds.',-1,'The visitors']],
+  vs:{staff:'You looked at the staff. Hopkin looked at the window.',window:'Same as Hopkin: you looked at the window.',visitors:'You looked at the visitors. Hopkin looked at the window.'},
+  E:{staff:'Most people would start there. But who could carry out 299 birds without being seen?',window:'It’s a month old, and it’s been cleaned up. But it’s the one night when you know that something happened.',visitors:'Somebody did choose them. But it’s a long list, and anybody can buy a ticket.'},
+  did:'She wondered about the staff, but soon ruled them out. Near the window, there was a glass cutter, and a piece of a glove.',bb:'window', me:'You start where you know something happened.'},
+ {when:'2010',pre:'A year later, a man who ties flies calls. He thinks he knows who sells the feathers, but has only a website nickname. Scare the seller, and the birds vanish.',q:'What do you do with the nickname?',
+  o:[['buy','Buy some feathers from him, as a test.',0,'Bought some'],['ask','Ask other fly tiers if they know him.',-1,'Asked around'],['site','Ask the website who he really is.',1,'Asked the website']],
+  vs:{buy:'You bought some feathers. Hopkin asked the website.',ask:'You asked around. Hopkin asked the website.',site:'Same as Hopkin: you asked the website.'},
+  E:{buy:'You’d have a feather to test. But that takes weeks, and he may smell a trap.',ask:'Somebody is sure to know him. But it’s a small world, and some of them are his customers.',site:'It’s slow, and there are forms to fill in. But he’ll never know that you asked.'},
+  did:'She asked the website for the name and address. He was a 22-year-old music student in London.',bb:'site', me:'You find out quietly.'},
+ {when:'2010',pre:'He has no criminal record. He’s gone home to America for the summer, and should be back for the new term. Move wrong, and the birds could vanish.',q:'When do you go after him?',
+  o:[['back','When he’s back. Until then, tell nobody.',1,'Waited for him'],['now','Now. Ask the American police to arrest him.',0,'American police'],['letter','Now. Call him, and ask him to explain.',-1,'Called him']],
+  vs:{back:'Same as Hopkin: you waited for him.',now:'You asked the American police. Hopkin waited for him.',letter:'You called him. Hopkin waited for him.'},
+  E:{back:'Every week, he could sell some more. But if he comes back, you get him and the birds together.',now:'He couldn’t get away. But it could take years to bring him back, and the birds may be in London.',letter:'He’s young, and he might just tell you. Or he might throw the birds away.'},
+  did:'She waited. When term began, she found his new address, and got permission to search it.',bb:'back', me:'You pick the moment.'}];
+const YRS=['Start','2009','2010','2010'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -531,20 +531,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hopkin</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2009, a museum worker opened <b>a drawer</b>.']},
-  {cls:'deep open', lines:['There should have been rare birds inside. It was <b>empty</b>.']},
+  {cls:'deep open', lines:['A museum worker opens a drawer of <b>rare birds</b>.']},
+  {cls:'deep open', lines:['It’s <b>empty</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the feather thief</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_BIRDDRAWER('30%'), lines:['The Empty Drawers'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Tring, England, July 2009', lines:['You’re <b>Adele Hopkin</b>, a detective in a small town with a very special museum.','You’ve had thefts before. You’ve never had <b>299 dead birds</b>.'], chips:['🔎 Detective','🐦 A museum of birds'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_BIRDDRAWER('30%'), kicker:'The birds', lines:['Some of them were <b>150 years old</b>. Explorers had brought them back from the other side of the world.','Each one has a little label that says where and when it was found. Without that, scientists <b>can’t use them</b>.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Tring, England, 2009', lines:['You’re Adele Hopkin.','A police detective in a small English town with a very <b>special museum</b>.','You’ve had thefts before. Never <b>299 dead birds</b>.'], chips:['🔎 Police detective','🐦 A museum of birds'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_BIRDDRAWER('30%'), kicker:'The birds', lines:['150 years old.','Explorers brought these birds from the other side of the world, some of them <b>150 years ago</b>.','Each has a little label: where and when it was found. Without it, scientists <b>can’t use it</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_FLY('30%'), kicker:'Detective word', lines:['<b>Fly tying</b> is making fake insects to catch fish. Some people make beautiful old ones, with feathers from rare birds.','Most of them never go fishing with them. It’s <b>an art</b>, and the feathers cost a fortune.']},
+  {cls:'cream', fx:'buzz', art:H_FLY('28%'), kicker:'Detective word', lines:['Fake insects.','<b>Fly tying</b> is making fake insects to catch fish. Some people make beautiful old kinds, with feathers from rare birds.','Most never go fishing with them. The feathers <b>cost a fortune</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:H_FLUTE('28%'), kicker:'The student', lines:['He plays the flute at a top music school. He started tying flies as a boy, and he’s <b>one of the best</b>.','He wants to buy <b>a golden flute</b>.']},
+  {cls:'cream', fx:'buzz', art:H_FLUTE('28%'), kicker:'The student', lines:['A golden flute.','He plays the flute at a top music school in London. He’s tied flies since he was a boy, and he’s <b>one of the best</b>.','He wants to buy <b>a golden flute</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:Y_BOSS('30%'), kicker:'12 November 2010', lines:['You knock early in the morning. He opens the door, and soon he tells you <b>everything</b>.','He did it alone, he says, in one night, <b>with a suitcase</b>.']},
-  {cls:'deep', fx:'thud', art:Y_ATTACHE('30%'), kicker:'What’s left', lines:['There are birds in his room, and bags of loose feathers. More than a hundred have been <b>sold or cut up</b>.','A lot of the others have <b>lost their labels</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['He pleaded guilty, but he <b>didn’t go to prison</b>. He was told to pay back more than £100,000.','Some people sent birds back when they heard. Others <b>are still missing</b>.']},
+  {cls:'deep', fx:'thud', art:Y_BOSS('30%'), kicker:'12 November 2010', lines:['A knock at dawn.','You knock early in the morning. He opens the door, and soon tells you <b>everything</b>.','He did it alone, he says, in <b>one night</b>, with a suitcase.']},
+  {cls:'deep', fx:'thud', art:Y_ATTACHE('30%'), kicker:'What’s left', lines:['Lost labels.','There are birds in his room, and bags of loose feathers. More than a hundred birds were sold or cut up.','Many of the others have <b>lost their labels</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Still missing.','He pleaded guilty, but didn’t go to prison. He was told to pay back <b>more than £100,000</b>.','Some people sent birds back when they heard. Others are <b>still missing</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
