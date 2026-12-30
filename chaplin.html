@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The calls',pre:'It’s been in every newspaper. Now the phone won’t stop: up to 50 calls a day. Lots of people say that they’ve got Charlie, and they all want money.',q:'How do you find the real caller?',
-  o:[['police','Let the police answer. They’ll hear who’s lying.',-1,'Let the police answer'],['proof','Tell them all the same thing: prove it.',1,'Asked for proof'],['stop','Stop answering. The real one will write.',0,'Stopped answering']],
-  vs:{police:'You let the police answer. Oona’s side asked for proof.',proof:'Same as Oona’s side: you asked for proof.',stop:'You stopped answering. Oona’s side asked for proof.'},
-  E:{police:'They’ve done this before. But the real one may hang up when he hears a stranger, and never call again.',proof:'You’ll have to listen to all of them, and it hurts. But only one of them can show you.',stop:'You’d get some peace, and a letter leaves clues. But he might think that you don’t care.'},
-  did:'One caller, who said that his name was Mr Rochat, sent a photo of the coffin, next to a hole in a field.',bb:'proof', me:'You ask for proof before you listen.'},
- {when:'The price',pre:'Mr Rochat wants 600,000 Swiss francs. You’ve got it. You miss Charlie terribly, and you’d like this to be over.',q:'What’s your answer to Mr Rochat?',
-  o:[['pay','Pay him, quietly. It’s only money.',0,'Paid him'],['less','Offer him a lot less, and see what he says.',-1,'Offered him less'],['no','No. Not a single franc.',1,'Refused to pay']],
-  vs:{pay:'You paid him. Oona refused.',less:'You offered him less. Oona refused.',no:'Same as Oona: you refused.'},
-  E:{pay:'You might have Charlie back by the weekend. But then everyone with a famous name has to guard their graves.',less:'It keeps him talking. But now he knows that you’ll pay something, and he’ll push for more.',no:'You may never get the coffin back. But he’s got something that nobody else would buy.'},
-  did:'She said that Charlie would have thought it was ridiculous. He was in heaven, she said, and in her heart.',bb:'no', me:'You decide what really matters.'},
- {when:'The threat',pre:'Mr Rochat’s angry. Now he says that he’ll hurt your youngest children. The police can’t find him: he uses a different phone box every time.',q:'What do you do about the threat?',
-  o:[['pay','Pay him now. The children come first.',0,'Paid him'],['cut','Hang up, and take the children far away.',-1,'Cut him off'],['talk','Keep him talking, and trust the police.',1,'Kept him calling']],
-  vs:{pay:'You paid him. Oona’s side kept him calling.',cut:'You cut him off. Oona’s side kept him calling.',talk:'Same as Oona’s side: you kept him calling.'},
-  E:{pay:'No one would blame you. But he’s learned that threats work, and he knows where you live.',cut:'They’d be safe for now. But he’d still be free, and you’d be waiting for him for years.',talk:'It’s awful to listen to, and he may mean it. But every call is another chance to catch him.'},
-  did:'The family’s lawyer kept talking to him about the money, while the police listened in.',bb:'talk', me:'You stay calm, and keep the line open.'}];
-const YRS=['Start','The calls','The price','The threat'];
+ {when:'1978',pre:'Many callers say they have Charlie, and they all want money. Most are liars. Miss the real one, and you may never see the coffin again.',q:'How do you find the real caller?',
+  o:[['proof','Ask every caller for proof.',1,'Asked for proof'],['police','Let the police answer every call.',-1,'Let the police answer'],['stop','Stop answering, and wait for a letter.',0,'Waited for a letter']],
+  vs:{proof:'Same as Oona’s side: you asked for proof.',police:'You let the police answer. Oona’s side asked for proof.',stop:'You waited for a letter. Oona’s side asked for proof.'},
+  E:{proof:'You’ll have to listen to all of them, and it hurts. But only one of them can show you.',police:'They’ve done this before. But the real caller may hang up at a stranger’s voice, and never call again.',stop:'You’d get some peace, and a letter leaves clues. But he might think that you don’t care.'},
+  did:'One caller, who said that his name was Mr Rochat, sent a photo of the coffin, next to a hole in a field.',bb:'proof', me:'You make them show you.'},
+ {when:'1978',pre:'Mr Rochat wants 600,000 Swiss francs. You have it. Pay, and other famous graves could be next. Refuse, and you may never get Charlie back.',q:'What’s your answer to Mr Rochat?',
+  o:[['pay','Pay him quietly, and end it.',0,'Paid quietly'],['no','Refuse to pay a single franc.',1,'Refused'],['less','Offer him much less.',-1,'Offered less']],
+  vs:{pay:'You paid. Oona refused.',no:'Same as Oona: you refused.',less:'You offered less. Oona refused.'},
+  E:{pay:'You might have Charlie back by the weekend. But then everybody with a famous name has to guard their graves.',no:'You may never get the coffin back. But he has something that nobody else would buy.',less:'It keeps him talking. But now he knows that you’ll pay something, and he’ll push for more.'},
+  did:'She said that Charlie would have thought it was ridiculous. He was in heaven, she said, and in her heart.',bb:'no', me:'You don’t pay people who scare you.'},
+ {when:'1978',pre:'Mr Rochat is angry. Now he threatens to hurt your youngest children. He calls from a different phone box every time, so the police can’t find him.',q:'What do you do about the threat?',
+  o:[['pay','Pay him now, to protect the children.',0,'Paid him'],['cut','Hang up, and take the children far away.',-1,'Hid the children'],['talk','Keep him talking, while the police listen.',1,'Kept him talking']],
+  vs:{pay:'You paid. Oona’s side kept him talking.',cut:'You hid the children. Oona’s side kept him talking.',talk:'Same as Oona’s side: you kept him talking.'},
+  E:{pay:'Nobody would blame you. But he’s learned that threats work, and he knows where you live.',cut:'They’d be safe for now. But he’d still be free, and you’d be waiting for him for years.',talk:'It’s awful to listen to, and he may mean it. But every call is another chance to catch him.'},
+  did:'The family’s lawyer kept talking to him about the money, while the police listened in.',bb:'talk', me:'You keep him talking until he slips.'}];
+const YRS=['Start','1978','1978','1978'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -628,19 +628,19 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Oona</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
   {cls:'deep open', lines:['Charlie Chaplin made <b>the whole world laugh</b>.']},
-  {cls:'deep open', lines:['Two months after he died, <b>his coffin disappeared</b>.']},
+  {cls:'deep open', lines:['Two months after he dies, his <b>coffin disappears</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Oona Chaplin</b>, his wife.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_PHONEBOX('30%'), lines:['Mr Rochat'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_PHOTO('28%'), kicker:'Switzerland, March 1978', lines:['You’re <b>Oona Chaplin</b>. You were married to Charlie for 34 years, and you’ve got eight children.','He died <b>on Christmas Day</b>, at home, in his sleep.'], chips:['🎬 Charlie’s wife','🏔️ A quiet village'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_BOWLER('30%'), kicker:'The village cemetery', lines:['The police ring you in the morning. In the night, someone’s dug up the grave, and <b>the coffin’s gone</b>.','Nobody saw anything. Nobody can think of <b>a reason</b>.']},
+  {cls:'cream', fx:'hum', art:H_PHOTO('28%'), kicker:'Switzerland, 1978', lines:['You’re Oona Chaplin.','You were married to <b>Charlie Chaplin</b>, the film star, for 34 years. You have eight children.','He died on Christmas Day, at home, <b>in his sleep</b>.'], chips:['🎬 Charlie’s wife','🏔️ A quiet village'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_BOWLER('30%'), kicker:'The village cemetery', lines:['Gone.','The police call in the morning. In the night, somebody dug up the grave, and <b>took the coffin</b>.','Nobody saw anything. Then the phone starts to ring: up to <b>50 calls a day</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:H_ENVELOPE('28%'), kicker:'The photo', lines:['It’s <b>him</b>. There’s no doubt now.','The police start to listen in on your phone. Your lawyer, Mr Paschoud, says that he’ll <b>do the talking</b>.']},
+  {cls:'cream', fx:'buzz', art:H_ENVELOPE('28%'), kicker:'The photo', lines:['It’s real.','The photo shows the coffin, next to a hole in a field. There’s <b>no doubt</b> now.','The police listen in on your phone. Your lawyer, <b>Mr Paschoud</b>, will do the talking.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Detective word', lines:['<b>Extortion</b> is getting money from someone by scaring them.','It often starts politely. Then <b>it changes</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'Detective word', lines:['Fear for money.','<b>Extortion</b> is getting money from somebody by scaring them.','It often starts politely. Then <b>it changes</b>.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_PHONEBOX('30%'), kicker:'16 May 1978', lines:['Mr Rochat’s going to ring again this morning. So the police watch <b>every phone box</b> in the area. There are 200 of them.','At half past nine, a man in Lausanne picks up a phone. There’s <b>a hand on his shoulder</b>.']},
-  {cls:'deep', fx:'thud', art:H_FIELD('30%'), kicker:'The next day', lines:['There were two of them, both car mechanics. They were <b>short of money</b>, and they’d read about something like this in a newspaper.','They take the police to <b>a farmer’s cornfield</b>. Charlie’s there.']},
-  {cls:'green', art:H_BOWLER('30%'), kicker:'The real story', lines:['One of them got four and a half years in prison. The other got a <b>suspended sentence</b>.','Charlie went back to the same cemetery. This time, his grave was covered <b>with concrete</b>.']},
+  {cls:'deep', fx:'thud', art:H_PHONEBOX('30%'), kicker:'16 May 1978', lines:['200 phone boxes.','He’s due to call this morning. The police watch every phone box in the area: <b>200 of them</b>.','At half past nine, a man in Lausanne picks up a phone. A hand lands <b>on his shoulder</b>.']},
+  {cls:'deep', fx:'thud', art:H_FIELD('30%'), kicker:'The next day', lines:['A cornfield.','There were two of them, both car mechanics, short of money. They got the idea from <b>a newspaper story</b>.','They take the police to a farmer’s cornfield. <b>Charlie is there</b>.']},
+  {cls:'green', art:H_BOWLER('30%'), kicker:'The real story', lines:['Concrete.','One of them got four and a half years in prison. The other got a suspended sentence.','Charlie went back to the same cemetery. This time, his grave was <b>covered in concrete</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

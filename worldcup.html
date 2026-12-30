@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The money',pre:'A man called Jackson wants £15,000 in small notes. You’ll be going to meet him with a suitcase, and you’re pretending to work for the head of football.',q:'What do you put in the suitcase?',
-  o:[['real','All of it, in real money.',0,'All real money'],['paper','Real notes on top, and paper underneath.',1,'Mostly paper'],['none','Nothing. Tell him that the money’s close by.',-1,'No money']],
-  vs:{real:'You took all the money. Buggy took mostly paper.',paper:'Same as Buggy: you took mostly paper.',none:'You took no money. Buggy took mostly paper.'},
-  E:{real:'He can count it, and he’ll relax. But if he runs with it, he’s got the money and the cup.',paper:'If he looks properly, it’s over, and you’re alone with him. But if he runs, you’ve lost almost nothing.',none:'You’d risk nothing at all. But he may just walk away, and you’ll never hear from him again.'},
-  did:'He filled most of the case with scrap paper. Jackson looked inside, and didn’t notice.',bb:'paper', me:'You don’t risk what you can’t lose.'},
- {when:'The park',pre:'You meet at the gates of a park. Jackson’s looked in the case, and he’s happy. He says that he’ll take the money now, and bring you the cup in an hour.',q:'What do you say to Jackson?',
-  o:[['cup','“No cup, no money. Take me to it.”',1,'Asked for the cup first'],['arrest','“You’re under arrest.”',0,'Arrested him'],['half','“Half now, and half when I’ve got the cup.”',-1,'Offered half']],
-  vs:{cup:'Same as Buggy: you asked for the cup first.',arrest:'You arrested him. Buggy asked for the cup first.',half:'You offered him half. Buggy asked for the cup first.'},
-  E:{cup:'You’ll have to drive off with him, and he could take you anywhere. But it might be to the cup.',arrest:'You’ve got him, and he can’t cheat you. But the cup’s still out there, and his friends will hear.',half:'It sounds fair, and it might keep him talking. But the moment he opens those notes, he’ll see the paper.'},
-  did:'He said that he had to see the cup first. Jackson got into the car, and told him where to drive.',bb:'cup', me:'You keep hold of what they want.'},
- {when:'The van',pre:'You’re driving where he tells you. There’s a police van behind you, and Jackson keeps looking back at it. You stop at some lights. He says that he’ll go and fetch the cup, and he gets out.',q:'What do you do when he gets out?',
-  o:[['wait','Stay in the car. He still wants the money.',0,'Waited in the car'],['van','Send the van away, so that he calms down.',-1,'Sent the van away'],['chase','Go after him, and arrest him.',1,'Went after him']],
-  vs:{wait:'You waited in the car. Buggy went after him.',van:'You sent the van away. Buggy went after him.',chase:'Same as Buggy: you went after him.'},
-  E:{wait:'He might really come back with it. But he’s seen the van, and he looks like a man who’s leaving.',van:'He might trust you again. But you’d be on your own, with a man who’s already scared.',chase:'You may never find the cup now. But if you lose him, you’ve got nothing at all.'},
-  did:'He went after him, and caught him. But Jackson didn’t have the cup, and he said that he was only the middleman.',bb:'chase', me:'You hold on to the one lead you’ve got.'}];
-const YRS=['Start','The money','The park','The van'];
+ {when:'1966',pre:'“Jackson” wants the money in a suitcase. You’ll meet him, pretending to work for the boss of English football. If he runs off with real cash, you lose both.',q:'What do you put in the suitcase?',
+  o:[['real','All £15,000, in real notes.',0,'Real money'],['paper','Real notes on top, and paper underneath.',1,'Paper underneath'],['none','Nothing yet, and tell him the money is nearby.',-1,'An empty case']],
+  vs:{real:'You took real money. Buggy took paper underneath.',paper:'Same as Buggy: paper underneath.',none:'You took an empty case. Buggy took paper underneath.'},
+  E:{real:'He can count it, and he’ll relax. But if he runs with it, he has the money and the cup.',paper:'If he looks closely, it’s over, and you’re alone with him. But if he runs, you’ve lost almost nothing.',none:'You’d risk nothing at all. But he may just walk away, and never call again.'},
+  did:'He filled most of the case with scrap paper. Jackson looked inside, and didn’t notice.',bb:'paper', me:'You never hand over more than you must.'},
+ {when:'1966',pre:'Jackson looks in the case, and he’s happy. He’ll take the money now, he says, and bring the cup in an hour. If he leaves, he may never come back.',q:'What do you say to Jackson?',
+  o:[['arrest','“You’re under arrest.”',0,'Arrested him'],['half','“Half now, and half when I have the cup.”',-1,'Offered half'],['cup','“No cup, no money. Take me to it.”',1,'No cup, no money']],
+  vs:{arrest:'You arrested him. Buggy said, “No cup, no money.”',half:'You offered half. Buggy said, “No cup, no money.”',cup:'Same as Buggy: “No cup, no money.”'},
+  E:{arrest:'You have him, and he can’t cheat you. But the cup is still out there, and his friends will hear.',half:'It sounds fair, and it keeps him talking. But the moment he opens those notes, he’ll see the paper.',cup:'You’ll have to drive off with him, and he could take you anywhere. But it might be to the cup.'},
+  did:'He said that he had to see the cup first. Jackson got into the car, and told him where to drive.',bb:'cup', me:'You see it before you pay.'},
+ {when:'1966',pre:'At some traffic lights, Jackson says that he’ll go and fetch the cup, and he gets out. If he’s running, this is your last chance.',q:'What do you do when he gets out?',
+  o:[['chase','Go after him, and arrest him.',1,'Chased him'],['wait','Stay in the car, and wait for him.',0,'Waited'],['van','Let him go, and have the van follow him.',-1,'The van followed']],
+  vs:{chase:'Same as Buggy: you chased him.',wait:'You waited. Buggy chased him.',van:'You sent the van after him. Buggy chased him.'},
+  E:{chase:'You may never find the cup now. But if you lose him, you have nothing at all.',wait:'He might come back with it. But he’s seen the van, and he looks like a man who’s leaving.',van:'He might lead you to the cup. But the van is what scared him, and he knows these streets.'},
+  did:'He went after him, and caught him. But Jackson didn’t have the cup, and he said that he was only the man in the middle.',bb:'chase', me:'You don’t let your only lead walk away.'}];
+const YRS=['Start','1966','1966','1966'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -531,20 +531,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Buggy</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1966, England was getting ready for <b>the World Cup</b>.']},
-  {cls:'deep open', lines:['Four months before the first match, somebody <b>stole it</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>the missing trophy</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['England is getting ready to host <b>the World Cup</b>.']},
+  {cls:'deep open', lines:['Four months before kick-off, somebody <b>steals the trophy</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the missing cup</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_CUP('30%'), lines:['The Missing Cup'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, March 1966', lines:['You’re <b>Len Buggy</b>, a detective with the Flying Squad, London’s toughest police team.','The whole world’s <b>laughing at England</b>.'], chips:['🕵️ Undercover','⏳ Four months to go'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:M_STAMP('30%'), kicker:'A stamp show', lines:['The cup was on show in a hall, next to some <b>very expensive stamps</b>. There were guards.','They went for a break. Someone came in by the back door, and <b>left the stamps</b>.']},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Detective word', lines:['A <b>ransom</b> is money that you pay to get something back.','The note comes with a piece from the top of the cup, so it’s <b>real</b>. It says no police, or they’ll melt it.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'London, March 1966', lines:['You’re Len Buggy.','A detective in the <b>Flying Squad</b>, London’s team for big robberies.','Somebody has stolen the <b>World Cup trophy</b>, and the whole world is laughing at England.'], chips:['🚓 Flying Squad','🏆 A stolen trophy'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:M_STAMP('30%'), kicker:'A stamp show', lines:['Gone in a break.','The cup was on show in a hall, next to some very valuable stamps. The guards took a break.','Somebody came in by the back door, took the cup, and <b>left the stamps</b>.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'Detective word', lines:['Pay to get it back.','A <b>ransom</b> is money that a criminal demands to give something back.','A note comes with a piece of the cup. A man who calls himself <b>Jackson</b> wants £15,000, or he’ll melt it.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:S_FOGSTREET('30%'), kicker:'The meeting', lines:['The head of football is ill, so you say you’re <b>his assistant</b>. You call yourself McPhee.','A man in his forties walks up to you. He looks <b>nervous</b>.']},
+  {cls:'deep', fx:'thud', art:S_FOGSTREET('30%'), kicker:'The meeting', lines:['“Mr McPhee.”','You call yourself <b>McPhee</b>, the assistant of the boss of English football.','A man in his forties walks up to you. He looks <b>nervous</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:Y_CAR('28%'), kicker:'In the car', lines:['He says left. Then right. Then left again. You’re not sure that he knows <b>where he’s going</b>.','Your friends are behind you, <b>a little too close</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_CAR('28%'), kicker:'In the car', lines:['Left, then right.','He says left. Then right. Then left again. He doesn’t seem to know <b>where he’s going</b>.','Behind you, a police van follows, <b>a little too close</b>. Jackson keeps looking back at it.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_DOG('30%'), kicker:'Two days later', lines:['A man called David Corbett takes his dog, <b>Pickles</b>, for a walk in South London.','Pickles won’t leave a bush alone. There’s a parcel under it, <b>wrapped in newspaper</b>.']},
-  {cls:'green', art:H_CUP('30%'), kicker:'The real story', lines:['It was <b>the World Cup</b>. That summer, England won it. Pickles got a medal, and a year’s worth of dog food.','“Jackson” got <b>two years in prison</b>. The police never found out for sure who took the cup from the hall.']},
+  {cls:'deep', fx:'thud', art:H_DOG('30%'), kicker:'Soon after', lines:['Pickles.','A man called David Corbett takes his dog, <b>Pickles</b>, for a walk in South London.','Pickles won’t leave a bush alone. Under it is a parcel, <b>wrapped in newspaper</b>.']},
+  {cls:'green', art:H_CUP('30%'), kicker:'The real story', lines:['England wins.','It was the World Cup. That summer, England <b>won it</b>. Pickles got a medal, and a year of dog food.','“Jackson” got two years in prison. Who took the cup from the hall is <b>still unknown</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

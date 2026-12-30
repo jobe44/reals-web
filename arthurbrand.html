@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The text',pre:'A stranger texts you. He says that he’s got the Van Gogh, and he wants to give it back. You get lots of messages like this, and most of them are lies.',q:'How do you answer the stranger?',
-  o:[['police','Give his number to the police.',-1,'Gave it to the police'],['meet','Arrange to meet him, and hear his story.',1,'Met the stranger'],['photo','Ask for a photo of the painting first.',0,'Asked for a photo']],
-  vs:{police:'You gave his number to the police. Brand met him.',meet:'Same as Brand: you met him.',photo:'You asked for a photo. Brand met him.'},
-  E:{police:'It’s their job, and it’s safe. But he wrote to you, not to them. He’d be gone in a minute.',meet:'He could be dangerous, or a liar. But you can tell a lot from a face, and he can see yours.',photo:'It’s sensible. But photos of it have been going around for years, so it wouldn’t prove much.'},
-  did:'He met the man, and listened to him. He believed that he had nothing to do with the theft.',bb:'meet', me:'You listen before you judge.'},
- {when:'The promise',pre:'He’s scared of prison, and he’s scared of the people who had it before him. He’ll only do it if nobody ever learns who he is.',q:'What can you promise him?',
-  o:[['secret','“I won’t tell a soul. Not even the police.”',-1,'Kept the police out'],['name','“I’ll tell the police, but I’ll keep your name out of it.”',1,'Kept his name out'],['reward','“There may be a reward, if you come forward.”',0,'Offered a reward']],
-  vs:{secret:'You kept the police out. Brand told them, and kept the name private.',name:'Same as Brand: you told the police, and kept the name private.',reward:'You offered a reward. Brand kept his name secret.'},
-  E:{secret:'He’d say yes at once. But then you’re hiding a stolen painting, and you could be the one in trouble.',name:'He may walk away when he hears “police”. But it’s true, and it keeps you both safe.',reward:'It’s a good reason to be brave. But he’s asking to be safe, not to be rich.'},
-  did:'He worked with the Dutch police, and they knew about the plan. The man’s name was never made public.',bb:'name', me:'You only promise what you can keep.'},
- {when:'The place',pre:'He’s ready to do it, but he’s very nervous. One wrong move, and the painting could go back underground, or into a fire.',q:'Where should he bring it?',
-  o:[['museum','To the museum. That’s where it belongs.',-1,'To the museum'],['hide','To a hiding place. You’ll pick it up later.',0,'To a hiding place'],['home','To your own home.',1,'To his own home']],
-  vs:{museum:'You chose the museum. Brand chose his own home.',hide:'You chose a hiding place. Brand chose his own home.',home:'Same as Brand: you chose your own home.'},
-  E:{museum:'Nothing could happen to it there. But it’s full of cameras, and he’s afraid of being seen.',hide:'Nobody would have to meet. But for an hour, a Van Gogh would be lying somewhere on its own.',home:'Now he knows where you live, and so may others. But it’s quick, it’s quiet, and it shows you trust him.'},
+ {when:'2023',pre:'A stranger texts you. He says that he has the Van Gogh, and wants to give it back. Most messages like this are lies. Scare him, and it disappears again.',q:'How do you answer the stranger?',
+  o:[['police','Give his number to the police.',-1,'Told the police'],['photo','Ask him for a photo of the painting.',0,'Asked for a photo'],['meet','Meet him, and hear his story.',1,'Met him']],
+  vs:{police:'You gave his number to the police. Brand met him.',photo:'You asked for a photo. Brand met him.',meet:'Same as Brand: you met him.'},
+  E:{police:'It’s their job, and it’s safe. But he wrote to you, not to them. He’d be gone in a minute.',photo:'It’s sensible. But photos of it have gone around for years, so it wouldn’t prove much.',meet:'He could be dangerous, or a liar. But you can tell a lot from a face, and he can see yours.'},
+  did:'He met the man, and listened to him. He believed that he had nothing to do with the theft.',bb:'meet', me:'You meet people face to face.'},
+ {when:'2023',pre:'He’ll only hand it over if nobody ever learns who he is. Promise too much, and you could end up breaking the law yourself.',q:'What do you promise him?',
+  o:[['name','“I’ll tell the police, but keep your name out of it.”',1,'Police, but no name'],['secret','“I won’t tell anybody, not even the police.”',-1,'Total secret'],['reward','“There may be a reward if you come forward.”',0,'A reward']],
+  vs:{name:'Same as Brand: the police, but no name.',secret:'You promised total secrecy. Brand told the police, but kept his name out.',reward:'You offered a reward. Brand told the police, but kept his name out.'},
+  E:{name:'He may walk away when he hears “police”. But it’s true, and it keeps you both safe.',secret:'He’d say yes at once. But then you’re hiding a stolen painting, and you could be in trouble.',reward:'It’s a good reason to be brave. But he’s asking to be safe, not to be rich.'},
+  did:'He worked with the Dutch police, and they knew about the plan. The man’s name was never made public.',bb:'name', me:'You make a promise you can keep.'},
+ {when:'2023',pre:'He’s very nervous. One wrong move, and the painting could vanish again, or end up in a fire.',q:'Where should he bring it?',
+  o:[['museum','To the museum where it belongs.',-1,'The museum'],['home','To your own home.',1,'Your home'],['hide','To a hiding place, for you to collect.',0,'A hiding place']],
+  vs:{museum:'You chose the museum. Brand chose his own home.',home:'Same as Brand: your own home.',hide:'You chose a hiding place. Brand chose his own home.'},
+  E:{museum:'Nothing could happen to it there. But it’s full of cameras, and he’s afraid of being seen.',home:'Now he knows where you live, and so may others. But it’s quick and quiet, and it shows that you trust him.',hide:'Nobody would have to meet. But for an hour, a Van Gogh would be lying somewhere on its own.'},
   did:'The man came to Brand’s home in Amsterdam, handed it over, and left.',bb:'home', me:'You make it easy to do the right thing.'}];
-const YRS=['Start','The text','The promise','The place'];
+const YRS=['Start','2023','2023','2023'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -536,20 +536,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Brand</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2020, while the world was locked down, someone stole <b>a Van Gogh</b>.']},
-  {cls:'deep open', lines:['They caught the thief. But the painting <b>had gone</b>.']},
+  {cls:'deep open', lines:['While the world is locked down, somebody <b>steals a Van Gogh</b>.']},
+  {cls:'deep open', lines:['Police catch the thief. But the painting <b>has vanished</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the missing garden</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_BLUEBAG('30%'), lines:['The Blue Bag'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_FEDORA('28%'), kicker:'Amsterdam, 2023', lines:['You’re <b>Arthur Brand</b>. You find stolen art. Police and criminals both talk to you.','There’s one painting that you’ve been after <b>for three years</b>.'], chips:['🖼️ Art detective','📱 Always on the phone'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_FRAME('30%'), kicker:'March 2020', lines:['A man broke the glass door of a small museum at night, and ran off with <b>one painting</b>: a garden in spring, by Van Gogh.','It was <b>Van Gogh’s birthday</b>.']},
-  {cls:'deep', fx:'thud', art:Y_BARS('30%'), kicker:'Detective word', lines:['Criminals use famous art as a <b>bargaining chip</b>. They can’t sell it, but they hope to swap it for a shorter time in prison.','This one’s been passed around. Now, nobody <b>wants to be caught with it</b>.']},
+  {cls:'cream', fx:'hum', art:H_FEDORA('28%'), kicker:'Amsterdam, 2023', lines:['You’re Arthur Brand.','You find <b>stolen art</b>. Police and criminals both talk to you.','One painting has been missing for <b>three years</b>.'], chips:['🖼️ Art detective','📱 Always on the phone'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_FRAME('30%'), kicker:'March 2020', lines:['Van Gogh’s birthday.','A man smashes a museum’s glass door at night, and runs off with one painting: <b>a garden in spring</b>, by Van Gogh.','The thief is caught later. But the painting has been <b>passed from hand to hand</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_BARS('28%'), kicker:'Detective word', lines:['A swap.','Criminals use famous art as a <b>bargaining chip</b>: they can’t sell it, but they hope to swap it for less time in prison.','Now, nobody wants to be <b>caught with it</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:Y_BOSS('28%'), kicker:'The stranger', lines:['He says that he <b>didn’t steal it</b>. He’s ended up with it, and he’s worried.','He just wants it <b>out of his life</b>.']},
+  {cls:'cream', fx:'buzz', art:Y_BOSS('28%'), kicker:'The stranger', lines:['Not the thief.','He says that he didn’t steal it. It ended up with him, and he’s <b>scared</b>.','He’s scared of prison, and of the people who had it before him. He wants it <b>out of his life</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:H_MOBILE('30%'), kicker:'Another text', lines:['He’s thought about it. His answer’s <b>yes</b>.','Only a few people know: you, the police, and the director of <b>the museum that owns it</b>.']},
+  {cls:'deep', fx:'thud', art:H_MOBILE('30%'), kicker:'Another text', lines:['Yes.','He has thought about it. <b>His answer is yes</b>.','Only a few people know: you, the police, and the director of the museum that owns it.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_BAGART('30%'), kicker:'11 September 2023', lines:['It’s in a blue bag from a furniture shop, <b>wrapped in bubble wrap</b>.','The museum director’s waiting in a bar round the corner. He looks at it, and he knows: <b>it’s the real one</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The painting had a few scratches. Experts repaired it, and it’s <b>back in its museum</b>.','A month later, someone left <b>six more stolen paintings</b> at Brand’s door.']},
+  {cls:'deep', fx:'thud', art:H_BAGART('30%'), kicker:'11 September 2023', lines:['A blue bag.','It comes in a <b>blue bag</b> from a furniture shop, wrapped in bubble wrap.','The museum director waits in a bar round the corner. He looks, and he knows: <b>it’s the real one</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Six more.','The painting had a few scratches. Experts repaired it, and it’s <b>back in its museum</b>.','A month later, somebody left <b>six more stolen paintings</b> at Brand’s door.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The room',pre:'Tommaso Buscetta’s sitting in front of you. The mafia has killed two of his sons. He’s proud, and he hates the police. He hasn’t said anything important yet.',q:'How do you speak to him?',
-  o:[['hard','Firmly. Show him how much you know.',-1,'Was tough on him'],['deal','Offer him a deal: a new life if he talks.',0,'Offered him a deal'],['respect','Politely, and don’t promise him anything.',1,'Was polite and honest']],
-  vs:{hard:'You were tough on him. Falcone was polite and honest.',deal:'You offered him a deal. Falcone was polite and honest.',respect:'Same as Falcone: you were polite and honest.'},
-  E:{hard:'It works on some people. But he’s been through worse than this, and he’s stayed quiet.',deal:'He’d have a reason to talk. But in court, they’ll say that you bought his story.',respect:'He may take it as weakness, and tell you nothing. But if he does talk, it’s because he trusts you.'},
-  did:'Falcone treated him with respect. He grew up in the same city, and he understood what Buscetta didn’t say.',bb:'respect', me:'You give respect, and no false hopes.'},
- {when:'The names',pre:'He talks for 45 days. He explains how the mafia works, who gives the orders, and who killed who. You’ve got hundreds of names. If anyone finds out, they’ll run.',q:'What do you do with the names?',
-  o:[['check','Check it all first, piece by piece.',1,'Checked it all'],['arrest','Arrest them all tonight, before it gets out.',0,'Arrested them at once'],['few','Only use the parts that you already knew.',-1,'Used a small part']],
-  vs:{check:'Same as Falcone: you checked it all.',arrest:'You arrested them at once. Falcone checked it all.',few:'You used a small part. Falcone checked it all.'},
-  E:{check:'It takes weeks, and one loose word could ruin it. But a judge can’t say that it’s only a story.',arrest:'Nobody would get away. But if he’s lied about one of them, all the others could go free.',few:'Nobody could say that you were fooled. But you’d be throwing away the biggest secret in Italy.'},
-  did:'His team made more than 3,000 checks. Then, in one night, the police went out with hundreds of arrest warrants.',bb:'check', me:'You prove it before you use it.'},
- {when:'The trial',pre:'You’ve got 475 people to put on trial. No court in Sicily is big enough, and it could take years. The mafia has killed judges before.',q:'How do you take them to court?',
-  o:[['small','Lots of small trials, in different cities.',0,'Lots of small trials'],['one','All together, in one huge trial.',1,'One huge trial'],['top','Only the top bosses. Leave the rest.',-1,'Only the top bosses']],
-  vs:{small:'You had lots of small trials. Falcone’s team wanted one huge one.',one:'Same as Falcone’s team: you wanted one huge trial.',top:'You only took the bosses. Falcone’s team wanted one huge trial.'},
-  E:{small:'They’d be easier to run, and safer. But it’s been tried: witnesses got scared, and bosses walked free.',one:'If it falls apart, they all go home. But for the first time, everyone will see that it’s one organisation.',top:'It’s quick, and it’s clear. But the bosses never do the killing, and you’d need the others to prove it.'},
-  did:'They built a new courtroom, like a bunker, next to the prison in Palermo. The trial took nearly two years.',bb:'one', me:'You show the whole picture.'}];
-const YRS=['Start','The room','The names','The trial'];
+ {when:'July 1984',pre:'Tommaso Buscetta, a mafia man, sits in front of you. The mafia has killed two of his sons. He’s proud, and he hates the police. One wrong word, and he goes silent.',q:'How do you speak to him?',
+  o:[['hard','Firmly. Show him how much you know.',-1,'Firmly'],['deal','Offer him a new life if he talks.',0,'Offered a deal'],['respect','Politely, and promise him nothing.',1,'With respect']],
+  vs:{hard:'You were firm. Falcone treated him with respect.',deal:'You offered a deal. Falcone treated him with respect.',respect:'Same as Falcone: you treated him with respect.'},
+  E:{hard:'It works on some people. But he’s been through worse than this, and stayed quiet.',deal:'He’d have a reason to talk. But in court, they’ll say that you bought his story.',respect:'He may take it as weakness, and tell you nothing. But if he does talk, it’s because he trusts you.'},
+  did:'Falcone treated him with respect. He grew up in the same city, and he understood what Buscetta didn’t say.',bb:'respect', me:'You earn trust before you ask for it.'},
+ {when:'September 1984',pre:'You have hundreds of names. If word gets out, they’ll run. If even one detail is wrong, lawyers will say his whole story is false.',q:'What do you do with the names?',
+  o:[['arrest','Arrest them all tonight, before word gets out.',0,'Arrested at once'],['check','Check every detail first, piece by piece.',1,'Checked everything'],['few','Use only the parts you already knew.',-1,'Used only the known parts']],
+  vs:{arrest:'You arrested them at once. Falcone checked everything first.',check:'Same as Falcone: you checked everything first.',few:'You used only what you knew. Falcone checked everything first.'},
+  E:{arrest:'Nobody would get away. But if he’s wrong about one of them, all the others could go free.',check:'It takes weeks, and one loose word could ruin it. But a judge can’t call it only a story.',few:'Nobody could say that you were fooled. But you’d be throwing away the mafia’s biggest secrets.'},
+  did:'His team made more than 3,000 checks. Then, in one night, the police went out with hundreds of arrest warrants.',bb:'check', me:'You check before you act.'},
+ {when:'1985',pre:'There are 475 people to put on trial. No court in Sicily is big enough. The mafia has killed judges before, and witnesses scare easily.',q:'How do you take them to court?',
+  o:[['one','All together, in one huge trial.',1,'One huge trial'],['small','In lots of small trials, in different cities.',0,'Small trials'],['top','Only the top bosses, and drop the rest.',-1,'Only the bosses']],
+  vs:{one:'Same as Falcone: one huge trial.',small:'You chose small trials. Falcone chose one huge trial.',top:'You chose only the bosses. Falcone chose one huge trial.'},
+  E:{one:'If it falls apart, they all go home. But for the first time, everybody sees that it’s one organisation.',small:'They’d be easier and safer to run. But it’s been tried: witnesses got scared, and bosses walked free.',top:'It’s quick and clear. But the bosses never do the killing, and you need the others to prove it.'},
+  did:'They built a new courtroom, like a bunker, next to the prison in Palermo. The trial took nearly two years.',bb:'one', me:'You show the whole picture at once.'}];
+const YRS=['Start','Jul 1984','Sep 1984','1985'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -531,20 +531,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Falcone</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['For years, some people in Sicily said that the mafia <b>didn’t exist</b>.']},
-  {cls:'deep open', lines:['Then one of its own men <b>asked to see a judge</b>.']},
+  {cls:'deep open', lines:['For years, some people said that <b>the mafia didn’t exist</b>.']},
+  {cls:'deep open', lines:['Then one of its own men asks <b>to see a judge</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Giovanni Falcone</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_TWOCHAIRS('30%'), lines:['The Man Who Talked'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_SCALES('28%'), kicker:'Rome, summer 1984', lines:['You’re <b>Giovanni Falcone</b>, a judge from Palermo, in Sicily. You investigate the mafia.','The judge who started your team was <b>killed by a bomb</b> last year.'], chips:['⚖️ Judge','🛡️ Guards everywhere'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:Y_BOSS('30%'), kicker:'Detective word', lines:['<b>Omertà</b> is the mafia’s rule of silence. You never talk to the police, whatever happens.','People who break it die, and so do <b>their families</b>.']},
+  {cls:'cream', fx:'hum', art:E_SCALES('28%'), kicker:'Rome, 1984', lines:['You’re Giovanni Falcone.','A judge from Palermo, in Sicily. You investigate the <b>mafia</b>, a secret crime group.','The judge who started your team was <b>killed by a bomb</b> last year.'], chips:['⚖️ Judge','🛡️ Guards everywhere'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:Y_BOSS('28%'), kicker:'Detective word', lines:['Silence.','<b>Omertà</b> is the mafia’s rule of silence: never talk to the police.','People who break it die, and so do <b>their families</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:Y_QUILL('30%'), kicker:'He begins to talk', lines:['He warns you first. This will make you famous, he says, but they’ll <b>try to destroy you</b>.','Then he starts. You write it all down <b>by hand</b>.']},
+  {cls:'deep', fx:'hum', art:Y_QUILL('30%'), kicker:'He begins to talk', lines:['A warning.','He warns you first: this will make you famous, but they’ll try to <b>destroy you</b>.','Then he starts. For 45 days, he explains who gives the orders, and who killed whom. You write it all <b>by hand</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Your friend', lines:['You and your friend, the judge <b>Paolo Borsellino</b>, put it all on paper. It’s thousands of pages long.','It’s so dangerous that they send you both to <b>a prison island</b> to finish it.']},
+  {cls:'cream', fx:'buzz', art:E_BOOK('28%'), kicker:'Your friend', lines:['Thousands of pages.','You and your friend, the judge <b>Paolo Borsellino</b>, put it all on paper.','It’s so dangerous that you’re sent to a <b>prison island</b> to finish it.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'16 December 1987', lines:['It takes more than an hour to read out the verdicts. <b>338 people</b> are guilty.','Nineteen bosses get <b>life in prison</b>.']},
-  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'January 1992', lines:['Italy’s highest court looks at it all again, and says that the verdicts <b>are right</b>.','Nobody can say that the mafia <b>doesn’t exist</b> any more.']},
-  {cls:'green', art:H_CANDLE('30%'), kicker:'The real story', lines:['In 1992, the mafia killed Falcone, his wife Francesca, and three of their guards. Two months later, they killed <b>Paolo Borsellino</b> too.','Italians came out into the streets. The bosses who did it <b>went to prison</b>.']},
+  {cls:'deep', fx:'thud', art:F_GAVEL('30%'), kicker:'16 December 1987', lines:['338 guilty.','Reading out the verdicts takes more than an hour. <b>338 people</b> are guilty.','Nineteen bosses get <b>life in prison</b>.']},
+  {cls:'deep', fx:'thud', art:E_SCALES('30%'), kicker:'January 1992', lines:['It exists.','Italy’s highest court looks at it all again, and says that the verdicts are <b>right</b>.','Nobody can say any more that <b>the mafia doesn’t exist</b>.']},
+  {cls:'green', art:H_CANDLE('30%'), kicker:'The real story', lines:['Not forgotten.','In 1992, the mafia killed Falcone, his wife Francesca, and three of their guards. Two months later, it killed <b>Paolo Borsellino</b> too.','Italians filled the streets. The bosses who did it <b>went to prison</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

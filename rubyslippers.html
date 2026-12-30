@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The offer',pre:'A man’s been in touch with the insurance company that owns the shoes now. He says that he can help to get them back, but he wants money. He won’t say who’s got them.',q:'What do you tell the company to do?',
-  o:[['pay','Pay him. The shoes matter more than the money.',-1,'Paid him'],['bring','Give us his name. We’ll question him today.',0,'Questioned him'],['talk','Keep talking to him, and we’ll listen in.',1,'Played along']],
-  vs:{pay:'You paid him. Dudley played along.',bring:'You questioned him. Dudley played along.',talk:'Same as Dudley: you played along.'},
-  E:{pay:'You might have them by Friday. But you might get a box of copies, and the thieves would get away with it.',bring:'He might be scared enough to talk. But if he isn’t, whoever’s got the shoes could burn them.',talk:'It could take months, and he may get nervous. But he’s the only road to the shoes.'},
-  did:'The FBI played along for nearly a year, until he was ready to bring the shoes to a meeting.',bb:'talk', me:'You take the time that it takes.'},
- {when:'The bag',pre:'It’s a meeting in Minneapolis, and he thinks that he’s going to be paid. There’s a bag on the table. The shoes look right. But he’s only the man in the middle. The thieves aren’t here.',q:'What do you do about the bag?',
-  o:[['take','Take the shoes now, and look for the thieves later.',1,'Took the shoes'],['follow','Let him leave with them, and follow him.',0,'Followed him'],['second','Set up one more meeting, with his boss.',-1,'Asked for his boss']],
-  vs:{take:'Same as Dudley’s team: you took the shoes.',follow:'You followed him. Dudley’s team took the shoes.',second:'You asked for his boss. Dudley’s team took the shoes.'},
-  E:{take:'Now the thieves know, and you may never prove who they are. But the shoes are safe.',follow:'He could lead you to all of them. But if you lose him in the traffic, you’ve lost the shoes again.',second:'It’s the thieves that you really want. But it took a year to get this meeting, and he may not come twice.'},
-  did:'They took the shoes that day. Nobody was arrested, and the hunt for the thieves went on.',bb:'take', me:'You take what’s in front of you.'},
- {when:'The test',pre:'The shoes look perfect. But people have been making copies for 80 years, and some are very good. You have to be sure before you tell the world.',q:'Who should check the shoes?',
-  o:[['lab','The FBI’s lab. Test the glue and the glass.',0,'The FBI’s lab'],['museum','The museum that’s got another pair.',1,'A museum with a pair'],['owner','The collector who lent them. He’ll know his own shoes.',-1,'The old owner']],
-  vs:{lab:'You asked the FBI’s lab. Dudley asked the museum.',museum:'Same as Dudley: you asked the museum.',owner:'You asked the old owner. Dudley asked the museum.'},
-  E:{lab:'Science doesn’t have an opinion. But old glue only tells you that they’re old, not that they’re hers.',museum:'They’ll want to keep it secret, and so do you. But they can put the two pairs side by side.',owner:'He’s looked at them more than anyone. But he hasn’t seen them for years, and he’d love them to be real.'},
-  did:'He took them to the Smithsonian, in Washington. They’d spent months studying their own pair, bead by bead.',bb:'museum', me:'You compare it with the real thing.'}];
-const YRS=['Start','The offer','The bag','The test'];
+ {when:'2017',pre:'A man tells the shoes’ insurance company that he can get them back, for money. He won’t say who has them. Scare him, and the shoes could be destroyed.',q:'What do you tell the company to do?',
+  o:[['talk','Keep talking to him, while you listen in.',1,'Kept talking'],['pay','Pay him, and get the shoes back fast.',-1,'Paid him'],['bring','Give you his name, so you can question him.',0,'Questioned him']],
+  vs:{talk:'Same as Dudley: you kept him talking.',pay:'You paid him. Dudley kept him talking.',bring:'You questioned him. Dudley kept him talking.'},
+  E:{talk:'It could take months, and he may get nervous. But he’s the only road to the shoes.',pay:'You might have them within days. But you might get copies, and the thieves would get away with it.',bring:'He might be scared enough to talk. But if he isn’t, whoever has the shoes could burn them.'},
+  did:'The FBI played along for nearly a year, until he was ready to bring the shoes to a meeting.',bb:'talk', me:'You wait for your chance.'},
+ {when:'2018',pre:'It took a year to get this meeting. Take the shoes now, and the thieves will hear. Wait, and you could lose the shoes again.',q:'What do you do about the bag?',
+  o:[['follow','Let him leave with it, and follow him.',0,'Followed him'],['second','Set up one more meeting, with his boss.',-1,'One more meeting'],['take','Take the shoes now, and hunt the thieves later.',1,'Took the shoes']],
+  vs:{follow:'You followed him. Dudley took the shoes.',second:'You set up one more meeting. Dudley took the shoes.',take:'Same as Dudley: you took the shoes.'},
+  E:{follow:'He could lead you to all of them. But if you lose him in the traffic, you’ve lost the shoes again.',second:'It’s the thieves that you really want. But it took a year to get this meeting, and he may not come twice.',take:'Now the thieves know, and you may never prove who they are. But the shoes are safe.'},
+  did:'They took the shoes that day. Nobody was arrested, and the hunt for the thieves went on.',bb:'take', me:'When your chance comes, you take it.'},
+ {when:'2018',pre:'You have to be sure before you tell the world. Announce a copy, and the real pair could still be out there.',q:'Who should check the shoes?',
+  o:[['lab','The FBI’s lab, to test the glue and glass.',0,'The FBI lab'],['museum','A museum that owns another pair.',1,'The other museum'],['owner','The collector who lent them to the museum.',-1,'The collector']],
+  vs:{lab:'You chose the FBI lab. Dudley chose the museum with another pair.',museum:'Same as Dudley: the museum with another pair.',owner:'You chose the collector. Dudley chose the museum with another pair.'},
+  E:{lab:'Science doesn’t take sides. But old glue only tells you that they’re old, not that they’re Dorothy’s.',museum:'They’ll want it kept quiet, and so do you. But they can put the two pairs side by side.',owner:'He knows them well. But he hasn’t seen them for years, and he’d love them to be real.'},
+  did:'He took them to the Smithsonian museum in Washington. It had spent months studying its own pair, bead by bead.',bb:'museum', me:'You ask the people who know best.'}];
+const YRS=['Start','2017','2018','2018'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -536,20 +536,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Dudley</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1939, a girl in red shoes <b>clicked her heels</b>, and went home.']},
-  {cls:'deep open', lines:['In 2005, somebody <b>stole the shoes</b>.']},
-  {cls:'deep open', lines:['This is the story of <b>Dorothy’s ruby slippers</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A girl in red shoes clicks her heels, and <b>goes home</b>.']},
+  {cls:'deep open', lines:['Years later, somebody <b>steals the shoes</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the ruby slippers</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:H_SLIPPERS('30%'), lines:['The Ruby Slippers'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Minnesota, 2017', lines:['You’re <b>Christopher Dudley</b>, an FBI agent in Minneapolis.','A detective from a small town has just rung you. He’s got <b>a very old case</b>, and something new.'], chips:['🕵️ FBI agent','👠 12 years cold'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:F_CLAPPER('30%'), kicker:'The night of the theft', lines:['There are only a few pairs left from <b>The Wizard of Oz</b>. This one was on show in the town where Judy Garland was born.','Someone broke a door and a glass case. He was gone in seconds, and he left <b>one red sequin</b> behind.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Minnesota, 2017', lines:['You’re Christopher Dudley.','An <b>FBI agent</b>, part of America’s national police.','A small-town detective calls you about a case that’s been cold for <b>12 years</b>.'], chips:['🕵️ FBI agent','👠 12 years missing'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:F_CLAPPER('30%'), kicker:'The night of the theft', lines:['One red sequin.','Dorothy wore these red shoes in the 1939 film <b>The Wizard of Oz</b>. Only a few pairs are left.','In 2005, a thief smashed a glass case in a small museum, and was gone in seconds. He left <b>one red sequin</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:H_FEDORA('30%'), kicker:'Detective word', lines:['A <b>sting</b> is when the police pretend to go along with a crime, to catch the people behind it.','The hard part isn’t the acting. It’s <b>the waiting</b>.']},
+  {cls:'cream', fx:'buzz', art:H_FEDORA('28%'), kicker:'Detective word', lines:['Playing along.','A <b>sting</b> is when police pretend to go along with a crime, to catch the people behind it.','The hard part isn’t the acting. It’s <b>the waiting</b>.']},
+  {cls:'deep', fx:'thud', art:Y_BOSS('30%'), kicker:'Nearly a year later', lines:['A bag on the table.','In Minneapolis, the man finally brings a bag to a meeting. Inside, the shoes <b>look right</b>.','But he’s only the man in the middle. The <b>thieves aren’t here</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:H_SLIPPERS('28%'), kicker:'In a safe place', lines:['They’re smaller than you’d think. They’re covered in <b>thousands of sequins</b>, and the red’s gone a bit brown.','If they’re real, they’re worth <b>millions</b>.']},
+  {cls:'cream', fx:'buzz', art:H_RUBY('28%'), kicker:'In a safe place', lines:['Smaller than you’d think.','They’re covered in thousands of sequins, and the red has gone a little brown.','If they’re real, they’re worth <b>millions</b>. But people have made very good copies for 80 years.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:H_SLIPPERS('30%'), kicker:'Two pairs', lines:['The museum’s own shoes don’t match: one’s a bit wider than the other. <b>Neither do yours</b>.','Swap one shoe, and you’ve got <b>two perfect pairs</b>. They must have been mixed up long ago.']},
-  {cls:'deep', fx:'thud', art:H_RUBY('30%'), kicker:'The thief', lines:['It took five more years to find him. He was an old man by then, and he’d thought that the shoes were covered in <b>real rubies</b>.','They’re only <b>glass and sequins</b>.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['He pleaded guilty. He was very ill, so the judge <b>didn’t send him to prison</b>.','In 2024, the shoes were sold for <b>$28 million</b>. No other film prop had ever cost so much.']},
+  {cls:'deep', fx:'thud', art:H_SLIPPERS('30%'), kicker:'Two pairs', lines:['Mixed up.','They’re real. And neither pair matches: in each, one shoe is a little different.','Long ago, the two pairs were <b>mixed up</b>.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['$28 million.','The thief was found in 2023, an old man who thought the shoes had <b>real rubies</b>. They’re glass. He was very ill, so he didn’t go to prison.','In 2024, the shoes sold for <b>$28 million</b>, more than any film prop before.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
