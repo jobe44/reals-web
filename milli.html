@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The catch',pre:'The song is already finished, with other people singing. He wants you two to move your lips to it. If not, he wants his money back.',q:'How do you handle the catch?',
-  o:[['yes','Do it for this one song. Your voice comes next.',-1,'Did it'],['no','Say no, and pay him back bit by bit.',1,'Said no'],['ask','Ask to sing one verse yourself.',0,'Asked to sing']],
-  vs:{yes:'Same as Fab: you went along with it.',no:'You beat Fab: you said no.',ask:'You asked to sing. Fab went along with it.'},
-  E:{yes:'The door opens. But now you have a secret to keep.',no:'You’re still broke. But you owe money, not a lie.',ask:'Worth a try. But if he says no, you’re back where you started.'},
+ {when:'1988',pre:'The song is finished, sung by other people. He wants you two to move your lips to it on stage. Say no, and he wants his money back.',q:'How do you handle the catch?',
+  o:[['ask','Ask to sing one verse yourself.',0,'Asked to sing'],['no','Say no, and pay him back slowly.',1,'Said no'],['yes','Do it for this song, and sing the next.',-1,'Did it']],
+  vs:{ask:'You asked to sing. Fab went along with it.',no:'You beat Fab: you said no.',yes:'Same as Fab: you went along with it.'},
+  E:{ask:'It’s worth a try. But if he says no, you’re back where you started.',no:'You’re still broke, and the dream may be over. But you owe money, not a lie.',yes:'The door opens. But now you have a secret to keep.'},
   did:'He and Rob did it. Fab says the debt left them trapped. Someone who worked with the producer says they were happy to.',bb:'yes', me:'You say no to the first small lie.'},
- {when:'The secret',pre:'Tonight you could win one of music’s biggest prizes. Millions of fans think it’s your voice.',q:'What happens to the secret?',
-  o:[['tell','You tell the truth, before someone else does.',1,'Told the truth'],['keep','You keep it, and hope to sing for real soon.',-1,'Kept it'],['quiet','You keep it, but stop doing interviews.',0,'Went quiet']],
-  vs:{tell:'You beat Fab: you told the truth.',keep:'Same as Fab: you kept the secret.',quiet:'You went quiet. Fab kept smiling for the cameras.'},
-  E:{tell:'It hurts. But it’s your story, told by you.',keep:'The prize gets bigger. So does the fall.',quiet:'Fewer questions. But the secret is still there.'},
+ {when:'February 1990',pre:'Tonight, you could win a Grammy, one of music’s biggest prizes. Millions of fans think it’s your voice. If they find out, it all falls apart.',q:'What happens to the secret?',
+  o:[['keep','You keep it, and hope to sing for real soon.',-1,'Kept it'],['quiet','You keep it, but stop giving interviews.',0,'Went quiet'],['tell','You tell the truth, before anyone else does.',1,'Told the truth']],
+  vs:{keep:'Same as Fab: you kept the secret.',quiet:'You went quiet. Fab kept the secret.',tell:'You beat Fab: you told the truth.'},
+  E:{keep:'The prize gets bigger. So does the fall.',quiet:'Fewer questions. But the secret is still there.',tell:'You could lose it all tonight. But it’s your story, told by you.'},
   did:'They won the Grammy for Best New Artist, and kept the secret.',bb:'keep', me:'You tell it before others do.'},
- {when:'The crowd',pre:'It’s on the news everywhere. Fans feel tricked, and everyone wants to hear from you.',q:'How do you face the reporters?',
-  o:[['hide','You don’t. Stay away until it’s over.',0,'Stayed away'],['blame','Tell them it was all the producer’s idea.',-1,'Blamed the producer'],['face','Meet them all, and give the Grammy back.',1,'Faced them']],
-  vs:{hide:'You stayed away. Fab faced the reporters.',blame:'You blamed the producer. Fab gave the Grammy back.',face:'Same as Fab: you faced them, and gave it back.'},
-  E:{hide:'It’s easier today. But others will tell your story for you.',blame:'Some of it may be fair. But it sounds like an excuse.',face:'It’s the hardest room you’ll ever walk into. And the way out.'},
+ {when:'November 1990',pre:'It’s on the news everywhere. Fans feel tricked. Everyone wants to hear from you, and what you say now will follow you for years.',q:'How do you face the reporters?',
+  o:[['face','Meet them all, and give the Grammy back.',1,'Faced them'],['hide','Stay away until it’s all over.',0,'Stayed away'],['blame','Tell them it was all Farian’s idea.',-1,'Blamed Farian']],
+  vs:{face:'Same as Fab: you faced them, and gave it back.',hide:'You stayed away. Fab faced the reporters.',blame:'You blamed Farian. Fab faced the reporters.'},
+  E:{face:'It’s the hardest room you’ll ever walk into. But it’s the way out.',hide:'It’s easier today. But others will tell your story for you.',blame:'Some of it may be fair. But it sounds like an excuse.'},
   did:'He and Rob met more than 100 reporters, handed back the Grammy, and sang live for them.',bb:'face', me:'You face it, and give it back.'}];
-const YRS=['Start','The catch','The secret','The crowd'];
+const YRS=['Start','1988','Feb 1990','Nov 1990'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Fab</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['They had the look, the moves and a <b>Grammy</b>.']},
-  {cls:'deep open', lines:['Only one thing wasn’t theirs: <b>the voice</b>.']},
+  {cls:'deep open', lines:['Two dancers become <b>world-famous singers</b>.']},
+  {cls:'deep open', lines:['Only one thing isn’t theirs: <b>the voice</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Milli Vanilli</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_CORD('30%'), lines:['Not My Voice'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_DANCE('28%'), kicker:'Munich, Germany, 1988', lines:['You’re Fab Morvan. You and your best friend, <b>Rob Pilatus</b>, dance in clubs, and dream of singing on stage.','You’ve got the style. You haven’t got any money.'], chips:['🕺 Two dancers','💸 Broke'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:D_CONTRACT('30%'), kicker:'The offer', lines:['A famous music producer, <b>Frank Farian</b>, wants to sign you. He pays about $5,000 of your bills.','The contract is in German. By your own account, you sign it <b>without reading it</b>.','Then he tells you the catch.']},
+  {cls:'cream', fx:'hum', art:C_DANCE('28%'), kicker:'Munich, Germany, 1988', lines:['You’re Fab Morvan.','You and your best friend, <b>Rob Pilatus</b>, dance in clubs and dream of singing on stage.','You have the style. You have <b>no money</b>.'], chips:['🕺 Two dancers','💸 Broke'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:D_CONTRACT('28%'), kicker:'The offer', lines:['A contract.','A famous music producer, <b>Frank Farian</b>, signs you both, and pays about $5,000 of your bills.','The contract is in German. By your own account, you sign <b>without reading it</b>. Then he tells you the catch.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“Just this once.”</b>','Nobody starts by asking for a big lie. They ask for a small one, just once.','And the second time is always easier.']},
-  {cls:'cream', fx:'buzz', art:F_LIVE('28%'), kicker:'1989', lines:['The song is a <b>worldwide hit</b>. Then another. Then another. You’re on every TV channel.','One night, on stage, the tape gets stuck. The same line plays again and again. You run off the stage.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['“Just this once.”','Nobody starts with a big lie. They ask for <b>a small one</b>, just once.','The second time is <b>always easier</b>.']},
+  {cls:'deep', fx:'hum', art:F_LIVE('30%'), kicker:'1989', lines:['The tape sticks.','The song is a worldwide hit. Then another, and another. You’re on <b>every TV channel</b>.','One night on stage, the tape sticks. The same line plays <b>again and again</b>. You run off.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'November 1990', lines:['You and Rob want to sing on the next album. You <b>push hard</b>. The producer says no.','Then he goes to the press himself, and tells the world: those two <b>never sang a note</b> on the records.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'November 1990', lines:['Farian talks.','You and Rob push to sing on the next album. <b>Farian says no</b>.','Then he tells reporters himself: you two <b>never sang a note</b> on the records.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The price', lines:['Fans want their money back. At least <b>26 lawsuits</b> are filed.','And the people who really sang? They finally make a record under their own names.']},
-  {cls:'green', art:F_MIC('30%'), kicker:'The real story', lines:['The years after are <b>hard on you both</b>. In 1998, Rob dies, far too young.','You keep singing, with your own voice. And 35 years later, you’re up for a Grammy again.','You don’t win. But this time, the voice is <b>your own</b>.']},
+  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The price', lines:['26 lawsuits.','Fans ask for their money back. At least <b>26 lawsuits</b> are filed.','The people who really sang finally make a record under <b>their own names</b>.']},
+  {cls:'green', art:F_MIC('30%'), kicker:'The real story', lines:['Your own voice.','The years after are hard. In 1998, <b>Rob dies</b>, far too young.','You keep singing, with your own voice. Years later, you’re up for <b>a Grammy again</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

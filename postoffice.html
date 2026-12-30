@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The gap',pre:'£6,000 is a lot for a small shop. You count again. The screen still says it’s gone.',q:'What do you suspect first?',
-  o:[['me','Yourself. You’re still new to this system.',-1,'Yourself'],['staff','Your staff. One of them could be taking it.',0,'Your staff'],['comp','The computer, even if the experts trust it.',1,'The computer']],
-  vs:{me:'You suspected yourself. Bates suspected the computer.',staff:'You suspected your staff. Bates suspected the computer.',comp:'Same as Bates: you suspected the computer.'},
-  E:{me:'It’s fair. But you’ve counted twice, and you’d pay for something you may not have done.',staff:'It’s worth a quiet look. But the trouble began with the new system.',comp:'Who are you to argue with it? But it’s the one thing that’s changed.'},
+ {when:'2000',pre:'You count again. The screen still says it’s gone. £6,000 is a lot for a small shop. Blame the wrong thing, and you pay for it.',q:'What do you suspect first?',
+  o:[['staff','Your staff, and quietly watch them.',0,'Your staff'],['comp','The new computer, and question it.',1,'The computer'],['me','Yourself, and count everything again slowly.',-1,'Yourself']],
+  vs:{staff:'You suspected your staff. Bates suspected the computer.',comp:'Same as Bates: you suspected the computer.',me:'You suspected yourself. Bates suspected the computer.'},
+  E:{staff:'It’s worth a look. But the gap appeared after the new computer did.',comp:'Who are you to argue with a computer that experts trust? But it’s the one thing that changed.',me:'It feels honest. But you’ve counted twice, and you might pay for something you didn’t do.'},
   did:'He questioned the computer, and kept phoning for help. The gap shrank to about £1,000.',bb:'comp', me:'You check what changed.'},
- {when:'The bill',pre:'If you refuse, you could lose the post office. You’ve put most of your money into this place.',q:'What happens to the bill?',
-  o:[['refuse','You won’t pay until someone explains it.',1,'Refused to pay'],['pay','You pay it, and keep your shop safe.',-1,'Paid it'],['later','You pay it now, and complain afterwards.',0,'Paid, then complained']],
-  vs:{refuse:'Same as Bates: you refused to pay.',pay:'You paid. Bates refused.',later:'You paid and complained. Bates refused to pay.'},
-  E:{refuse:'It’s a big risk. But paying would look like saying you did it.',pay:'You keep the shop. But what if the screen does it again?',later:'You’ve spoken up. But they already have your money.'},
+ {when:'2002',pre:'Pay, and it looks like you lost the money. Refuse, and you could lose the post office, and your savings with it.',q:'What happens to the bill?',
+  o:[['pay','You pay it, and keep the shop safe.',-1,'Paid it'],['later','You pay it, then complain in writing.',0,'Paid, then complained'],['refuse','You refuse until someone explains it.',1,'Refused to pay']],
+  vs:{pay:'You paid. Bates refused.',later:'You paid and complained. Bates refused to pay.',refuse:'Same as Bates: you refused to pay.'},
+  E:{pay:'You keep the shop. But what if the screen does it again?',later:'You’ve spoken up. But they already have your money.',refuse:'You could lose everything. But paying would look like saying you did it.'},
   did:'He refused. In 2003, the Post Office ended his contract.',bb:'refuse', me:'You don’t pay for a mistake nobody can explain.'},
- {when:'The giant',pre:'The Post Office is one of the most trusted names in Britain. You’re one man, and you can’t see inside its computer.',q:'How do you take on the Post Office?',
-  o:[['court','Take it to court on your own, right away.',-1,'Went to court alone'],['others','Look for other people with the same story.',1,'Looked for others'],['mp','Write to a politician, and wait for help.',0,'Wrote to a politician']],
-  vs:{court:'You went alone. Bates looked for others.',others:'Same as Bates: you looked for others.',mp:'You wrote to a politician. Bates looked for others.'},
-  E:{court:'Brave. But it’s your word against theirs, and they have more lawyers.',others:'One person can be ignored. A crowd with the same story can’t.',mp:'It can help. But one letter is easy to file away.'},
+ {when:'2003',pre:'You can’t see inside its computer. The Post Office has more money and more lawyers. Take it on the wrong way, and you lose for good.',q:'How do you take on the Post Office?',
+  o:[['others','Look for other shopkeepers with the same story.',1,'Looked for others'],['court','Take it to court on your own, now.',-1,'Went to court alone'],['mp','Write to your local politician, and wait.',0,'Wrote to a politician']],
+  vs:{others:'Same as Bates: you looked for others.',court:'You went to court alone. Bates looked for others.',mp:'You wrote to a politician. Bates looked for others.'},
+  E:{others:'It could take years to find them. But a crowd with the same story is hard to ignore.',court:'It’s brave. But it’s your word against theirs, and they have more lawyers.',mp:'It can help. But one letter is easy to put in a drawer.'},
   did:'He set up a website for people like him. In 2009, a magazine told his story, and six others.',bb:'others', me:'You find the others.'}];
-const YRS=['Start','The gap','The bill','The giant'];
+const YRS=['Start','2000','2002','2003'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Bates</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 2000, a computer said <b>£6,000</b> was missing.']},
-  {cls:'deep open', lines:['One shopkeeper started a fight that lasted <b>over 20 years</b>.']},
-  {cls:'deep open', lines:['This is the story of the <b>Post Office scandal</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['A new computer says <b>£6,000 is missing</b>.']},
+  {cls:'deep open', lines:['One shopkeeper starts <b>a 20-year fight</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the Post Office scandal</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_TILL('30%'), lines:['The Missing £6,000'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:N_SHOP('28%'), kicker:'Llandudno, Wales, 1998', lines:['You’re Alan Bates. You and your partner have just taken over a shop with a <b>post office</b> inside.','People come in for stamps, pensions and a chat. You run it. The Post Office gives you the contract.'], chips:['📮 Local shop','💷 Your savings'], chipsLabel:'Your situation'},
-  {cls:'cream', fx:'buzz', art:H_SCREEN('28%'), kicker:'October 2000', lines:['A new computer arrives. It’s called <b>Horizon</b>, and it counts every penny you take.','Two months later, it says £6,000 is missing. And the Post Office says missing money is <b>yours to repay</b>.']},
+  {cls:'cream', fx:'hum', art:N_SHOP('28%'), kicker:'Llandudno, Wales, 1998', lines:['You’re Alan Bates.','You and your partner buy a shop with <b>a post office</b> inside: stamps, pensions, a chat.','The Post Office lets you run it. You put in <b>most of your savings</b>.'], chips:['📮 Small post office','💷 Your savings'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:H_SCREEN('28%'), kicker:'October 2000', lines:['A new computer.','It’s called <b>Horizon</b>, and it goes into every post office in Britain. It counts every penny.','Two months later, it says <b>£6,000 is missing</b>. The Post Office says missing money is <b>yours to repay</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Two years later', lines:['You’ve phoned the helpline <b>507 times</b>. You keep asking how the system works.','You don’t get an answer that makes sense. You get a bill: about £1,200.']},
+  {cls:'deep', fx:'thud', art:E_LETTER('30%'), kicker:'Two years later', lines:['507 phone calls.','You call the helpline <b>507 times</b>, asking how the system works.','You never get a clear answer. You get <b>a bill</b>: about £1,200.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_HOURGLASS('30%'), kicker:'2003', lines:['The post office is gone. But you <b>don’t let it go</b>.','You still think the computer is wrong. The Post Office still says it works.']},
+  {cls:'deep', fx:'hum', art:E_HOURGLASS('30%'), kicker:'2003', lines:['Shop gone.','You lose the post office. But you <b>don’t let it go</b>.','The Post Office, one of the most trusted names in Britain, says Horizon works. You’re <b>one man</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:C_HALL('28%'), kicker:'November 2009', lines:['A village hall in the middle of England. The people walking in have <b>never met</b>.','They ran shops too. Their screens said money was missing too. Some lost their homes. Some went to prison.']},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“You’re the only one.”</b>','That’s what some of them were told, again and again. It makes you doubt yourself, and it keeps you quiet.','When you hear it, ask around.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['555 of you go to court. In 2019, a judge finds the computer had <b>bugs</b> that could make money seem to vanish.','More than 900 people had been prosecuted. In 2024, a new law clears <b>hundreds</b> of them.','And you become Sir Alan Bates.']},
+  {cls:'cream', fx:'buzz', art:C_HALL('28%'), kicker:'November 2009', lines:['A village hall.','The people walking in have never met. They all ran <b>post offices</b>.','Their screens said money was missing too. Some lost their homes. Some <b>went to prison</b>.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['“You’re the only one.”','Some of them heard it again and again. It makes you <b>doubt yourself</b>, and keeps you quiet.','When you hear it, <b>ask around</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Sir Alan Bates.','555 of you go to court. In 2019, a judge finds that Horizon had <b>bugs</b> that could make money seem to vanish.','More than 900 people had been prosecuted. In 2024, a new law <b>clears hundreds</b>. You become Sir Alan Bates.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

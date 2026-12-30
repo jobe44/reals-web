@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The check',pre:'Maybe that’s allowed. Maybe it isn’t. You’re new here, and nobody else is making a fuss.',q:'Who do you ask about it?',
-  o:[['wait','Nobody yet. Learn how the lab works first.',-1,'Nobody yet'],['state','Health officials, using a made-up name.',1,'Health officials'],['team','The scientists who work beside you.',0,'Your coworkers']],
-  vs:{wait:'You waited. Tyler asked health officials.',state:'Same as Tyler: you asked health officials.',team:'You asked your coworkers. Tyler asked health officials.'},
-  E:{wait:'It feels polite. But patients are getting results today.',state:'They know the rules, and they don’t work for your boss.',team:'They may agree with you. But they have the same boss.'},
+ {when:'2014',pre:'Maybe that’s allowed. Maybe it’s cheating. You’re new, and nobody else seems worried. Stay quiet, and patients keep getting these results.',q:'Who do you ask about it?',
+  o:[['team','The scientists who work beside you.',0,'Your coworkers'],['wait','Nobody yet, until you know the lab better.',-1,'Nobody yet'],['state','State health officials, under a made-up name.',1,'Health officials']],
+  vs:{team:'You asked your coworkers. Tyler asked health officials.',wait:'You waited. Tyler asked health officials.',state:'Same as Tyler: you asked health officials.'},
+  E:{team:'They may agree with you. But they have the same boss.',wait:'It feels polite. But patients are getting results today.',state:'It feels like going behind your boss’s back. But they know the rules, and they don’t work for her.'},
   did:'He emailed New York’s health officials under a false name. They said it sounded like a form of cheating.',bb:'state', me:'You ask someone from outside.'},
- {when:'The boss',pre:'Patients are using these tests. Elizabeth Holmes runs the company, and your grandfather believes in her.',q:'How do you raise it with her?',
-  o:[['facts','Email her, with all your numbers.',1,'Sent the numbers'],['chat','Ask her for a quiet chat, face to face.',-1,'Asked for a chat'],['grand','Ask your grandfather to bring it up.',0,'Asked grandfather']],
-  vs:{facts:'Same as Tyler: you emailed her the problems.',chat:'You asked for a chat. Tyler emailed her the problems.',grand:'You asked your grandfather. Tyler emailed her the problems.'},
-  E:{facts:'If she’s angry, it’s all there in writing. But numbers are hard to wave away.',chat:'It’s polite. But she’s very good at winning people over, and nothing’s written down.',grand:'She’d listen to him. But he hasn’t seen the lab.'},
+ {when:'2014',pre:'Patients are using these tests. Holmes runs the company, and your grandfather believes in her. Raise it badly, and she brushes it off.',q:'How do you raise it with Holmes?',
+  o:[['chat','Ask her for a quiet chat, face to face.',-1,'Asked for a chat'],['facts','Email her, with all your numbers.',1,'Sent the numbers'],['grand','Ask your grandfather to raise it with her.',0,'Asked grandfather']],
+  vs:{chat:'You asked for a chat. Tyler emailed her the numbers.',facts:'Same as Tyler: you emailed her the numbers.',grand:'You asked your grandfather. Tyler emailed her the numbers.'},
+  E:{chat:'It’s polite. But she’s very good at winning people over, and nothing is written down.',facts:'If she’s angry, it’s all there in writing. But numbers are hard to wave away.',grand:'She’d listen to him. But he has never seen the lab.'},
   did:'He emailed her. She didn’t reply herself. Her number two did, attacking Tyler’s maths and his “arrogant and patronizing” tone.',bb:'facts', me:'You bring numbers, not hints.'},
- {when:'The papers',pre:'Your grandfather says one signed page will make it all go away. Then he tells you two Theranos lawyers are upstairs.',q:'What happens to the papers?',
-  o:[['sign','You sign. You’ve already left the company.',-1,'Signed'],['quiet','You don’t sign, but you promise to let it go.',0,'Promised silence'],['refuse','You don’t sign, and you get your own lawyer.',1,'Refused']],
-  vs:{sign:'You signed. Tyler refused to sign.',quiet:'You promised silence. Tyler refused to sign.',refuse:'Same as Tyler: you refused to sign.'},
-  E:{sign:'It could all be over tonight. But you may never be able to speak up again.',quiet:'Your family gets some peace. But the tests carry on.',refuse:'It could cost your family a fortune. But you can still tell the truth.'},
-  did:'He refused to sign. The fight cost his family more than $400,000 in legal fees.',bb:'refuse', me:'You never sign under pressure.'}];
-const YRS=['Start','The check','The boss','The papers'];
+ {when:'2015',pre:'At your grandfather’s house, two Theranos lawyers are waiting. They say you gave away company secrets. Sign their paper promising silence, and it ends. Refuse, and they could sue.',q:'What happens to the paper?',
+  o:[['refuse','You refuse, and get your own lawyer.',1,'Refused'],['sign','You sign it, and end it tonight.',-1,'Signed'],['quiet','You refuse, but tell them you’ll stay quiet.',0,'Promised silence']],
+  vs:{refuse:'Same as Tyler: you refused to sign.',sign:'You signed. Tyler refused to sign.',quiet:'You promised silence. Tyler refused to sign.'},
+  E:{refuse:'It could cost your family a fortune. But you can still tell the truth.',sign:'It could all be over tonight. But you may never be able to speak up again.',quiet:'Your family gets some peace. But the tests carry on.'},
+  did:'He refused to sign. The fight cost his family more than $400,000 in lawyers’ fees.',bb:'refuse', me:'You never sign under pressure.'}];
+const YRS=['Start','2014','2014','2015'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Tyler</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The promise: hundreds of tests, from <b>a few drops</b> of blood.']},
-  {cls:'deep open', lines:['Powerful people believed it. One new employee <b>saw the results</b>.']},
+  {cls:'deep open', lines:['One drop of blood. <b>Hundreds of tests</b>.']},
+  {cls:'deep open', lines:['Then a young worker sees <b>the real results</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Theranos</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_TUBE('30%'), lines:['A Few Drops'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_LAB('28%'), kicker:'California, 2013', lines:['You’re Tyler Shultz, fresh out of university, and you’ve landed a job at <b>Theranos</b>.','Your job: help check that its new blood-testing machine gets the right answer.'], chips:['🔬 First big job','🩸 Blood tests'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'The dream', lines:['No big needles. Just a finger prick, at your local pharmacy.','The company is worth about <b>$9 billion</b>. Its founder, Elizabeth Holmes, is a star.','And on its board, the group that watches over the company, sits <b>your grandfather</b>: George Shultz, once America’s top diplomat.']},
-  {cls:'cream', fx:'buzz', art:C_TWO('28%'), kicker:'Early 2014', lines:['Labs have to pass <b>accuracy checks</b>. Yours runs the samples twice.','Once on its own machine. Once on ordinary machines, bought from another company.','The answers don’t match. And only the ordinary machines’ answers get sent in.']},
+  {cls:'cream', fx:'hum', art:C_LAB('28%'), kicker:'California, 2013', lines:['You’re Tyler Shultz.','Fresh out of university, you get a job at <b>Theranos</b>, a blood-testing start-up.','Your job: help check that its new machine gives <b>the right answers</b>.'], chips:['🔬 First big job','🩸 Blood tests'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_STAR('30%'), kicker:'The dream', lines:['A $9 billion dream.','No big needles: just a finger prick at a pharmacy. Theranos was started and is run by <b>Elizabeth Holmes</b>, who left university at 19 to build it.','Watching over the company sits your grandfather: <b>George Shultz</b>, once America’s top diplomat.']},
+  {cls:'cream', fx:'buzz', art:C_TWO('28%'), kicker:'The lab, 2014', lines:['Two machines.','Labs must pass accuracy tests. Yours runs each sample on its own machine, and on <b>ordinary machines</b> from another company.','The answers don’t match. Only the ordinary machines’ answers <b>get sent in</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:C_REPORT('30%'), kicker:'The numbers', lines:['Then you read a report on a test for an infection. It says the machine catches <b>95%</b> of cases.','You look at the runs behind it. One caught <b>65%</b>. The other caught 80%.','So some sick people would be told they’re fine.']},
+  {cls:'deep', fx:'thud', art:C_REPORT('30%'), kicker:'The numbers', lines:['95%? Not really.','A report says the machine catches <b>95%</b> of cases of one infection.','You look at the tests behind it. One caught 65%. The other, 80%. So some sick people <b>are told they’re fine</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>Questions aren’t welcome.</b>','You asked about the tests. The boss’s number two went after <b>you</b>: your maths, and your tone.','When a fair question gets you attacked, look closer.']},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'After that email', lines:['<b>You quit.</b> You beg your grandfather to do the right thing. But he still believes in Theranos.','Then a <b>newspaper reporter</b> starts asking questions. In secret, you help him.','The company suspects you. And your grandfather wants to talk.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['Questions get attacked.','You asked about the tests. The company’s number two attacked <b>your maths</b>, and your tone.','When a fair question gets you attacked, <b>look closer</b>.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'After that email', lines:['You quit.','You beg your grandfather to act. He still <b>believes in Theranos</b>.','A newspaper reporter starts asking questions. In secret, <b>you help him</b>. The company suspects you.']},
   {cls:'green', call:2},
-  {cls:'green', art:M_NEWS('30%'), kicker:'The real story', lines:['In October 2015, the <b>Wall Street Journal</b> tells the world.','Theranos later cancels two years of results from its machines. In 2022, a jury finds Holmes guilty of <b>cheating investors</b>.','And your grandfather? In 2019, he praises how you handled it.']},
+  {cls:'green', art:M_NEWS('30%'), kicker:'The real story', lines:['The truth comes out.','In 2015, a newspaper tells the world. Theranos cancels <b>two years of results</b>. In 2022, a jury finds Holmes guilty of cheating investors.','In 2019, your grandfather <b>praises</b> how you handled it.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

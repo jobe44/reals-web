@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The press',pre:'The crowd is cheering. The winner is smiling. And the reporters are looking at you.',q:'What do you tell the reporters?',
-  o:[['doubt','There are doubts, and you’re checking.',1,'Shared the doubts'],['proud','She won, and Boston is proud of her.',0,'Praised the winner'],['cheat','She cheated, and she’s out.',-1,'Called it cheating']],
-  vs:{doubt:'Same as Cloney: you said there were doubts.',proud:'You praised her. Cloney said there were doubts.',cheat:'You called it cheating. Cloney said he was checking.'},
-  E:{doubt:'It’s awkward. But it’s true, and it leaves both doors open.',proud:'It’s kind. But you may have to take it all back.',cheat:'You may be right. But if you’re wrong, you’ve ruined her name.'},
+ {when:'1980',pre:'The winner is smiling. Reporters want to know if she’s the real champion. Get it wrong, and you crown a cheat, or ruin an innocent runner.',q:'What do you tell the reporters?',
+  o:[['proud','That she won, and Boston is proud.',0,'Praised the winner'],['cheat','That she cheated, and she’s out.',-1,'Called it cheating'],['doubt','That there are doubts, and you’re checking.',1,'Shared the doubts']],
+  vs:{proud:'You praised her. Cloney said there were doubts.',cheat:'You called it cheating. Cloney said he was checking.',doubt:'Same as Cloney: you said there were doubts.'},
+  E:{proud:'It’s kind. But you may have to take it all back.',cheat:'You may be right. But if you’re wrong, you’ve ruined her name.',doubt:'It’s awkward, and it spoils her big day. But it’s true, and it leaves both doors open.'},
   did:'He said there were “grave doubts” about the winner. Officials said checking could take days.',bb:'doubt', me:'You say what you know, and no more.'},
- {when:'The search',pre:'She says she ran every step. You need more than a stranger’s story from another race.',q:'Where do you look for proof?',
-  o:[['train','In her training. How fast does she usually run?',-1,'Her training'],['film','In thousands of photos from the route.',1,'Photos and film'],['spot','With the spotters. Ask them all again.',0,'The spotters']],
-  vs:{train:'You looked at her training. Cloney’s team checked photos and film.',film:'Same as Cloney’s team: you checked photos and film.',spot:'You asked the spotters again. Cloney’s team checked photos and film.'},
-  E:{train:'It’s a clue. But a surprise win isn’t the same as cheating.',film:'It’ll take days, and you may find nothing. But if she ran it, she’s in there.',spot:'They didn’t see her. But they could’ve missed her, so it isn’t proof.'},
+ {when:'1980',pre:'Ruiz says she ran every step. A stranger’s story about another race won’t prove anything. Accuse her without proof, and it’s your word against hers.',q:'Where do you look for proof?',
+  o:[['film','In thousands of photos and films of the race.',1,'Photos and film'],['train','In her training, and how fast she usually runs.',-1,'Her training'],['spot','With the spotters, asking each one again.',0,'The spotters']],
+  vs:{film:'Same as Cloney’s team: you checked photos and film.',train:'You looked at her training. Cloney’s team checked photos and film.',spot:'You asked the spotters again. Cloney’s team checked photos and film.'},
+  E:{film:'It’ll take days, and you may find nothing. But if she ran it, she’s in there.',train:'It’s a clue. But a surprise win isn’t the same as cheating.',spot:'They didn’t see her. But they could have missed her, so it isn’t proof.'},
   did:'His team went through race films and thousands of photos. She only appeared near the very end.',bb:'film', me:'You look for traces.'},
- {when:'The title',pre:'It’s been eight days. Two women, one title, and the whole sport is watching you.',q:'How do you settle it?',
-  o:[['wait','Wait until Ruiz admits it.',-1,'Waited for Ruiz'],['empty','Say that nobody won this year.',0,'No winner'],['take','Name Gareau, even if Ruiz fights it.',1,'Named Gareau']],
-  vs:{wait:'You waited for Ruiz. Boston named Gareau the winner.',empty:'You named no winner. Boston named Gareau the winner.',take:'Same as Boston: you named Gareau the winner.'},
-  E:{wait:'It’d be the cleanest end. But in public, she always said that she’d won.',empty:'It takes the title from Ruiz. But somebody did run 26 miles for it.',take:'It could get ugly. But it’s right for the runner who really won.'},
-  did:'On 29 April, Boston took the title back and named Jacqueline Gareau the winner.',bb:'take', me:'You fix it in public.'}];
-const YRS=['Start','The press','The search','The title'];
+ {when:'1980',pre:'Eight days later, the whole sport is watching. Ruiz still says she won. Decide wrong, and the real winner loses her title for good.',q:'How do you settle it?',
+  o:[['wait','Wait until Ruiz admits it.',-1,'Waited for Ruiz'],['take','Name Gareau the winner.',1,'Named Gareau'],['empty','Say that nobody won this year.',0,'No winner']],
+  vs:{wait:'You waited for Ruiz. Boston named Gareau the winner.',take:'Same as Boston: you named Gareau the winner.',empty:'You named no winner. Boston named Gareau the winner.'},
+  E:{wait:'It would be the cleanest ending. But Ruiz may never say it.',take:'Ruiz may fight it, and it could get ugly. But it’s right for the runner who really won.',empty:'It takes the title from Ruiz. But somebody did run 26 miles for it.'},
+  did:'On 29 April, Boston took the title from Ruiz and named Jacqueline Gareau the winner.',bb:'take', me:'You fix it in public.'}];
+const YRS=['Start','1980','1980','1980'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Cloney</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Boston, 1980. A runner nobody knew won the <b>famous marathon</b>.']},
-  {cls:'deep open', lines:['Then people started asking <b>one question</b>.']},
+  {cls:'deep open', lines:['A runner nobody knows <b>wins the marathon</b>.']},
+  {cls:'deep open', lines:['Then people start asking <b>one question</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Rosie Ruiz</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_BIB('30%'), lines:['The Surprise Winner'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_ROUTE('28%'), kicker:'Boston, 21 April 1980', lines:['You’re Will Cloney. You run the <b>Boston Marathon</b>: 26 miles, thousands of runners, and crowds all the way.','Your job today: crown the winners.'], chips:['🏃 26 miles','📺 Live cameras'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:E_LAUREL('30%'), kicker:'The finish', lines:['The first woman crosses the line in 2 hours, 31 minutes and 56 seconds. It’s the <b>fastest ever</b> by a woman in Boston.','Her name is <b>Rosie Ruiz</b>. She gets the winner’s medal. And hardly anyone knows who she is.']},
-  {cls:'cream', fx:'buzz', art:C_PAD('28%'), kicker:'The spotters', lines:['In 1980, there are no electronic trackers. <b>Spotters</b> stand along the route and watch for the leaders.','They remember the other top women. They don’t remember her.']},
+  {cls:'cream', fx:'hum', art:C_ROUTE('28%'), kicker:'Boston, April 1980', lines:['You’re Will Cloney.','You run the <b>Boston Marathon</b>: 26 miles, thousands of runners, crowds all the way.','Today, you crown <b>the winners</b>.'], chips:['🏃 Race director','📺 Live cameras'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:E_LAUREL('30%'), kicker:'The finish', lines:['A record.','The first woman finishes in <b>2 hours, 31 minutes</b>: the fastest woman ever in Boston.','Her name is <b>Rosie Ruiz</b>. Hardly anybody knows who she is.']},
+  {cls:'cream', fx:'buzz', art:C_PAD('28%'), kicker:'The spotters', lines:['Nobody saw her.','There are no electronic trackers in 1980. <b>Spotters</b> along the route watch the leaders.','They remember the other top women. They don’t <b>remember her</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:C_SUBWAY('30%'), kicker:'A call from New York', lines:['To enter Boston, Ruiz used her time from the <b>New York Marathon</b>, six months ago.','Now a woman says she met her that day. Not on the course. On the <b>subway</b>.']},
+  {cls:'deep', fx:'thud', art:C_SUBWAY('30%'), kicker:'A call from New York', lines:['On the subway.','To enter Boston, Ruiz used her time from the <b>New York Marathon</b>, six months earlier.','Now a woman says she met Ruiz that day. Not running. <b>On the subway</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>Nobody saw it happen.</b>','Real work leaves traces: photos, records, people who were there. If a big success has none, ask why.']},
-  {cls:'cream', fx:'buzz', art:C_BIB2('28%'), kicker:'The other woman', lines:['Canada’s <b>Jacqueline Gareau</b> led the women for the last ten miles. People saw her. Cameras saw her.','But she crossed the line about two and a half minutes after Ruiz. So, for now, she’s <b>second</b>.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['No traces.','Real work leaves traces: photos, records, <b>people who saw it</b>.','If a big success has none, <b>ask why</b>.']},
+  {cls:'cream', fx:'buzz', art:C_BIB2('28%'), kicker:'The other woman', lines:['Second place.','<b>Jacqueline Gareau</b>, from Canada, led the women for the last ten miles. Cameras saw her.','But she crossed the line about two and a half minutes after Ruiz. For now, she’s <b>second</b>.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Gareau’s time, <b>2:34:28</b>, becomes the winning time. New York cancels Ruiz’s result too.','Ruiz never admits she cheated.','And today, runners wear small <b>electronic chips</b> that record them along the way.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['The real winner.','Gareau’s time becomes the winning time. Ruiz <b>never admits</b> that she cheated.','Today, runners wear <b>small electronic chips</b> that record them along the way.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

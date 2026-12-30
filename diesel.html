@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The test',pre:'You have a small budget, three cars and a few engineers.',q:'How do you test the cars?',
-  o:[['lab','In a lab, where every test is the same.',0,'In the lab'],['road','On real roads, with your kit in the car.',1,'On the road'],['track','On an empty track, at one steady speed.',-1,'On a track']],
-  vs:{lab:'You stayed in the lab. Carder’s team hit the road.',road:'Same as Carder’s team: you hit the road.',track:'You used a track. Carder’s team hit the road.'},
-  E:{lab:'It’s good science. But the cars have already passed that test.',road:'Traffic, hills and weather make it messy. But that’s where people drive.',track:'It’s neat, and it’s safe. But nobody drives like that.'},
+ {when:'2012',pre:'You have a small budget and a few engineers. Test the cars the wrong way, and you only repeat what everyone already knows.',q:'How do you test the cars?',
+  o:[['lab','In a lab, the same way every time.',0,'In the lab'],['track','On an empty track, at one steady speed.',-1,'On a track'],['road','On real roads, with your kit in the car.',1,'On the road']],
+  vs:{lab:'You stayed in the lab. Carder’s team took the cars on the road.',track:'You used a track. Carder’s team took the cars on the road.',road:'Same as Carder’s team: you took the cars on the road.'},
+  E:{lab:'It’s good science. But the cars have already passed that test.',track:'It’s neat, and it’s safe. But nobody drives like that.',road:'Traffic, hills and weather make the numbers messy. But that’s where people drive.'},
   did:'They put the equipment in the cars, and drove them around California: motorways, city streets, even a mountain.',bb:'road', me:'You test it in real life.'},
- {when:'The gap',pre:'Volkswagen is one of the biggest car makers on Earth. You’re a small lab in West Virginia.',q:'What do you make of the numbers?',
-  o:[['drop','A giant can’t be that wrong. Drop them.',-1,'Dropped them'],['loud','It’s cheating. Call the newspapers.',0,'Called the papers'],['again','It could be you. Check your own work again.',1,'Checked again']],
-  vs:{drop:'You dropped them. Carder’s team checked again.',loud:'You called the papers. Carder’s team checked again.',again:'Same as Carder’s team: you checked again.'},
-  E:{drop:'Big companies make mistakes too. And you saw the numbers.',loud:'You may be right. But you can’t say how, or why.',again:'If the mistake is yours, you find it first. If not, you’re ready.'},
+ {when:'2013',pre:'Volkswagen is one of the biggest car makers on Earth. You’re a small lab. If your numbers are wrong, your lab’s name is ruined.',q:'What do you make of the numbers?',
+  o:[['drop','Decide your kit is wrong, and drop it.',-1,'Dropped them'],['again','Check your own work again, for months.',1,'Checked again'],['loud','Call the newspapers, and say it’s cheating.',0,'Called the papers']],
+  vs:{drop:'You dropped them. Carder’s team checked again.',again:'Same as Carder’s team: you checked again.',loud:'You called the papers. Carder’s team checked again.'},
+  E:{drop:'Big companies make mistakes too. And you saw the numbers.',again:'It’s slow, and nobody knows yet. But if the mistake is yours, you find it first.',loud:'You may be right. But you can’t say how, or why.'},
   did:'They kept double-checking for months. The numbers didn’t go away.',bb:'again', me:'You check yourself first.'},
- {when:'The report',pre:'You know what came out of the cars. You don’t know why. And a giant company won’t like it.',q:'What goes in your report?',
-  o:[['facts','What you measured, and nothing more.',1,'Only the facts'],['blame','What you measured, and who’s to blame.',0,'Facts and blame'],['soft','A softer version, to avoid a fight.',-1,'A softer version']],
-  vs:{facts:'Same as Carder’s team: you stuck to the facts.',blame:'You named who’s to blame. Carder’s team stuck to the facts.',soft:'You softened it. Carder’s team stuck to the facts.'},
-  E:{facts:'Nobody can argue with a guess you didn’t make.',blame:'You can prove the numbers. You can’t prove the reason.',soft:'No fight. But nobody will know there’s a problem.'},
+ {when:'2014',pre:'You know what came out of the cars. You don’t know why. Say too much, and a giant company could take you to court.',q:'What goes in your report?',
+  o:[['facts','Your numbers, and nothing more.',1,'Only the numbers'],['blame','Your numbers, and who you think is to blame.',0,'Numbers and blame'],['soft','A softer version, to avoid a fight.',-1,'A softer version']],
+  vs:{facts:'Same as Carder’s team: you stuck to the numbers.',blame:'You said who’s to blame. Carder’s team stuck to the numbers.',soft:'You softened it. Carder’s team stuck to the numbers.'},
+  E:{facts:'It may sound too dull to notice. But nobody can argue with a guess you didn’t make.',blame:'You can prove the numbers. You can’t prove the reason.',soft:'No fight. But nobody will know there’s a problem.'},
   did:'They published the numbers in 2014. “It’s not our job to say you’re doing something wrong,” Carder said later.',bb:'facts', me:'You let the facts talk.'}];
-const YRS=['Start','The test','The gap','The report'];
+const YRS=['Start','2012','2013','2014'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Carder</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['The adverts said it was <b>clean diesel</b>.']},
-  {cls:'deep open', lines:['Then a small university lab took it <b>for a drive</b>.']},
+  {cls:'deep open', lines:['The adverts promise <b>clean diesel</b>.']},
+  {cls:'deep open', lines:['Then a small lab <b>tests three cars</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Volkswagen’s secret</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_EXHAUST('30%'), lines:['Clean Diesel'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_BENCH('28%'), kicker:'West Virginia, 2012', lines:['You’re Dan Carder. You run a small university lab that measures what comes out of <b>car exhausts</b>.','A non-profit group gives you some money to test diesel cars.'], chips:['🔧 Small lab','🚗 Three cars'], chipsLabel:'Your situation'},
-  {cls:'cream', fx:'buzz', art:C_ROLLERS('28%'), kicker:'Clean diesel', lines:['Diesel engines can give off gases that <b>harm your lungs</b>. But new ones promise to be clean.','To prove it, each model takes an official test. It’s done indoors, with the wheels turning on <b>rollers</b>.','Every model you’re testing has passed.']},
+  {cls:'cream', fx:'hum', art:C_BENCH('28%'), kicker:'West Virginia, 2012', lines:['You’re Dan Carder.','You run a small university lab that measures <b>what comes out of car exhausts</b>.','A charity gives you money to test <b>three diesel cars</b>.'], chips:['🔧 Small lab','🚗 Three cars'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'buzz', art:C_ROLLERS('28%'), kicker:'Clean diesel', lines:['The official test.','Diesel engines can give off gases that <b>harm your lungs</b>. New ones promise to be clean.','To prove it, each model is tested indoors, its wheels turning on rollers. Every car you’re testing <b>has passed</b>.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:C_REPORT('30%'), kicker:'Spring 2013', lines:['Two of the cars are Volkswagens. One is a BMW. The BMW does fine on the road.','The Volkswagens don’t. One gives off up to <b>35 times</b> the legal limit of a harmful gas.']},
+  {cls:'deep', fx:'thud', art:C_REPORT('30%'), kicker:'2013', lines:['35 times the limit.','Two of the cars are Volkswagens. One is a BMW. The BMW does fine <b>on the road</b>.','The Volkswagens don’t. One gives off up to <b>35 times</b> the legal limit of a harmful gas.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>It only works in the test.</b>','Clean in the lab. Dirty on the road. When something only works while it’s being checked, something’s wrong.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['Only in the test.','Clean in the lab. <b>Dirty on the road</b>.','When something only works while it’s being checked, <b>ask why</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'2014', lines:['Government officials read your report, and start <b>their own tests</b>.','Volkswagen blames technical problems. It calls cars back to fix them. Officials test again. They’re <b>still dirty</b>.']},
-  {cls:'deep', fx:'thud', art:H_SCREEN('30%'), kicker:'September 2015', lines:['Then Volkswagen admits it. There’s <b>secret software</b> inside the cars.','It can tell when a car is being tested. So it cleans up for the test, and stops on the road.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['About <b>11 million cars</b> around the world have it.','In 2017, Volkswagen pleads guilty in America, and agrees to pay $4.3 billion.','It began with <b>three cars</b>, a small lab, and a long drive.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'After the report', lines:['Still dirty.','Government officials read your report, and run <b>their own tests</b>.','Volkswagen blames technical problems, and fixes the cars. Officials test again. They’re <b>still dirty</b>.']},
+  {cls:'deep', fx:'thud', art:H_SCREEN('30%'), kicker:'September 2015', lines:['Secret software.','Volkswagen admits it. Inside the cars is <b>secret software</b>.','It can tell when a car is being tested. It cleans up for the test, and <b>stops on the road</b>.']},
+  {cls:'green', art:C_EXHAUST('30%'), kicker:'The real story', lines:['11 million cars.','About <b>11 million cars</b> around the world have it. In 2017, Volkswagen pleads guilty in America, and agrees to pay $4.3 billion.','It all began with three cars, a small lab, and <b>a long drive</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
