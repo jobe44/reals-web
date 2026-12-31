@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The jaw',pre:'The top looks human. The jaw looks like an ape’s. Great scientists have said they belong together.',q:'How do you explain the jaw?',
-  o:[['rare','It’s a very rare kind of human.',-1,'A rare human'],['trick','Somebody put it there.',1,'Somebody’s trick'],['luck','An ape and a human, buried side by side.',0,'Just by chance']],
-  vs:{rare:'You said a rare human. Weiner said a trick.',trick:'Same as Weiner: you said it was a trick.',luck:'You said chance. Weiner said a trick.'},
-  E:{rare:'It’s what the books say. But nothing like it has turned up anywhere else.',trick:'It sounds rude, even crazy. But it’s the only answer that fits everything.',luck:'It could happen once. But there was a second find, just like it.'},
+ {when:'1953',pre:'The head looks human. The jaw looks like an ape’s. The greatest scientists say they belong together. Doubt them without a reason, and you look foolish.',q:'How do you explain the jaw?',
+  o:[['rare','A very rare kind of early human.',-1,'A rare human'],['luck','An ape and a human, buried side by side.',0,'Just by chance'],['trick','Somebody put them together on purpose.',1,'Somebody’s trick']],
+  vs:{rare:'You said a rare human. Weiner said a trick.',luck:'You said chance. Weiner said a trick.',trick:'Same as Weiner: you said it was a trick.'},
+  E:{rare:'It’s what the books say. But nothing like it has turned up anywhere else in 40 years.',luck:'It could happen once. But the second find matched too.',trick:'It sounds rude, even crazy, about famous men. But it fits the young bones and the missing place.'},
   did:'He went through every answer. Only one fitted: somebody had done it on purpose.',bb:'trick', me:'You follow the odd answer, if it fits.'},
- {when:'The test',pre:'It’s only an idea so far. If you’re wrong, you’ve insulted some of the greatest names in science.',q:'How do you try out your idea?',
-  o:[['copy','Make a fake tooth yourself, and compare.',1,'Made a copy'],['ask','Ask the museum if anyone else has doubts.',0,'Asked around'],['print','Write it up, and see who argues.',-1,'Wrote it up']],
-  vs:{copy:'Same as Weiner: you made a copy.',ask:'You asked around. Weiner made a copy.',print:'You wrote it up. Weiner made a copy.'},
-  E:{copy:'If you can make one on your desk, so could somebody else.',ask:'They may have doubts. But doubts aren’t proof.',print:'You’ll get an argument. But you won’t have much to argue with.'},
+ {when:'1953',pre:'It’s only an idea so far. If you’re wrong, you’ve insulted some of the greatest names in science. You need proof first.',q:'How do you test your idea?',
+  o:[['copy','Make a fake tooth yourself, and compare.',1,'Made a copy'],['ask','Ask other scientists if they have doubts too.',0,'Asked around'],['print','Publish your idea, and see who argues.',-1,'Published it']],
+  vs:{copy:'Same as Weiner: you made a copy.',ask:'You asked around. Weiner made a copy.',print:'You published it. Weiner made a copy.'},
+  E:{copy:'It takes days of careful work, and you might fail. But if you can make one, so could somebody else.',ask:'They may have doubts. But doubts aren’t proof.',print:'You’ll get an argument. But you won’t have much to argue with.'},
   did:'He filed down a chimpanzee’s tooth and stained it brown. It looked just like Piltdown Man’s.',bb:'copy', me:'You try it with your own hands.'},
- {when:'The news',pre:'You’re sure now. The man who found it, Charles Dawson, died long ago. He can’t answer you.',q:'What goes in the announcement?',
-  o:[['blame','Dawson’s name. He must have done it.',-1,'Blamed Dawson'],['quiet','A quiet note that the bones need more study.',0,'A quiet note'],['proof','The tests, and that it’s a fake.',1,'The proof']],
-  vs:{blame:'You blamed Dawson. Weiner’s team stuck to the proof.',quiet:'You kept it quiet. Weiner’s team called it a fake.',proof:'Same as Weiner’s team: you stuck to the proof.'},
-  E:{blame:'You may well be right. But you haven’t proved that part yet.',quiet:'It’s gentle. But the books will go on being wrong.',proof:'You say what you know, and stop there.'},
-  did:'Three scientists put their names to it. The tests showed a fake. They didn’t say who did it.',bb:'proof', me:'You say only what you can prove.'}];
-const YRS=['Start','The jaw','The test','The news'];
+ {when:'1953',pre:'You’re sure now. The man who found the bones, Charles Dawson, died long ago. He can’t answer back. Your announcement will be in every newspaper.',q:'What goes in the announcement?',
+  o:[['blame','The proof, and Dawson’s name as the faker.',-1,'Blamed Dawson'],['proof','The proof, and nothing about who did it.',1,'The proof'],['quiet','A short note that the bones need more study.',0,'A quiet note']],
+  vs:{blame:'You blamed Dawson. Weiner’s team stuck to the proof.',proof:'Same as Weiner’s team: you stuck to the proof.',quiet:'You kept it quiet. Weiner’s team called it a fake.'},
+  E:{blame:'He may well have done it. But you haven’t proved that part, and he can’t defend himself.',proof:'People will want a name, and you won’t give one. But every word is proved.',quiet:'It’s gentle. But the books go on being wrong.'},
+  did:'He and two other scientists published the tests: Piltdown Man was a fake. They didn’t say who did it.',bb:'proof', me:'You say only what you can prove.'}];
+const YRS=['Start','1953','1953','1953'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -453,20 +453,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Weiner</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1912, an English village gave the world <b>the missing link</b>.']},
-  {cls:'deep open', lines:['For 40 years, it was in <b>books and museums</b>.']},
+  {cls:'deep open', lines:['An English village gives the world <b>the missing link</b>.']},
+  {cls:'deep open', lines:['For 40 years, it’s in <b>every book</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Piltdown Man</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_SKULL('30%'), lines:['The Missing Link'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_SKULL('28%'), kicker:'Oxford, 1953', lines:['You’re Joseph Weiner. You study <b>where humans come from</b>.','England’s most famous fossil is Piltdown Man: a big human head, with a jaw like an <b>ape’s</b>. It’s been called the missing link.'], chips:['🦴 Famous bones','❓ An odd jaw'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:F_TEAPOT('30%'), kicker:'A dinner in London', lines:['You get talking to <b>Kenneth Oakley</b>, who’s tested the bones. They’re far younger than everyone thought.','And there was a second find. Nobody knows exactly <b>where</b>. You can’t get it out of your mind.']},
+  {cls:'cream', fx:'hum', art:C_SKULL('28%'), kicker:'Oxford, 1953', lines:['You’re Joseph Weiner.','A scientist who studies <b>where humans come from</b>.','England’s famous fossil, <b>Piltdown Man</b>, has a human head and an ape’s jaw. It’s called the missing link: half ape, half human.'], chips:['🦴 Famous bones','❓ An odd jaw'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:F_TEAPOT('30%'), kicker:'A dinner in London', lines:['Too young.','A museum scientist, <b>Kenneth Oakley</b>, has tested the bones. They’re far <b>younger</b> than everyone thought.','And a second, matching find was made nearby. But nobody knows <b>exactly where</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:H_CLOCK('28%'), kicker:'A big thing to say', lines:['If you’re right, this isn’t a mistake. It’s a <b>trick</b>.','And it’s fooled people for <b>40 years</b>.']},
+  {cls:'cream', fx:'buzz', art:H_CLOCK('28%'), kicker:'A big thing to say', lines:['A trick?','If you’re right, this isn’t a mistake. It’s a <b>fake</b>.','And it has fooled the world’s top scientists for <b>40 years</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:C_GLASS('30%'), kicker:'The real teeth', lines:['You phone Oakley at the museum. He gets out the real teeth, and a <b>magnifying glass</b>.','He sees it too. Somebody has <b>filed them down</b>.']},
+  {cls:'deep', fx:'thud', art:C_GLASS('30%'), kicker:'The real teeth', lines:['File marks.','You show Oakley. He gets out the real teeth, and a <b>magnifying glass</b>.','He sees it too: somebody has <b>filed them down</b>.']},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“Everybody knows that.”</b>','It was in all the books, so few people looked again.','A story doesn’t get truer because it’s old, or because everyone repeats it.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:C_JAW('28%'), kicker:'What it really was', lines:['The head was human, but only hundreds of years old. The jaw came from an <b>orangutan</b>.','They’d been stained to look <b>ancient</b>.']},
-  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['In 2016, scientists tested the teeth again. They think it was the work of <b>one person</b>, and most point to Dawson.','Nobody has ever <b>proved</b> it.','But the hoax ended with one person asking a simple question.']},
+  {cls:'cream', fx:'buzz', art:C_JAW('28%'), kicker:'What it really was', lines:['Not a missing link.','The head was human, but only a few hundred years old. The jaw came from an <b>orangutan</b>, a kind of ape.','Both had been <b>stained</b> to look ancient.']},
+  {cls:'green', art:E_EYE('30%'), kicker:'The real story', lines:['Who did it?','In 2016, scientists tested the bones again. They think <b>one person</b> did it, and most point to Dawson.','Nobody has ever proved it. But the fake ended because <b>you looked again</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

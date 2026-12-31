@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The pain',pre:'You’ve moved on. You work in a bank now. But you want to know why this is happening.',q:'Where do you take your questions?',
-  o:[['firm','To the company. It should help its old workers.',-1,'To the company'],['law','To a lawyer, if you can find one who’ll help.',1,'To a lawyer'],['news','To the newspapers, as soon as you can.',0,'To the papers']],
-  vs:{firm:'You went to the company. Grace went to a lawyer.',law:'Same as Grace: you went to a lawyer.',news:'You went to the papers. Grace went to a lawyer.'},
-  E:{firm:'It should. But they’re the ones selling the paint.',law:'It’s one bank worker against a rich company. But a lawyer can make them answer.',news:'People would listen. But you can’t prove yet what made you ill.'},
+ {when:'1925',pre:'You work in a bank now. Doctors can’t say what’s wrong. The company is rich, and says its paint is safe. Ask the wrong people, and nothing happens.',q:'Where do you take your questions?',
+  o:[['news','To the newspapers, with the story of the sick women.',0,'To the papers'],['law','To a lawyer, to take the company to court.',1,'To a lawyer'],['firm','To the company, to ask it to pay your doctors.',-1,'To the company']],
+  vs:{news:'You went to the papers. Grace went to a lawyer.',law:'Same as Grace: you went to a lawyer.',firm:'You went to the company. Grace went to a lawyer.'},
+  E:{news:'People would listen. But you can’t prove yet what made you ill.',law:'Few lawyers will fight a rich company for a bank worker. But a court can make it answer.',firm:'It should help its old workers. But it’s the one selling the paint, and saying it’s safe.'},
   did:'She looked for a lawyer for two years. One after another said no.',bb:'law', me:'You find someone on your side.'},
- {when:'The clock',pre:'The company says you’re too late. The law gives you two years to complain, and you left long ago.',q:'How do you answer “too late”?',
-  o:[['settle','Ask the company for a small payment instead.',-1,'Asked for a deal'],['other','Find a worker who left more recently.',0,'Found someone else'],['know','Say the clock starts when you find out why.',1,'Argued about the clock']],
-  vs:{settle:'You asked for a deal. Grace’s side argued about the clock.',other:'You looked for someone else. Grace’s side argued about the clock.',know:'Same as Grace’s side: you argued about the clock.'},
-  E:{settle:'It could pay some bills. But if you’re too late in court, why would they pay you?',other:'It could work for her. But it wouldn’t help the five of you.',know:'A judge could easily say no. But how could you complain about something nobody had told you?'},
+ {when:'1927',pre:'The company says you’re too late. The law gives workers two years to complain, and you left long ago. If the judge agrees, it’s over.',q:'How do you answer “too late”?',
+  o:[['know','Say the two years start when you learned the cause.',1,'Argued about the clock'],['settle','Ask the company for a small payment instead.',-1,'Asked for a deal'],['other','Find a worker who left the factory more recently.',0,'Found someone else']],
+  vs:{know:'Same as Grace’s side: you argued about the clock.',settle:'You asked for a deal. Grace’s side argued about the clock.',other:'You looked for someone else. Grace’s side argued about the clock.'},
+  E:{know:'A judge could easily say no. But how could you complain about something nobody told you?',settle:'It could pay some bills. But if you’re too late in court, why would they pay much?',other:'It could work for her. But it doesn’t help the five of you.'},
   did:'Her lawyer said the two years began when the women learned the cause. The case went on.',bb:'know', me:'You question the rule itself.'},
- {when:'The offer',pre:'It’s real money. But the company says it did nothing wrong. And you’re very ill.',q:'What’s your answer to the company?',
-  o:[['yes','Yes. You all need care now.',1,'Took it'],['more','Not yet. Ask for double.',0,'Asked for more'],['sorry','No. Not until they admit it.',-1,'Refused']],
-  vs:{yes:'Same as Grace: you took the offer.',more:'You asked for more. Grace took the offer.',sorry:'You refused. Grace took the offer.'},
-  E:{yes:'It isn’t the word you wanted. But it pays the doctors today.',more:'You might get it. But every month matters now.',sorry:'You’d be right. But the case could last longer than you do.'},
-  did:'All five women said yes. By then, the newspapers had told everyone their story.',bb:'yes', me:'You take the help while it helps.'}];
-const YRS=['Start','The pain','The clock','The offer'];
+ {when:'1928',pre:'It’s real money. But the company won’t say it did anything wrong. And you’re all getting weaker, month by month.',q:'What’s your answer to the company?',
+  o:[['more','Hold out, and ask for double.',0,'Asked for more'],['sorry','Refuse it, until they admit they were wrong.',-1,'Refused'],['yes','Take the offer, for all five of you.',1,'Took it']],
+  vs:{more:'You asked for more. Grace took the offer.',sorry:'You refused. Grace took the offer.',yes:'Same as Grace: you took the offer.'},
+  E:{more:'You might get it. But every month matters now.',sorry:'You’d be right. But the case could last longer than you do.',yes:'It isn’t the “sorry” you wanted. But it pays the doctors today.'},
+  did:'All five women said yes. By then, newspapers everywhere had told their story.',bb:'yes', me:'You take the help while it helps.'}];
+const YRS=['Start','1925','1927','1928'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Grace</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1917, young women painted watches that <b>glowed in the dark</b>.']},
-  {cls:'deep open', lines:['They were told the paint <b>was safe</b>.']},
+  {cls:'deep open', lines:['Young women paint watches that <b>glow in the dark</b>.']},
+  {cls:'deep open', lines:['They’re told the paint is <b>safe</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Radium Girls</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_BRUSH('30%'), lines:['Glow in the Dark'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:W_DIAL('28%'), kicker:'New Jersey, 1917', lines:['You’re Grace Fryer, and you’re 18. You paint tiny numbers on watches with <b>radium</b>, a new wonder material that glows.','To keep the brush sharp, you shape it <b>with your lips</b>. They tell you it’s safe.'], chips:['⌚ Glowing paint','👄 A sharp brush'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'A few years later', lines:['Your teeth are falling out. Your <b>back hurts</b>.','You’re not the only one. Other women from the factory are ill too, and some have died.']},
+  {cls:'cream', fx:'hum', art:W_DIAL('28%'), kicker:'New Jersey, 1917', lines:['You’re Grace Fryer, 18.','In a factory, you paint glowing numbers on watches with <b>radium</b>, a new wonder material.','To keep the brush sharp, you shape it with <b>your lips</b>. They say it’s safe.'], chips:['⌚ Glowing paint','👄 A sharp brush'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'thud', art:N_BANK('30%'), kicker:'A few years later', lines:['Something is wrong.','Your teeth start falling out. Your back <b>hurts all the time</b>.','Other women from the factory are ill too. <b>Some have died</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:C_REPORT('28%'), kicker:'The report', lines:['In 1924, the company asked experts from <b>Harvard</b> to check its factory. They found danger, and asked for changes.','But officials were sent a different version. It said every girl was <b>in perfect condition</b>.']},
+  {cls:'cream', fx:'buzz', art:C_REPORT('28%'), kicker:'The report', lines:['A different version.','Later, you learn the truth: in 1924, experts from Harvard checked the factory, and <b>found danger</b>.','But the company sent officials a different report. It said every girl was in <b>perfect condition</b>.']},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>They checked themselves.</b>','The company paid for the report, then changed what it said.','When someone says it’s safe, ask who checked. And ask to see all of it.']},
-  {cls:'deep', fx:'thud', art:D_CONTRACT('30%'), kicker:'1927', lines:['At last, a young lawyer says yes. His name is <b>Raymond Berry</b>.','Four other women join you. The newspapers start to call you the <b>Radium Girls</b>.']},
+  {cls:'deep', fx:'hum', art:D_CONTRACT('30%'), kicker:'1927', lines:['A lawyer says yes.','At last, a young lawyer, <b>Raymond Berry</b>, takes your case. Four other sick women join you.','The newspapers call you <b>the Radium Girls</b>.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'The courtroom, 1928', lines:['Some of you are too weak to <b>lift a hand</b> for the oath.','Before the trial, the company makes an offer. $10,000 each, $600 a year for life, and <b>all your doctors’ bills</b>.']},
+  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'The courtroom, 1928', lines:['Too weak to stand.','Some of you are too weak to lift a hand to <b>swear the oath</b>.','Then the company makes an offer: <b>$10,000 each</b>, $600 a year for life, and all your doctors’ bills.']},
   {cls:'green', call:2},
-  {cls:'green', art:E_TORCH('30%'), kicker:'The real story', lines:['Grace Fryer died in 1933. She was only 34.','She’d said she was thinking of the <b>hundreds of girls</b> who might come after her.','Their case helped to change how workers are <b>protected</b>.']},
+  {cls:'green', art:E_TORCH('30%'), kicker:'The real story', lines:['Changed for others.','Grace died in 1933, at only <b>34</b>. She said she was thinking of the girls who might come after her.','Your case helped change how America <b>protects workers</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

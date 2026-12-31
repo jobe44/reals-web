@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The tip',pre:'It could be a joke. It’s a burger game, after all. And there’s no proof.',q:'What’s your first move?',
-  o:[['more','Go back to the caller, and ask for more.',-1,'Asked the caller'],['call','Ring McDonald’s, and warn them.',0,'Phoned McDonald’s'],['links','Look up the old winners, one by one.',1,'Checked the winners']],
-  vs:{more:'You asked the caller. The FBI checked the winners.',call:'You phoned McDonald’s. The FBI checked the winners.',links:'Same as the FBI: you checked the winners.'},
-  E:{more:'They may know more. But so far, it’s only one person’s word.',call:'They’d want to know. But what if someone there is part of it?',links:'It’s slow work, for a tip about burgers. But the winners should all be strangers.'},
+ {when:'2000',pre:'The caller has no proof. It’s a burger game, and the FBI has bigger cases. Ignore it, and if it’s true, the stealing goes on.',q:'What’s your first move?',
+  o:[['call','Phone McDonald’s, and warn them.',0,'Phoned McDonald’s'],['links','Look up the past winners, one by one.',1,'Checked the winners'],['more','Call the caller back, and ask for names.',-1,'Asked the caller']],
+  vs:{call:'You phoned McDonald’s. The FBI checked the winners.',links:'Same as the FBI: you checked the winners.',more:'You asked the caller. The FBI checked the winners.'},
+  E:{call:'They’d want to know. But what if somebody there is part of it?',links:'It’s slow work for a tip about burgers. But if the game is fair, the winners should be strangers.',more:'They may know more. But it’s still one person’s word, and they could be in on it.'},
   did:'The FBI put the winners on a map. Three of them lived just miles from each other.',bb:'links', me:'You check the pattern first.'},
- {when:'The game',pre:'A new game is planned. If it goes ahead, customers will be playing for prizes that may already be stolen.',q:'What should happen to the new game?',
-  o:[['run','Let it run, and listen in.',1,'Let it run'],['stop','Cancel it, and tell everyone why.',0,'Cancelled it'],['grab','Arrest the old winners today.',-1,'Arrested them']],
+ {when:'2001',pre:'A new game is about to start. If it runs, customers play for prizes that may be stolen. If it stops, “Uncle Jerry” knows somebody is watching.',q:'What happens to the new game?',
+  o:[['run','Let it run, and listen to the suspects’ phones.',1,'Let it run'],['stop','Cancel it, and tell customers why.',0,'Cancelled it'],['grab','Cancel it, and arrest the past winners today.',-1,'Arrested them']],
   vs:{run:'Same as the FBI: you let it run.',stop:'You cancelled it. The FBI let it run.',grab:'You arrested the winners. The FBI let it run.'},
-  E:{run:'It’s hard on the people playing fair. But you could catch the person at the top.',stop:'It’s the honest thing for customers. But “Uncle Jerry” disappears.',grab:'You’d have the winners. But not the person who picked them.'},
+  E:{run:'It’s unfair on honest players, and the prizes could go to cheats again. But you might catch the person at the top.',stop:'It’s honest with customers. But “Uncle Jerry” gets away.',grab:'You’d have some cheats. But not the person who picked them.'},
   did:'McDonald’s ran the game once more. The FBI listened to the phones.',bb:'run', me:'You wait for the person at the top.'},
- {when:'The winner',pre:'You’re sure he didn’t win it fairly. You need him to tell his story, in his own words.',q:'How do you get him talking?',
-  o:[['badge','Knock on his door with a badge.',-1,'Showed a badge'],['film','Turn up with a film crew.',1,'Sent a film crew'],['news','Wait for him to talk to a newspaper.',0,'Waited']],
-  vs:{badge:'You showed a badge. Mathews brought a film crew.',film:'Same as Mathews: you brought a film crew.',news:'You waited. Mathews brought a film crew.'},
-  E:{badge:'He’ll call a lawyer. Then he’ll call everyone else.',film:'Everyone likes to tell a lucky story. And yours comes with lights.',news:'He may talk. But you don’t get to ask the questions.'},
+ {when:'2001',pre:'You’re sure he cheated. You need him to tell his “lucky” story in his own words. Scare him, and he warns everybody.',q:'How do you get him talking?',
+  o:[['badge','Knock on his door with your FBI badge.',-1,'Showed a badge'],['friend','Ask one of his friends to chat with him, and record it.',0,'Sent a friend'],['film','Visit him as a TV crew, filming lucky winners.',1,'Sent a film crew']],
+  vs:{badge:'You showed a badge. Mathews brought a film crew.',friend:'You sent a friend. Mathews brought a film crew.',film:'Same as Mathews: you brought a film crew.'},
+  E:{badge:'It’s honest and fast. But he’ll call a lawyer, then everyone else.',friend:'He might trust a friend. But the friend could warn him instead.',film:'It takes acting, and a fake TV company. But everybody likes to tell a lucky story.'},
   did:'Mathews played the director of a fake TV crew. The man told his story, then bragged about it on the phone.',bb:'film', me:'You let him tell his own story.'}];
-const YRS=['Start','The tip','The game','The winner'];
+const YRS=['Start','2000','2001','2001'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -627,20 +627,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Mathews</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['Peel the sticker. You could win <b>a million dollars</b>.']},
-  {cls:'deep open', lines:['But for years, the big winners <b>weren’t lucky</b>.']},
-  {cls:'deep open', lines:['This is the story of the <b>McDonald’s Monopoly scam</b>.'], small:'Tap to begin'},
+  {cls:'deep open', lines:['Peel a sticker. You could win <b>a million dollars</b>.']},
+  {cls:'deep open', lines:['But the big winners aren’t <b>lucky</b>.']},
+  {cls:'deep open', lines:['This is the story of <b>the McDonald’s Monopoly scam</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_FRIES('30%'), lines:['Everyone’s a Winner'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Florida, 2000', lines:['You’re Doug Mathews, a young <b>FBI agent</b>.','A tip has come in. The Monopoly game at McDonald’s is <b>fixed</b>. A man called “Uncle Jerry” decides who wins.'], chips:['🍟 A burger game','📞 One tip'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:K_BURGER('30%'), kicker:'The game', lines:['You peel stickers off cups and fries. Most win nothing, or a free drink. A very few win <b>$1 million</b>.','McDonald’s doesn’t make the winning stickers. It pays <b>another company</b> to print them and guard them.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Florida, 2000', lines:['You’re Doug Mathews.','A young agent with the <b>FBI</b>, America’s national police.','A tip comes in: the Monopoly game at McDonald’s is <b>fixed</b>. A man called “Uncle Jerry” picks the winners.'], chips:['🍟 A burger game','📞 One tip'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:K_BURGER('30%'), kicker:'The game', lines:['Stickers worth millions.','You peel stickers off cups and fries. Most win nothing. A very few win <b>$1 million</b>.','McDonald’s pays another company to print the winning stickers, and <b>guard them</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'A strange invitation', lines:['In 2001, some of McDonald’s top people are asked to come to Florida, and to <b>tell no one</b>.','They hear that their game has been fixed. They think about <b>cancelling</b> it.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'A secret meeting', lines:['Tell no one.','In 2001, some of McDonald’s top people fly to Florida. They’re told to <b>tell no one</b>.','You and your team tell them their game has been fixed. They want to <b>cancel it</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:N_TICKET('30%'), kicker:'A new millionaire', lines:['The game runs. And here he is: a man in Rhode Island, with a sticker worth <b>$1 million</b>.','He says he was just lucky. You’ve been listening to <b>his phone</b>.']},
+  {cls:'deep', fx:'thud', art:N_TICKET('30%'), kicker:'A new millionaire', lines:['Another lucky winner.','The game runs. A man in Rhode Island has a sticker worth <b>$1 million</b>.','He says he was just lucky. But you’ve heard him <b>on the phone</b>.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>Lucky people who know each other.</b>','Real luck lands on strangers.','When it keeps landing in the same circle, somebody is helping it along.']},
-  {cls:'cream', fx:'buzz', art:H_VEST('28%'), kicker:'Uncle Jerry', lines:['His real name is <b>Jerome Jacobson</b>. He’s a former police officer.','And he’s the head of security at the company that guards the stickers. He’d been <b>stealing them</b> since 1989.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['More than <b>50 people</b> were convicted, but a court later threw out four of those cases. Jacobson got just over three years in prison.','The prizes were worth about $24 million. In all those years, almost no one won the million <b>fairly</b>.']},
+  {cls:'cream', fx:'buzz', art:H_VEST('28%'), kicker:'Uncle Jerry', lines:['The guard.','His real name is <b>Jerome Jacobson</b>, a former police officer.','He’s head of security at the company that guards the stickers. He’d been stealing them <b>since 1989</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Caught.','More than 50 people were convicted. A court later threw out four of those cases.','Jacobson got just over <b>three years</b> in prison. In all those years, almost nobody won the million fairly.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

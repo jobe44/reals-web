@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The vault',pre:'You haven’t had long with them. And the newspaper is waiting to hear from you.',q:'What do you tell the newspaper?',
-  o:[['real','They’re real. Who’d fake this much?',-1,'They’re real'],['maybe','They look real, but you need more time.',0,'More time'],['show','Nothing, until you’ve seen the test.',1,'Show me the test']],
-  vs:{real:'Same as Hugh: you said they were real.',maybe:'You asked for more time. Hugh said they were real.',show:'You beat Hugh: you asked to see the test.'},
-  E:{real:'It feels right. But a big pile can be a big pile of fakes.',maybe:'It’s careful. But all they’ll hear is “they look real”.',show:'If there’s a test, it takes a minute to show you. If there isn’t, now you know.'},
-  did:'He said they were real. There were so many of them, and he’d been told the paper was tested.',bb:'real', me:'You ask to see it yourself.'},
- {when:'The doubt',pre:'You’ve said yes in one newspaper. Tomorrow, its sister paper prints the big story.',q:'What happens to your doubts?',
-  o:[['one','You tell the editor you know, and trust him.',0,'Told one editor'],['all','You ring the other paper yourself, tonight.',1,'Rang the other paper'],['look','You look at the diaries again, to be sure.',-1,'Looked again']],
-  vs:{one:'Same as Hugh: you told one editor.',all:'You beat Hugh: you rang the other paper.',look:'You looked again. Hugh told one editor.'},
-  E:{one:'He’ll surely pass it on. Won’t he?',all:'You’d be spoiling the story of the year. But then you know that they know.',look:'It’s what a good historian does. But the paper’s being printed tonight.'},
+ {when:'April 1983',pre:'You’ve had only a short time with them. The newspaper group is waiting for your answer. Whatever you say, the world will hear it.',q:'What do you tell the newspaper group?',
+  o:[['show','Tell them nothing until you see the test yourself.',1,'Show me the test'],['real','Tell them the diaries are real.',-1,'They’re real'],['maybe','Tell them they look real, but you need more time.',0,'More time']],
+  vs:{show:'You beat Hugh: you asked to see the test.',real:'Same as Hugh: you said they were real.',maybe:'You asked for more time. Hugh said they were real.'},
+  E:{show:'They’re in a hurry, and they’ll be annoyed. But if there’s a test, it takes a minute to show you.',real:'There are so many, and the paper was tested. But a big pile can be a big pile of fakes.',maybe:'It’s careful. But all they’ll hear is “they look real”.'},
+  did:'He said they were real. There were so many, and he’d been told the paper was tested.',bb:'real', me:'You ask to see it yourself.'},
+ {when:'April 1983',pre:'The Sunday Times is printing tonight. If it runs the story while you have doubts, millions will read it as true.',q:'What do you do with your doubts?',
+  o:[['one','Tell the editor of The Times, and trust him to pass it on.',0,'Told one editor'],['all','Phone the Sunday Times yourself, tonight.',1,'Rang the other paper'],['look','Go back to the diaries first, to be sure.',-1,'Looked again']],
+  vs:{one:'Same as Hugh: you told one editor.',all:'You beat Hugh: you rang the Sunday Times.',look:'You looked again. Hugh told one editor.'},
+  E:{one:'He’ll surely pass it on. Won’t he?',all:'You’d spoil the story of the year, and admit you may be wrong. But then you know they know.',look:'It’s what a good historian does. But the paper prints tonight.'},
   did:'He told the editor of The Times. Each thought the other would tell the Sunday Times. Nobody did.',bb:'one', me:'You make sure the right person knows.'},
- {when:'The stage',pre:'It’s two days later, in Germany. The magazine is showing the diaries to the world’s cameras. You’re on the stage.',q:'What do you say up there?',
-  o:[['change','That you’re not sure any more.',1,'Not sure any more'],['stand','That you stand by what you said.',-1,'Stood by it'],['skip','As little as you can.',0,'Said little']],
-  vs:{change:'Same as Hugh: you said you weren’t sure.',stand:'You stood by it. Hugh said he wasn’t sure.',skip:'You said little. Hugh said he wasn’t sure.'},
-  E:{change:'Your face burns. But it’s true, and people need to hear it.',stand:'You look strong today. But how will you look next week?',skip:'Nobody can quote you. But nobody’s been warned either.'},
-  did:'He said, in front of everyone, that he’d changed his mind.',bb:'change', me:'You change your mind out loud.'}];
-const YRS=['Start','The vault','The doubt','The stage'];
+ {when:'April 1983',pre:'Two days later, in Germany, Stern shows the diaries to the world’s cameras. You’re on the stage. Everyone expects you to say yes again.',q:'What do you say up there?',
+  o:[['stand','Say you stand by what you wrote.',-1,'Stood by it'],['skip','Say as little as you can.',0,'Said little'],['change','Say you’re not sure any more.',1,'Not sure any more']],
+  vs:{stand:'You stood by it. Hugh said he wasn’t sure.',skip:'You said little. Hugh said he wasn’t sure.',change:'Same as Hugh: you said you weren’t sure.'},
+  E:{stand:'You look strong today. But how will you look next week?',skip:'Nobody can quote you. But nobody has been warned either.',change:'Your face burns, in front of the whole world. But it’s true, and people need to hear it.'},
+  did:'In front of everyone, he said he had changed his mind.',bb:'change', me:'You change your mind out loud.'}];
+const YRS=['Start','Apr 1983','Apr 1983','Apr 1983'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Hugh</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1983, a magazine said it had found <b>Hitler’s secret diaries</b>.']},
-  {cls:'deep open', lines:['One famous historian was asked: <b>are they real?</b>']},
+  {cls:'deep open', lines:['A magazine finds <b>Hitler’s secret diaries</b>.']},
+  {cls:'deep open', lines:['One famous historian must say: <b>real or fake</b>?']},
   {cls:'deep open', lines:['This is the story of <b>the Hitler Diaries</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_DIARY('30%'), lines:['Sixty Notebooks'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:E_BOOK('28%'), kicker:'April 1983', lines:['You’re Hugh Trevor-Roper. You’re a historian, and you know <b>Hitler’s last days</b> better than almost anyone.','A German magazine, <b>Stern</b>, says it has 60 of his diaries. A British newspaper group wants them. You’re on its board, so it asks you.'], chips:['📚 Top expert','📰 Big story'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:N_VAULT('30%'), kicker:'A bank vault in Switzerland', lines:['There they are: piles and piles of <b>old notebooks</b>, full of handwriting.','The magazine tells you the paper’s been <b>tested</b>, and it’s old enough.']},
+  {cls:'cream', fx:'hum', art:E_BOOK('28%'), kicker:'April 1983', lines:['You’re Hugh Trevor-Roper.','A British historian. Few people know Hitler’s last days <b>better than you</b>.','A German magazine, <b>Stern</b>, says it has his diaries. A British newspaper group wants to print them, and asks you to check.'], chips:['📚 Top expert','📰 Big story'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:N_VAULT('30%'), kicker:'A bank vault in Switzerland', lines:['Sixty notebooks.','Piles of old notebooks, full of handwriting. Stern tells you the paper has been <b>tested</b>, and it’s old enough.','If they’re real, it’s the story of the century. If they’re fake, everyone who said yes <b>looks foolish</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'Saturday', lines:['Your article is in <b>The Times</b>. You’ve told the world the diaries are real.','But something bothers you. The more you think about it, the <b>less sure</b> you are.']},
+  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'Saturday', lines:['Second thoughts.','Your article is in the group’s paper, <b>The Times</b>: the diaries are real.','But that evening, doubts start to grow. Tomorrow, its sister paper, the <b>Sunday Times</b>, prints the big story.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Too late', lines:['That night, the editor of the <b>Sunday Times</b> phones you himself. That’s how he finds out.','The story runs <b>anyway</b>.']},
-  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“It’s been tested.”</b>','The paper hadn’t been properly tested at all.','Don’t settle for hearing about the test. Ask to see it.']},
+  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Too late', lines:['The phone rings.','That night, the editor of the Sunday Times phones you. That’s how <b>he finds out</b>.','He doesn’t stop the paper. The story <b>runs anyway</b>.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:C_LAB('28%'), kicker:'Two weeks later', lines:['Now it’s tested for real. There’s a <b>whitener</b> in the paper that didn’t exist until the 1950s.','The handwriting did match some of Hitler’s “letters”. But those may have been <b>fakes too</b>.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Stern had paid 9.3 million marks. The diaries were written by <b>Konrad Kujau</b>, a forger. He and the reporter who bought them went to prison.','Editors lost their jobs. And Hugh’s good name <b>never fully recovered</b>.']},
+  {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“It’s been tested.”</b>','The paper hadn’t been properly tested at all.','Don’t settle for hearing about the test. Ask to see it.']},
+  {cls:'cream', fx:'buzz', art:C_LAB('28%'), kicker:'Two weeks later', lines:['The real test.','Now the paper is properly tested. It contains a <b>whitener</b> that wasn’t made until the 1950s.','Hitler died in 1945. The diaries are <b>fake</b>.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Fooled by a forger.','Stern had paid <b>9.3 million</b> German marks. A forger, Konrad Kujau, wrote them. He and the reporter who bought them went to <b>prison</b>.','Editors lost their jobs. And your good name was <b>hurt for years</b>.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

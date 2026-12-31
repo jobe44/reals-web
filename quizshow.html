@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The offer',pre:'The prize money could change your family’s life. And right now, there’s no law against it.',q:'What do you say to Enright?',
-  o:[['test','“No. Test me like everyone else.”',1,'Asked for a fair test'],['some','“Just tell me what to study.”',0,'Asked for hints'],['yes','“All right. It’s only a show.”',-1,'Said yes']],
-  vs:{test:'You beat Herb: you asked for a fair test.',some:'You asked for hints. Herb said yes.',yes:'Same as Herb: you said yes.'},
-  E:{test:'He can easily find someone who’ll say yes. But if you win, it’s really yours.',some:'It feels fairer, because you’d still do the work. But now he has something on you.',yes:'It is. But now he decides when you win, and when you lose.'},
+ {when:'1956',pre:'The prize money could change your family’s life. But once he gives you the answers, he decides how long you win.',q:'What do you say to Enright?',
+  o:[['yes','“All right. It’s only a show.”',-1,'Said yes'],['test','“No. Test me like everyone else.”',1,'Asked for a fair test'],['some','“Just tell me what to study.”',0,'Asked for hints']],
+  vs:{yes:'Same as Herb: you said yes.',test:'You beat Herb: you asked for a fair test.',some:'You asked for hints. Herb said yes.'},
+  E:{yes:'It is only a show. But now he decides when you win, and when you lose.',test:'He can easily find someone who’ll say yes. But if you win, it’s really yours.',some:'It feels fairer, because you still do the work. But now he has something on you.'},
   did:'He said yes. He was given the answers, and he won week after week.',bb:'yes', me:'You win or lose for real.'},
- {when:'The loss',pre:'If you lose, Enright promises you a job in television. Millions of people are watching.',q:'What’s your answer on air?',
-  o:[['wrong','The wrong one, as agreed.',-1,'The wrong one'],['right','“Marty”. It’s the right one.',1,'The right one'],['pass','You say you don’t know.',0,'Don’t know']],
-  vs:{wrong:'Same as Herb: you gave the wrong answer.',right:'You beat Herb: you gave the right answer.',pass:'You said you didn’t know. Herb gave a wrong answer.'},
-  E:{wrong:'You lose on a film you love. And all you have is a promise.',right:'Enright will be furious. But he can’t exactly complain in public.',pass:'You still lose. It just feels a little more honest.'},
-  did:'He said “On the Waterfront”, and lost his crown. The job never came.',bb:'wrong', me:'You stop following the script.'},
- {when:'The truth',pre:'It’s 1957. You took the money too. If you talk, people will find out about you as well.',q:'Who hears about it now?',
-  o:[['none','Nobody. You’d only hurt yourself.',-1,'Nobody'],['boss','Enright. He still owes you a job.',0,'Enright'],['all','The newspapers, then the investigators.',1,'The newspapers']],
-  vs:{none:'You told nobody. Herb told the newspapers.',boss:'You went to Enright. Herb told the newspapers.',all:'Same as Herb: you told the newspapers.'},
-  E:{none:'You’re safe for now. And so is everyone else in on it.',boss:'He may pay you to keep quiet. Then you’re back where you started.',all:'It’s embarrassing. But it’s the first true thing anyone’s said about the show.'},
+ {when:'1956',pre:'Enright promises you a job in television if you lose. Millions are watching live. Whatever you say, you can’t take it back.',q:'What’s your answer on air?',
+  o:[['right','Say “Marty”, the right answer.',1,'The right one'],['wrong','Say a wrong film, as agreed.',-1,'The wrong one'],['pass','Say that you don’t know.',0,'Don’t know']],
+  vs:{right:'You beat Herb: you gave the right answer.',wrong:'Same as Herb: you gave the wrong answer.',pass:'You said you didn’t know. Herb gave a wrong answer.'},
+  E:{right:'Enright will be furious, and the job is gone. But he can’t complain in public.',wrong:'You lose on a film you love. And all you have is a promise.',pass:'You still lose. It just feels a little more honest.'},
+  did:'He said “On the Waterfront”, and lost. The TV job never came.',bb:'wrong', me:'You stop following the script.'},
+ {when:'1957',pre:'You took the answers too. If you talk, people find out about you as well. If you stay quiet, the show goes on lying.',q:'Who hears about it now?',
+  o:[['none','Nobody: you’d only hurt yourself.',-1,'Nobody'],['boss','Enright, so he keeps his promise of a job.',0,'Enright'],['all','A newspaper reporter: you tell everything.',1,'A reporter']],
+  vs:{none:'You told nobody. Herb told a reporter.',boss:'You went to Enright. Herb told a reporter.',all:'Same as Herb: you told a reporter.'},
+  E:{none:'You’re safe for now. And so is everyone else in on it.',boss:'He may pay you to keep quiet. Then you’re back where you started.',all:'People may call you jealous, and your part comes out too. But it’s the first true thing said about the show.'},
   did:'He told a reporter, and later the investigators. Enright said he was just jealous.',bb:'all', me:'You own up, even to your part.'}];
-const YRS=['Start','The offer','The loss','The truth'];
+const YRS=['Start','1956','1956','1957'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Herb</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In the 1950s, America stopped to watch <b>quiz shows</b>.']},
-  {cls:'deep open', lines:['The winners looked like geniuses. One of them <b>had a secret</b>.']},
+  {cls:'deep open', lines:['America stops to watch <b>quiz shows</b>.']},
+  {cls:'deep open', lines:['The winners look like geniuses. One has <b>a secret</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the quiz show scandal</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_QUIZ('30%'), lines:['The Wrong Answer'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:F_TV('28%'), kicker:'New York, 1956', lines:['You’re Herb Stempel. You’re a student with a family, not much money, and a <b>head full of facts</b>.','You write to a new quiz show called <b>Twenty-One</b>. You’d like to play.'], chips:['📺 Live TV','🧠 Full of facts'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_COTTAGE('30%'), kicker:'A knock at the door', lines:['It’s <b>Dan Enright</b>, who runs the show. He sits down and asks you some questions. You’re good.','Then he makes an offer. He’ll give you <b>the answers</b> before each show.']},
+  {cls:'cream', fx:'hum', art:F_TV('28%'), kicker:'New York, 1956', lines:['You’re Herb Stempel.','A student with a family, <b>little money</b>, and a head full of facts.','You apply for a new TV quiz show, <b>Twenty-One</b>. Keep winning, and the prize keeps growing.'], chips:['📺 Live TV','🧠 Full of facts'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_COTTAGE('30%'), kicker:'A knock at the door', lines:['The offer.','<b>Dan Enright</b>, who runs the show, visits your home. He tests you. You’re good.','Then he offers you <b>the answers</b> before each show. Back then, no law says he can’t.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'The new champion', lines:['Enright wants a fresh face: <b>Charles Van Doren</b>, a handsome young teacher from a famous family.','So you have to lose, on an easy one. Which film won Best Picture for 1955? It’s <b>“Marty”</b>. You’ve seen it three times.']},
+  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'Week after week', lines:['You have to lose.','You win week after week. Then Enright wants a new star: <b>Charles Van Doren</b>, a young teacher from a famous family.','You must miss an easy one: which film won Best Picture for 1955? It’s <b>“Marty”</b>. You’ve seen it three times.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:E_STAR('30%'), kicker:'The star', lines:['Now America loves <b>Charles Van Doren</b>. He wins for weeks, and gets his own job on television.','You watch at home. You know how it’s done.']},
+  {cls:'cream', fx:'buzz', art:E_STAR('28%'), kicker:'The star', lines:['A new hero.','Van Doren wins for weeks. America loves him. He gets <b>his own job</b> on television.','You watch at home. You know <b>how it’s done</b>.']},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>It only works as a secret.</b>','A fair deal can survive being talked about.','When nobody else can be told, ask who the secret is protecting.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'The sealed letters', lines:['At first, few people believe you. Then another player, <b>James Snodgrass</b>, comes forward.','Before his shows, he’d posted the answers to himself, and never opened the letters. The dates on them <b>prove it</b>.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['In 1959, Van Doren tells Congress: “I was involved, <b>deeply involved</b>, in a deception.”','In 1960, fixing a TV quiz becomes <b>against the law</b>.','Herb wasn’t a hero at the start. But he was one of the first to talk.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'The sealed letters', lines:['Proof.','At first, few believe you. Then another player, <b>James Snodgrass</b>, comes forward.','Before his shows, he’d posted the answers to himself, and <b>never opened</b> the letters. The dates prove it.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['A new law.','In 1959, Van Doren tells America’s Congress: “I was involved, deeply involved, in a deception.”','In 1960, fixing a TV quiz becomes <b>against the law</b>. You weren’t a hero at the start. But you were <b>one of the first</b> to talk.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
