@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The suspect',pre:'He’s an artist, he’s rich, and he’s in serious trouble. Helping the enemy can mean death.',q:'What happens to the painter?',
-  o:[['hold','Lock him up, and ask where he got it.',1,'Kept asking'],['trial','Send him to trial. You can prove the sale.',0,'Straight to trial'],['free','Let him go, and see who he meets.',-1,'Followed him']],
-  vs:{hold:'Same as Piller: you kept asking.',trial:'You went straight to trial. Piller kept asking.',free:'You let him go. Piller kept asking.'},
-  E:{hold:'It could take weeks. But you have a crime, not the whole story.',trial:'It looks simple. But you haven’t heard his side yet.',free:'It’s a clever trick. But he could run, or burn his papers.'},
+ {when:'1945',pre:'He sold a Dutch treasure to the Nazis. For helping the enemy, the punishment can be death. Get it wrong, and a traitor goes free.',q:'What happens to the painter?',
+  o:[['trial','Send him straight to trial.',0,'Straight to trial'],['free','Let him go, and follow him.',-1,'Followed him'],['hold','Lock him up, and ask where he got it.',1,'Kept asking']],
+  vs:{trial:'You went straight to trial. Piller kept asking.',free:'You let him go. Piller kept asking.',hold:'Same as Piller: you kept asking.'},
+  E:{trial:'You can prove the sale, so it looks simple. But you haven’t heard his side yet.',free:'It’s a clever trick. But he could run, or burn his papers.',hold:'It could take weeks, and people want him punished now. But you’d have the whole story.'},
   did:'He arrested him. In June, his team questioned him for a whole day without a break. Then came an answer nobody expected.',bb:'hold', me:'You get the whole story first.'},
- {when:'The claim',pre:'If it’s true, he’s no traitor. If it’s a lie, it’s a very good one.',q:'How do you test his story?',
-  o:[['ask','Ask the experts who said they were real.',-1,'Asked the experts'],['paint','Give him a brush, and watch him paint.',1,'Watched him paint'],['shop','Look for receipts for old canvas and paint.',0,'Looked for receipts']],
-  vs:{ask:'You asked the experts. The Dutch watched him paint.',paint:'Same as the Dutch: you watched him paint.',shop:'You looked for receipts. The Dutch watched him paint.'},
-  E:{ask:'They’ve already said yes once. It’s hard for them to say no now.',paint:'He says he can do it. So let him show you.',shop:'Useful, if you find them. But a careful man throws them away.'},
+ {when:'1945',pre:'If it’s true, he faked paintings, but he’s no traitor. If it’s a lie, it’s a clever way to escape death.',q:'How do you test his story?',
+  o:[['paint','Give him a brush, and watch him paint one.',1,'Watched him paint'],['ask','Ask the experts who said they were real.',-1,'Asked the experts'],['shop','Search for his receipts for old canvas and paint.',0,'Looked for receipts']],
+  vs:{paint:'Same as the Dutch: you watched him paint.',ask:'You asked the experts. The Dutch watched him paint.',shop:'You looked for receipts. The Dutch watched him paint.'},
+  E:{paint:'It takes weeks, and he might fail on purpose or by luck. But he says he can do it, so let him show you.',ask:'They’ve already said yes once. It’s hard for them to say no now.',shop:'Useful, if you find them. But a careful man throws them away.'},
   did:'They put him in a house with paint and a canvas. With people watching, he painted one more “Vermeer”.',bb:'paint', me:'You say: show me.'},
- {when:'The proof',pre:'He can paint like Vermeer. That doesn’t prove he painted the others.',q:'What settles it?',
-  o:[['style','The style. Compare every brush stroke.',0,'The style'],['sales','The sales. Who sold each one, and when?',-1,'The sales'],['test','The paint. Find out what it’s made of.',1,'The paint']],
-  vs:{style:'You trusted the style. The Dutch had the paint tested.',sales:'You followed the sales. The Dutch had the paint tested.',test:'Same as the Dutch: you had the paint tested.'},
-  E:{style:'It makes sense. But that’s how the experts got fooled the first time.',sales:'They may lead back to him. But selling a painting doesn’t prove you painted it.',test:'You’d have to scrape bits off famous paintings. But paint can only be old, or not.'},
+ {when:'1945',pre:'He can paint like Vermeer. That doesn’t prove he painted the others. Get this wrong, and you call a real masterpiece a fake.',q:'What settles it?',
+  o:[['style','The style: compare every brush stroke.',0,'The style'],['test','The paint: find out what it’s made of.',1,'The paint'],['sales','The sales: who sold each one, and when.',-1,'The sales']],
+  vs:{style:'You trusted the style. The Dutch had the paint tested.',test:'Same as the Dutch: you had the paint tested.',sales:'You followed the sales. The Dutch had the paint tested.'},
+  E:{style:'It makes sense. But that’s how the experts got fooled the first time.',test:'You’d have to scrape bits off famous paintings. But paint can only be old, or not.',sales:'They may lead back to him. But selling a painting doesn’t prove you painted it.'},
   did:'Scientists found a kind of plastic in the paint. It didn’t exist until the 1900s. Vermeer died in 1675.',bb:'test', me:'You test the thing itself.'}];
-const YRS=['Start','The suspect','The claim','The proof'];
+const YRS=['Start','1945','1945','1945'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Piller</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1945, a painter was accused of selling a <b>national treasure</b> to the Nazis.']},
-  {cls:'deep open', lines:['What he said next <b>shocked the art world</b>.']},
+  {cls:'deep open', lines:['A painter is accused of <b>helping the Nazis</b>.']},
+  {cls:'deep open', lines:['What he says next <b>shocks the art world</b>.']},
   {cls:'deep open', lines:['This is the story of <b>Han van Meegeren</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_PALETTE('30%'), lines:['The Lost Vermeer'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Amsterdam, May 1945', lines:['You’re Joseph Piller. You fought in the Dutch <b>resistance</b>, in secret, against the Nazis.','Now the war is over. You’re looking for the people who helped them.'], chips:['🇳🇱 War is over','🔎 Find the traitors'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:H_FRAME('30%'), kicker:'The painting', lines:['<b>Hermann Göring</b> was one of Hitler’s top men. In his art collection, there’s a painting by <b>Johannes Vermeer</b>, the great Dutch master from the 1600s.','It was sold for 1.65 million guilders, a fortune. The trail leads to a painter called Han van Meegeren.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Amsterdam, May 1945', lines:['You’re Joseph Piller.','In the war, you fought the Nazis in secret, in the <b>Dutch resistance</b>.','Now the war is over. Your job: find the Dutch people who <b>helped the Nazis</b>.'], chips:['🇳🇱 War is over','🔎 Find who helped the Nazis'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:H_FRAME('30%'), kicker:'The painting', lines:['Sold to Göring.','<b>Hermann Göring</b>, one of Hitler’s top men, owned a painting by Vermeer, the great Dutch master of the 1600s.','It cost a fortune. The trail leads to a Dutch painter, <b>Han van Meegeren</b>.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'The confession', lines:['He says it isn’t a Vermeer at all. It’s a Van Meegeren. <b>He painted it himself</b>.','And there are more, he says. One of them hangs in a <b>famous museum</b>.']},
-  {cls:'deep', fx:'thud', art:N_COLUMN('30%'), kicker:'The museum', lines:['You know the one. In 1937, a top expert called it <b>the masterpiece</b> of Vermeer. A fortune was paid for it.','If this man is telling the truth, he fooled them all.']},
+  {cls:'cream', fx:'buzz', art:F_MIC('28%'), kicker:'The confession', lines:['“I painted it.”','He says it isn’t a Vermeer at all. He <b>painted it himself</b>.','And there are more, he says. One hangs in <b>a famous museum</b>.']},
+  {cls:'deep', fx:'thud', art:N_COLUMN('30%'), kicker:'The museum', lines:['A masterpiece?','In 1937, a top expert called that painting <b>the masterpiece of Vermeer</b>. A fortune was paid for it.','If this man is telling the truth, he <b>fooled them all</b>.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“The expert says so.”</b>','One famous expert said yes. After that, very few people said no.','Even experts can be wrong. Ask what they checked.']},
   {cls:'green', call:2},
-  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'The trial, 1947', lines:['He isn’t tried as a traitor. He’s tried as a <b>faker</b>.','He’s found guilty, and gets the shortest sentence: one year. He dies weeks later, before serving it.']},
-  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Many people loved him as the man who <b>tricked Göring</b>.','It isn’t that simple. In the war, a book of his drawings had gone to Hitler, <b>signed</b>.','He fooled the experts. Then he almost fooled history.']},
+  {cls:'cream', fx:'buzz', art:E_SCALES('28%'), kicker:'The trial, 1947', lines:['Tried as a faker.','He isn’t tried as a traitor. He’s tried as a <b>faker</b>.','He gets the shortest sentence: <b>one year</b>. He dies weeks later, before serving it.']},
+  {cls:'green', art:F_GAVEL('30%'), kicker:'The real story', lines:['Not so simple.','Many people loved him as the man who <b>tricked Göring</b>.','But in the war, a book of his drawings had gone to Hitler, <b>signed</b>. He fooled the experts, and almost fooled history.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

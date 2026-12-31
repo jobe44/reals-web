@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The file',pre:'The pill already sells in Europe. The company is ready to sell it here. And the clock is running.',q:'What goes in your first reply?',
-  o:[['yes','A yes. People in Europe have taken it for years.',-1,'Approved it'],['more','A no for now. You want more proof.',1,'Asked for proof'],['later','A yes for now, and a check in a year.',0,'Approved for now']],
-  vs:{yes:'You approved it. Kelsey asked for more proof.',more:'Same as Kelsey: you asked for more proof.',later:'You approved it for now. Kelsey asked for more proof.'},
-  E:{yes:'They have. But you’d be trusting somebody else’s homework.',more:'You’re new, and the company will be angry. But you’ll know what you’re signing.',later:'It sounds balanced. But a year is a long time if it’s not safe.'},
+ {when:'1960',pre:'It already sells in Europe. The company is ready, and the clock is running. Say yes too fast, and you can’t take it back.',q:'What goes in your first reply?',
+  o:[['later','A yes, with a check in a year.',0,'Approved for now'],['more','A no for now, and a request for more proof.',1,'Asked for proof'],['yes','A yes, like the countries in Europe.',-1,'Approved it']],
+  vs:{later:'You approved it for now. Kelsey asked for more proof.',more:'Same as Kelsey: you asked for more proof.',yes:'You approved it. Kelsey asked for more proof.'},
+  E:{later:'It sounds balanced. But a year is a long time if it isn’t safe.',more:'You’re new, and the company will be angry. But you’ll know what you’re signing.',yes:'Europe has used it for years. But you’d be trusting somebody else’s homework.'},
   did:'She wrote back that the proof wasn’t good enough, and asked for more.',bb:'more', me:'You ask for proof first.'},
- {when:'The letter',pre:'The company says it hadn’t known about this. It still wants its approval.',q:'What does the letter tell you?',
-  o:[['few','Not much. It’s one letter about a few people.',-1,'Not much'],['label','To put a warning on the box.',0,'Add a warning'],['ask','To ask what else this pill could do.',1,'Asked what else']],
+ {when:'1961',pre:'The company says it didn’t know about this, and it still wants a yes. Read the letter wrong, and patients pay for it.',q:'What does the letter tell you?',
+  o:[['few','That it’s one letter about a few people.',-1,'Not much'],['label','That the box needs a warning.',0,'Add a warning'],['ask','That you must ask what else it does.',1,'Asked what else']],
   vs:{few:'You moved on. Kelsey asked what else it could do.',label:'You added a warning. Kelsey asked what else it could do.',ask:'Same as Kelsey: you asked what else it could do.'},
-  E:{few:'It may be nothing. But it’s the first crack in the story.',label:'It helps. But you’re warning people about something you don’t understand yet.',ask:'If they missed this, they could have missed something bigger.'},
-  did:'She thought of her old research, and asked for proof that it was safe for unborn babies.',bb:'ask', me:'You follow the first crack.'},
- {when:'The push',pre:'It’s been nearly a year. The company wants an answer, and your boss’s phone keeps ringing.',q:'What do you give them?',
-  o:[['no','The same answer. You still want proof.',1,'Held firm'],['some','A yes, but not for pregnant women.',0,'A yes for some'],['deal','A yes, if they promise to finish the tests.',-1,'Made a deal']],
+  E:{few:'It may be nothing. But it’s the first crack in the story.',label:'It helps. But you’d be warning people about something you don’t understand yet.',ask:'It means more delay, and more anger. But if they missed this, they could have missed something bigger.'},
+  did:'She remembered her old research: some medicines reach unborn babies. She asked for proof that the pill was safe for them.',bb:'ask', me:'You follow the first crack.'},
+ {when:'1961',pre:'Nearly a year has gone. The company wants an answer, and your bosses’ phones keep ringing. Say no again, and you may lose their support.',q:'What do you give them?',
+  o:[['no','The same answer: no, until you see proof.',1,'Held firm'],['some','A yes, but not for pregnant women.',0,'A yes for some'],['deal','A yes, if they promise to finish the tests.',-1,'Made a deal']],
   vs:{no:'Same as Kelsey: you held firm.',some:'You said yes for some. Kelsey held firm.',deal:'You made a deal. Kelsey held firm.'},
-  E:{no:'Your bosses could lose patience with you. But the question’s still open.',some:'It sounds safe. But many women don’t know yet that they’re pregnant.',deal:'It looks fair on paper. But the people who take it would be the test.'},
+  E:{no:'Your bosses could lose patience with you. But the question is still open.',some:'It sounds safe. But many women don’t know yet that they’re pregnant.',deal:'It looks fair on paper. But the people who take it would be the test.'},
   did:'She held firm, and her bosses backed her. The pill stayed off America’s shelves.',bb:'no', me:'You don’t let the clock decide.'}];
-const YRS=['Start','The file','The letter','The push'];
+const YRS=['Start','1960','1961','1961'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Kelsey</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1960, a new pill promised a <b>good night’s sleep</b>.']},
-  {cls:'deep open', lines:['In America, one doctor <b>had to decide</b>.']},
+  {cls:'deep open', lines:['A new pill promises <b>a good night’s sleep</b>.']},
+  {cls:'deep open', lines:['In America, <b>one doctor</b> has to decide.']},
   {cls:'deep open', lines:['This is the story of <b>Frances Kelsey</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_PILL('30%'), lines:['The Easy One'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Washington, September 1960', lines:['You’re Frances Kelsey, a doctor. You’ve just joined the <b>FDA</b>, the office that decides which medicines America can sell.','They hand you your first big file. They’ve picked an easy one.'], chips:['💊 A new pill','⏳ 60 days'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:C_PILLS('30%'), kicker:'The pill', lines:['It’s called <b>thalidomide</b>. It helps people sleep. In some countries, pregnant women take it to stop feeling sick.','Its American maker, Merrell, says it’s <b>very safe</b>.','You have 60 days to object. If you don’t, it can go on sale.']},
+  {cls:'cream', fx:'hum', art:H_BADGE('28%'), kicker:'Washington, September 1960', lines:['You’re Frances Kelsey.','A doctor, just hired by the <b>FDA</b>: the office that decides which medicines America can sell.','Your first big file looks <b>easy</b>.'], chips:['💊 A new pill','⏳ 60 days'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:C_PILLS('30%'), kicker:'The pill', lines:['Thalidomide.','A sleeping pill. In some countries, <b>pregnant women</b> take it to stop feeling sick. Its maker says it’s very safe.','If you don’t object within <b>60 days</b>, it goes on sale.']},
   {cls:'green', call:0},
-  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'A British magazine', lines:['Then you spot a <b>short letter</b> in a medical magazine. It’s from a doctor.','Some patients who took the pill for a long time now have <b>numb hands and feet</b>.']},
+  {cls:'cream', fx:'buzz', art:E_LETTER('28%'), kicker:'A British magazine', lines:['Numb hands.','You spot a short letter from a doctor in a British medical magazine.','Some patients who took the pill for a long time now have <b>numb hands and feet</b>.']},
   {cls:'green', call:1},
-  {cls:'deep', fx:'thud', art:F_PHONE('30%'), kicker:'Month after month', lines:['The company’s man phones. He visits. He phones <b>again</b>.','He tells your bosses that you’re unreasonable, and far too fussy.']},
+  {cls:'cream', fx:'buzz', art:F_PHONE('28%'), kicker:'Month after month', lines:['The pressure.','The company’s man phones. He visits. He phones again.','He tells your bosses that you’re <b>unreasonable</b>, and far too fussy.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>“Why is this taking so long?”</b>','Something good can wait for a good question. When someone rushes you, that’s the moment to slow down.']},
-  {cls:'cream', fx:'buzz', art:M_NEWS('28%'), kicker:'November 1961', lines:['News comes from Germany. A doctor there has found a <b>terrible link</b>.','Women took the pill early in pregnancy. Their babies were born with badly damaged arms and legs. Around the world, it’s more than 10,000 babies.']},
-  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['Trial pills had reached some American families, and <b>17 babies</b> there were harmed. It could have been thousands.','In 1962, President Kennedy gives you a medal. And a new law says companies must <b>prove</b> a medicine first.']},
+  {cls:'deep', fx:'thud', art:M_NEWS('30%'), kicker:'November 1961', lines:['News from Germany.','A doctor there finds a terrible link: women took the pill early in pregnancy.','Their babies were born with <b>badly damaged arms and legs</b>. Around the world, more than 10,000 babies.']},
+  {cls:'green', art:E_STAR('30%'), kicker:'The real story', lines:['It could have been thousands.','Trial pills reached some American families, and <b>17 babies</b> there were harmed.','In 1962, President Kennedy gives you a medal. A new law says companies must <b>prove a medicine</b> first.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

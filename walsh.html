@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The finish',pre:'He’s done it: he’s won. Your readers want the comeback of the century. You have doubts, and no proof.',q:'What do you write about his win?',
+ {when:'1999',pre:'Armstrong wins. Your readers want the comeback of the century. You have doubts, and no proof. Write the wrong thing, and you’re either fooled or sued.',q:'What do you write about his win?',
   o:[['hero','That it’s the greatest comeback in sport.',0,'The great comeback'],['cheat','That the winner is a cheat.',-1,'Called him a cheat'],['doubt','That you can’t cheer, and why.',1,'Shared the doubt']],
   vs:{hero:'You wrote about the comeback. Walsh wrote about his doubts.',cheat:'You called him a cheat. Walsh wrote about his doubts.',doubt:'Same as Walsh: you wrote about your doubts.'},
-  E:{hero:'It’s what everyone wants to read. But you don’t quite believe it.',cheat:'You may be right. But you can’t prove a word of it.',doubt:'It’s honest. And it’ll make a lot of people angry.'},
-  did:'He wrote that sometimes it’s right to “keep your hands by your sides and wonder”. It caused an uproar.',bb:'doubt', me:'You say what you really think, and why.'},
- {when:'The witness',pre:'It’s a huge story. But it’s one person’s word against the most loved man in sport.',q:'How do you use her story?',
-  o:[['now','On its own, in tomorrow’s paper.',-1,'Printed it alone'],['more','Next to others, once you’ve found them.',1,'Found more people'],['anon','Without her name, to keep her safe.',0,'Hid her name']],
-  vs:{now:'You printed it alone. Walsh found more people.',more:'Same as Walsh: you found more people.',anon:'You hid her name. Walsh found more people.'},
-  E:{now:'It’s fast. But he can say she made it up.',more:'One voice is easy to attack. Many voices are harder.',anon:'It’s kind. But people will ask who said it.'},
-  did:'He and another reporter put many voices in one book: ex-teammates, doping experts, and Emma, by name.',bb:'more', me:'You find more than one voice.'},
- {when:'The bill',pre:'Seven years of work. Your own newspaper has paid him. And he’s still a hero to millions.',q:'What do you do with the story now?',
-  o:[['on','Keep asking, even if you’re on your own.',1,'Kept asking'],['hand','Give it to a younger reporter, with your notes.',0,'Handed it over'],['wait','Wait until somebody in his team confesses.',-1,'Waited']],
-  vs:{on:'Same as Walsh: you kept asking.',hand:'You handed it over. Walsh kept asking.',wait:'You waited. Walsh kept asking.'},
-  E:{on:'It could cost you friends, and a lot of sleep. But nobody’s answered your questions.',hand:'It’s a fresh pair of eyes. But they weren’t there from the start.',wait:'One day, they might. But they’ll need a reporter who’s still asking.'},
+  E:{hero:'It’s what everyone wants to read. But you don’t quite believe it.',cheat:'You may be right. But you can’t prove a word of it.',doubt:'It’s honest, and you don’t accuse anybody. But a lot of people will be angry.'},
+  did:'He wrote that sometimes it’s right to “keep your hands by your sides and wonder”. Many readers were angry.',bb:'doubt', me:'You say what you really think, and why.'},
+ {when:'2003',pre:'It’s a huge story. But it’s her word against the most loved man in sport. Print it badly, and he can destroy her name.',q:'How do you use her story?',
+  o:[['more','Next to others, once you’ve found them.',1,'Found more people'],['now','On its own, in tomorrow’s paper.',-1,'Printed it alone'],['anon','Without her name, to keep her safe.',0,'Hid her name']],
+  vs:{more:'Same as Walsh: you found more people.',now:'You printed it alone. Walsh found more people.',anon:'You hid her name. Walsh found more people.'},
+  E:{more:'It could take months, and she has to wait. But one voice is easy to attack. Many are harder.',now:'It’s fast. But he can say she made it up.',anon:'It’s kind. But people will ask who said it.'},
+  did:'He and another reporter put many voices in one book: former teammates, doping experts, and Emma, by name.',bb:'more', me:'You find more than one voice.'},
+ {when:'2006',pre:'Seven years of work. Your own newspaper has paid him. He’s still a hero to millions. Keep going, and you may stand alone.',q:'What do you do with the story now?',
+  o:[['hand','Give it to a younger reporter, with your notes.',0,'Handed it over'],['on','Keep asking questions, on your own.',1,'Kept asking'],['wait','Wait until somebody in his team confesses.',-1,'Waited']],
+  vs:{hand:'You handed it over. Walsh kept asking.',on:'Same as Walsh: you kept asking.',wait:'You waited. Walsh kept asking.'},
+  E:{hand:'It’s a fresh pair of eyes. But they weren’t there from the start.',on:'It could cost you friends, and a lot of sleep. But nobody has answered your questions.',wait:'One day, they might. But they’ll need a reporter who’s still asking.'},
   did:'He kept asking, and wrote another book about it in 2007.',bb:'on', me:'You keep going without applause.'}];
-const YRS=['Start','The finish','The witness','The bill'];
+const YRS=['Start','1999','2003','2006'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Walsh</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['He beat cancer. Then he won the <b>world’s toughest bike race</b>.']},
-  {cls:'deep open', lines:['Everybody cheered. One reporter <b>had doubts</b>.']},
+  {cls:'deep open', lines:['He beats cancer. Then he wins <b>the toughest bike race</b>.']},
+  {cls:'deep open', lines:['Everybody cheers. <b>One reporter</b> has doubts.']},
   {cls:'deep open', lines:['This is the story of <b>Lance Armstrong</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_YELLOW('30%'), lines:['The Yellow Jersey'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:M_NEWS('28%'), kicker:'France, July 1999', lines:['You’re David Walsh, a sports reporter for the <b>Sunday Times</b>.','You’re at the Tour de France: three weeks, over the mountains, on a bike. The leader wears a yellow jersey.'], chips:['🚴 Three weeks','📝 Your story'], chipsLabel:'Your situation'},
-  {cls:'deep', fx:'thud', art:S_BIKE('30%'), kicker:'The comeback', lines:['The man in yellow is <b>Lance Armstrong</b>, an American who has beaten cancer. The crowd adores him.','But the sport has a secret problem: <b>doping</b>. That’s using banned drugs to go faster.']},
-  {cls:'cream', fx:'buzz', art:E_MOUNTAIN('28%'), kicker:'The young rider', lines:['One rider, <b>Christophe Bassons</b>, writes that top riders are still doping.','Armstrong doesn’t thank him. He turns on him. You watch, and you start to wonder <b>why</b>.']},
+  {cls:'cream', fx:'hum', art:M_NEWS('28%'), kicker:'France, July 1999', lines:['You’re David Walsh.','A sports reporter for a British newspaper, the <b>Sunday Times</b>.','You’re at the <b>Tour de France</b>: three weeks over the mountains, on a bike.'], chips:['🚴 Three weeks','📝 Your story'], chipsLabel:'Your situation'},
+  {cls:'deep', fx:'hum', art:S_BIKE('30%'), kicker:'The comeback', lines:['A hero in yellow.','The leader, in the yellow jersey, is <b>Lance Armstrong</b>, an American who has beaten cancer. The crowd adores him.','But the sport has a secret problem: <b>doping</b>, using banned drugs to go faster.']},
+  {cls:'cream', fx:'buzz', art:E_MOUNTAIN('28%'), kicker:'The young rider', lines:['A rider speaks up.','One rider, <b>Christophe Bassons</b>, writes that top riders are still doping.','Armstrong doesn’t thank him. He <b>turns on him</b>. You start to wonder why.']},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'2003', lines:['Four years later, <b>Emma O’Reilly</b> talks to you. She used to work for Armstrong’s team.','She says she threw away used needles for him. And once, he asked her for <b>make-up</b>, to hide a mark on his arm.']},
+  {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'2003', lines:['A witness.','Four years later, <b>Emma O’Reilly</b>, who once worked for Armstrong’s team, talks to you.','She says she threw away used needles for him, and once hid <b>a mark on his arm</b> with make-up.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The lawsuits', lines:['Armstrong denies it all, and <b>sues</b>: you, your newspaper, the publisher, and Emma.','In 2006, your newspaper pays him <b>£300,000</b> to end the case.']},
+  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The lawsuits', lines:['Sued.','Armstrong denies it all, and sues you, your newspaper, the publisher, and Emma.','In 2006, your newspaper pays him <b>£300,000</b> to end the case.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>Too good to question.</b>','Fans, sponsors and TV all need the story to be true. So people get angry with whoever asks.','When a question makes everyone angry, it’s often a good one.']},
-  {cls:'green', art:F_TV('30%'), kicker:'The real story', lines:['In 2012, <b>26 people</b> tell American officials what they know. Armstrong loses all seven of his Tour titles.','In 2013, on television, he <b>admits it</b>. Your newspaper takes him to court, and they settle.']},
+  {cls:'green', art:F_TV('30%'), kicker:'The real story', lines:['Seven titles gone.','In 2012, 26 people tell American officials what they know. Armstrong loses all <b>seven</b> of his Tour titles.','In 2013, on television, he <b>admits it</b>. Your newspaper takes him to court, and they settle.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

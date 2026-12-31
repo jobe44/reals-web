@@ -131,22 +131,22 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
   return `<div class="grid">${Array.from({length:100},(_,i)=>`<i class="${on.has(i)?'on':''}"></i>`).join('')}</div>`; };
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
- {when:'The camera',pre:'Nobody believes Frances. But you can draw. And your father owns a camera.',q:'How do you help Frances?',
-  o:[['sorry','Tell her to say sorry, and stay dry.',0,'Said sorry'],['photo','Take a photo, with fairies you’ve drawn.',-1,'Took the photo'],['joke','Take the photo, then show them the trick.',1,'Showed the trick']],
-  vs:{sorry:'You said sorry. Elsie took the photo.',photo:'Same as Elsie: you took the photo.',joke:'You beat Elsie: you showed them the trick.'},
-  E:{sorry:'It’s the grown-up answer. But where’s the fun?',photo:'It’s a brilliant trick. But now you have to keep it up.',joke:'Everybody laughs, and nobody’s fooled for long.'},
-  did:'She drew fairies on card, cut them out, and stood them up with hatpins. The girls said they were real.',bb:'photo', me:'You let people in on the joke.'},
- {when:'The visit',pre:'Doyle’s friend, Edward Gardner, comes to see you. The two men give you girls a camera each, and ask for more fairies.',q:'What do you send them back?',
-  o:[['truth','A letter that explains the trick.',1,'Told the truth'],['none','Nothing. Say the fairies have gone.',0,'Sent nothing'],['more','More photos of fairies.',-1,'Sent more photos']],
-  vs:{truth:'You beat Elsie: you explained the trick.',none:'You sent nothing. Elsie sent more photos.',more:'Same as Elsie: you sent more photos.'},
-  E:{truth:'Your cheeks go red for a week. Then it’s over.',none:'No new lie. But the old one is still growing.',more:'They love them. And now it’s five photos, not two.'},
+ {when:'1917',pre:'Nobody believes Frances. But you can draw, and your father owns a camera. Do nothing, and Frances stays in trouble.',q:'How do you help Frances?',
+  o:[['photo','Take a photo, with fairies you’ve drawn.',-1,'Took the photo'],['joke','Take the photo, then show them the trick.',1,'Showed the trick'],['sorry','Tell her to say sorry, and stay dry.',0,'Said sorry']],
+  vs:{photo:'Same as Elsie: you took the photo.',joke:'You beat Elsie: you showed them the trick.',sorry:'You said sorry. Elsie took the photo.'},
+  E:{photo:'It’s a brilliant trick. But now you have to keep it up.',joke:'The trick is over in a day. But everybody laughs, and nobody’s fooled for long.',sorry:'It’s the grown-up answer. But where’s the fun?'},
+  did:'She drew fairies on card, cut them out, and held them up with hatpins. The girls said they were real.',bb:'photo', me:'You let people in on the joke.'},
+ {when:'1920',pre:'Doyle’s friend, Edward Gardner, visits. He gives you girls a camera each, and asks for more fairies. Whatever you send, the whole country will see.',q:'What do you send them back?',
+  o:[['more','More photos of fairies.',-1,'Sent more photos'],['none','Nothing, and say the fairies have gone.',0,'Sent nothing'],['truth','A letter that explains the trick.',1,'Told the truth']],
+  vs:{more:'Same as Elsie: you sent more photos.',none:'You sent nothing. Elsie sent more photos.',truth:'You beat Elsie: you explained the trick.'},
+  E:{more:'They’ll love them. And now it’s five photos, not two.',none:'No new lie. But the old one is still growing.',truth:'Your cheeks go red for a week, and famous men look silly. Then it’s over.'},
   did:'The girls took three more. Doyle’s magazine, with the first two photos, sold out in days.',bb:'more', me:'You stop it while it’s small.'},
- {when:'The expert',pre:'It’s 1983. You’re in your eighties. A photography expert is looking into your pictures, and he has questions.',q:'What do you tell him?',
-  o:[['smile','That people can believe what they like.',-1,'Let them guess'],['tell','How you did it: the card, the scissors, the pins.',1,'Told everything'],['frances','That he should talk to Frances first.',0,'Sent him to Frances']],
-  vs:{smile:'You let them guess. Elsie told everything.',tell:'Same as Elsie: you told everything.',frances:'You sent him to Frances. Elsie told everything.'},
-  E:{smile:'It’s a lovely line. But it keeps the secret too.',tell:'Some people will be sad to hear it. But it’s your story, so you should finish it.',frances:'It’s only fair, because she was there too. But he’s asking you.'},
+ {when:'1983',pre:'You’re in your eighties. A photography expert is studying your pictures, and he has questions. Frances is still alive, and she has her own story.',q:'What do you tell him?',
+  o:[['tell','Exactly how you did it, with card and hatpins.',1,'Told everything'],['smile','That people can believe what they like.',-1,'Let them guess'],['frances','That he should talk to Frances first.',0,'Sent him to Frances']],
+  vs:{tell:'Same as Elsie: you told everything.',smile:'You let them guess. Elsie told everything.',frances:'You sent him to Frances. Elsie told everything.'},
+  E:{tell:'Some people will be sad to hear it. But it’s your story, so you should finish it.',smile:'It’s a lovely line. But it keeps the secret too.',frances:'It’s fair, because she was there too. But he’s asking you.'},
   did:'She wrote to him and explained it all. All five photos were fake, she said.',bb:'tell', me:'You tell the truth, even late.'}];
-const YRS=['Start','The camera','The visit','The expert'];
+const YRS=['Start','1917','1920','1983'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const E_CROWN=w=>EG(w,`<path d="M30 150 L24 70 L56 104 L80 56 L104 104 L136 70 L130 150 Z" fill="#F2B33D"/><path d="M30 150 H130 V166 H30 Z" fill="#F3A48F"/><circle cx="80" cy="128" r="9" fill="#7FD49B"/><circle cx="24" cy="66" r="6" fill="#F2B33D"/><circle cx="80" cy="50" r="6" fill="#F2B33D"/><circle cx="136" cy="66" r="6" fill="#F2B33D"/>`);
 const E_SWORD=w=>EG(w,`<path d="M80 24 L92 44 V132 H68 V44 Z" fill="#E7EEF0"/><path d="M80 44 V128" stroke-width="2.5"/><path d="M48 132 H112 V144 H48 Z" fill="#F2B33D"/><path d="M72 144 H88 V172 H72 Z" fill="#C98A5E"/><circle cx="80" cy="178" r="7" fill="#F2B33D"/>`);
@@ -485,20 +485,20 @@ function roadMini(n){ const Y=v=>46-v*11, lw=(()=>{ const c=document.createEleme
    ${yrs.map((t,k)=>`<text x="${X(k)+(k===3?62-seg:0)}" y="92" font-size="10.5" font-weight="800" fill="#C4D4CC" text-anchor="${k?'middle':'start'}">${t}</text>`).join('')}</svg>`; }
 const legend=(best)=>`<div class="leg"><span><i style="background:#F2B33D"></i>You</span><span><i style="background:#F3A48F"></i>Elsie</span>${best?'<span><i style="background:#7FD49B"></i>★ Strongest</span>':''}</div>`;
 const S=[
-  {cls:'deep open', lines:['In 1917, two girls came home with a photo of <b>fairies</b>.']},
-  {cls:'deep open', lines:['It fooled the man who created <b>Sherlock Holmes</b>.']},
+  {cls:'deep open', lines:['Two girls come home with <b>photos of fairies</b>.']},
+  {cls:'deep open', lines:['They fool the writer of <b>Sherlock Holmes</b>.']},
   {cls:'deep open', lines:['This is the story of <b>the Cottingley fairies</b>.'], small:'Tap to begin'},
   {cls:'green', title:true, art:C_FAIRY('30%'), lines:['Paper Wings'], small:'A Reals story · 90 seconds'},
-  {cls:'cream', fx:'hum', art:C_STREAM('28%'), kicker:'Cottingley, England, 1917', lines:['You’re Elsie Wright, and you’re 16. Your cousin <b>Frances</b> is nine. She plays by the stream, and keeps coming home with wet shoes.','She’s in trouble again. So she tells the grown-ups she goes there <b>to see fairies</b>.'], chips:['🧚 One tall story','👟 Wet shoes'], chipsLabel:'Your situation'},
+  {cls:'cream', fx:'hum', art:C_STREAM('28%'), kicker:'Cottingley, England, 1917', lines:['You’re Elsie Wright, 16.','Your cousin <b>Frances</b>, nine, keeps coming home from the stream with <b>wet shoes</b>.','She’s in trouble again. So she tells the grown-ups she goes there to <b>see fairies</b>.'], chips:['🧚 One tall story','👟 Wet shoes'], chipsLabel:'Your situation'},
   {cls:'green', call:0},
-  {cls:'deep', fx:'thud', art:C_CAMERA('30%'), kicker:'Three years later', lines:['Your father thinks it’s just paper. But your mother shows the photos at a <b>talk about fairies</b>.','A photo expert says they’re genuine. Kodak, the camera company, won’t promise that. The photos start to travel.']},
-  {cls:'cream', fx:'buzz', art:C_HAT('28%'), kicker:'A letter arrives', lines:['It’s from <b>Sir Arthur Conan Doyle</b>, the famous writer who created Sherlock Holmes.','He believes in spirits, and he believes in your fairies. He wants to put them in a <b>magazine</b>.']},
+  {cls:'deep', fx:'hum', art:C_CAMERA('30%'), kicker:'Three years later', lines:['The photos travel.','Your father thinks it’s just paper. But your mother shows the photos at a talk about fairies.','A photo expert says they’re <b>real</b>. The photos start to <b>travel</b>.']},
+  {cls:'cream', fx:'buzz', art:C_HAT('28%'), kicker:'A letter arrives', lines:['A famous believer.','It’s from <b>Sir Arthur Conan Doyle</b>, the famous writer who created Sherlock Holmes.','He believes in your fairies. He wants them <b>in a magazine</b>.']},
   {cls:'green', call:1},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>You want it to be true.</b>','Doyle invented the world’s smartest detective. But he was hoping for fairies, so he didn’t look for hatpins.','The more you want it, the harder you should check.']},
-  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'The years go by', lines:['Doyle dies in 1930. He <b>never knew</b>.','You explain it later: “Two village kids and a brilliant man like Conan Doyle – well, we could only <b>keep quiet</b>.”']},
+  {cls:'cream', fx:'buzz', art:E_HOURGLASS('28%'), kicker:'The years go by', lines:['Doyle never knew.','Doyle dies in 1930, still believing. You and Frances grow up, and <b>stay quiet</b>.','“Two village kids and a brilliant man like Conan Doyle – well, we could only keep quiet,” you say later.']},
   {cls:'green', call:2},
-  {cls:'deep', fx:'thud', art:C_TWOPIX('30%'), kicker:'The fifth photo', lines:['Frances admits the first four were fake too. But until she dies, she says the <b>fifth one is real</b>.','One expert has an idea. It may be two pictures on one photo, by accident. So both of you thought you took it.']},
-  {cls:'green', art:H_TREES('30%'), kicker:'The real story', lines:['Nobody got hurt, and nobody went to prison. People still love your photos today.','But a small joke took <b>66 years</b> to finish.']},
+  {cls:'deep', fx:'thud', art:C_TWOPIX('30%'), kicker:'The fifth photo', lines:['One last mystery.','Frances agrees the first four were fake. But until she dies, she says <b>the fifth is real</b>.','One expert thinks it may be two pictures on one photo, by accident. So <b>both of you</b> thought you took it.']},
+  {cls:'green', art:H_TREES('30%'), kicker:'The real story', lines:['66 years.','Nobody got hurt. People still love your photos <b>today</b>.','But a small joke took <b>66 years</b> to finish.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}
