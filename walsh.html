@@ -142,9 +142,9 @@ const CALLS=[
   E:{more:'It could take months, and she has to wait. But one voice is easy to attack. Many are harder.',now:'It’s fast. But he can say she made it up.',anon:'It’s kind. But people will ask who said it.'},
   did:'He and another reporter put many voices in one book: former teammates, doping experts, and Emma, by name.',bb:'more', me:'You find more than one voice.'},
  {when:'2006',pre:'Seven years of work. Your own newspaper has paid him. He’s still a hero to millions. Keep going, and you may stand alone.',q:'What do you do with the story now?',
-  o:[['hand','Give it to a younger reporter, with your notes.',0,'Handed it over'],['on','Keep asking questions, on your own.',1,'Kept asking'],['wait','Wait until somebody in his team confesses.',-1,'Waited']],
-  vs:{hand:'You handed it over. Walsh kept asking.',on:'Same as Walsh: you kept asking.',wait:'You waited. Walsh kept asking.'},
-  E:{hand:'It’s a fresh pair of eyes. But they weren’t there from the start.',on:'It could cost you friends, and a lot of sleep. But nobody has answered your questions.',wait:'One day, they might. But they’ll need a reporter who’s still asking.'},
+  o:[['hand','Give it to a younger reporter, with your notes.',0,'Handed it over'],['on','Keep asking questions, on your own.',1,'Kept asking'],['last','Write one last big article, then move on.',-1,'Moved on']],
+  vs:{hand:'You handed it over. Walsh kept asking.',on:'Same as Walsh: you kept asking.',last:'You moved on. Walsh kept asking.'},
+  E:{hand:'It’s a fresh pair of eyes. But they weren’t there from the start.',on:'It could cost you friends, and a lot of sleep. But nobody has answered your questions.',last:'It’s a tidy ending. But the questions stay unanswered.'},
   did:'He kept asking, and wrote another book about it in 2007.',bb:'on', me:'You keep going without applause.'}];
 const YRS=['Start','1999','2003','2006'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
@@ -495,10 +495,10 @@ const S=[
   {cls:'green', call:0},
   {cls:'deep', fx:'thud', art:F_MIC('30%'), kicker:'2003', lines:['A witness.','Four years later, <b>Emma O’Reilly</b>, who once worked for Armstrong’s team, talks to you.','She says she threw away used needles for him, and once hid <b>a mark on his arm</b> with make-up.']},
   {cls:'green', call:1},
-  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The lawsuits', lines:['Sued.','Armstrong denies it all, and sues you, your newspaper, the publisher, and Emma.','In 2006, your newspaper pays him <b>£300,000</b> to end the case.']},
+  {cls:'cream', fx:'buzz', art:F_GAVEL('28%'), kicker:'The lawsuits', lines:['Sued.','Armstrong denies it all, and sues you, your newspaper, the book’s publisher, and Emma.','In 2006, your newspaper pays him <b>£300,000</b> to end the case.']},
   {cls:'green', call:2},
   {cls:'deep', fx:'thud', art:C_FLAG('30%'), kicker:'Red flag', lines:['<b>Too good to question.</b>','Fans, sponsors and TV all need the story to be true. So people get angry with whoever asks.','When a question makes everyone angry, it’s often a good one.']},
-  {cls:'green', art:F_TV('30%'), kicker:'The real story', lines:['Seven titles gone.','In 2012, 26 people tell American officials what they know. Armstrong loses all <b>seven</b> of his Tour titles.','In 2013, on television, he <b>admits it</b>. Your newspaper takes him to court, and they settle.']},
+  {cls:'green', art:F_TV('30%'), kicker:'The real story', lines:['Seven titles gone.','In 2012, 26 people tell America’s anti-doping agency what they know. Armstrong loses all <b>seven</b> of his Tour titles.','In 2013, on television, he <b>admits it</b>. Your newspaper takes him to court, and they settle.']},
   {cls:'amber last', lesson:true},
   {cls:'cream', recap:true},
   {cls:'green', end:true}

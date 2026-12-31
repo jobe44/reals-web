@@ -132,19 +132,19 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'2008',pre:'The auction is in New York, two days from now. You’re in a village in France. If the bottles sell, a buyer pays a fortune for fakes.',q:'How do you deal with the auction?',
-  o:[['phone','Phone the auction house, and leave it to them.',0,'Phoned them'],['watch','Let it go ahead, and see who buys.',-1,'Let it run'],['fly','Phone them, then fly to New York.',1,'Flew there']],
-  vs:{phone:'You phoned. Ponsot flew there as well.',watch:'You let it run. Ponsot flew to New York.',fly:'Same as Ponsot: you flew to New York.'},
-  E:{phone:'They may well do it. But you won’t know until it’s too late.',watch:'You might learn something. But somebody pays a fortune for a fake.',fly:'It’s a long way to go for a few bottles. But you’ll see it with your own eyes.'},
+  o:[['lawyer','Get your lawyer to write to the auction house tonight.',0,'Sent a lawyer’s letter'],['press','Tell a big wine magazine before the sale.',-1,'Went to the press'],['fly','Phone the auction house, then fly to New York.',1,'Flew there']],
+  vs:{lawyer:'You sent a lawyer’s letter. Ponsot phoned, and flew there.',press:'You went to the press. Ponsot phoned, and flew there.',fly:'Same as Ponsot: you flew to New York.'},
+  E:{lawyer:'It’s serious, and it’s on paper. But letters are slow, and the sale is in two days.',press:'It would stop the sale. But now everybody doubts every bottle with your name on it, even the real ones.',fly:'Two days, and a long trip for a few bottles. And they might ignore you anyway.'},
   did:'He told them to pull the wine, then flew to New York to make sure. They pulled it.',bb:'fly', me:'You go and make sure.'},
- {when:'2008',pre:'The next day, you sit down to lunch with Kurniawan. Everybody loves him. Ask the wrong thing, and he smiles and tells you nothing.',q:'What do you ask Kurniawan for?',
-  o:[['sorry','An apology, and a promise to stop.',-1,'An apology'],['source','The name of whoever sold him the bottles.',1,'His source'],['cash','The money back for his buyers.',0,'The money back']],
-  vs:{sorry:'You wanted an apology. Ponsot asked for his source.',source:'Same as Ponsot: you asked for his source.',cash:'You wanted the money back. Ponsot asked for his source.'},
-  E:{sorry:'He may well say sorry. And you’d still know nothing.',source:'He may lie, or just smile. But every real bottle came from somewhere.',cash:'It’s fair. But it doesn’t tell you who made the fakes.'},
+ {when:'2008',pre:'The next day, you have lunch with Kurniawan. Everybody loves him, and you have no proof. Push him the wrong way, and he hides his tracks.',q:'What do you ask Kurniawan for?',
+  o:[['threat','Tell him you’ll go to the police unless he stops.',-1,'Threatened him'],['source','Ask him where he bought the bottles.',1,'His source'],['bottles','Ask him to hand over the bottles, so you can test them.',0,'Asked for the bottles']],
+  vs:{threat:'You threatened him. Ponsot asked for his source.',source:'Same as Ponsot: you asked for his source.',bottles:'You asked for the bottles. Ponsot asked for his source.'},
+  E:{threat:'It sounds tough. But now he knows, and he can hide everything.',source:'He may lie. But every bottle came from somewhere, and a lie can be checked.',bottles:'That’s real proof. But he can say no, and it doesn’t tell you who made them.'},
   did:'He asked where the bottles came from. The answers were vague. Later, he got one name, and two phone numbers in Indonesia.',bb:'source', me:'You ask where it came from.'},
  {when:'2008',pre:'Your own wine is safe now. America’s national police, the FBI, are looking into it. Walk away, and whoever made the fakes keeps going.',q:'How far do you take it?',
-  o:[['hunt','Keep digging, and help the FBI.',1,'Kept digging'],['police','Leave it all to the FBI.',-1,'Left it to the FBI'],['warn','Warn every winemaker you know.',0,'Warned others']],
-  vs:{hunt:'Same as Ponsot: you kept digging.',police:'You left it to the FBI. Ponsot kept digging.',warn:'You warned others. Ponsot kept digging.'},
-  E:{hunt:'It could take years away from your vines. But it’s bigger than your own name.',police:'It’s their job. But they need somebody who knows these wines.',warn:'It helps your friends. But nobody finds the person behind it.'},
+  o:[['hunt','Help the FBI quietly, and wait.',1,'Helped the FBI'],['sue','Sue him yourself, to protect your family name.',0,'Sued him'],['papers','Tell the newspapers everything you know.',-1,'Went to the papers']],
+  vs:{hunt:'Same as Ponsot: you helped the FBI.',sue:'You sued him. Ponsot helped the FBI.',papers:'You went to the papers. Ponsot helped the FBI.'},
+  E:{hunt:'It could take years of your time, with no promise it leads anywhere.',sue:'You could win. But he can pay to keep it quiet, and carry on with other wines.',papers:'The whole world would know. But so would Kurniawan, and he’d have time to get rid of the fakes.'},
   did:'He kept digging, and stayed in touch with FBI agents for two years.',bb:'hunt', me:'You finish what you start.'}];
 const YRS=['Start','2008','2008','2008'];
 const EG=(w,b)=>`<svg viewBox="0 0 160 200" width="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;

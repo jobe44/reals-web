@@ -132,10 +132,10 @@ const GRID=(n)=>{ let x=7; const r=()=>(x=(x*9301+49297)%233280)/233280; const o
 const SHIFT=`<svg viewBox="0 0 300 120" width="88%" aria-hidden="true"><g transform="translate(30 10)">${BB(80).replace('<svg viewBox="0 0 160 220" width="80" aria-hidden="true">','').replace('</svg>','').replace(/<rect x="30" y="36"/,'<rect x="30" y="36"')}</g></svg>`;
 const CALLS=[
  {when:'1917',pre:'Nobody believes Frances. But you can draw, and your father owns a camera. Do nothing, and Frances stays in trouble.',q:'How do you help Frances?',
-  o:[['photo','Take a photo, with fairies you’ve drawn.',-1,'Took the photo'],['joke','Take the photo, then show them the trick.',1,'Showed the trick'],['sorry','Tell her to say sorry, and stay dry.',0,'Said sorry']],
-  vs:{photo:'Same as Elsie: you took the photo.',joke:'You beat Elsie: you showed them the trick.',sorry:'You said sorry. Elsie took the photo.'},
-  E:{photo:'It’s a brilliant trick. But now you have to keep it up.',joke:'The trick is over in a day. But everybody laughs, and nobody’s fooled for long.',sorry:'It’s the grown-up answer. But where’s the fun?'},
-  did:'She drew fairies on card, cut them out, and held them up with hatpins. The girls said they were real.',bb:'photo', me:'You let people in on the joke.'},
+  o:[['real','Take the photo, and say the fairies are real.',-1,'Said they’re real'],['game','Take the photo, and tell your father it’s a game.',1,'Called it a game'],['sorry','Tell Frances to say sorry, and stay dry.',0,'Said sorry']],
+  vs:{real:'Same as Elsie: you said the fairies were real.',game:'You beat Elsie: you called it a game.',sorry:'You said sorry. Elsie took the photo.'},
+  E:{real:'It’s a brilliant trick, and Frances is out of trouble. But now you both have to keep it up.',game:'Everybody laughs, and nobody’s fooled. But Frances may still be in trouble for the wet shoes.',sorry:'It’s the grown-up answer. But where’s the fun?'},
+  did:'She drew fairies on card, cut them out, and held them up with hatpins. The girls said they were real.',bb:'real', me:'You let people in on the joke.'},
  {when:'1920',pre:'Doyle’s friend, Edward Gardner, visits. He gives you girls a camera each, and asks for more fairies. Whatever you send, the whole country will see.',q:'What do you send them back?',
   o:[['more','More photos of fairies.',-1,'Sent more photos'],['none','Nothing, and say the fairies have gone.',0,'Sent nothing'],['truth','A letter that explains the trick.',1,'Told the truth']],
   vs:{more:'Same as Elsie: you sent more photos.',none:'You sent nothing. Elsie sent more photos.',truth:'You beat Elsie: you explained the trick.'},
