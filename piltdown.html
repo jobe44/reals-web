@@ -538,6 +538,9 @@ render();
 #xout{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,48,42,.08);color:inherit;font-size:19px;font-weight:700;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
 body.green #xout,body.deep #xout{background:rgba(255,255,255,.1)}
 body:has(#xwrap) #xout{display:none}
+/* Call options: dark cards with a gold stripe (approved Jan 2027) */
+body .btns.calls button{display:flex!important;align-items:center;gap:12px;background:#0F2822!important;color:#F7F2E8!important;border:0!important;border-left:5px solid #F2B33D!important;border-radius:14px!important;box-shadow:0 8px 20px rgba(0,0,0,.3)!important}
+body .btns.calls button::after{content:'›';margin-left:auto;flex:none;font-size:26px;line-height:1;color:#F2B33D;font-weight:700}
 </style>
 <button id="xout" aria-label="Close story">✕</button>
 <script>
